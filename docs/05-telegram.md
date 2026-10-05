@@ -54,6 +54,7 @@ Odak: #docker #rag
 - Pencere 36 saati geçtiyse ikinci satırın altına: "Son bülten 3 gün önceydi, bu bülten 2-5 Ekim arasını kapsıyor."
 - "Mutlaka oku" boşsa: "Bugün sakin. Mutlaka okunması gereken bir şey yok."
 - Notlar `bulletins.notices` listesinden gelir, her biri italik bir satırdır.
+- Model notları da buraya girer: "Bugün 2 iş yedek modelle yapıldı (gemini-3.5-flash).", "Topluluk özeti yazılamadı: modeller yanıt vermedi.", "gemini-3.8-flash günlük kotası doldu, bugün kısa."
 
 ### 3.2 Mutlaka oku (haber başına bir mesaj, en çok 3)
 
@@ -190,6 +191,7 @@ Geri kalan 58 haber, 6 video ve 4 bülten sayısı aşağıda.
 ```
 <b>Haftalık rapor · 29 Eylül - 5 Ekim</b>
 Bu hafta 6 bülten, 612 haber.
+Model sağlığı: 182 çağrı, 6'sı yedek modelle, kota 1 gün doldu.
 
 ...haftanın özeti (3 cümle)...
 ```
@@ -351,8 +353,8 @@ Komut adları yalnızca küçük harf, rakam ve alt çizgi içerir (Telegram kur
 | `/saat <SS:DD>` | Bülten saatini değiştir |
 | `/hatirlatma <SS:DD>` ya da `/hatirlatma kapat` | Akşam hatırlatması |
 | `/dur`, `/devam` | Otomatik bültenleri duraklat, sürdür |
-| `/durum` | Son çalıştırma, modeller, bozuk kaynaklar, sürüm |
-| `/maliyet` | Bu ayın kullanımı ve günün sınır durumu |
+| `/durum` | Son çalıştırma, modeller ve son 7 günün model sağlığı (yedeğe düşme, kota dolan gün, yanıtsız görev), bozuk kaynaklar, sürüm |
+| `/maliyet` | Bu ayın kullanımı, günün sınır durumu, rol başına son 7 günün çağrı ve kota özeti, ücretli plana geçilirse tahmini aylık TL |
 
 Komutlar botun menüsüne kaydedilir (`setMyCommands`), böylece kullanıcı `/` yazınca listeyi görür.
 
@@ -376,6 +378,11 @@ Bülten dışında bot yalnızca şu durumlarda kendiliğinden yazar:
 |---|---|---|
 | Bülten üç kez hazırlanamadı | "Bugünkü bülteni hazırlayamadım: <neden>. /bulten ile yeniden deneyebilirsin." | Bülten başına 1 |
 | Aylık bütçenin yüzde 80'i aşıldı | "Bu ay model kullanımı <tutar> TL'ye ulaştı (bütçe 300 TL)." | Ayda 1 |
+| Bir modelin günlük kotası doldu | "<model> günlük kotası <saat>'te doldu (bugün <n> çağrı). Kalan işler <yedek model> ile sürüyor." ya da yedek yoksa "... Bugün kalan özetler yazılamayacak." | Model başına günde 1 |
+| Zincirin tamamı yanıt veremedi | "<bölüm> hazırlanamadı: <rol> ve yedekleri yanıt vermedi (<kısa neden>). Ayrıntı için /durum." | Günde 1 |
+| Hiçbir model yanıt vermedi, ham bülten gitti | "Bugün dil modeline ulaşamadım (<neden>), bülten özetsiz gitti. /bulten ile yeniden deneyebilirsin." | Günde 1 |
+| Model anahtarı geçersiz ya da yetkisiz | "<sağlayıcı> anahtarı kabul edilmedi. .env dosyasındaki <AD> değerini denetle." | Günde 1 |
+| Son 7 günün 3'ünde kota doldu | "Son 7 günün <n>'inde ücretsiz kota doldu (<modeller>). Ücretli plana geçersen bu kullanım liste fiyatıyla ayda yaklaşık <tutar> TL eder (bütçe 300 TL). Ayrıntı için /maliyet." | Haftada 1 |
 | Akşam hatırlatması (açıksa) | "Bugünün 3 haberinden 2'si seni bekliyor." | Günde en çok 1 |
 | Deneme süresi kendiliğinden sonuçlandı | "<kaynak> kalıcı kaynaklara eklendi." ya da "duraklatıldı" | Olay başına 1 |
 | Süreç ilk kez eşleşti | Karşılama ve ilk bültenin ne zaman geleceği | 1 |

@@ -194,6 +194,8 @@ Her madde `ILERLEME.md` içindeki "Kabul listesi" bölümünde işaretlenir. (A)
 **Maliyet ve dayanıklılık**
 - (A) Günlük sınır dolunca model çağrısı yapılmıyor ve bülten kısa kipte çıkıyor.
 - (A) Model anahtarı yokken ham bülten üretiliyor.
+- (A) Günlük kota dolunca ve zincirin tamamı düşünce kullanıcıya tek uyarı mesajı gidiyor; yedeğe düşme yalnızca bülten başlığında yazıyor.
+- (C) `/durum` son 7 günün model sağlığını gösteriyor; ilk haftada kota dolan gün olduysa uyarı mesajı geldi.
 - (C) `/maliyet` gerçek kullanımı gösteriyor. İlk haftanın günlük ortalaması `PLAN.md` bölüm 8'deki tahminle karşılaştırıldı ve sonuç günlüğe yazıldı.
 - (C) `doktor` bütün satırlarda "tamam" gösteriyor.
 - (A) Günlük dosyalarında ve `git log -p` çıktısında anahtar ya da belirteç yok.

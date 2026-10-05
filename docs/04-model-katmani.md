@@ -84,16 +84,26 @@ roles:
     rpm: 5
     rpd: 100
     reasoning: low
-  # Örnek yedekler. Kullanmak için anahtarı .env dosyasına koy ve fallback listesine ekle.
+  # Yedekler. Her rol ayrı bir model kullanır: ücretsiz katmanda günlük kota model başına sayılır.
+  yedek:
+    provider: gemini
+    model: gemini-3.5-flash
+    price_in: 1.50
+    price_out: 9.00
+    free_tier: true
+    rpm: 5
+    rpd: 100
+    reasoning: low
   yedek-ucuz:
     provider: gemini
-    model: gemini-2.5-flash-lite
-    price_in: 0.10
-    price_out: 0.40
+    model: gemini-3.1-flash-lite
+    price_in: 0.25
+    price_out: 1.50
     free_tier: true
     rpm: 10
     rpd: 300
     reasoning: "off"
+  # Başka sağlayıcı örnekleri. Kullanmak için anahtarı .env dosyasına koy ve fallback listesine ekle.
   # claude:
   #   provider: anthropic
   #   model: claude-haiku-4-5
@@ -131,8 +141,8 @@ tasks:
 
 # Bir rol kota ya da hata yüzünden yanıt veremezse sırayla denenecek roller.
 fallback:
-  kaliteli: [hizli, yedek-ucuz]
-  hizli: [yedek-ucuz]
+  kaliteli: [yedek, hizli]
+  hizli: [yedek-ucuz, yedek]
 
 limits:
   daily_requests: 250
@@ -143,7 +153,7 @@ limits:
   budget_warn_ratio: 0.8
 ```
 
-Model adları ve fiyatlar 4 Ekim 2026'da resmî fiyat sayfalarından alındı. Ücretsiz katmanın gerçek istek sınırları resmî sayfada yazmıyor, kullanıcının AI Studio hesabında görünüyor. `rpm` ve `rpd` değerleri bu yüzden bilinçli olarak düşük tutuldu. Adım 15.2'de gerçek sınırlara göre ayarlanır.
+Model adları ve fiyatlar 4-5 Ekim 2026'da resmî fiyat sayfalarından alındı. `gemini-3.8-flash` fiyatı 1 Ocak 2027'de 1,50 / 7,50 dolara çıkıyor. 5 Ekim'de kullanıcının anahtarıyla yapılan denemede `gemini-2.5-flash-lite` ve `gemini-2.5-flash` yeni kullanıcılara kapalıydı (404), yedekler bu yüzden değişti. Ücretsiz katmanın gerçek istek sınırları resmî sayfada yazmıyor, kullanıcının AI Studio hesabında görünüyor. `rpm` ve `rpd` değerleri bu yüzden bilinçli olarak düşük tutuldu. Adım 15.2'de gerçek sınırlara göre ayarlanır.
 
 Testlerde ve anahtarsız çalışmada bütün roller `fake` sağlayıcısına yönlendirilir: `--sahte-model` bayrağı ya da `HABERAJANSI_FAKE_LLM=1` ortam değişkeni.
 
@@ -158,7 +168,7 @@ Her adaptör SDK'sını yalnızca kullanıldığında içe aktarır. SDK kurulu 
 | `anthropic` | `anthropic` | Yazmadan önce `claude-api` becerisini yükle ve oradaki kurallara uy. Çağrılar resmî SDK ile yapılır, OpenAI uyumlu köprü kullanılmaz. Claude Haiku 4.5'te düşünme parametresi gönderilmez. `stop_reason` değeri `refusal` ise `Refused` bildir |
 | `fake` | yok | Bölüm 4.1 |
 
-Hata eşlemesi her adaptörde aynıdır: 401 ve 403 `AuthError`, 429 `RateLimited` (sunucu bekleme süresi verdiyse onunla), diğer sağlayıcı hataları `LLMError`.
+Hata eşlemesi her adaptörde aynıdır: 401 ve 403 `AuthError`, 429 `RateLimited` (sunucu bekleme süresi verdiyse onunla), diğer sağlayıcı hataları `LLMError`. İki ayrım daha yapılır (adım 3.8): 429 günlük kotadan geliyorsa `RateLimited.daily` doğru olur (Gemini'de hata ayrıntısındaki kota adı ya da çok uzun bekleme süresi; ayırt edilemiyorsa dakikalık sayılır); 500, 502, 503, 504 ve zaman aşımı `Transient` (geçici) olarak bildirilir.
 
 Parametre adları ve yanıt alanları adım 0.2'de güncel belgelerden doğrulanır ve `docs/NOTLAR-kutuphaneler.md` dosyasına yazılır. Bu belgedeki hiçbir parametre adını kesin kabul etme.
 
@@ -181,13 +191,37 @@ Anahtarsız geliştirmenin temelidir. Her görev için şemaya uyan, belirleniml
 2. **Hız sınırlama.** Rol başına son çağrıdan bu yana `60 / rpm` saniye geçmediyse beklenir.
 3. **Çağrı.** Zaman aşımı 120 saniye.
 4. **Çıktı doğrulama.** Yanıt metninden JSON çıkarılır (kod çiti ve baştaki açıklama ayıklanır) ve görevin pydantic modeliyle doğrulanır. Doğrulama başarısızsa hata iletisi eklenerek bir kez yeniden istenir: "Önceki yanıtın şu nedenle geçersizdi: ... Yalnızca geçerli JSON döndür." İkinci başarısızlıkta `InvalidOutput`.
-5. **Hız sınırı hatası.** `RateLimited` gelirse bildirilen süre (yoksa 30 saniye) beklenir, en çok 2 kez yeniden denenir.
+5. **Hız sınırı hatası.** `RateLimited` gelirse bildirilen süre (yoksa 30 saniye) beklenir, en çok 2 kez yeniden denenir. Günlük kota hatasında (`daily`) beklenmez ve yeniden denenmez, doğrudan yedeğe geçilir; o rol günün geri kalanında dolu sayılır.
+5a. **Geçici hata.** `Transient` gelirse `limits.transient_wait_s` (varsayılan 5 saniye) beklenir ve bir kez yeniden denenir. İkincisi de düşerse yedeğe geçilir.
 6. **Yedek zinciri.** Rol hâlâ yanıt veremiyorsa (`RateLimited`, `LLMError`, rolün `rpd` sınırı) `fallback` listesindeki roller sırayla denenir. `AuthError` ve `BudgetExceeded` yedeğe geçmez.
-7. **Kayıt.** Her deneme `llm_calls` tablosuna yazılır (başarısızlar dahil).
+7. **Kayıt.** Her deneme `llm_calls` tablosuna yazılır (başarısızlar dahil). `status` değerleri: `ok`, `invalid_output`, `rate_limited`, `quota_day`, `transient`, `error`, `budget`. Yedek rolle yapılan çağrıda görevin asıl rolü `primary_role` sütununa yazılır.
 
 Çağıran taraf `LLMError` yakalar ve bozulma kurallarını uygular (bkz. `docs/01` D3). Hiçbir model hatası hattı düşürmez.
 
 Çıktı uzunluğu sınırları: alanlar şemada en çok karakter sayısıyla tanımlanır. Sınırı aşan alan kesilmez, yanıt geçersiz sayılır ve 4. adımdaki yeniden isteme çalışır. İkinci denemede de aşarsa alan cümle sonundan kesilir.
+
+### 5.1 Model sağlığı ve uyarılar
+
+Kullanıcı modelden yanıt alınamadığını bilmek ister (bkz. `docs/01` D2a). Veri kaynağı `llm_calls` tablosudur, ayrı sayaç tutulmaz. Sahte sağlayıcının satırları sayılmaz.
+
+Durumlar `llm/health.py` içinde hesaplanır:
+
+| Durum | Nasıl anlaşılır | Bildirim |
+|---|---|---|
+| Yedeğe düşme | Bültenin çağrılarında `primary_role` dolu ve `role` ondan farklı, `status='ok'` | Bülten başlığında tek not. Ayrı mesaj yok |
+| Günlük kota doldu | `quota_day` satırı, ya da rolün günlük çağrı sayısı `rpd` değerine ulaştı | Anında mesaj, model başına günde 1 |
+| Zincir düştü | Bir görev için bütün roller denendi ve `run_task` hata fırlattı | Anında mesaj (günde 1) ve bülten başlığında eksik bölümün adı |
+| Model yok | Ön değerlendirmede hiçbir haber değerlendirilemedi, ham bülten bileşildi | Ham bültenin başındaki açıklama ve ayrı mesaj (günde 1) |
+| Anahtar sorunu | `AuthError` | Anında mesaj, günde 1 |
+| Ücretli plan önerisi | Son 7 yerel günün en az 3'ünde kota doldu | Mesaj, haftada 1. Kotası dolan modeller ve tahmini aylık TL (bu ayın kullanımından, liste fiyatıyla) |
+
+Kurallar:
+
+- Uyarılar hat bittikten sonra ve soru yanıtlama sırasında `Messenger` üzerinden gönderilir. Kuru çalıştırmada gönderilmez, önizlemenin sonuna yazılır.
+- Tekrar etmeme: gönderilen her uyarı `events` tablosuna `model_alert` türüyle, `data.kind` ve `data.key` (model ya da görev) alanlarıyla yazılır. Aynı tür ve anahtar için o yerel günde (öneri için o haftada) kayıt varsa yeniden gönderilmez.
+- Eşikler `models.yaml` içinde `limits` altındadır: `transient_wait_s: 5`, `upgrade_hint_days: 3`, `upgrade_hint_window_days: 7`.
+- Uygulama plan değiştirmez. Kullanıcı faturalandırmayı açınca ilgili rolde `free_tier: false` yapılır, `rpm` ve `rpd` yükseltilir; aylık bütçe sınırı ücretli rolleri kendiliğinden durdurur.
+- `/durum` ve `/maliyet` son 7 gün için rol başına şunu gösterir: çağrı, yedeğe düşme, geçici hata, kota dolan gün, yanıtsız kalan görev.
 
 ## 6. Kullanım ve maliyet
 

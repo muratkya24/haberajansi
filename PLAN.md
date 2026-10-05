@@ -39,6 +39,8 @@ Bu kararlar kullanıcıyla konuşularak alındı. Değiştirmeden önce kullanı
 | Çalıştığı yer | Kullanıcının MacBook Air'i. Mac açıkken arka planda bekleyen küçük bir süreç. Uykudan sonra kaldığı yerden devam eder |
 | Dil modeli | Sağlayıcıdan bağımsız katman. Model ve sağlayıcı ayar dosyasından değişir, kod değişmez |
 | Varsayılan model | Gemini ücretsiz katman. Hızlı iş için `gemini-3.5-flash-lite`, kaliteli iş için `gemini-3.8-flash` |
+| Yedek modeller | Modelleri uygulayan oturum seçer (kullanıcı kararı, 5 Ekim 2026). Yedekler: `gemini-3.5-flash` ve `gemini-3.1-flash-lite`. Her rol ayrı bir model kullanır ki günlük kotalar birbirini tüketmesin |
+| Model uyarıları | Modelden yanıt alınamadığında kullanıcı haberdar edilir: kota dolması, zincirin tamamının düşmesi, ham bülten ve geçersiz anahtar için anında Telegram mesajı (tür başına günde en çok 1); yedeğe düşme yalnızca bülten başlığında not. Ücretli plana geçme kararını kullanıcı verir, uygulama veriyi ve tahmini maliyeti gösterir (bkz. `docs/04` bölüm 5.1) |
 | Bütçe | Hedef ayda 0 TL. Üst sınır ayda 300 TL, hiçbir koşulda 500 TL'yi geçmez |
 | Kaynaklar | 49 ücretsiz kaynak. Ücretli kaynak, X/Twitter ve Discord yok |
 | Çıktı dili | Türkçe. Yerleşik teknik terimler İngilizce kalır |
@@ -56,7 +58,7 @@ Bu kararlar kullanıcıyla konuşularak alındı. Değiştirmeden önce kullanı
 | `docs/03-kaynaklar.md` | 49 kaynağın tam listesi, tür başına çekme kuralları, 4 Ekim 2026 doğrulama notları |
 | `docs/04-model-katmani.md` | Modelden bağımsız katman, model ayarları, görevler, istemlerin tam metni, çıktı şemaları |
 | `docs/05-telegram.md` | Mesaj şablonları, düğmeler, komutlar, eşleştirme |
-| `docs/06-adimlar.md` | 75 uygulama adımı: okunacak bölümler, dosyalar, yapılacaklar, doğrulama |
+| `docs/06-adimlar.md` | 77 uygulama adımı: okunacak bölümler, dosyalar, yapılacaklar, doğrulama |
 | `docs/07-test-ve-canliya-alma.md` | Test yaklaşımı, sahte servisler, kullanıcıyla canlıya alma, launchd |
 
 ## 5. Aşamalar
@@ -66,9 +68,9 @@ Bu kararlar kullanıcıyla konuşularak alındı. Değiştirmeden önce kullanı
 | 0 | Hazırlık ve doğrulama | 4 | Ortam kurulu, riskli noktalar denenmiş |
 | 1 | İskelet | 4 | Ayarlar yüklenir, veritabanı oluşur, testler çalışır |
 | 2 | Kaynak çekme | 10 | 49 kaynak çekilir ve veritabanına yazılır |
-| 3 | Model katmanı | 7 | Sahte ve gerçek sağlayıcılar tek arayüzden çağrılır |
+| 3 | Model katmanı | 8 | Sahte ve gerçek sağlayıcılar tek arayüzden çağrılır, kota hataları ayrı kaydedilir |
 | 4 | Günlük işleme hattı | 9 | Kuru çalıştırma bülteni dosyaya yazar |
-| 5 | Telegram | 6 | Bülten gönderilir, düğmeler ve temel komutlar çalışır (sahte sunucuda) |
+| 5 | Telegram | 7 | Bülten gönderilir, düğmeler ve temel komutlar çalışır, model uyarıları gider (sahte sunucuda) |
 | 6 | Zamanlama ve arka plan | 3 | Süreç kendi kendine zamanında çalışır, uykudan sonra yakalar |
 | 7 | Kişiselleştirme | 3 | Odak etiketleri ve oylar sıralamayı etkiler |
 | 8 | Zenginleştirme | 3 | Topluluk özeti, "Bunu dene", araçlar köşesi |
@@ -122,6 +124,8 @@ PyPI'deki güncel sürümler (5 Ekim 2026), hepsi Python 3.14 destekliyor:
 - Tahmini model kullanımı: ayda yaklaşık 5 milyon girdi ve 0,5 milyon çıktı token'ı. Bu ölçüm değil hesaptır. Bülten ayıklama (Ö1) bu tahmine sonradan eklendi ve ayda yaklaşık 0,75 milyon girdi token'ı daha getirir.
 - Ücretsiz katmanda maliyet 0 TL. Liste fiyatıyla aynı kullanım `gemini-3.5-flash-lite` için ayda yaklaşık 135 TL, `gemini-2.5-flash-lite` için 34 TL, `claude-haiku-4-5` için 368 TL eder.
 - Günlük model çağrısı sayısı yaklaşık 25-40.
+- Liste fiyatları (resmî fiyat sayfası, 5 Ekim 2026; milyon token başına girdi / çıktı): `gemini-3.5-flash-lite` 0,30 / 2,50 dolar; `gemini-3.8-flash` 31 Aralık 2026'ya kadar 0,75 / 3,75, 1 Ocak 2027'den sonra 1,50 / 7,50; `gemini-3.5-flash` 1,50 / 9,00; `gemini-3.1-flash-lite` 0,25 / 1,50. Dördünün de ücretsiz katmanı var.
+- Ücretli plana geçilirse tahmin (hesap, ölçüm değil; hızlı işler ayda yaklaşık 4,75 milyon girdi ve 0,3 milyon çıktı, özetler 1 milyon girdi ve 0,2 milyon çıktı varsayımıyla): hızlı işler `gemini-3.5-flash-lite`, özetler `gemini-3.8-flash` ile ayda yaklaşık 180 TL, 2027'den sonra yaklaşık 255 TL. Her şey `gemini-3.8-flash` ile yapılırsa yaklaşık 300 TL, 2027'den sonra yaklaşık 610 TL (bütçeyi aşar). `gemini-3.5-flash` ücretli kullanımda en pahalısıdır; yalnızca ücretsiz katmanda yedek olarak seçildi.
 - Uygulama kendi sayaçlarını tutar ve sınırı aşmadan önce durur (bkz. `docs/01` D2).
 
 ## 9. Riskler ve yedek planlar
@@ -131,7 +135,9 @@ PyPI'deki güncel sürümler (5 Ekim 2026), hepsi Python 3.14 destekliyor:
 | YouTube altyazısı ev bağlantısından çekilemeyebilir | Adım 0.3, deneme S1 | Video özeti başlık ve açıklamadan yazılır, dakika önerisi verilmez |
 | Reddit anahtarsız erişimi dakikada 1 istekle sınırlıyor, tamamen kapanabilir | 0.3, S2 | İstekler 65 saniye arayla yapılır. Kapanırsa Reddit kaynakları duraklatılır ve bültende bildirilir |
 | Bülten sayfalarından haber ayıklama güvenilmez olabilir | 0.3, S4 | O bülten tek madde olarak ele alınır ve "Bültenler" grubunda bağlantısıyla gösterilir |
-| Gemini ücretsiz katman sınırları ya da model adları değişebilir | 15.2 | Roller ayar dosyasından değişir. `doktor` kullanılabilir modelleri listeler. Ücretli yedek: `gemini-2.5-flash-lite` |
+| Gemini ücretsiz katman sınırları ya da model adları değişebilir | 3.8, 15.2 | Roller ayar dosyasından değişir. `doktor` her modeli deneme çağrısıyla sınar. 5 Ekim 2026'da `gemini-2.5-flash-lite` ve `gemini-2.5-flash` yeni kullanıcılara kapalı çıktı (404); yedekler `gemini-3.5-flash` ve `gemini-3.1-flash-lite` oldu |
+| Modeller sık sık geçici 503 (yoğunluk) veriyor; ücretsiz katmanın günlük kotası dolabilir | 3.8, 5.7 | Geçici hatada kısa bekleme ve bir yeniden deneme, sonra yedek rol. Kota dolunca ve zincir düşünce kullanıcıya haber verilir; son 7 günün 3'ünde kota dolduysa ücretli plan önerilir |
+| `gemini-3.8-flash` fiyatı 1 Ocak 2027'de iki katına çıkıyor | 15.2 | Ücretli plana geçilirse rol fiyatları `models.yaml` içinde güncellenir; aylık 300 TL sınırı kodda uygulanır |
 | Model geçersiz JSON döndürebilir | 3.3 | Şema doğrulaması, bir kez düzeltme isteği, sonra güvenli varsayılan |
 | Türkçe özet kalitesi yetersiz kalabilir | 15.2 | `model-karsilastir` aracı ile 10 gerçek haberde 2-3 model karşılaştırılır |
 | python-telegram-bot arayüzü beklenenden farklı olabilir | 0.2 ve 5.6 | Bütün Telegram işlemleri `Messenger` arayüzünün arkasında. Gerekirse httpx ile ince bir istemci yazılır |

@@ -298,14 +298,29 @@ Süreç her dakika şuna bakar: bugünün bülteni gönderildi mi, saat bülten 
 
 ### D2 · Kota ve maliyet koruması
 
-Her model çağrısı kaydedilir: görev, model, girdi ve çıktı token sayısı, süre. Günlük istek ve token sınırları `config/models.yaml` içindedir. Sınıra yaklaşılınca önce isteğe bağlı işler atlanır (göz at iyileştirmesi, topluluk özeti, görev, video), sonra özetler. `/maliyet` o ayın kullanımını, liste fiyatıyla karşılığını TL olarak ve günün sınır durumunu gösterir. Aylık liste fiyatı karşılığı bütçenin yüzde 80'ini geçerse kullanıcı uyarılır.
+Her model çağrısı kaydedilir: görev, model, girdi ve çıktı token sayısı, süre. Günlük istek ve token sınırları `config/models.yaml` içindedir. Sınıra yaklaşılınca önce isteğe bağlı işler atlanır (göz at iyileştirmesi, topluluk özeti, görev, video), sonra özetler. `/maliyet` o ayın kullanımını, liste fiyatıyla karşılığını TL olarak ve günün sınır durumunu gösterir. Fiilen ödenen tutar aylık bütçenin yüzde 80'ini geçerse kullanıcı uyarılır.
+
+### D2a · Model uyarıları
+
+Kullanıcı modelden yanıt alınamadığını bilmek ister, çünkü ücretsiz katmanın günlük kotası dolabilir ve ücretli plana geçme kararını ona göre verecektir. Kurallar:
+
+- Her rol ayrı bir model kullanır; bir rol yanıt veremezse yedek roller sırayla denenir. Geçici sunucu hatasında (503) önce kısa bir bekleme ve bir yeniden deneme yapılır.
+- Bir çağrı yedek modelle yapıldıysa bu yalnızca bülten başlığında tek satırla söylenir. Ayrı mesaj gitmez.
+- Şu durumlarda anında Telegram mesajı gider, her tür için günde en çok bir kez: bir modelin günlük kotası doldu; zincirin tamamı yanıt veremedi ve bir bölüm eksik çıktı; hiçbir model yanıt vermedi ve ham bülten gönderildi; anahtar geçersiz ya da yetkisiz.
+- Son 7 günün en az 3'ünde kota dolduysa haftada en çok bir kez "ücretli plana geçmeyi düşün" mesajı gider. Mesajda kotası dolan modeller ve tahmini aylık TL maliyeti yazar.
+- `/durum` ve `/maliyet` son 7 gün için rol başına çağrı, yedeğe düşme, kota dolma ve başarısızlık sayılarını gösterir. Haftalık raporda tek satırlık model sağlığı özeti bulunur.
+- Uygulama plan değiştirmez ve ödeme başlatmaz. Kullanıcı faturalandırmayı açarsa ilgili rol `models.yaml` içinde `free_tier: false` yapılır; aylık 300 TL sınırı kodda uygulanır.
+
+Ayrıntı `docs/04` bölüm 5.1, mesaj metinleri `docs/05` bölüm 8.
 
 ### D3 · Bozulma modları
 
 | Durum | Davranış |
 |---|---|
-| Model anahtarı yok ya da model hiç yanıt vermiyor | "Ham bülten" gönderilir: başlıklar popülerliğe göre sıralı, özet yok, en üstte açıklama |
-| Günlük kota doldu | İsteğe bağlı bölümler atlanır, başlıkta "kota doldu, bugün kısa" notu |
+| Model anahtarı yok ya da model hiç yanıt vermiyor | "Ham bülten" gönderilir: başlıklar popülerliğe göre sıralı, özet yok, en üstte açıklama. Kullanıcıya ayrıca mesaj gider (D2a) |
+| Günlük kota doldu | İsteğe bağlı bölümler atlanır, başlıkta "kota doldu, bugün kısa" notu. Kullanıcıya ayrıca anında mesaj gider (D2a) |
+| Bir rol yanıt veremedi, yedek model kullanıldı | Bülten eksiksiz çıkar, başlıkta kaç işin yedek modelle yapıldığı yazar |
+| Zincirin tamamı yanıt veremedi | O bölüm atlanır, başlıkta hangi bölümün eksik olduğu yazar, kullanıcıya anında mesaj gider (D2a) |
 | Kaynakların bir kısmı çekilemedi | Bülten eldekiyle çıkar, başlıkta kaç kaynağın eksik olduğu yazar |
 | Telegram'a gönderim yarıda kesildi | Gönderilen mesajlar kayıtlıdır, kalanlar bir sonraki dakikada gönderilir. Aynı mesaj iki kez gitmez |
 | Süreç bülten hazırlarken kapandı | Yeniden başlayınca aynı bülten kaldığı aşamadan sürer. Tamamlanmış model çağrıları tekrarlanmaz |

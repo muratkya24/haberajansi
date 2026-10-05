@@ -1,6 +1,6 @@
 # 06 · Uygulama adımları
 
-75 adım, 16 aşama. Sırayla yap. Her adımın dört satırı var:
+77 adım, 16 aşama. Sırayla yap. Her adımın dört satırı var:
 
 - **Oku:** başlamadan önce yeniden açılacak bölümler.
 - **Dosyalar:** oluşturulacak ya da değişecek başlıca dosyalar.
@@ -211,6 +211,12 @@ Genel kurallar:
 - **Yap:** Görevden role, rolden istemciye çözümleme (istemciler ilk kullanımda kurulur). `--sahte-model` ve `HABERAJANSI_FAKE_LLM=1` bütün rolleri sahte sağlayıcıya çevirir. `doktor` her rol için şunu basar: anahtar var mı (değerini basmadan), anahtar varsa küçük bir deneme çağrısı ve model adının sağlayıcının listesinde olup olmadığı.
 - **Doğrula:** Testler: görev eşlemesi, yedek sırası, sahte kip. `uv run haberajansi doktor` anahtarsız çalışınca hangi anahtarın eksik olduğunu Türkçe söyler ve hata koduyla çıkmaz.
 
+### 3.8 Model listesi, geçici hata ve kota ayrımı
+- **Oku:** `docs/04` bölüm 3, 4, 5 ve 5.1, `PLAN.md` bölüm 8 ve 9.
+- **Dosyalar:** `config/models.yaml`, `llm/base.py`, `llm/runner.py`, `llm/providers/*.py`, `db/migrations/004_*.sql`, `db/repo_llm.py`, `tools/doctor.py`, testler.
+- **Yap:** `models.yaml` içinde `yedek` (`gemini-3.5-flash`) ve `yedek-ucuz` (`gemini-3.1-flash-lite`) rollerini ve yeni yedek zincirini yaz; fiyatları `docs/04` bölüm 3'teki gibi gir. `Transient` hata sınıfı ve `RateLimited.daily` alanı; üç adaptörde 5xx ve zaman aşımının `Transient`, günlük kota 429'unun `daily` olarak eşlenmesi. Çalıştırıcıda geçici hatada bir kez bekleyip yeniden deneme, günlük kotada beklemeden yedeğe geçme ve o rolü günün geri kalanında dolu sayma. `llm_calls` tablosuna `primary_role` sütunu, `quota_day` ve `transient` durumları. `limits` altına `transient_wait_s`, `upgrade_hint_days`, `upgrade_hint_window_days`.
+- **Doğrula:** Sahte sağlayıcıyla testler: 503 sonra başarılı yanıtta tek bekleme ve 2 kayıt (`transient`, `ok`), yedeğe geçilmez; iki kez 503'te yedek rol çağrılır ve kayıtta `primary_role` asıl roldür; günlük kota hatasında beklenmez, yedek çağrılır, aynı gün ikinci görevde o rol hiç denenmez, ertesi gün yeniden denenir. Adaptör testleri: 503 `Transient`, günlük kota 429'u `daily`. Canlı: `uv run haberajansi doktor` dört rolü de dener; sonucu günlüğe yaz (geçici 503 görülürse bir kez daha çalıştır).
+
 ---
 
 ## Aşama 4 · Günlük işleme hattı
@@ -296,13 +302,19 @@ Genel kurallar:
 - **Oku:** `docs/05` bölüm 6, `docs/01` D7.
 - **Dosyalar:** `bot/commands.py`, testler.
 - **Yap:** `/start`, `/yardim`, `/bugun`, `/bulten`, `/durum`, `/maliyet`, `/saat`, `/dur`, `/devam`, `/profil`. Telegram'dan değişen ayarlar `settings` tablosuna yazılır ve dosyadaki varsayılanın önüne geçer.
-- **Doğrula:** Her komut için test. `/saat 25:00` reddedilir. Hat çalışırken `/bulten` "Zaten hazırlanıyor" der. `/maliyet` sayıları `llm_calls` ile tutarlı.
+- **Doğrula:** Her komut için test. `/saat 25:00` reddedilir. Hat çalışırken `/bulten` "Zaten hazırlanıyor" der. `/maliyet` sayıları `llm_calls` ile tutarlı. `/durum` ve `/maliyet` son 7 günün model sağlığını gösterir (`llm/health.py`, adım 5.7'de yazılır; bu adımda yer tutucu satır, 5.7'de gerçek sayılar).
 
 ### 5.6 Sahte Bot API sunucusuyla uçtan uca deneme
 - **Oku:** `docs/07` bölüm 2.3.
 - **Dosyalar:** `tests/fake_botapi.py`, `tests/e2e/test_ptb_glue.py`.
 - **Yap:** Standart kütüphaneyle küçük bir HTTP sunucusu: `getMe`, `getUpdates` (sıradan), `sendMessage`, `editMessageText`, `editMessageReplyMarkup`, `answerCallbackQuery`, `setMyCommands`, `deleteWebhook`. PTB uygulamasını bu adrese bağla, sıraya bir `/start`, bir `/yardim` ve bir düğme basışı koy.
 - **Doğrula:** `uv run pytest -m e2e tests/e2e/test_ptb_glue.py` geçer: sunucu beklenen çağrıları aldı. PTB yerel adrese bağlanamıyorsa `Messenger` için httpx ile ince bir istemci yaz ve sapmayı kaydet.
+
+### 5.7 Model uyarıları
+- **Oku:** `docs/01` D2a ve D3, `docs/04` bölüm 5.1, `docs/05` bölüm 3.1 ve 8.
+- **Dosyalar:** `llm/health.py`, `bot/alerts.py`, `bot/render.py`, `pipeline/run.py`, `pipeline/compose.py`, `bot/commands.py` (`/durum`, `/maliyet`), testler.
+- **Yap:** `llm_calls` üzerinden model sağlığı: bülten başına yedeğe düşme sayısı, kotası dolan modeller, yanıtsız kalan görevler, son 7 günün özeti, ücretli plan tahmini. Bülten başlığına model notları. Hat bittikten sonra ve soru yanıtlamada uyarı mesajlarının gönderimi; `events` tablosunda `model_alert` kaydıyla tür ve anahtar başına günde bir (öneri için haftada bir) sınırı. Kuru çalıştırmada uyarılar gönderilmez, önizlemenin sonunda listelenir. `/durum` ve `/maliyet` çıktısına model sağlığı bölümü.
+- **Doğrula:** Sahte model ve sahte Messenger ile testler: yedeğe düşmede yalnızca başlık notu çıkar, mesaj gitmez; günlük kota dolunca tek mesaj gider, aynı gün ikinci kez gitmez, ertesi gün yeniden gidebilir; zincir düşünce mesaj gider ve başlıkta eksik bölüm yazar; ham bültende ayrı mesaj gider; `AuthError` anahtar mesajını tetikler ve mesajda anahtarın değeri yoktur; 7 günün 3'ünde kota dolunca öneri mesajı bir kez gider ve tutar `llm_calls` ile tutarlıdır; kuru çalıştırmada hiçbir mesaj gitmez; sahte sağlayıcının satırları sayılmaz.
 
 ---
 
@@ -385,7 +397,7 @@ Genel kurallar:
 ### 10.1 Haftalık hat ve zamanlama
 - **Oku:** `docs/02` bölüm 4 ve 7, `docs/05` bölüm 4.
 - **Dosyalar:** `weekly/run.py`, `scheduler/jobs.py`, `cli.py` (`haftalik`), `bot/commands.py` (`/hafta`), testler.
-- **Yap:** Haftalık aşama makinesi, dönem anahtarı, kaçan günü yakalama. Bölümler şimdilik boş, her biri kendi adımında dolacak. Bir bölümün hatası diğerlerini durdurmaz.
+- **Yap:** Haftalık aşama makinesi, dönem anahtarı, kaçan günü yakalama. Bölümler şimdilik boş, her biri kendi adımında dolacak. Bir bölümün hatası diğerlerini durdurmaz. Başlık mesajına haftanın model sağlığı satırı eklenir (`llm/health.py`).
 - **Doğrula:** Sahte saatle testler: pazar 10:00'dan sonra bir kez çalışır; pazar günü süreç kapalıysa pazartesi çalışır; aynı hafta ikinci kez çalışmaz.
 
 ### 10.2 Haftanın 10'u ve haftanın özeti
@@ -476,7 +488,7 @@ Genel kurallar:
 ### 14.1 Bozulma modları
 - **Oku:** `docs/01` D2 ve D3, `docs/05` bölüm 3.9 ve 8.
 - **Dosyalar:** `pipeline/run.py`, `pipeline/compose.py`, testler.
-- **Doğrula:** D3 tablosunun her satırı için bir test: model yokken ham bülten; kota dolunca isteğe bağlı bölümler sırayla atlanır ve not düşülür; eksik kaynak notu; üç kez düşen bülten için tek hata mesajı.
+- **Doğrula:** D3 tablosunun her satırı için bir test (model uyarıları 5.7'de sınandı, burada bülten içeriği sınanır): model yokken ham bülten; kota dolunca isteğe bağlı bölümler sırayla atlanır ve not düşülür; eksik kaynak notu; üç kez düşen bülten için tek hata mesajı.
 
 ### 14.2 Yedekleme ve bakım
 - **Oku:** `docs/01` D4.
