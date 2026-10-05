@@ -4,8 +4,8 @@ Bu dosya her adımdan sonra güncellenir. Yeni bir oturum önce `PLAN.md` bölü
 
 ## Şu anki durum
 
-- **Son tamamlanan adım:** 0.4 Planı denemelere göre düzelt (2026-10-05)
-- **Sıradaki adım:** 1.1 Paket iskeleti ve komut satırı
+- **Son tamamlanan adım:** 1.1 Paket iskeleti ve komut satırı (2026-10-05)
+- **Sıradaki adım:** 1.2 Ayar dosyaları ve yükleme
 - **Yarım kalan iş:** yok
 - **Kullanıcıyı bekleyen:** yok
 
@@ -20,7 +20,7 @@ Adımların ayrıntısı `docs/06-adimlar.md` içinde.
 - [x] 0.4 Planı denemelere göre düzelt
 
 ### Aşama 1 · İskelet
-- [ ] 1.1 Paket iskeleti ve komut satırı
+- [x] 1.1 Paket iskeleti ve komut satırı
 - [ ] 1.2 Ayar dosyaları ve yükleme
 - [ ] 1.3 Veritabanı
 - [ ] 1.4 Test altyapısı
@@ -143,6 +143,7 @@ Adım 14.5'te anahtarsız maddeler, Aşama 15'te canlı maddeler buraya işlenir
 
 En yeni kayıt üstte. Biçim: tarih, adım, ne yapıldı, varsa sorun.
 
+- 2026-10-05 · 1.1 · paths, log, timeutil ve argparse alt komutları yazıldı. --help alt komutları listeliyor, 8 zaman testi geçiyor.
 - 2026-10-05 · 0.4 · Denemelerin sonuçları plana işlendi: DeepMind 50. kaynak olarak eklendi (docs/03 ve sources.yaml). Başarısız deneme yok; S7'deki Ars Technica notu sapmalara yazıldı.
 - 2026-10-05 · 0.3 · Sekiz risk denemesi çalıştırıldı, hepsi geçti (S7'de yalnızca Ars Technica yazı sayfası 405 verdi). Sonuçlar tabloda. Kayıtlar tests/fixtures altına alındı.
 - 2026-10-05 · 0.2 · Sekiz kütüphanenin kurulu sürümü incelendi, docs/NOTLAR-kutuphaneler.md yazıldı. Ağsız örnekler çalıştırıldı. Not: openai 3.x ve anthropic 1.x httpx2 kullanıyor; anthropic create imzasında temperature yok.

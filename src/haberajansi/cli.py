@@ -1,0 +1,82 @@
+"""Komut satırı. Alt komutlar Türkçe."""
+from __future__ import annotations
+
+import argparse
+from collections.abc import Sequence
+
+from haberajansi import __version__
+
+
+def _not_yet(args: argparse.Namespace) -> int:
+    print(f"'{args.command_label}' komutu henüz yok.")
+    return 0
+
+
+def _cmd_db_migrate(args: argparse.Namespace) -> int:
+    from haberajansi import db, paths
+
+    conn = db.connect()
+    applied = db.migrate(conn)
+    version = db.schema_version(conn)
+    conn.close()
+    if applied:
+        print(f"Veritabanı güncellendi: {paths.db_path()} (şema sürümü {version})")
+    else:
+        print(f"Veritabanı güncel (şema sürümü {version}).")
+    return 0
+
+
+def build_parser() -> argparse.ArgumentParser:
+    parser = argparse.ArgumentParser(
+        prog="haberajansi", description="Kişisel yapay zekâ haber bülteni (Telegram botu)."
+    )
+    parser.add_argument("--version", action="version", version=f"haberajansi {__version__}")
+    sub = parser.add_subparsers(dest="command", metavar="komut")
+
+    def add(parent, name: str, help_text: str, label: str | None = None) -> argparse.ArgumentParser:
+        p = parent.add_parser(name, help=help_text, description=help_text)
+        p.set_defaults(func=_not_yet, command_label=label or name)
+        return p
+
+    p = add(sub, "calistir", "Botu ve zamanlayıcıyı başlatır (uzun ömürlü süreç).")
+    p.add_argument("--sahte-telegram", action="store_true", help="Telegram yerine sahte gönderici kullan.")
+    p.add_argument("--sahte-model", action="store_true", help="Dil modeli yerine sahte sağlayıcı kullan.")
+
+    for name, text in (("bulten", "Günlük bülteni şimdi hazırlar."), ("haftalik", "Haftalık raporu şimdi hazırlar.")):
+        p = add(sub, name, text)
+        p.add_argument("--kuru", action="store_true", help="Telegram'a gönderme, önizlemeyi out/ altına yaz.")
+        p.add_argument("--sahte-model", action="store_true", help="Dil modeli yerine sahte sağlayıcı kullan.")
+
+    sources = sub.add_parser("kaynaklar", help="Kaynak işlemleri.", description="Kaynak işlemleri.")
+    sources.set_defaults(func=lambda a: (sources.print_help(), 0)[1])
+    ssub = sources.add_subparsers(dest="subcommand", metavar="işlem")
+    p = add(ssub, "kontrol", "Kaynakları kaydetmeden çeker ve durum tablosu basar.", "kaynaklar kontrol")
+    p.add_argument("--tur", help="Yalnızca bu türdeki kaynaklar (rss, reddit, hackernews, youtube, sitemap, hf_papers).")
+    p.add_argument("--anahtar", help="Yalnızca bu anahtara sahip kaynak.")
+    add(ssub, "liste", "Kayıtlı kaynakları listeler.", "kaynaklar liste")
+    add(ssub, "disa-aktar", "Sonradan eklenen kaynakları YAML olarak yazar.", "kaynaklar disa-aktar")
+
+    add(sub, "doktor", "Kurulumu denetler: ayarlar, veritabanı, anahtarlar, modeller, Telegram.")
+    p = add(sub, "eslestir", "Telegram sohbetini sahibi olarak eşleştirir.")
+    p.add_argument("--sifirla", action="store_true", help="Kayıtlı sahibi sil ve yeniden eşleştir.")
+    p = add(sub, "model-karsilastir", "Aynı haberleri farklı rollerin modellerine özetletir.")
+    p.add_argument("--roller", default="kaliteli,hizli", help="Virgülle ayrılmış rol adları.")
+    p.add_argument("--adet", type=int, default=10, help="Haber sayısı.")
+    add(sub, "durum", "Son çalıştırmanın özetini gösterir.")
+    add(sub, "yedekle", "Veritabanını şimdi yedekler.")
+
+    db = sub.add_parser("db", help="Veritabanı işlemleri.", description="Veritabanı işlemleri.")
+    db.set_defaults(func=lambda a: (db.print_help(), 0)[1])
+    dsub = db.add_subparsers(dest="subcommand", metavar="işlem")
+    add(dsub, "goc", "Veritabanı şemasını günceller.", "db goc").set_defaults(func=_cmd_db_migrate)
+    add(dsub, "fts-yenile", "Arama dizinini baştan kurar.", "db fts-yenile")
+    return parser
+
+
+def main(argv: Sequence[str] | None = None) -> int:
+    parser = build_parser()
+    args = parser.parse_args(argv)
+    if not getattr(args, "func", None):
+        parser.print_help()
+        return 0
+    return int(args.func(args) or 0)
