@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import asyncio
+import json
 from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import datetime
@@ -43,6 +44,10 @@ class HttpResult:
     @property
     def text(self) -> str:
         return self.content.decode(self.encoding or "utf-8", errors="replace")
+
+    def json(self) -> Any:
+        """Gövdeyi JSON olarak çözer. Geçersizse ValueError."""
+        return json.loads(self.content)
 
     @property
     def etag(self) -> str | None:

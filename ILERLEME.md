@@ -4,8 +4,8 @@ Bu dosya her adımdan sonra güncellenir. Yeni bir oturum önce `PLAN.md` bölü
 
 ## Şu anki durum
 
-- **Son tamamlanan adım:** 2.4 Reddit çekici (2026-10-05)
-- **Sıradaki adım:** 2.5 Hacker News çekici
+- **Son tamamlanan adım:** 2.5 Hacker News çekici (2026-10-05)
+- **Sıradaki adım:** 2.6 YouTube kanal çekici
 - **Yarım kalan iş:** yok
 - **Kullanıcıyı bekleyen:** yok
 
@@ -30,7 +30,7 @@ Adımların ayrıntısı `docs/06-adimlar.md` içinde.
 - [x] 2.2 Kaynak eşitleme ve kayıt defteri
 - [x] 2.3 RSS çekici ve normalizasyon
 - [x] 2.4 Reddit çekici
-- [ ] 2.5 Hacker News çekici
+- [x] 2.5 Hacker News çekici
 - [ ] 2.6 YouTube kanal çekici
 - [ ] 2.7 Site haritası çekici ve metin ayıklama
 - [ ] 2.8 Hugging Face makaleler çekici
@@ -143,6 +143,7 @@ Adım 14.5'te anahtarsız maddeler, Aşama 15'te canlı maddeler buraya işlenir
 
 En yeni kayıt üstte. Biçim: tarih, adım, ne yapıldı, varsa sorun.
 
+- 2026-10-05 · 2.5 · Hacker News çekici: 48 saat geri bakışlı sorgu, ön elek (12 olumlu, 12 olumsuz başlık), kayıtlı hikâyenin puanı güncelleniyor. 4 Ekim kaydında 81 hikâyeden 18'i ön eleği geçti. 29 test geçiyor.
 - 2026-10-05 · 2.4 · Reddit çekici: günlük ve haftalık liste, sıra numarası, [link] ayrıştırma (Reddit medya adresleri dış sayılmıyor), tek sıra. 5 test geçiyor.
 - 2026-10-05 · 2.3 · Kanonik adres ve site anahtarı, HTML arındırma, RSS çekici, madde ekleme. Sekiz akış kaydedildi (tests/fixtures/record.py). 54 yeni test geçiyor. Lobsters akışındaki comments alanı tartışma adresi olarak alınıyor.
 - 2026-10-05 · 2.2 · RawItem, FetchResult, FetchContext, Fetcher protokolü, tür kayıt defteri, repo_sources ve sources.yaml eşitlemesi. 5 test geçiyor: ilk eşitleme 50 kayıt, ikincisi değişiklik yok, durum ve sağlık alanları korunuyor.
