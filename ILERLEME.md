@@ -7,7 +7,7 @@ Bu dosya her adımdan sonra güncellenir. Yeni bir oturum önce `PLAN.md` bölü
 - **Son tamamlanan adım:** 4.9 Bülten bileşimi ve kuru çalıştırma (2026-10-05)
 - **Sıradaki adım:** 5.1 PTB uygulaması, sahiplik ve eşleştirme
 - **Yarım kalan iş:** yok. Kullanıcı bu oturumda Aşama 4'ün sonunda durulmasını istedi; Aşama 5 sıradaki oturumda başlar. `data/haberajansi.db` içinde 5 Ekim'in sahte modelle yapılmış kuru çalıştırması duruyor; gerçek modelle ilk çalıştırmada sahte sonuçlar kendiliğinden temizlenir
-- **Kullanıcıyı bekleyen:** `.env` dosyası oluşturuldu (boş). Kullanıcı Telegram belirtecini aldı, dosyaya kendisi yazacak; Gemini anahtarını da alıp aynı dosyaya koyacak. Bunlar Aşama 5-14'ü engellemez
+- **Kullanıcıyı bekleyen:** `yedek-ucuz` rolünün modeli için karar (aşağıdaki günlük kaydı; 15.2'de de verilebilir). Telegram belirteci ve Gemini anahtarı `.env` dosyasında dolu
 
 ## Adımlar
 
@@ -143,6 +143,7 @@ Adım 14.5'te anahtarsız maddeler, Aşama 15'te canlı maddeler buraya işlenir
 
 En yeni kayıt üstte. Biçim: tarih, adım, ne yapıldı, varsa sorun.
 
+- 2026-10-05 · 15.1-15.2 hazırlığı · Kullanıcı `.env` dosyasına Telegram belirtecini ve Gemini anahtarını yazdı; ikisinin de dolu olduğu değerleri basılmadan denetlendi. `uv run haberajansi doktor` gerçek anahtarla çalıştırıldı: `hizli` (gemini-3.5-flash-lite) tamam; `kaliteli` (gemini-3.8-flash) ilk denemede 503 (yoğunluk), ikinci denemede tamam; `yedek-ucuz` (gemini-2.5-flash-lite) 404, model yeni kullanıcılara kapalı. Sorun: yedek rolün modeli değişmeli; sağlayıcının listesinde `gemini-3.1-flash-lite` var, fiyatı doğrulanmadı. `models.yaml` değiştirilmedi. Not: `doktor` listede adı geçen ama kapalı olan modeli yalnızca deneme çağrısıyla yakalıyor. 15.1 ve 15.2 kutuları işaretlenmedi.
 - 2026-10-05 · 15.1 hazırlığı · Kullanıcı Telegram botunu açtı ve belirteci aldı. `.env` dosyası `.env.example` kopyasından oluşturuldu (git dışında, izinler 600); değerleri kullanıcı kendisi yazacak. 15.1 kutusu `doktor` Telegram satırı yazılıp doğrulanınca işaretlenecek.
 - 2026-10-05 · 4.9 · Şablonlar (başlık, mutlaka oku, göz at, odak, araçlar, kapanış, ham bülten), klavyeler, bileşim (mesajlar bulletin_messages kuyruğuna), önizleme dosyası ve bulten --kuru komutu. 24 yeni test; kayıtlı akışlarla uçtan uca kuru çalıştırma testi dahil. Canlı: uv run haberajansi bulten --kuru --sahte-model 2 dk 22 sn sürdü; 47/47 kaynak, 140 madde tarandı, 137 haber; mutlaka oku 3, göz at 7, araçlar 3, geri kalan 97, bülten sayısı 2, konu dışı 25; 14 model çağrısı (triage 7, brief 3, digest_extract 2, cluster 1, skim_refine 1). Önizleme denetlendi: mesaj sırası başlık, 3 mutlaka oku, göz at, araçlar, kapanış; kapanıştaki 80 haber + 17 video + 2 bülten sayısı = Tümünü göster listesindeki 99. Aşama 4 tamam: uv run pytest 345 test yeşil.
 - 2026-10-05 · 4.8 · refine_skim: göz at haberlerinin ilk 1.500 karakteri tek skim_refine çağrısıyla verilir, dönen satırlar yazılır (girdide olmayan kimlik atılır); refine_skim kapalıyken çağrı yapılmaz ve sayfalar çekilmez; hata durumunda eski satırlar kalır; bülten başına bir kez. 4 test geçiyor.
@@ -216,8 +217,8 @@ Plandan her sapma buraya gerekçesiyle yazılır.
 |---|---|---|
 | Paket kurulum onayı | 0.1 | verildi (2026-10-05) |
 | git kimliği (ayarlı değilse) | 0.1 | gerekmedi, genel ayarda vardı |
-| Telegram botu ve belirteç | 15.1 | bot açıldı, belirteç alındı (2026-10-05). Kullanıcı `.env` dosyasındaki `TELEGRAM_BOT_TOKEN=` satırına kendisi yazacak; doğrulama (`doktor`) 15.1'de |
-| Gemini API anahtarı ve AI Studio sınırları | 15.2 | kullanıcı anahtarı alacak ve `.env` dosyasındaki `GEMINI_API_KEY=` satırına yazacak (2026-10-05'te yol gösterildi) |
+| Telegram botu ve belirteç | 15.1 | belirteç `.env` dosyasında dolu (2026-10-05, yalnızca varlığı denetlendi). Bağlantı doğrulaması (`doktor` Telegram satırı) 15.1'de |
+| Gemini API anahtarı ve AI Studio sınırları | 15.2 | anahtar `.env` dosyasında dolu ve çalışıyor (2026-10-05, `doktor`). AI Studio'daki rpm ve rpd sınırları henüz alınmadı |
 | Model seçimi (karşılaştırma raporuna göre) | 15.2 | uygulama bitince |
 | launchd kurulumu için onay | 15.5 | uygulama bitince |
 
