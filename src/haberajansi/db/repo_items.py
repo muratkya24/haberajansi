@@ -92,3 +92,21 @@ def get_many(conn: sqlite3.Connection, item_ids: Sequence[int]) -> list[sqlite3.
 
 def extra_of(row: sqlite3.Row) -> dict[str, Any]:
     return json.loads(row["extra"] or "{}")
+
+
+def set_extra(conn: sqlite3.Connection, item_id: int, extra: dict[str, Any]) -> None:
+    conn.execute("UPDATE items SET extra=? WHERE id=?", (json.dumps(extra, ensure_ascii=False), item_id))
+
+
+def set_content(conn: sqlite3.Connection, item_id: int, text: str | None, status: str) -> None:
+    conn.execute("UPDATE items SET content_text=?, content_status=? WHERE id=?", (text, status, item_id))
+
+
+def window_items(conn: sqlite3.Connection, window_start: str, *, kind: str | None = None) -> list[sqlite3.Row]:
+    """Pencerede çekilmiş, "geçmiş" olmayan maddeler (pencere fetched_at değerine göre uygulanır)."""
+    sql = "SELECT * FROM items WHERE fetched_at > ? AND is_backfill = 0"
+    params: list[Any] = [window_start]
+    if kind is not None:
+        sql += " AND kind = ?"
+        params.append(kind)
+    return conn.execute(sql + " ORDER BY id", params).fetchall()

@@ -57,10 +57,25 @@ async def _noop(ctx: RunContext) -> None:
     return None
 
 
+async def _step_fetch(ctx: RunContext) -> None:
+    from haberajansi.sources.orchestrate import fetch_sources
+
+    report = await fetch_sources(ctx.conn, ctx.cfg, ctx.window, http=ctx.http)
+    ctx.stat(**report.stats())
+    for notice in report.notices:
+        ctx.note(notice)
+
+
+async def _step_digest(ctx: RunContext) -> None:
+    from haberajansi.pipeline.digest import step_digest
+
+    await step_digest(ctx)
+
+
 # Her adım, bülteni adını taşıdığı aşamaya getirir. Gövdeler kendi modüllerinde.
 STEPS: list[tuple[str, Step]] = [
-    ("fetched", _noop),
-    ("digested", _noop),
+    ("fetched", _step_fetch),
+    ("digested", _step_digest),
     ("clustered", _noop),
     ("triaged", _noop),
     ("ranked", _noop),

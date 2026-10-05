@@ -4,8 +4,8 @@ Bu dosya her adımdan sonra güncellenir. Yeni bir oturum önce `PLAN.md` bölü
 
 ## Şu anki durum
 
-- **Son tamamlanan adım:** 4.1 Hat orkestrasyonu ve devam ettirme (2026-10-05)
-- **Sıradaki adım:** 4.2 Bülten ayıklama
+- **Son tamamlanan adım:** 4.2 Bülten ayıklama (2026-10-05)
+- **Sıradaki adım:** 4.3 Kümeleme
 - **Yarım kalan iş:** yok
 - **Kullanıcıyı bekleyen:** yok
 
@@ -48,7 +48,7 @@ Adımların ayrıntısı `docs/06-adimlar.md` içinde.
 
 ### Aşama 4 · Günlük işleme hattı
 - [x] 4.1 Hat orkestrasyonu ve devam ettirme
-- [ ] 4.2 Bülten ayıklama
+- [x] 4.2 Bülten ayıklama
 - [ ] 4.3 Kümeleme
 - [ ] 4.4 Ön değerlendirme
 - [ ] 4.5 Puan ve kademeler
@@ -143,6 +143,7 @@ Adım 14.5'te anahtarsız maddeler, Aşama 15'te canlı maddeler buraya işlenir
 
 En yeni kayıt üstte. Biçim: tarih, adım, ne yapıldı, varsa sorun.
 
+- 2026-10-05 · 4.2 · Çekme aşaması hatta bağlandı. Bülten ayıklama: sayının metni akıştan ya da sayfasından alınır, digest_extract çağrılır, dönen adres sayının gerçek bağlantı listesiyle (kanonik adres) karşılaştırılır, listede olmayan atılır, kalanlar via_item_id ile yazılır; sayfa bağlantıları anma olarak kaydedilir; model ya da sayfa hatasında sayı tek madde kalır; her sayı bir kez işlenir. Kayıt olarak adım 0.3'teki iki sayı sayfası kullanıldı. 7 test geçiyor.
 - 2026-10-05 · 4.1 · run_daily: bülten kaydını açar ya da bulur, aşama makinesini yürütür, hata olursa aşama yerinde kalır ve yeniden çalıştırma oradan sürer, üç düşüşte failed ve tek hata mesajı, tek hat kilidi, kuru kayıt her seferinde yenilenir. repo_bulletins yazıldı. Aşama gövdeleri sonraki adımlarda dolacak. 6 test geçiyor.
 - 2026-10-05 · 3.7 · Görevden role ve istemciye çözümleme testleri, sahte kip (bayrak ve HABERAJANSI_FAKE_LLM=1), anahtar yokken Türkçe AuthError. doktor komutu her rol için anahtarın varlığını (değeri basmadan), deneme çağrısını ve model listesini denetliyor; anahtarsız çalışınca GEMINI_API_KEY eksik diyor ve 0 ile çıkıyor. Aşama 3 tamam: uv run pytest 254 test yeşil.
 - 2026-10-05 · 3.6 · AnthropicClient: claude-api becerisi yüklenip kurallarına uyuldu. output_config.format ile yapılandırılmış çıktı (şema yalnızca yapıya indirgenir), Haiku 4.5'te thinking ve effort gönderilmez, diğer modellerde effort ile derinlik ve düşünme için token payı, temperature yok, refusal Refused, hata eşlemesi. Taklit istemciyle 13 test geçiyor.
