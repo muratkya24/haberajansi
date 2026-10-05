@@ -82,6 +82,19 @@ def _cmd_sources_list(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_doctor(args: argparse.Namespace) -> int:
+    """Sorun bulsa da hata koduyla çıkmaz; bulduklarını yazar."""
+    from haberajansi.llm import registry
+    from haberajansi.tools import doctor
+
+    cfg, conn = _bootstrap()
+    conn.close()
+    if getattr(args, "sahte_model", False):
+        registry.set_fake_mode(True)
+    print(asyncio.run(doctor.run(cfg)))
+    return 0
+
+
 def _not_yet(args: argparse.Namespace) -> int:
     print(f"'{args.command_label}' komutu henüz yok.")
     return 0
@@ -132,7 +145,9 @@ def build_parser() -> argparse.ArgumentParser:
     add(ssub, "liste", "Kayıtlı kaynakları listeler.", "kaynaklar liste").set_defaults(func=_cmd_sources_list)
     add(ssub, "disa-aktar", "Sonradan eklenen kaynakları YAML olarak yazar.", "kaynaklar disa-aktar")
 
-    add(sub, "doktor", "Kurulumu denetler: ayarlar, veritabanı, anahtarlar, modeller, Telegram.")
+    p = add(sub, "doktor", "Kurulumu denetler: ayarlar, veritabanı, anahtarlar, modeller, Telegram.")
+    p.set_defaults(func=_cmd_doctor)
+    p.add_argument("--sahte-model", action="store_true", help="Dil modeli yerine sahte sağlayıcı kullan.")
     p = add(sub, "eslestir", "Telegram sohbetini sahibi olarak eşleştirir.")
     p.add_argument("--sifirla", action="store_true", help="Kayıtlı sahibi sil ve yeniden eşleştir.")
     p = add(sub, "model-karsilastir", "Aynı haberleri farklı rollerin modellerine özetletir.")

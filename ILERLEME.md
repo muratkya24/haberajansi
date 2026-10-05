@@ -4,8 +4,8 @@ Bu dosya her adımdan sonra güncellenir. Yeni bir oturum önce `PLAN.md` bölü
 
 ## Şu anki durum
 
-- **Son tamamlanan adım:** 3.6 Anthropic adaptörü (2026-10-05)
-- **Sıradaki adım:** 3.7 Rol çözümleme, yedek zinciri ve doktorun model bölümü
+- **Son tamamlanan adım:** 3.7 Rol çözümleme, yedek zinciri ve doktorun model bölümü (2026-10-05)
+- **Sıradaki adım:** 4.1 Hat orkestrasyonu ve devam ettirme
 - **Yarım kalan iş:** yok
 - **Kullanıcıyı bekleyen:** yok
 
@@ -44,7 +44,7 @@ Adımların ayrıntısı `docs/06-adimlar.md` içinde.
 - [x] 3.4 Gemini adaptörü
 - [x] 3.5 OpenAI uyumlu adaptör
 - [x] 3.6 Anthropic adaptörü
-- [ ] 3.7 Rol çözümleme, yedek zinciri ve doktorun model bölümü
+- [x] 3.7 Rol çözümleme, yedek zinciri ve doktorun model bölümü
 
 ### Aşama 4 · Günlük işleme hattı
 - [ ] 4.1 Hat orkestrasyonu ve devam ettirme
@@ -143,6 +143,7 @@ Adım 14.5'te anahtarsız maddeler, Aşama 15'te canlı maddeler buraya işlenir
 
 En yeni kayıt üstte. Biçim: tarih, adım, ne yapıldı, varsa sorun.
 
+- 2026-10-05 · 3.7 · Görevden role ve istemciye çözümleme testleri, sahte kip (bayrak ve HABERAJANSI_FAKE_LLM=1), anahtar yokken Türkçe AuthError. doktor komutu her rol için anahtarın varlığını (değeri basmadan), deneme çağrısını ve model listesini denetliyor; anahtarsız çalışınca GEMINI_API_KEY eksik diyor ve 0 ile çıkıyor. Aşama 3 tamam: uv run pytest 254 test yeşil.
 - 2026-10-05 · 3.6 · AnthropicClient: claude-api becerisi yüklenip kurallarına uyuldu. output_config.format ile yapılandırılmış çıktı (şema yalnızca yapıya indirgenir), Haiku 4.5'te thinking ve effort gönderilmez, diğer modellerde effort ile derinlik ve düşünme için token payı, temperature yok, refusal Refused, hata eşlemesi. Taklit istemciyle 13 test geçiyor.
 - 2026-10-05 · 3.5 · OpenAICompatClient: base_url ile istemci, yanıt biçiminde üç basamak (JSON şeması, düz JSON, yalnızca istem) ve max_completion_tokens yerine max_tokens geri düşmesi sağlayıcı başına hatırlanıyor; content_filter ve refusal Refused; hata eşlemesi. Taklit istemciyle 13 test geçiyor.
 - 2026-10-05 · 3.4 · GeminiClient: sistem iletisi, JSON şeması, düşünme ayarı (MINIMAL reddedilirse bütçe 0'a düşer ve hatırlanır), token sayıları (düşünme token'ları çıktıya eklenir), güvenlik engeli Refused, 429/401/403 eşlemesi, model listesi. SDK istemcisi taklit edilerek 10 test geçiyor, ağ çağrısı yok.
@@ -173,6 +174,12 @@ En yeni kayıt üstte. Biçim: tarih, adım, ne yapıldı, varsa sorun.
 
 Plandan her sapma buraya gerekçesiyle yazılır.
 
+- **2026-10-05 · adım 3.3 · `run_task` ilk değişken olarak veritabanı bağlantısını alır.** İmza `run_task(conn, task, variables, *, bulletin_id=None, cfg=None)`. Sınır sayaçları ve kullanım kaydı `llm_calls` tablosunda olduğu için bağlantı açıkça verilir (`docs/04` bölüm 2'deki imza taslaktı).
+- **2026-10-05 · adım 3.3 · Sahte sağlayıcının çağrıları kota ve maliyete sayılmaz.** Sahte kipte (`--sahte-model`) günlük sınırlar ve rpm beklemesi uygulanmaz; satırlar `provider='fake'` ile yazılır ve sayaç sorgularının dışında kalır. Böylece kuru çalıştırmalar gerçek kotayı tüketmez ve `/maliyet` yalnızca gerçek çağrıları gösterir.
+- **2026-10-05 · adım 3.3 · Geçersiz çıktı yedek role geçmez; ücretli rol aylık bütçe dolunca atlanır.** İki kez geçersiz yanıt `InvalidOutput` olarak çağırana döner (model yanıt vermiştir, sorun kota değil). `free_tier: false` bir rolün fiilen ödenen aylık tutarı `monthly_budget_tl` değerine ulaşırsa o rol çağrılmaz, zincirdeki ücretsiz role geçilir. Bütçe uyarısı da fiilen ödenen tutara göre hesaplanır (`docs/04` bölüm 6; `docs/01` D2'deki "liste fiyatı karşılığı" ifadesi ücretsiz katmanda yanlış alarm verirdi).
+- **2026-10-05 · adım 3.3 · `llm_calls.estimated` sütunu eklendi (002 numaralı göç).** Sağlayıcı token sayısı bildirmediğinde kayıt "tahmini" işaretlenebilsin diye (`docs/04` bölüm 6). Zaman aşımı, hız sınırı beklemesi ve yeniden deneme sayısı `models.yaml` içindeki `limits` altında varsayılanlı alanlar oldu (`call_timeout_s`, `rate_limit_wait_s`, `rate_limit_retries`).
+- **2026-10-05 · adım 3.1 · "Bunu dene" şemasında adım sayısının alt sınırı 1.** İstem 3-6 adım istiyor, ama istemdeki örnek çıktı tek adımlı; örnek şemadan geçsin ve iki adımlı makul bir görev reddedilmesin diye şema 1-6 kabul ediyor. Liste alanlarında (etiket, terim, bölüm) fazla öğe yanıtı geçersiz kılmaz, baştan kesilir.
+- **2026-10-05 · adım 3.6 · Anthropic adaptöründe sunucu tarafı `fallbacks` kullanılmıyor.** Red durumunda (`Refused`) kendi yedek zincirimiz sıradaki role geçer; beta uç noktasına bağımlılık eklenmedi.
 - **2026-10-05 · adım 2.10 · Geçmiş maddeler ve görsel bağlantıları anma sayılmıyor.** İlk canlı çekimde eski bülten sayılarındaki bağlantılar bugünün tarihiyle 1.257 anma üretti, 553'ü `substackcdn.com` görseliydi. Karar: `is_backfill=1` maddelerden anma çıkarılmaz (kanıt, tarandığı günü yansıtmalı); görsel dosyalarına ve içerik dağıtım sunucularına (`cdn.`, `static01.`, `...cdn.com`) giden bağlantılar atlanır. Düzeltmeden sonra aynı çekim 19 anma üretti.
 - **2026-10-05 · adım 2.10 · Genel site eşleşmesi alt alan adlarını da kapsar, barındırıcılar hariç.** `en.wikipedia.org` genel sayılır; `ad.substack.com`, `ad.github.io` gibi alt alan adı ayrı site olan barındırıcılarda yalnızca ana alan adı geneldir (`docs/03` bölüm 3.2 ile uyumlu). Bir anmanın gücü sonradan artarsa (hikâye 100 puanı geçerse) kayıt güncellenir, yeni satır eklenmez.
 - **2026-10-05 · adım 2.9 · Sağlık sayacı günün ilk başarısız denemesinde artar.** "Gün içindeki bütün denemeler başarısızsa" kuralı şöyle uygulanıyor: o gün daha önce deneme yapıldıysa sayaç artmaz (ya başarılıydı ya da zaten arttı), aynı gün gelen başarılı çekim sayacı sıfırlar. Gün sonunu beklemeye gerek kalmıyor, sonuç aynı.
