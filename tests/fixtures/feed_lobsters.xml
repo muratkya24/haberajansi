@@ -1,0 +1,290 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Lobsters: ai - Developing artificial intelligence, machine learning. Tag AI usage only with `vibecoding`.</title>
+    <link>https://lobste.rs/</link>
+    <atom:link href="https://lobste.rs/t/ai.rss" rel="self"/>
+    <description>ai - Developing artificial intelligence, machine learning. Tag AI usage only with `vibecoding`.</description>
+    <pubDate>Tue, 29 Sep 2026 11:51:35 -0500</pubDate>
+    <ttl>120</ttl>
+    <item>
+      <title>Text-to-meowdio models</title>
+      <link>https://www.kmjn.org/notes/text_to_meowdio_models.html</link>
+      <guid>https://lobste.rs/s/1xr8zc</guid>
+      <author>kmjn.org by mjn</author>
+      <pubDate>Tue, 29 Sep 2026 11:51:35 -0500</pubDate>
+      <comments>https://lobste.rs/s/1xr8zc/text_meowdio_models</comments>
+      <description>&lt;p&gt;&lt;a href="https://lobste.rs/s/1xr8zc/text_meowdio_models"&gt;Comments&lt;/a&gt;&lt;/p&gt;</description>
+      <category>visualization</category>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>A Brief Perspective on Deep Learning Using Common Lisp</title>
+      <link>https://www.youtube.com/watch?v=Yo4eqoRC1o0</link>
+      <guid>https://lobste.rs/s/ibpgio</guid>
+      <author>youtube.com via Yogthos</author>
+      <pubDate>Sat, 26 Sep 2026 12:34:14 -0500</pubDate>
+      <comments>https://lobste.rs/s/ibpgio/brief_perspective_on_deep_learning_using</comments>
+      <description>&lt;p&gt;&lt;a href="https://lobste.rs/s/ibpgio/brief_perspective_on_deep_learning_using"&gt;Comments&lt;/a&gt;&lt;/p&gt;</description>
+      <category>video</category>
+      <category>lisp</category>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>Goodbye Google</title>
+      <link>https://robert.ocallahan.org/2026/09/goodbye-google.html</link>
+      <guid>https://lobste.rs/s/sxlf4a</guid>
+      <author>robert.ocallahan.org via classichasclass</author>
+      <pubDate>Fri, 25 Sep 2026 00:51:12 -0500</pubDate>
+      <comments>https://lobste.rs/s/sxlf4a/goodbye_google</comments>
+      <description>&lt;p&gt;&lt;a href="https://lobste.rs/s/sxlf4a/goodbye_google"&gt;Comments&lt;/a&gt;&lt;/p&gt;</description>
+      <category>person</category>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>Combining Machine Learning and Homomorphic Encryption in the Apple Ecosystem</title>
+      <link>https://machinelearning.apple.com/research/homomorphic-encryption</link>
+      <guid>https://lobste.rs/s/7ekwll</guid>
+      <author>machinelearning.apple.com via readevalprint</author>
+      <pubDate>Thu, 24 Sep 2026 08:27:42 -0500</pubDate>
+      <comments>https://lobste.rs/s/7ekwll/combining_machine_learning_homomorphic</comments>
+      <description>&lt;p&gt;&lt;a href="https://lobste.rs/s/7ekwll/combining_machine_learning_homomorphic"&gt;Comments&lt;/a&gt;&lt;/p&gt;</description>
+      <category>cryptography</category>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>A Continual learning model trained from scratch on 8GB VRAM laptop with batch-1 stream of data</title>
+      <link>https://github.com/volotat/mini-AGI/</link>
+      <guid>https://lobste.rs/s/gxjhqo</guid>
+      <author>github.com via Yogthos</author>
+      <pubDate>Mon, 21 Sep 2026 12:22:31 -0500</pubDate>
+      <comments>https://lobste.rs/s/gxjhqo/continual_learning_model_trained_from</comments>
+      <description>&lt;p&gt;&lt;a href="https://lobste.rs/s/gxjhqo/continual_learning_model_trained_from"&gt;Comments&lt;/a&gt;&lt;/p&gt;</description>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>ChatGPT now knows what you do on other websites via ad collector</title>
+      <link>https://www.buchodi.com/chatgpt-now-knows-what-you-do-on-other-websites-via-ad-collector/</link>
+      <guid>https://lobste.rs/s/jbnmj9</guid>
+      <author>buchodi.com via jrgtt</author>
+      <pubDate>Sun, 20 Sep 2026 12:43:10 -0500</pubDate>
+      <comments>https://lobste.rs/s/jbnmj9/chatgpt_now_knows_what_you_do_on_other</comments>
+      <description>&lt;p&gt;&lt;a href="https://lobste.rs/s/jbnmj9/chatgpt_now_knows_what_you_do_on_other"&gt;Comments&lt;/a&gt;&lt;/p&gt;</description>
+      <category>privacy</category>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>Laya — 33ms Multilingual System 1 Decision Engine</title>
+      <link>https://laya.convaiinnovations.com/</link>
+      <guid>https://lobste.rs/s/ojukrw</guid>
+      <author>laya.convaiinnovations.com via elbart</author>
+      <pubDate>Sat, 19 Sep 2026 11:31:05 -0500</pubDate>
+      <comments>https://lobste.rs/s/ojukrw/laya_33ms_multilingual_system_1_decision</comments>
+      <description>&lt;p&gt;&lt;a href="https://lobste.rs/s/ojukrw/laya_33ms_multilingual_system_1_decision"&gt;Comments&lt;/a&gt;&lt;/p&gt;</description>
+      <category>science</category>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>I Built Non-Autoregressive Decision Models a Year Ago. Then a Frontier Lab Called It a "Breakthrough"</title>
+      <link>https://dev.to/nandakishor_m_6cc0adfde9f/i-built-non-autoregressive-decision-models-a-year-ago-then-a-frontier-lab-called-it-a-18me</link>
+      <guid>https://lobste.rs/s/kaqsr5</guid>
+      <author>dev.to via Yogthos</author>
+      <pubDate>Sat, 19 Sep 2026 08:41:57 -0500</pubDate>
+      <comments>https://lobste.rs/s/kaqsr5/i_built_non_autoregressive_decision</comments>
+      <description>&lt;p&gt;&lt;a href="https://lobste.rs/s/kaqsr5/i_built_non_autoregressive_decision"&gt;Comments&lt;/a&gt;&lt;/p&gt;</description>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>How OpenAI Used Its Own LLMs to Design Its Jalapeño Chip</title>
+      <link>https://spectrum.ieee.org/llms-for-chip-design</link>
+      <guid>https://lobste.rs/s/7knhjd</guid>
+      <author>spectrum.ieee.org via vaultdmn</author>
+      <pubDate>Sat, 19 Sep 2026 04:52:30 -0500</pubDate>
+      <comments>https://lobste.rs/s/7knhjd/how_openai_used_its_own_llms_design_its</comments>
+      <description>&lt;p&gt;&lt;a href="https://lobste.rs/s/7knhjd/how_openai_used_its_own_llms_design_its"&gt;Comments&lt;/a&gt;&lt;/p&gt;</description>
+      <category>ai</category>
+      <category>vibecoding</category>
+    </item>
+    <item>
+      <title>Model Training Incidents are Negligence</title>
+      <link>https://taggart-tech.com/lying/</link>
+      <guid>https://lobste.rs/s/ujnlm5</guid>
+      <author>taggart-tech.com via untitaker</author>
+      <pubDate>Tue, 15 Sep 2026 08:55:32 -0500</pubDate>
+      <comments>https://lobste.rs/s/ujnlm5/model_training_incidents_are_negligence</comments>
+      <description>&lt;p&gt;&lt;a href="https://lobste.rs/s/ujnlm5/model_training_incidents_are_negligence"&gt;Comments&lt;/a&gt;&lt;/p&gt;</description>
+      <category>rant</category>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>openarm: A fully open-source humanoid arm for physical AI research and deployment in contact-rich environments</title>
+      <link>https://github.com/enactic/OpenArm</link>
+      <guid>https://lobste.rs/s/lizqwo</guid>
+      <author>github.com via rajtilakjee</author>
+      <pubDate>Tue, 15 Sep 2026 07:52:26 -0500</pubDate>
+      <comments>https://lobste.rs/s/lizqwo/openarm_fully_open_source_humanoid_arm</comments>
+      <description>&lt;p&gt;&lt;a href="https://lobste.rs/s/lizqwo/openarm_fully_open_source_humanoid_arm"&gt;Comments&lt;/a&gt;&lt;/p&gt;</description>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>A Letter from a Machine Learning Engineer</title>
+      <link>https://nemin.hu/llm-letter/index.html</link>
+      <guid>https://lobste.rs/s/ta2ojd</guid>
+      <author>nemin.hu by nemin</author>
+      <pubDate>Mon, 14 Sep 2026 12:58:22 -0500</pubDate>
+      <comments>https://lobste.rs/s/ta2ojd/letter_from_machine_learning_engineer</comments>
+      <description>&lt;p&gt;&lt;a href="https://lobste.rs/s/ta2ojd/letter_from_machine_learning_engineer"&gt;Comments&lt;/a&gt;&lt;/p&gt;</description>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>Why don’t machine learning research agents overfit?</title>
+      <link>https://www.amazon.science/blog/why-dont-machine-learning-research-agents-overfit</link>
+      <guid>https://lobste.rs/s/qv2enu</guid>
+      <author>amazon.science via rajtilakjee</author>
+      <pubDate>Mon, 14 Sep 2026 12:19:19 -0500</pubDate>
+      <comments>https://lobste.rs/s/qv2enu/why_don_t_machine_learning_research</comments>
+      <description>&lt;p&gt;&lt;a href="https://lobste.rs/s/qv2enu/why_don_t_machine_learning_research"&gt;Comments&lt;/a&gt;&lt;/p&gt;</description>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>We Must Pace the Frontier</title>
+      <link>https://darioamodei.com/post/we-must-pace-the-frontier</link>
+      <guid>https://lobste.rs/s/zuhv4b</guid>
+      <author>darioamodei.com via dayanruben</author>
+      <pubDate>Sat, 12 Sep 2026 09:35:49 -0500</pubDate>
+      <comments>https://lobste.rs/s/zuhv4b/we_must_pace_frontier</comments>
+      <description>&lt;p&gt;&lt;a href="https://lobste.rs/s/zuhv4b/we_must_pace_frontier"&gt;Comments&lt;/a&gt;&lt;/p&gt;</description>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>Retrospectively Reverse-Engineering Apple's Neural Engine</title>
+      <link>https://eiln.github.io/posts/ane.html</link>
+      <guid>https://lobste.rs/s/mzgtjg</guid>
+      <author>eiln.github.io via calvin</author>
+      <pubDate>Fri, 11 Sep 2026 12:23:45 -0500</pubDate>
+      <comments>https://lobste.rs/s/mzgtjg/retrospectively_reverse_engineering</comments>
+      <description>&lt;p&gt;&lt;a href="https://lobste.rs/s/mzgtjg/retrospectively_reverse_engineering"&gt;Comments&lt;/a&gt;&lt;/p&gt;</description>
+      <category>hardware</category>
+      <category>reversing</category>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>Efficient and accurate systems for querying unstructured data</title>
+      <link>https://stacks.stanford.edu/file/fk030tb6783/thesis-augmented.pdf</link>
+      <guid>https://lobste.rs/s/v8atna</guid>
+      <author>stacks.stanford.edu via typesanitizer</author>
+      <pubDate>Wed, 09 Sep 2026 15:38:35 -0500</pubDate>
+      <comments>https://lobste.rs/s/v8atna/efficient_accurate_systems_for_querying</comments>
+      <description>&lt;p&gt;Abstract: (shortened)&lt;/p&gt;
+&lt;p&gt;In recent years, automatic analysis over this unstructured data has become possible via machine learning (ML). Analysts can use ML to extract structured information from these unstructured sources, such as object types and location from a video. The structured information can subsequently be used in downstream analysis, e.g., the urban planner can count the number of cars that passed by an intersection.&lt;/p&gt;
+&lt;p&gt;Unfortunately, using ML for these analyses is challenging. Deploying ML is prohibitively expensive for many organizations: naively analyzing a year of video from a small town can cost millions in cloud compute credits. ML methods are also unreliable, returning incorrect results, which can lead to downstream errors. Finally, deploying ML for analytics requires knowledge of deep learning, data systems, programming, and other technical skills.&lt;/p&gt;
+&lt;p&gt;In light of these challenges, we make two observations: many applications can tolerate approximations, if there are guarantees on accuracy, and methods for answering unstructured data queries range by up to 10 orders of magnitude in cost.
+In this dissertation, we develop systems and algorithms for efficient and reliable unstructured data analytics, leveraging the two observations. Instead of returning exact answers, we return approximate answers generated by cheap approximations to expensive ML methods.&lt;/p&gt;
+&lt;p&gt;Our systems can return statistically valid answers on a wide range of query types, including selection, aggregation, and limit queries. Furthermore, our systems can be up to orders of magnitude cheaper than standard methods of answering queries&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://lobste.rs/s/v8atna/efficient_accurate_systems_for_querying"&gt;Comments&lt;/a&gt;&lt;/p&gt;</description>
+      <category>pdf</category>
+      <category>databases</category>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>Better AI code comment detector</title>
+      <link>https://entropicthoughts.com/better-ai-comment-classifier</link>
+      <guid>https://lobste.rs/s/o9cyiv</guid>
+      <author>entropicthoughts.com by kqr</author>
+      <pubDate>Wed, 09 Sep 2026 13:27:24 -0500</pubDate>
+      <comments>https://lobste.rs/s/o9cyiv/better_ai_code_comment_detector</comments>
+      <description>&lt;p&gt;(I used both AI and vibecoding tags because the article describes training a logistic regression on LLM output. I thought there was a statistics tag that would have been appropriate but apparently not!)&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://lobste.rs/s/o9cyiv/better_ai_code_comment_detector"&gt;Comments&lt;/a&gt;&lt;/p&gt;</description>
+      <category>math</category>
+      <category>ai</category>
+      <category>vibecoding</category>
+    </item>
+    <item>
+      <title>Using machine learning on my Guitar Hero Controller</title>
+      <link>https://p0ly.com/ml_strummer.html</link>
+      <guid>https://lobste.rs/s/hhogjo</guid>
+      <author>p0ly.com via jakob</author>
+      <pubDate>Fri, 04 Sep 2026 10:23:26 -0500</pubDate>
+      <comments>https://lobste.rs/s/hhogjo/using_machine_learning_on_my_guitar_hero</comments>
+      <description>&lt;p&gt;&lt;a href="https://lobste.rs/s/hhogjo/using_machine_learning_on_my_guitar_hero"&gt;Comments&lt;/a&gt;&lt;/p&gt;</description>
+      <category>hardware</category>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>LLMs and self-referentiality</title>
+      <link>https://scottaaronson.blog/?p=10046</link>
+      <guid>https://lobste.rs/s/jato3y</guid>
+      <author>scottaaronson.blog via carlana</author>
+      <pubDate>Thu, 03 Sep 2026 08:39:13 -0500</pubDate>
+      <comments>https://lobste.rs/s/jato3y/llms_self_referentiality</comments>
+      <description>&lt;p&gt;&lt;a href="https://lobste.rs/s/jato3y/llms_self_referentiality"&gt;Comments&lt;/a&gt;&lt;/p&gt;</description>
+      <category>philosophy</category>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>US government backs OpenAI in New York Times copyright case</title>
+      <link>https://www.reuters.com/legal/litigation/us-government-backs-openai-new-york-times-copyright-case-2026-09-02/</link>
+      <guid>https://lobste.rs/s/xoklqk</guid>
+      <author>reuters.com via joshka</author>
+      <pubDate>Wed, 02 Sep 2026 20:13:14 -0500</pubDate>
+      <comments>https://lobste.rs/s/xoklqk/us_government_backs_openai_new_york_times</comments>
+      <description>&lt;p&gt;&lt;a href="https://lobste.rs/s/xoklqk/us_government_backs_openai_new_york_times"&gt;Comments&lt;/a&gt;&lt;/p&gt;</description>
+      <category>law</category>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>Researchers use AI to ‘democratize’ 3D printing of crucial metal alloy</title>
+      <link>https://news.wsu.edu/news/2026/08/24/researchers-use-ai-to-democratize-3d-printing-of-crucial-metal-alloy/</link>
+      <guid>https://lobste.rs/s/em1whz</guid>
+      <author>news.wsu.edu via mempko</author>
+      <pubDate>Tue, 01 Sep 2026 17:42:12 -0500</pubDate>
+      <comments>https://lobste.rs/s/em1whz/researchers_use_ai_democratize_3d</comments>
+      <description>&lt;p&gt;&lt;a href="https://lobste.rs/s/em1whz/researchers_use_ai_democratize_3d"&gt;Comments&lt;/a&gt;&lt;/p&gt;</description>
+      <category>science</category>
+      <category>hardware</category>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>44% on ARC-AGI-1 in 67 cents</title>
+      <link>https://mvakde.github.io/blog/44-on-arc-1/</link>
+      <guid>https://lobste.rs/s/2rrgyh</guid>
+      <author>mvakde.github.io via Yogthos</author>
+      <pubDate>Tue, 01 Sep 2026 12:15:18 -0500</pubDate>
+      <comments>https://lobste.rs/s/2rrgyh/44_on_arc_agi_1_67_cents</comments>
+      <description>&lt;p&gt;&lt;a href="https://lobste.rs/s/2rrgyh/44_on_arc_agi_1_67_cents"&gt;Comments&lt;/a&gt;&lt;/p&gt;</description>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>The turbulent AI era is here</title>
+      <link>https://www.gatesnotes.com/work/make-ai-work-for-everyone/reader/a-turbulent-ai-era-and-critical-choices-to-make?WT.mc_id=20260826_ai-overture-2026-med-med</link>
+      <guid>https://lobste.rs/s/aixljs</guid>
+      <author>gatesnotes.com via aryeh</author>
+      <pubDate>Thu, 27 Aug 2026 00:32:18 -0500</pubDate>
+      <comments>https://lobste.rs/s/aixljs/turbulent_ai_era_is_here</comments>
+      <description>&lt;p&gt;&lt;a href="https://lobste.rs/s/aixljs/turbulent_ai_era_is_here"&gt;Comments&lt;/a&gt;&lt;/p&gt;</description>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>Super-intelligence or Superstition? Exploring Psychological Factors Influencing Belief in AI Predictions about Personal Behavior</title>
+      <link>https://arxiv.org/abs/2408.06602</link>
+      <guid>https://lobste.rs/s/2djazj</guid>
+      <author>arxiv.org via dilawar</author>
+      <pubDate>Tue, 25 Aug 2026 10:03:24 -0500</pubDate>
+      <comments>https://lobste.rs/s/2djazj/super_intelligence_superstition</comments>
+      <description>&lt;p&gt;&lt;a href="https://lobste.rs/s/2djazj/super_intelligence_superstition"&gt;Comments&lt;/a&gt;&lt;/p&gt;</description>
+      <category>cogsci</category>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>Robot comment classifier</title>
+      <link>https://entropicthoughts.com/ai-comment-classifier</link>
+      <guid>https://lobste.rs/s/ilfiqa</guid>
+      <author>entropicthoughts.com by kqr</author>
+      <pubDate>Sat, 22 Aug 2026 05:18:39 -0500</pubDate>
+      <comments>https://lobste.rs/s/ilfiqa/robot_comment_classifier</comments>
+      <description>&lt;p&gt;(I used both AI and vibecoding tags because the article describes training a logistic regression/SVM on LLM output. I thought there was a statistics tag that would have been appropriate but apparently not!)&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://lobste.rs/s/ilfiqa/robot_comment_classifier"&gt;Comments&lt;/a&gt;&lt;/p&gt;</description>
+      <category>ai</category>
+    </item>
+  </channel>
+</rss>

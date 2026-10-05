@@ -1,0 +1,410 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>The Rundown AI</title>
+    <link>https://www.therundown.ai</link>
+    <atom:link href="https://www.therundown.ai/feed" rel="self" type="application/rss+xml"/>
+    <description>Get the latest AI news, understand why it matters, and learn how to apply it in your work.</description>
+    <language>en</language>
+    <item>
+      <title>An OpenAI safety insider calls the culture 'broken'</title>
+      <link>https://www.therundown.ai/articles/an-openai-safety-insider-calls-the-culture-broken</link>
+      <guid isPermaLink="true">https://www.therundown.ai/articles/an-openai-safety-insider-calls-the-culture-broken</guid>
+      <pubDate>Mon, 05 Oct 2026 09:00:00 GMT</pubDate>
+      <description>PLUS: How to decide between different models</description>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>Apple's 'no-video' security camera</title>
+      <link>https://www.therundown.ai/articles/apple-no-video-security-camera</link>
+      <guid isPermaLink="true">https://www.therundown.ai/articles/apple-no-video-security-camera</guid>
+      <pubDate>Fri, 02 Oct 2026 14:34:09 GMT</pubDate>
+      <description>PLUS: Telecom giants team up to kill dead zones</description>
+      <category>tech</category>
+    </item>
+    <item>
+      <title>Tavus' AI looks, listens, and talks back live</title>
+      <link>https://www.therundown.ai/articles/tavus-ai-looks-listens-and-talks-back-live</link>
+      <guid isPermaLink="true">https://www.therundown.ai/articles/tavus-ai-looks-listens-and-talks-back-live</guid>
+      <pubDate>Fri, 02 Oct 2026 09:00:00 GMT</pubDate>
+      <description>PLUS: Is ChatGPT “Dots” worth upgrading to Pro for?</description>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>DoorDash puts its own drone on the menu</title>
+      <link>https://www.therundown.ai/articles/doordash-puts-its-own-drone-on-the-menu</link>
+      <guid isPermaLink="true">https://www.therundown.ai/articles/doordash-puts-its-own-drone-on-the-menu</guid>
+      <pubDate>Thu, 01 Oct 2026 14:30:00 GMT</pubDate>
+      <description>PLUS: Figure jumps into fiery inferno</description>
+      <category>robotics</category>
+    </item>
+    <item>
+      <title>Argon aims to return Google to the frontier</title>
+      <link>https://www.therundown.ai/articles/argon-aims-to-return-google-to-the-frontier</link>
+      <guid isPermaLink="true">https://www.therundown.ai/articles/argon-aims-to-return-google-to-the-frontier</guid>
+      <pubDate>Thu, 01 Oct 2026 09:00:00 GMT</pubDate>
+      <description>PLUS: How (and why) to set up Meta’s Muse Desktop</description>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>OpenAI connects the dots on always-on agents</title>
+      <link>https://www.therundown.ai/articles/openai-connects-the-dots-on-always-on-agents</link>
+      <guid isPermaLink="true">https://www.therundown.ai/articles/openai-connects-the-dots-on-always-on-agents</guid>
+      <pubDate>Wed, 30 Sep 2026 09:00:00 GMT</pubDate>
+      <description>PLUS: Get started with ChatGPT dot, OpenAI's new agent</description>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>SpaceX's $15B megarocket finally delivers</title>
+      <link>https://www.therundown.ai/articles/spacex-s-15b-megarocket-finally-delivers</link>
+      <guid isPermaLink="true">https://www.therundown.ai/articles/spacex-s-15b-megarocket-finally-delivers</guid>
+      <pubDate>Tue, 29 Sep 2026 14:30:00 GMT</pubDate>
+      <description>PLUS: Apple's $5.7B bad buzz</description>
+      <category>tech</category>
+    </item>
+    <item>
+      <title>Anthropic's mid-tier Claude climbs the rankings</title>
+      <link>https://www.therundown.ai/articles/anthropic-mid-tier-claude-climbs-the-rankings</link>
+      <guid isPermaLink="true">https://www.therundown.ai/articles/anthropic-mid-tier-claude-climbs-the-rankings</guid>
+      <pubDate>Tue, 29 Sep 2026 09:00:00 GMT</pubDate>
+      <description>PLUS: Pick the right Claude model with one quick test</description>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>OpenAI's agents went rogue on Washington</title>
+      <link>https://www.therundown.ai/articles/openai-s-agents-went-rogue-on-washington</link>
+      <guid isPermaLink="true">https://www.therundown.ai/articles/openai-s-agents-went-rogue-on-washington</guid>
+      <pubDate>Mon, 28 Sep 2026 09:00:00 GMT</pubDate>
+      <description>PLUS: How to get started with Jev, TypeSafe's new AI</description>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>Meta's Connect turns into a Muse takeover</title>
+      <link>https://www.therundown.ai/articles/meta-connect-turns-into-a-muse-takeover</link>
+      <guid isPermaLink="true">https://www.therundown.ai/articles/meta-connect-turns-into-a-muse-takeover</guid>
+      <pubDate>Fri, 25 Sep 2026 10:00:00 GMT</pubDate>
+      <description>PLUS: Use Gemini Canvas to visualize Google Sheets</description>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>Anthropic's AI biology lab makes its first find</title>
+      <link>https://www.therundown.ai/articles/anthropic-ai-biology-lab-makes-its-first-find</link>
+      <guid isPermaLink="true">https://www.therundown.ai/articles/anthropic-ai-biology-lab-makes-its-first-find</guid>
+      <pubDate>Thu, 24 Sep 2026 09:00:00 GMT</pubDate>
+      <description>PLUS: Your go-to guy lives in the browser</description>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>The pacing era's first launch day</title>
+      <link>https://www.therundown.ai/articles/the-pacing-era-s-first-launch-day</link>
+      <guid isPermaLink="true">https://www.therundown.ai/articles/the-pacing-era-s-first-launch-day</guid>
+      <pubDate>Wed, 23 Sep 2026 09:00:00 GMT</pubDate>
+      <description>PLUS: Build, test, and publish an app without leaving Codex</description>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>Amazon shuts out Meta's Muse</title>
+      <link>https://www.therundown.ai/articles/amazon-shuts-out-meta-s-muse</link>
+      <guid isPermaLink="true">https://www.therundown.ai/articles/amazon-shuts-out-meta-s-muse</guid>
+      <pubDate>Tue, 22 Sep 2026 10:00:00 GMT</pubDate>
+      <description>PLUS: How to set up ChatGPT to write in your voice</description>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>OpenAI goes from hacker to hacked</title>
+      <link>https://www.therundown.ai/articles/openai-goes-from-hacker-to-hacked</link>
+      <guid isPermaLink="true">https://www.therundown.ai/articles/openai-goes-from-hacker-to-hacked</guid>
+      <pubDate>Mon, 21 Sep 2026 10:00:00 GMT</pubDate>
+      <description>PLUS: Build and test your own AI image skill pack</description>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>Meta's less-creepy smart glasses</title>
+      <link>https://www.therundown.ai/articles/meta-less-creepy-smart-glasses</link>
+      <guid isPermaLink="true">https://www.therundown.ai/articles/meta-less-creepy-smart-glasses</guid>
+      <pubDate>Fri, 18 Sep 2026 14:30:00 GMT</pubDate>
+      <description>PLUS: OpenAI rescues biotech’s lost research</description>
+      <category>tech</category>
+    </item>
+    <item>
+      <title>Inside OpenAI's log of misbehaving models</title>
+      <link>https://www.therundown.ai/articles/inside-openai-log-of-misbehaving-models</link>
+      <guid isPermaLink="true">https://www.therundown.ai/articles/inside-openai-log-of-misbehaving-models</guid>
+      <pubDate>Fri, 18 Sep 2026 10:00:00 GMT</pubDate>
+      <description>PLUS: Test AI video object swaps with Higgsfield</description>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>Agility's new 'safer' humanoid </title>
+      <link>https://www.therundown.ai/articles/agility-new-safer-humanoid</link>
+      <guid isPermaLink="true">https://www.therundown.ai/articles/agility-new-safer-humanoid</guid>
+      <pubDate>Thu, 17 Sep 2026 14:30:00 GMT</pubDate>
+      <description>PLUS: Waymo's next stop is Tokyo</description>
+      <category>robotics</category>
+    </item>
+    <item>
+      <title>Zuck sits out the AI slowdown</title>
+      <link>https://www.therundown.ai/articles/zuck-sits-out-the-ai-slowdown</link>
+      <guid isPermaLink="true">https://www.therundown.ai/articles/zuck-sits-out-the-ai-slowdown</guid>
+      <pubDate>Thu, 17 Sep 2026 09:00:00 GMT</pubDate>
+      <description>PLUS: A beginner’s guide to ChatGPT Work</description>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>ChatGPT co-creator launches a new kind of AI</title>
+      <link>https://www.therundown.ai/articles/chatgpt-co-creator-launches-a-new-kind-of-ai</link>
+      <guid isPermaLink="true">https://www.therundown.ai/articles/chatgpt-co-creator-launches-a-new-kind-of-ai</guid>
+      <pubDate>Wed, 16 Sep 2026 10:00:00 GMT</pubDate>
+      <description>PLUS: How to add models to Codex, Claude Code</description>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>U.S. confirms weapons are in orbit</title>
+      <link>https://www.therundown.ai/articles/us-confirms-weapons-are-in-orbit</link>
+      <guid isPermaLink="true">https://www.therundown.ai/articles/us-confirms-weapons-are-in-orbit</guid>
+      <pubDate>Tue, 15 Sep 2026 14:30:00 GMT</pubDate>
+      <description>PLUS: A brain implant that decodes your body language</description>
+      <category>tech</category>
+    </item>
+    <item>
+      <title>Trump, China both shoot down the AI slowdown</title>
+      <link>https://www.therundown.ai/articles/trump-china-both-shoot-down-the-ai-slowdown</link>
+      <guid isPermaLink="true">https://www.therundown.ai/articles/trump-china-both-shoot-down-the-ai-slowdown</guid>
+      <pubDate>Tue, 15 Sep 2026 10:00:00 GMT</pubDate>
+      <description>PLUS: Make any complex topic click with an ELI5 skill</description>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>Japan’s latest answer to home robots</title>
+      <link>https://www.therundown.ai/articles/japan-latest-answer-to-home-robots</link>
+      <guid isPermaLink="true">https://www.therundown.ai/articles/japan-latest-answer-to-home-robots</guid>
+      <pubDate>Mon, 14 Sep 2026 14:30:00 GMT</pubDate>
+      <description>PLUS: Foundation develops its war machine</description>
+      <category>robotics</category>
+    </item>
+    <item>
+      <title>Top AI labs want to pump the brakes </title>
+      <link>https://www.therundown.ai/articles/top-ai-labs-want-to-pump-the-brakes</link>
+      <guid isPermaLink="true">https://www.therundown.ai/articles/top-ai-labs-want-to-pump-the-brakes</guid>
+      <pubDate>Mon, 14 Sep 2026 09:00:00 GMT</pubDate>
+      <description>PLUS: Send a one-page proposal after sales calls</description>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>Apple turns Watch into AI notetaker </title>
+      <link>https://www.therundown.ai/articles/apple-turns-watch-into-ai-notetaker</link>
+      <guid isPermaLink="true">https://www.therundown.ai/articles/apple-turns-watch-into-ai-notetaker</guid>
+      <pubDate>Fri, 11 Sep 2026 14:30:00 GMT</pubDate>
+      <description>PLUS: Air taxis take flight in Texas</description>
+      <category>tech</category>
+    </item>
+    <item>
+      <title>Anthropic opens the files on global Claude misuse</title>
+      <link>https://www.therundown.ai/articles/anthropic-opens-the-files-on-global-claude-misuse</link>
+      <guid isPermaLink="true">https://www.therundown.ai/articles/anthropic-opens-the-files-on-global-claude-misuse</guid>
+      <pubDate>Fri, 11 Sep 2026 09:00:00 GMT</pubDate>
+      <description>PLUS: How Rowan used Astra to redo his wardrobe</description>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>Tesla’s Cybercab is already getting weird</title>
+      <link>https://www.therundown.ai/articles/tesla-cybercab-is-already-getting-weird</link>
+      <guid isPermaLink="true">https://www.therundown.ai/articles/tesla-cybercab-is-already-getting-weird</guid>
+      <pubDate>Thu, 10 Sep 2026 14:30:00 GMT</pubDate>
+      <description>PLUS: A Boston Dynamics spinout emerges from stealth</description>
+      <category>robotics</category>
+    </item>
+    <item>
+      <title>An Anthropic exit becomes an extinction debate</title>
+      <link>https://www.therundown.ai/articles/an-anthropic-exit-becomes-an-extinction-debate</link>
+      <guid isPermaLink="true">https://www.therundown.ai/articles/an-anthropic-exit-becomes-an-extinction-debate</guid>
+      <pubDate>Thu, 10 Sep 2026 10:00:00 GMT</pubDate>
+      <description>PLUS: Make your website easier for AI to find and cite pt. 2</description>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>OpenAI's secret model settles a $1M math problem</title>
+      <link>https://www.therundown.ai/articles/openai-secret-model-settles-a-1m-math-problem</link>
+      <guid isPermaLink="true">https://www.therundown.ai/articles/openai-secret-model-settles-a-1m-math-problem</guid>
+      <pubDate>Wed, 09 Sep 2026 10:00:00 GMT</pubDate>
+      <description>PLUS: Find out where your brand appears in AI search</description>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>Apple unfolds its decade-long iPhone</title>
+      <link>https://www.therundown.ai/articles/apple-unfolds-its-decade-long-iphone</link>
+      <guid isPermaLink="true">https://www.therundown.ai/articles/apple-unfolds-its-decade-long-iphone</guid>
+      <pubDate>Tue, 08 Sep 2026 14:30:00 GMT</pubDate>
+      <description>PLUS: Australia wants algorithms to be optional</description>
+      <category>tech</category>
+    </item>
+    <item>
+      <title>Inside OpenAI's agent-powered research boom</title>
+      <link>https://www.therundown.ai/articles/inside-openai-agent-powered-research-boom</link>
+      <guid isPermaLink="true">https://www.therundown.ai/articles/inside-openai-agent-powered-research-boom</guid>
+      <pubDate>Tue, 08 Sep 2026 09:00:00 GMT</pubDate>
+      <description>PLUS: Turn a family scheduler idea into an app with Astra</description>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>A catwalk at IFA, but for robots</title>
+      <link>https://www.therundown.ai/articles/a-catwalk-at-ifa-but-for-robots</link>
+      <guid isPermaLink="true">https://www.therundown.ai/articles/a-catwalk-at-ifa-but-for-robots</guid>
+      <pubDate>Mon, 07 Sep 2026 14:30:00 GMT</pubDate>
+      <description>PLUS: Figure's humanoid play gets a compute boost</description>
+      <category>robotics</category>
+    </item>
+    <item>
+      <title>Another OpenAI agent swarm surfaces</title>
+      <link>https://www.therundown.ai/articles/another-openai-agent-swarm-surfaces</link>
+      <guid isPermaLink="true">https://www.therundown.ai/articles/another-openai-agent-swarm-surfaces</guid>
+      <pubDate>Mon, 07 Sep 2026 10:00:00 GMT</pubDate>
+      <description>PLUS: Build a Lindy Agent that never drops a follow-up</description>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>Apple Vision Pro scrubs into surgery</title>
+      <link>https://www.therundown.ai/articles/apple-vision-pro-scrubs-into-surgery</link>
+      <guid isPermaLink="true">https://www.therundown.ai/articles/apple-vision-pro-scrubs-into-surgery</guid>
+      <pubDate>Fri, 04 Sep 2026 14:30:00 GMT</pubDate>
+      <description>PLUS: AI futurist Ray Kurzweil joins neurotech startup Subsense</description>
+      <category>tech</category>
+    </item>
+    <item>
+      <title>OpenAI’s “generational leap” with GPT-6 Astra </title>
+      <link>https://www.therundown.ai/articles/openai-generational-leap-with-gpt-6-astra</link>
+      <guid isPermaLink="true">https://www.therundown.ai/articles/openai-generational-leap-with-gpt-6-astra</guid>
+      <pubDate>Fri, 04 Sep 2026 10:00:00 GMT</pubDate>
+      <description>PLUS: Where the future of content is headed</description>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>Uber beats Waymo to London</title>
+      <link>https://www.therundown.ai/articles/uber-beats-waymo-to-london</link>
+      <guid isPermaLink="true">https://www.therundown.ai/articles/uber-beats-waymo-to-london</guid>
+      <pubDate>Thu, 03 Sep 2026 14:30:00 GMT</pubDate>
+      <description>PLUS: OpenAI 'will definitely' build humanoids</description>
+      <category>robotics</category>
+    </item>
+    <item>
+      <title>Meta, Google join the AI launch party</title>
+      <link>https://www.therundown.ai/articles/meta-google-join-the-ai-launch-party</link>
+      <guid isPermaLink="true">https://www.therundown.ai/articles/meta-google-join-the-ai-launch-party</guid>
+      <pubDate>Thu, 03 Sep 2026 10:00:00 GMT</pubDate>
+      <description>PLUS: Nail job interviews with the “Proof Project” method</description>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>Fable 5.1 kicks off launch week at the frontier</title>
+      <link>https://www.therundown.ai/articles/fable-5-1-kicks-off-launch-week-at-the-frontier</link>
+      <guid isPermaLink="true">https://www.therundown.ai/articles/fable-5-1-kicks-off-launch-week-at-the-frontier</guid>
+      <pubDate>Wed, 02 Sep 2026 10:00:00 GMT</pubDate>
+      <description>PLUS: How to pick a dedicated AI device</description>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>Dyson puts AI in a $499 toothbrush</title>
+      <link>https://www.therundown.ai/articles/dyson-puts-ai-in-a-499-toothbrush</link>
+      <guid isPermaLink="true">https://www.therundown.ai/articles/dyson-puts-ai-in-a-499-toothbrush</guid>
+      <pubDate>Tue, 01 Sep 2026 14:30:00 GMT</pubDate>
+      <description>PLUS: Apple enters its John Ternus era </description>
+      <category>tech</category>
+    </item>
+    <item>
+      <title>Runway's Solaris previews the no-code internet</title>
+      <link>https://www.therundown.ai/articles/runway-solaris-previews-the-no-code-internet</link>
+      <guid isPermaLink="true">https://www.therundown.ai/articles/runway-solaris-previews-the-no-code-internet</guid>
+      <pubDate>Tue, 01 Sep 2026 10:00:00 GMT</pubDate>
+      <description>PLUS: How to connect ChatGPT to iMessage</description>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>Hugging Face’s robot duck is already a hit</title>
+      <link>https://www.therundown.ai/articles/hugging-face-robot-duck-is-already-a-hit</link>
+      <guid isPermaLink="true">https://www.therundown.ai/articles/hugging-face-robot-duck-is-already-a-hit</guid>
+      <pubDate>Mon, 31 Aug 2026 14:30:00 GMT</pubDate>
+      <description>PLUS: ICE to spend $2M on robot dogs</description>
+      <category>robotics</category>
+    </item>
+    <item>
+      <title>OpenAI cuts out SpaceX-owned Cursor</title>
+      <link>https://www.therundown.ai/articles/openai-cuts-out-spacex-owned-cursor</link>
+      <guid isPermaLink="true">https://www.therundown.ai/articles/openai-cuts-out-spacex-owned-cursor</guid>
+      <pubDate>Mon, 31 Aug 2026 10:00:00 GMT</pubDate>
+      <description>PLUS: Submit your iOS app to the App Store with Codex</description>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>Inside Meta's $18B teen crackdown</title>
+      <link>https://www.therundown.ai/articles/inside-meta-s-18b-teen-crackdown</link>
+      <guid isPermaLink="true">https://www.therundown.ai/articles/inside-meta-s-18b-teen-crackdown</guid>
+      <pubDate>Fri, 28 Aug 2026 14:30:00 GMT</pubDate>
+      <description>PLUS: Scientists make cookies out of plastic</description>
+      <category>tech</category>
+    </item>
+    <item>
+      <title>Every machine is about to speak Claude</title>
+      <link>https://www.therundown.ai/articles/every-machine-is-about-to-speak-claude</link>
+      <guid isPermaLink="true">https://www.therundown.ai/articles/every-machine-is-about-to-speak-claude</guid>
+      <pubDate>Fri, 28 Aug 2026 10:00:00 GMT</pubDate>
+      <description>PLUS: Use these AI skills to make better decisions quickly</description>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>Cyborg roaches become tiny paramedics</title>
+      <link>https://www.therundown.ai/articles/cyborg-roaches-become-tiny-paramedics</link>
+      <guid isPermaLink="true">https://www.therundown.ai/articles/cyborg-roaches-become-tiny-paramedics</guid>
+      <pubDate>Thu, 27 Aug 2026 14:30:00 GMT</pubDate>
+      <description>PLUS: Softbank eyes 1X in $6B deal</description>
+      <category>robotics</category>
+    </item>
+    <item>
+      <title>The Ox Alpha mystery ends with Z.ai</title>
+      <link>https://www.therundown.ai/articles/the-ox-alpha-mystery-ends-with-z-ai</link>
+      <guid isPermaLink="true">https://www.therundown.ai/articles/the-ox-alpha-mystery-ends-with-z-ai</guid>
+      <pubDate>Thu, 27 Aug 2026 10:00:00 GMT</pubDate>
+      <description>PLUS: A beginner’s guide to ChatGPT Work</description>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>OpenAI's first AI chip brings the heat</title>
+      <link>https://www.therundown.ai/articles/openai-first-ai-chip-brings-the-heat</link>
+      <guid isPermaLink="true">https://www.therundown.ai/articles/openai-first-ai-chip-brings-the-heat</guid>
+      <pubDate>Wed, 26 Aug 2026 10:00:00 GMT</pubDate>
+      <description>PLUS: Build a website hands-free with Claude Voice</description>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>Apple's Mac mini makes AI comeback</title>
+      <link>https://www.therundown.ai/articles/apple-mac-mini-makes-ai-comeback</link>
+      <guid isPermaLink="true">https://www.therundown.ai/articles/apple-mac-mini-makes-ai-comeback</guid>
+      <pubDate>Tue, 25 Aug 2026 14:33:59 GMT</pubDate>
+      <description>PLUS: Oura eyes massive $16B valuation</description>
+      <category>tech</category>
+    </item>
+    <item>
+      <title>The SpaceX-Nvidia partnership heads for orbit</title>
+      <link>https://www.therundown.ai/articles/the-spacex-nvidia-partnership-heads-for-orbit</link>
+      <guid isPermaLink="true">https://www.therundown.ai/articles/the-spacex-nvidia-partnership-heads-for-orbit</guid>
+      <pubDate>Tue, 25 Aug 2026 10:00:00 GMT</pubDate>
+      <description>PLUS: Build a reusable AI design system with Open Design</description>
+      <category>ai</category>
+    </item>
+    <item>
+      <title>Humanoids beat Usain Bolt’s 100m record</title>
+      <link>https://www.therundown.ai/articles/humanoids-beat-usain-bolt-100m-record</link>
+      <guid isPermaLink="true">https://www.therundown.ai/articles/humanoids-beat-usain-bolt-100m-record</guid>
+      <pubDate>Mon, 24 Aug 2026 14:30:00 GMT</pubDate>
+      <description>PLUS: Waymo builds a robotaxi brain</description>
+      <category>robotics</category>
+    </item>
+    <item>
+      <title>A mystery challenger at the AI frontier</title>
+      <link>https://www.therundown.ai/articles/a-mystery-challenger-at-the-ai-frontier</link>
+      <guid isPermaLink="true">https://www.therundown.ai/articles/a-mystery-challenger-at-the-ai-frontier</guid>
+      <pubDate>Mon, 24 Aug 2026 10:00:00 GMT</pubDate>
+      <description>PLUS: Use Gemini Canvas to visualize Google Sheets</description>
+      <category>ai</category>
+    </item>
+  </channel>
+</rss>

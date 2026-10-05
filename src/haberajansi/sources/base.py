@@ -48,5 +48,9 @@ class FetchContext:
     followed_sites: frozenset[str] = frozenset()
 
 
+class FetchError(Exception):
+    """Kaynak çekilemedi ya da yanıtı ayrıştırılamadı. İleti kısa ve Türkçedir."""
+
+
 class Fetcher(Protocol):
     async def fetch(self, source: Source, ctx: FetchContext) -> FetchResult: ...

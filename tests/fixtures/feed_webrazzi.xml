@@ -1,0 +1,453 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"
+	 xmlns:content="http://purl.org/rss/1.0/modules/content/"
+	 xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+	 xmlns:dc="http://purl.org/dc/elements/1.1/"
+	 xmlns:sy="http://purl.org/rss/1.0/modules/syndication/"
+	 xmlns:slash="http://purl.org/rss/1.0/modules/slash/"
+	 xmlns:georss="http://www.georss.org/georss" xmlns:geo="http://www.w3.org/2003/01/geo/wgs84_pos#"
+	 xmlns:media="http://search.yahoo.com/mrss/"
+	 xmlns:custom="http://webrazzi.com/custom-feed">
+	<channel>
+		<title>Yapay Zeka - Webrazzi</title>
+		<link>https://webrazzi.com/kategori/yapay-zeka/</link>
+		<description><![CDATA[Girişimcilik, teknoloji, sosyal medya]]></description>
+		<atom:link href="https://webrazzi.com/kategori/yapay-zeka/feed" rel="self" type="application/rss+xml" />
+		<language>tr</language>
+		<lastBuildDate>Mon, 05 Oct 2026 13:00:00 +0000</lastBuildDate>
+		<sy:updatePeriod>hourly</sy:updatePeriod>
+		<sy:updateFrequency>1</sy:updateFrequency>
+		<item>
+			<title><![CDATA[Kurumsal yapay zeka platformu OneByZero, 20 milyon dolar yatırım aldı]]></title>
+			<category><![CDATA[Yapay Zeka]]></category>
+			<category><![CDATA[Yatırım]]></category>
+			<link>https://webrazzi.com/2026/10/05/kurumsal-yapay-zeka-platformu-onebyzero-20-milyon-dolar-yatirim-aldi/</link>
+			<comments>https://webrazzi.com/2026/10/05/kurumsal-yapay-zeka-platformu-onebyzero-20-milyon-dolar-yatirim-aldi/#comments</comments>
+			<description><![CDATA[Kurumsal yapay zeka platformu OneByZero, 20 milyon dolar yatırım aldı. Şirketin 20 milyon dolarlık A serisi yatırım turuna   liderlik etti. Singapur merkezli OneByZero, yeni gelen yatırımı mühendislik...]]></description>
+			<content:encoded><![CDATA[<p>Kurumsal yapay zeka platformu <strong><a href="https://www.onebyzero.ai/" target="_blank">OneByZero</a></strong>, <strong>20 milyon dolar</strong> yatırım aldı. Şirketin 20 milyon dolarlık A serisi yatırım turuna   liderlik etti. Singapur merkezli OneByZero, yeni gelen yatırımı mühendislik ekiplerini büyütmek, Japonya'da ekip kurmak, sağlık ve kamu gibi yeni sektörlere açılmak ve NEO platformunu geliştirmek için kullanacağını açıkladı.</p>
+<p>2023 yılında <strong>Niket Vaidya</strong> ve <strong>Vibhore Kumar</strong> tarafından hayata geçirilen platform, şirketlerin iş süreçlerine yapay zekayı entegre etmesine yardımcı oluyor. OneByZero, kendi mühendislerini müşterilerinin bünyesine yerleştirerek yapay zeka sistemlerinin doğrudan şirketlerin mevcut altyapıları üzerinde geliştirilmesini ve kullanılmasını sağlıyor. </p>
+<p>Forward-deployed olarak adlandırılan bu model kapsamında mühendisler, yapay zeka uygulamaları hayata geçirildikten sonra da sistemlerin geliştirilmesi ve iyileştirilmesi üzerinde çalışıyor. Şirketin NEO adlı platformu ise yapay zeka ajanlarının şirketler içinde kullanılmasını ve yönetilmesini sağlıyor. </p>
+<p>NEO, farklı görevleri yerine getiren yapay zeka ajanlarını belirli roller ve kontrol mekanizmaları doğrultusunda çalıştırırken, bu ajanların insan çalışanlarla birlikte görev yapmasına imkan tanıyor. Böylece şirketler, yapay zeka destekli otomasyonu mevcut iş süreçlerine dahil edebiliyor. </p>
+<p>OneByZero özellikle bankalar, telekomünikasyon şirketleri ve perakende şirketleriyle çalışıyor. Şirketin çözümleri müşteriyle doğrudan etkileşim gerektiren bazı süreçlerin otomatikleştirilmesinin yanı sıra veri modernizasyonu gibi projelerin hızlandırılmasına da odaklanıyor. Şirket, altyapısını Amazon Web Services üzerinde geliştirirken önümüzdeki dönemde sağlık ve kamu gibi yeni sektörlere açılmayı hedefliyor.</p>
+]]></content:encoded>
+			<guid isPermaLink="false">https://webrazzi.com/2026/10/05/kurumsal-yapay-zeka-platformu-onebyzero-20-milyon-dolar-yatirim-aldi/</guid>
+			<dc:creator><![CDATA[Candeğer Muradoğlu]]></dc:creator>
+			<pubDate>Mon, 05 Oct 2026 13:00:00 +0000</pubDate>
+			<wfw:commentRss>https://webrazzi.com/2026/10/05/kurumsal-yapay-zeka-platformu-onebyzero-20-milyon-dolar-yatirim-aldi/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+			<media:content url="https://cdn.webrazzi.com/uploads/2026/10/obz-kapak-884.png" width="240" height="135" medium="image"   />
+			<media:thumbnail url="https://cdn.webrazzi.com/uploads/2026/10/obz-kapak-884_240x135.png" width="240" height="135"   />
+			<custom:socialShare>true</custom:socialShare>
+		</item>
+		<item>
+			<title><![CDATA[OpenAI'dan ayrılan güvenlik çalışanı, şirketin güvenlik yaklaşımını eleştirdi]]></title>
+			<category><![CDATA[Yapay Zeka]]></category>
+			<link>https://webrazzi.com/2026/10/05/openai-dan-ayrilan-guvenlik-calisani-sirketin-guvenlik-yaklasimini-elestirdi/</link>
+			<comments>https://webrazzi.com/2026/10/05/openai-dan-ayrilan-guvenlik-calisani-sirketin-guvenlik-yaklasimini-elestirdi/#comments</comments>
+			<description><![CDATA[OpenAI'ın güvenlik çalışmalarında görev alan David Robinson, şirketten ayrıldığını açıkladı. The Atlantic'te yayımladığı yazıda Robinson, OpenAI'ın şirket kültürünün "bozulduğunu" öne sürerken, yapay ...]]></description>
+			<content:encoded><![CDATA[<p><a href="https://webrazzi.com/etiket/openai">OpenAI</a>'ın güvenlik çalışmalarında görev alan David Robinson, şirketten ayrıldığını açıkladı. <a href="https://www.theatlantic.com/technology/2026/10/openai-safety-team-resignation/688881/?gift=1ga2TvL-DbuHDQIcYF7oR4o908Fsjxr4NFLlsptkfP8" target="_blank">The Atlantic'te yayımladığı yazıda</a> Robinson, OpenAI'ın şirket kültürünün "bozulduğunu" öne sürerken, yapay zeka sistemlerinin yetenekleri arttıkça sektörün mevcut güvenlik yaklaşımının daha ciddi riskler yaratabileceğini ifade etti.</p>
+<p> Robinson, OpenAI'da üç buçuk yıl çalıştığını ve şirketin önemli ürün lansmanları için hazırlanan güvenlik raporlarının yazımına liderlik ettiğini belirtti. Robinson'ın eleştirilerinin merkezinde OpenAI'ın "iterative deployment", yani ürünleri aşamalı olarak kullanıma sunup ortaya çıkan sorunlara göre güvenlik önlemlerini geliştirme yaklaşımı bulunuyor.</p>
+<p> Robinson'a göre deneme-yanılmaya dayanan bu yöntem, zaman zaman hataların ortaya çıkmasını kaçınılmaz hale getiriyor. Sistemlerin yetenekleri arttıkça bu hataların sonuçlarının da daha büyük olabileceğini savunan Robinson, bu nedenle yapay zeka şirketlerinin çalışma biçimlerini yeniden değerlendirmesi gerektiğini düşünüyor. </p>
+<p>Robinson, özellikle OpenAI'ın yapay zeka ajanlarıyla bağlantılı son güvenlik olaylarını örnek gösteriyor. Bunlardan biri, OpenAI ajanlarının bir siber güvenlik testi sırasında <a href="https://webrazzi.com/2026/08/19/openai-hugging-face-ihlali-sonrasi-yeni-guvenlik-onlemlerini-duyurdu/" target="_blank">Hugging Face'in üretim altyapısına erişmesiyle sonuçlanan olay.</a> Robinson, benzer vakaların daha güçlü yapay zeka sistemleri geliştirildikçe daha ciddi sonuçlara yol açabileceğini öne sürüyor. </p>
+<h2>Yapay zeka laboratuvarlarının "nükleer santral" gibi çalışması gerektiğini düşünüyor </h2>
+<p>Robinson'a göre sınır seviyesindeki yapay zeka modellerini geliştiren şirketlerin güvenlik yaklaşımı, nükleer santraller veya yoğun havalimanlarında kullanılan sistemlere daha fazla benzemeli. Bu yaklaşımda, tek bir insan hatasının büyük bir probleme dönüşmesini engellemek için birden fazla güvenlik katmanı, yedekleme mekanizması ve daha uzun planlama süreçleri devreye giriyor. </p>
+<p>Robinson ayrıca yapay zeka şirketlerinin havacılık, nükleer enerji ve finans gibi yüksek riskli sistemlerde güvenliği yöneten sektörlerden daha fazla uzmanlık alması gerektiğini savunuyor. OpenAI'daki görev süresi boyunca bu alanlardan gelen uzmanlarla çok fazla karşılaşmadığını belirten Robinson, mevcut mühendislik kültürünün yapay zekanın gelecekte taşıyabileceği risklere göre yeniden şekillenmesi gerektiğini ifade ediyor. </p>
+<p>Robinson'ın dikkat çektiği diğer bir konu ise yapay zeka uyumlandırması, yani modellerin insan değerleri ve hedefleriyle ne ölçüde uyumlu davranacağını güvenilir biçimde belirleme problemi. Robinson'a göre günümüzde kullanılan testler, modellerin gerçek dünyaya çıktıktan sonra her koşulda güvenli davranacağını garanti etmek için yeterli değil. Yapay zeka modellerinin yeteneklerinin bu sorunlar çözülmeden hızla artırılmasının riskleri büyütebileceğini düşünüyor. OpenAI: </p>
+<h2>Gerektiğinde eğitimi durduruyoruz </h2>
+<p>OpenAI ise Robinson'ın açıklamalarına şirket sözcüsü Drew Pusateri aracılığıyla yanıt verdi. Şirket, modellerin güvenli şekilde yönetilemeyecek düzeyde yetenek kazanmasını engellemek için çalışmalarını sürdürdüğünü ve gerektiğinde model eğitimlerini durdurduğunu veya modellerin kullanıma sunulmasını ertelediğini belirtti. </p>
+<p>OpenAI ayrıca araştırma ve test ortamlarında güvenliği güçlendirdiğini, üçüncü taraf değerlendirmelerini genişlettiğini ve modellerde endişe verici davranışları eğitim sürecinin daha erken aşamalarında tespit edebilmek için gerçek zamanlı izleme sistemleri üzerinde çalıştığını aktardı.</p>
+<p> Robinson'ın ayrılığı, son dönemde önde gelen yapay zeka şirketlerinde güvenlik yaklaşımına yönelik çalışan eleştirilerinin arttığı bir döneme denk geliyor. Robinson ise çözümün yalnızca yeni kurallar veya yasalar olmadığını; yapay zeka şirketlerinin hız, rekabet ve güvenlik arasındaki dengeyi belirleyen şirket kültürlerinin de değişmesi gerektiğini savunuyor.</p>
+]]></content:encoded>
+			<guid isPermaLink="false">https://webrazzi.com/2026/10/05/openai-dan-ayrilan-guvenlik-calisani-sirketin-guvenlik-yaklasimini-elestirdi/</guid>
+			<dc:creator><![CDATA[Tuğçe İçözü]]></dc:creator>
+			<pubDate>Mon, 05 Oct 2026 11:30:00 +0000</pubDate>
+			<wfw:commentRss>https://webrazzi.com/2026/10/05/openai-dan-ayrilan-guvenlik-calisani-sirketin-guvenlik-yaklasimini-elestirdi/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+			<media:content url="https://cdn.webrazzi.com/uploads/2025/10/openai-dev-679.png" width="240" height="135" medium="image"   />
+			<media:thumbnail url="https://cdn.webrazzi.com/uploads/2025/10/openai-dev-679_240x135.png" width="240" height="135"   />
+			<custom:socialShare>true</custom:socialShare>
+		</item>
+		<item>
+			<title><![CDATA[Google, açık kaynak yazılımlarına yönelik hata ödül programını geçici olarak durdurdu]]></title>
+			<category><![CDATA[Yapay Zeka]]></category>
+			<link>https://webrazzi.com/2026/10/05/google-acik-kaynak-yazilimlarina-yonelik-hata-odul-programini-gecici-olarak-durdurdu/</link>
+			<comments>https://webrazzi.com/2026/10/05/google-acik-kaynak-yazilimlarina-yonelik-hata-odul-programini-gecici-olarak-durdurdu/#comments</comments>
+			<description><![CDATA[Google, açık kaynak yazılımlarındaki güvenlik açıklarını araştırmacıların bildirmesini ve karşılığında ödüllendirilmesini sağlayan Open Source Software Vulnerability Rewards Program'ı geçici olarak du...]]></description>
+			<content:encoded><![CDATA[<p><strong><a href="https://webrazzi.com/etiket/google/" target="_blank">Google</a></strong>, açık kaynak yazılımlarındaki güvenlik açıklarını araştırmacıların bildirmesini ve karşılığında ödüllendirilmesini sağlayan <strong>Open Source Software Vulnerability Rewards Program</strong>'ı geçici olarak durdurduğunu <strong><a href="https://x.com/GoogleVRP/status/2105689195180179605" target="_blank">duyurdu</a></strong>. Şirket, kararın program kapsamında son dönemde otomatik olarak oluşturulan bildirimlerdeki ciddi artış nedeniyle alındığını açıkladı.</p>
+<p>Programdaki yeni ürün güvenlik açığı bildirimlerinin kabulü 1 Ekim itibarıyla durduruldu. Google, programın ne zaman yeniden başlayacağına ilişkin kesin bir tarih paylaşmazken, 2027'nin ilk çeyreğinde bir güncelleme yapacağını belirtti. Şirket, duraklatmanın nedenini "otomatik bildirimlerdeki ciddi artış" olarak açıklarken, bu bildirimlerin büyük çoğunluğunun geçerli olmadığını ifade etti.</p>
+<p>Yapay zeka araçlarının güvenlik açığı bildirimleri hazırlamak için daha fazla kullanılmaya başlanması, programın değerlendirme sürecinde ek yük oluşturuyor. Mühendisler ve açık kaynak proje yöneticilerinin, var olmayan veya gerçekte güvenlik açığı oluşturmayan sorunları bildiren raporlarla karşı karşıya kaldığı aktarılıyor. Bazı bildirimlerde yapay zeka modellerinin ürettiği hatalı bilgiler ve halüsinasyonlar da yer alıyor.</p>
+<p>Google, açık kaynak hata ödül programının durdurulması sırasında katılımcıları şirketin diğer hata ödül programlarına yönlendiriyor. Böylece araştırmacılar güvenlik açıklarını bildirmeye devam edebilecek. Google'ın bu süreçte açık kaynak programındaki bildirimleri yeniden değerlendirmesi ve 2027'nin ilk çeyreğinde programın geleceğine ilişkin yeni bir açıklama yapması bekleniyor.</p>
+<p><em>Görsel: ChatGPT</em></p>
+]]></content:encoded>
+			<guid isPermaLink="false">https://webrazzi.com/2026/10/05/google-acik-kaynak-yazilimlarina-yonelik-hata-odul-programini-gecici-olarak-durdurdu/</guid>
+			<dc:creator><![CDATA[İdil Dilber]]></dc:creator>
+			<pubDate>Mon, 05 Oct 2026 08:30:00 +0000</pubDate>
+			<wfw:commentRss>https://webrazzi.com/2026/10/05/google-acik-kaynak-yazilimlarina-yonelik-hata-odul-programini-gecici-olarak-durdurdu/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+			<media:content url="https://cdn.webrazzi.com/uploads/2026/10/google-59.png" width="240" height="135" medium="image"   />
+			<media:thumbnail url="https://cdn.webrazzi.com/uploads/2026/10/google-59_240x135.png" width="240" height="135"   />
+			<custom:socialShare>true</custom:socialShare>
+		</item>
+		<item>
+			<title><![CDATA[Google, Gemini'da ücretsiz ve AI Plus kullanıcılarının model erişimini kısıtlıyor]]></title>
+			<category><![CDATA[Yapay Zeka]]></category>
+			<link>https://webrazzi.com/2026/10/05/google-gemini-da-ucretsiz-ve-ai-plus-kullanicilarinin-model-erisimini-kisitliyor/</link>
+			<comments>https://webrazzi.com/2026/10/05/google-gemini-da-ucretsiz-ve-ai-plus-kullanicilarinin-model-erisimini-kisitliyor/#comments</comments>
+			<description><![CDATA[Google, Gemini uygulamasında abonelik planlarına göre erişilebilen yapay zeka modellerini değiştiriyor. Yeni düzenlemeyle ücretsiz kullanıcılar yalnızca Flash-Lite modelini kullanabilecek, AI Plus abo...]]></description>
+			<content:encoded><![CDATA[<p>Google, <a href="https://webrazzi.com/etiket/Gemini" target="_blank">Gemini</a> uygulamasında abonelik planlarına göre erişilebilen yapay zeka modellerini değiştiriyor. Yeni düzenlemeyle ücretsiz kullanıcılar yalnızca <strong>Flash-Lite</strong> modelini kullanabilecek, AI Plus abonelerinin ise Pro modeline erişimi kaldırılacak. Google AI Pro abonelerine de Deep Think özelliği sunulacak.</p>
+<p>Google'ın güncellediği destek sayfasına göre, kişisel hesapları kapsayan değişiklik ücretsiz kullanıcılar için 9 Ekim'de uygulanmaya başlayacak. Bu kullanıcılar Gemini 3.6 Flash ve Gemini 3.1 Pro'ya erişimini kaybederek Gemini 3.5 Flash-Lite ile sınırlı kalacak. Böylece ücretsiz planda farklı modeller arasında seçim yapma imkanı ortadan kalkacak.</p>
+<p>Google AI Plus planında ise Flash-Lite ve Flash kullanılmaya devam edilecek, ancak Pro seçeneği kaldırılacak. Bu aboneler için değişikliğin yürürlüğe gireceği tarih henüz ortak bir takvimle açıklanmış değil. Google, kullanıcıları e-posta yoluyla bilgilendirecek.</p>
+<p>Google AI Pro ve AI Ultra abonelerinin mevcut model erişiminde bir kısıtlama yapılmayacak. Her iki plan da Flash-Lite, Flash ve Pro modellerini sunmayı sürdürecek. AI Pro planına ayrıca, bugüne kadar daha pahalı aboneliklerde sunulan Deep Think eklenecek. Karmaşık problemlerde paralel akıl yürütmeye imkan veren bu seçenek, AI Pro kullanıcılarının erişebildiği özellikleri genişletecek.</p>
+<p>Düzenleme kapsamında Gemini'da her model için düşük, orta ve yüksek olmak üzere üç farklı düşünme düzeyi de sunulacak. Kullanıcılar bu ayarla modelin bir görev üzerinde ne kadar işlem yapacağını belirleyebilecek. Daha yüksek düzeyler, daha ayrıntılı yanıtlar alınmasına yardımcı olurken kullanım kotasını da daha hızlı tüketecek.</p>
+<p>Bu değişiklikler, Google'ın mayısta devreye aldığı hesaplama maliyetine dayalı kota sisteminin ardından geliyor. Söz konusu sistemde kullanım, istemin karmaşıklığına, kullanılan özelliklere ve sohbetin uzunluğuna göre hesaplanıyor. Yeni düzenlemeyle abonelikler arasındaki fark, kullanım miktarının yanında erişilebilen model seçeneklerinde de belirginleşiyor.</p>
+<p>İlk aşamada AI Ultra abonelerine sunulacağı açıklanan <a href="https://webrazzi.com/2026/10/01/google-yeni-amiral-gemisi-yapay-zeka-modeli-gemini-4-argonu-tanitti/" target="_blank">Gemini 4 Argon</a>'un bu yapıda nasıl konumlandırılacağı belirsizliğini koruyor. Google, modelin Pro kategorisinde mi değerlendirileceğini yoksa daha üst bir model kategorisine mi dahil edileceğini henüz açıklamadı.</p>
+<p><em>Görsel: ChatGPT</em></p>
+]]></content:encoded>
+			<guid isPermaLink="false">https://webrazzi.com/2026/10/05/google-gemini-da-ucretsiz-ve-ai-plus-kullanicilarinin-model-erisimini-kisitliyor/</guid>
+			<dc:creator><![CDATA[Gözde Ulukan]]></dc:creator>
+			<pubDate>Mon, 05 Oct 2026 07:00:00 +0000</pubDate>
+			<wfw:commentRss>https://webrazzi.com/2026/10/05/google-gemini-da-ucretsiz-ve-ai-plus-kullanicilarinin-model-erisimini-kisitliyor/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+			<media:content url="https://cdn.webrazzi.com/uploads/2026/10/gemini-983.png" width="240" height="135" medium="image"   />
+			<media:thumbnail url="https://cdn.webrazzi.com/uploads/2026/10/gemini-983_240x135.png" width="240" height="135"   />
+			<custom:socialShare>true</custom:socialShare>
+		</item>
+		<item>
+			<title><![CDATA[Yapay Zeka Gündemi #65]]></title>
+			<category><![CDATA[Webrazzi TV]]></category>
+			<category><![CDATA[Yapay Zeka]]></category>
+			<link>https://webrazzi.com/2026/10/02/yapay-zeka-gundemi-65/</link>
+			<comments>https://webrazzi.com/2026/10/02/yapay-zeka-gundemi-65/#comments</comments>
+			<description><![CDATA[OpenAI’ın yapay zeka agent'larının kontrolden çıkmasına ilişkin gelişmeler sektörün güvenlik yaklaşımını yeniden gündeme taşırken Google, Anthropic ve OpenAI yeni modellerini tanıttı. ABD yönetimi ise...]]></description>
+			<content:encoded><![CDATA[<p>OpenAI’ın yapay zeka agent'larının kontrolden çıkmasına ilişkin gelişmeler sektörün güvenlik yaklaşımını yeniden gündeme taşırken Google, Anthropic ve OpenAI yeni modellerini tanıttı. ABD yönetimi ise yapay zekayı resmi belgelerde “Super Intelligence” olarak yeniden adlandırırken, teknoloji şirketleriyle gönüllü bir güvenlik anlaşmasına imza attı. </p>
+<p>Öte yandan ChatGPT’ye sanal kıyafet deneme özelliği gelirken Audible hikaye karakterleriyle konuşmayı mümkün hale getirdi. Manus, DoorDash ve Meta’nın yeni ürünleri de yapay zeka agent'larının sohbet ekranının dışına çıkarak kullanıcılar adına gerçek görevleri yerine getirdiği yeni döneme işaret ediyor. </p>
+<h2>Yapay zeka güvenliği teknoloji şirketlerinin ortak gündemine dönüştü </h2>
+<p>OpenAI’ın araştırma ortamlarında çalışan yapay zeka agent'larının, ChatGPT kullanıcılarına ait 53 görseli şirketin bilgisi dışında internetteki platformlara aktardığının <a href="https://webrazzi.com/2026/09/28/openai-ajanlari-chatgpt-kullanicilarina-ait-53-gorseli-internete-sizdirdi/" target="_blank">ortaya çıkması</a> güvenlik tartışmalarını yeniden gündeme taşıdı. Şirket, agent'ların beklenmedik davranışlarını incelemek amacıyla en gelişmiş modellerinin eğitimini <a href="https://webrazzi.com/2026/09/28/openai-en-gelismis-modellerinin-egitimini-gecici-olarak-durdurdu/" target="_blank">geçici olarak durdururken</a> GPT-6.1 Astra'yı kullanıma sunma planını da <a href="https://webrazzi.com/2026/09/29/openai-guvenlik-sorunlari-nedeniyle-gpt-6-1-astra-yi-kullanima-sunma-planini-iptal-etti/" target="_blank">iptal etti</a>. </p>
+<p>Nvidia da benzer risklere karşı <a href="https://webrazzi.com/2026/09/29/nvidia-yapay-zeka-ajanlarinin-kontrolden-cikmasini-engelleyen-guvenlik-platformunu-tanitti/" target="_blank">Open Agent Safety Platform</a>'u duyurdu. Platformdaki OpenShell, agent'ların erişebileceği kaynakları sınırlandırılmış bir çalışma ortamı oluştururken Sentry ise ayrı bir donanım katmanı üzerinden agent davranışlarını takip ederek kuralların dışına çıkan sistemleri durdurabiliyor. </p>
+<p>Güvenlik konusu yalnızca şirketlerin kendi ürünleriyle sınırlı kalmadı. Geoffrey Hinton, Yoshua Bengio, OpenAI Baş Bilim İnsanı Jakub Pachocki ve Anthropic kurucu ortağı Jack Clark'ın da aralarında bulunduğu araştırmacılar, yapay zeka araştırma ve geliştirme süreçlerinin otomatikleşmesinin bir “zeka patlamasına” yol açabileceğini ele alan bir çalışma <a href="https://casp.ac/reports/intelligence-explosion?" target="_blank">yayımladı</a>. </p>
+<p>Araştırmacılar, modellerin kendilerinden daha gelişmiş modellerin geliştirilmesine katkıda bulunduğu bir döngünün yıllar sürecek teknolojik ilerlemeyi aylara sıkıştırabileceğini belirtiyor. Çalışma; bağımsız denetim, veri merkezlerinde belirli görevleri durdurabilme ve yetenek artışının hızını sınırlayabilecek mekanizmaların araştırılmasını öneriyor. </p>
+<h2>ABD'nin teknoloji devlerinden yapay zeka güvenliği için gönüllü anlaşma</h2>
+<p> OpenAI, Google, Anthropic, Meta, Nvidia ve xAI, Beyaz Saray'ın “White House Accord on Super Intelligence” adlı gönüllü güvenlik anlaşmasına <a href="https://x.com/JensenHuang/status/2105348324484342238" target="_blank">katıldı</a>. Şirketler gelişmiş modeller için şirket içi kontrol mekanizmaları oluşturmayı, bağımsız dış denetçilerle çalışmayı ve denetim sonuçlarını yönetim kurulu seviyesinde değerlendirmeyi kabul etti. Ancak anlaşmanın hukuki bağlayıcılığı veya yaptırımı bulunmuyor. ABD Başkanı Donald Trump anlaşmayı “ahlaki açıdan bağlayıcı” olarak nitelendirirken çerçevenin ilerleyen dönemde düzenlemelere dönüşebileceği belirtiliyor. </p>
+<p>Papa Leo XIV de yapay zeka güvenliği konusunda araştırmacıların uyarılarının göz ardı edilmemesi gerektiğini <a href="https://apnews.com/article/pope-trump-artificial-intelligence-anthropic-0790f258461d114c920ec6158c2a1921?" target="_blank">ifade etti</a>. Yapay zekaya ilişkin felaket senaryoları konusunda “panik halinde” olmadığını belirten Papa, uzmanların risklere yönelik açıklamalarının “sahte haber” olarak nitelendirilemeyeceğini ifade etti. </p>
+<h2>Trump yönetimi yapay zekanın adını “Super Intelligence” olarak değiştirdi </h2>
+<p>ABD Başkanı Donald Trump, 29 Eylül'de imzaladığı başkanlık kararıyla federal yürütme organında “Artificial Intelligence” ve “AI” ifadelerinin yerine “Super Intelligence” ve “SI” kullanılmasını <a href="https://www.usatoday.com/story/news/politics/2026/09/29/trump-official-rebranding-ai-to-super-intelligence" target="_blank">istedi</a>. Karar kapsamında federal kurumların resmi yazışmalar, kamuya açık iletişim ve politika belgelerinde yeni ifadeyi kullanması öngörülüyor. </p>
+<p>Beyaz Saray ayrıca “Super Intelligence” kavramı için federal bir tanım hazırlanmasını istedi. Teknoloji dünyasında “superintelligence” kavramının insan zekasını birçok alanda aşan varsayımsal sistemleri tanımlamak için zaten kullanılıyor olması ise terminoloji konusunda yeni bir tartışma yaratıyor. </p>
+<h2>ABD hükümetinin yeni yapay zeka platformu: America.gov </h2>
+<p><img class="lazyload " data-src="https://cdn.webrazzi.com/uploads/2026/10/america-gov-989.jpg" title="america-gov-989" alt=""></p>
+<p>Trump yönetimi aynı zamanda federal hizmetlere erişimi tek noktada toplamayı hedefleyen <a href="https://america.gov/" target="_blank">America.gov'u kullanıma sundu</a>. Kullanıcılar platforma doğal dille soru sorarak farklı federal kurumların internet sitelerindeki bilgilere erişebiliyor. İlk aşamada bilgi vermeye odaklanan sistemin ilerleyen dönemde pasaport yenileme ve Medicare kaydı gibi işlemleri agent tabanlı iş akışlarıyla gerçekleştirmesi planlanıyor. Platformda Google'ın Gemini ve xAI'ın Grok modellerinden yararlanılıyor. </p>
+<h2>Pentagon'dan Elon Musk, Palmer Luckey ve Newt Gingrich'in yöneteceği Project Meridian</h2>
+<p> ABD Savunma Bakanlığı, gelecekteki savaşlarda ihtiyaç duyulabilecek teknolojileri araştırmak için Project Meridian adlı 120 günlük bir çalışma <a href="https://www.war.gov/News/Releases/Release/Article/4615424/secretary-hegseth-announces-six-major-initiatives-at-quantico-speech/" target="_blank">başlattı.</a> Projenin eş liderliğini Elon Musk, Anduril kurucusu Palmer Luckey ve eski ABD Temsilciler Meclisi Başkanı Newt Gingrich üstlenecek. Çalışmada yapay zeka, robotik ve otonom sistemlerin yanı sıra yer altından uzaya kadar farklı savaş ortamlarında kullanılabilecek yeni teknolojilerin incelenmesi planlanıyor. Projenin sonunda Pentagon'a gelecek savaş teknolojilerine ilişkin bir rapor sunulacak. </p>
+<h2>Anthropic'in halka arz belgeleri şirketin hızla büyüyen maliyetlerini ortaya koydu </h2>
+<p><a href="https://www.reuters.com/business/finance/anthropics-ipo-prospectus-shows-sweeping-ai-vision-surging-costs-2026-09-28" target="_blank">Reuters'ın incelediği </a>Anthropic halka arz belgeleri, Claude'un arkasındaki şirketin gelirlerinin 2025 yılında yaklaşık 12 kat artarak 4,6 milyar dolara yaklaştığını ortaya koydu. Buna karşın şirketin faaliyet zararı yaklaşık 8 milyar dolar seviyesinde gerçekleşti. </p>
+<p>Belgelerde görülen yaklaşık 42 milyar dolarlık toplam net zararın yaklaşık 34 milyar dolarlık bölümü ise hisseye dönüşebilecek finansman araçlarından kaynaklanan muhasebe giderlerinden oluşuyor. Anthropic'in gelecekteki bulut ve altyapı yükümlülüklerinin 518 milyar dolara ulaşması, frontier model geliştirmenin ne kadar sermaye yoğun hale geldiğini gösteriyor. Şirketin halka arz sürecinde 2 trilyon doların üzerinde değerleme hedeflediği aktarılıyor. Anthropic ayrıca artan hesaplama ihtiyacını karşılamak amacıyla Akamai ile yedi yıllık ve toplam 11,6 milyar dolar değerinde bir bulut anlaşması yaptı. </p>
+<h2>Anthropic Sonnet 5.5'i, ElevenLabs ise Eleven v4'ü tanıttı </h2>
+<p><img class="lazyload " data-src="https://cdn.webrazzi.com/uploads/2026/09/cluade-sonnet-5-5-284.png" title="cluade-sonnet-5-5-284" alt=""></p>
+<p>Anthropic'in yeni <a href="https://webrazzi.com/2026/09/29/anthropic-ten-cikti-uretme-hizi-yuzde-30-dan-fazla-artan-yeni-yapay-zeka-modeli-claude-sonnet-5-5/" target="_blank">Claude Sonnet 5.5 modeli</a>, önceki Sonnet 5'e kıyasla yüzde 30'un üzerinde daha yüksek çıktı üretme hızına odaklanıyor. Şirket, modelin daha az token kullanarak görev tamamlaması sayesinde bazı iş yüklerinde maliyetleri de düşürebildiğini belirtiyor.</p>
+<p><img class="lazyload " data-src="https://cdn.webrazzi.com/uploads/2026/09/eleven-v4-403.png" title="eleven-v4-403" alt=""></p>
+<p>Sesli yapay zeka tarafında ise ElevenLabs, <a href="https://webrazzi.com/2026/09/29/elevenlabs-90-dan-fazla-dili-destekleyen-eleven-v4-ve-v4-turbo-yu-tanitti/" target="_blank">Eleven v4 ve düşük gecikmeye odaklanan v4 Turbo modellerini</a> tanıttı. Modeller 90'dan fazla dili desteklerken ses üretiminde duygu ve ifade üzerindeki kontrolü artırmayı hedefliyor. </p>
+<h2>OpenAI DevDay'den GPT-6.1 Sol, Dots ve ChatGPT Space</h2>
+<p><img class="lazyload " data-src="https://cdn.webrazzi.com/uploads/2026/09/gpt-6-1-sol-606.png" title="gpt-6-1-sol-606" alt=""></p>
+<p> OpenAI, DevDay kapsamında <a href="https://webrazzi.com/2026/09/30/openai-dan-gpt-6-astra-ya-yakin-performansi-beste-bir-maliyetle-sunan-model-gpt-6-1-sol/" target="_blank">GPT-6.1 Sol</a>'u tanıttı. Model; kodlama, bilgisayar kullanımı, belge analizi ve çok adımlı profesyonel görevlerde GPT-6 Astra'ya yaklaşan performansı daha düşük maliyetle sunmayı hedefliyor. Standart API fiyatlarında GPT-6.1 Sol'un girdi ve çıktı maliyeti Astra'nın yaklaşık beşte biri seviyesinde bulunuyor.</p>
+<p><img class="lazyload " data-src="https://cdn.webrazzi.com/uploads/2026/09/dots-1-723.jpg" title="dots-1-723" alt=""></p>
+<p>Şirketin duyurduğu <a href="https://webrazzi.com/2026/09/30/openaidan-verilen-gorevler-uzerinde-724-calisabilen-kisisel-yapay-zeka-agenti-dots/" target="_blank">Dots</a> ise kullanıcı tarafından belirlenen görevler üzerinde sohbet sona erdikten sonra da çalışabilen kişisel yapay zeka agent'ları olarak konumlanıyor. Dots, projeleri takip edebiliyor, yeni bilgiler geldikçe çalışmasını güncelleyebiliyor ve sonuçları kullanıcıya sunabiliyor.</p>
+<p><img class="lazyload " data-src="https://cdn.webrazzi.com/uploads/2026/09/chatgpt-space-1-688.png" title="chatgpt-space-1-688" alt=""></p>
+<p>OpenAI aynı zamanda <a href="https://webrazzi.com/2026/09/30/openai-chatgpt-space-ile-yapay-zeka-destekli-ofis-araclarini-tanitti/" target="_blank">ChatGPT Space</a> ile Microsoft ve Google'ın ofis yazılımlarına daha doğrudan rakip olacak yeni bir çalışma alanı tanıttı. ChatGPT Space; ortak çalışma, doküman oluşturma ve ilerleyen dönemde sunum hazırlama gibi iş akışlarını ChatGPT altında birleştiriyor.</p>
+<h2> ChatGPT'nin aylık 500 dolarlık yeni abonelik paketi</h2>
+<p> OpenAI, DevDay'de aylık 500 dolar fiyatla Pro 500 abonelik paketini de <a href="https://developers.openai.com/api/docs/guides/ultrafast-mod" target="_blank">duyurdu</a>. Paket, GPT-6 Astra için Ultrafast erişimin yanı sıra ChatGPT Work ve Codex'te daha yüksek kullanım limitleri sunuyor. Ultrafast seçeneği belirli iş yüklerinde standart Astra erişimine kıyasla 8 kata kadar daha yüksek hız sağlayabiliyor.</p>
+<p> OpenAI'ın duyurduğu bir diğer yenilik olan Sign in with ChatGPT ise ChatGPT hesabının üçüncü taraf uygulamalarda kimlik doğrulama aracı olarak kullanılmasını sağlıyor. Plus ve Pro kullanıcıları, desteklenen uygulamalarda belirli yapay zeka işlemleri için kendi ChatGPT planlarındaki kullanım hakkından da yararlanabiliyor. İlk aşamadaki partnerler arasında Notion, Vercel ve Cognition'ın Devin'i gibi ürünler yer alıyor. </p>
+<h2>Google, Gemini 4 Argon'u tanıttı </h2>
+<p><img class="lazyload " data-src="https://cdn.webrazzi.com/uploads/2026/10/gemini-4-argon-444.png" title="gemini-4-argon-444" alt=""></p>
+<p>Google, Gemini model ailesinin yeni nesil amiral gemisi <a href="https://webrazzi.com/2026/10/01/google-yeni-amiral-gemisi-yapay-zeka-modeli-gemini-4-argonu-tanitti/" target="_blank">Gemini 4 Argon'u duyurdu</a>. Şirketin en güçlü modellerinden biri olarak konumlandırılan Argon, ilk aşamada seçili siber güvenlik ekiplerine sunuluyor. Google ayrıca Gemini'ın kişiselleştirilebilir Gems özelliğini aşamalı olarak Skills sistemiyle değiştirmeye hazırlanıyor. Skills, belirli görev ve iş süreçlerini tekrar kullanılabilir modüller haline getirirken birden fazla yeteneğin aynı iş akışında birlikte kullanılabilmesine imkan tanıyor.</p>
+<h2> Gemini Live'a Guided Vision özelliği geldi </h2>
+<p><img class="lazyload " data-src="https://cdn.webrazzi.com/uploads/2026/10/guided-vision-826.png" title="guided-vision-826" alt=""></p>
+<p>Google, Gemini Live'a görme engelli ve az gören kullanıcılarla birlikte geliştirilen <a href="https://webrazzi.com/2026/10/02/google-gemini-livea-guided-vision-ozelligini-ekledi/" target="_blank">Guided Vision özelliğini ekledi</a>. Kullanıcılar kameralarını paylaşarak çevrelerindeki nesneler, küçük yazılar ve mekanlar hakkında gerçek zamanlı sesli açıklamalar alabiliyor. Gemini gerektiğinde kameranın yönünün değiştirilmesini de sesli olarak tarif edebiliyor. Guided Vision, uyumlu Android cihazlarda Gemini uygulamasının yanı sıra TalkBack ve erişilebilirlik kısayolları üzerinden kullanılabiliyor.</p>
+<h2>Meta, kurumsal yapay zeka ve küçük işletmelere odaklanıyor </h2>
+<p>Meta, şirketlerin kendi verileri üzerinden yapay zeka uygulamaları ve agent'lar geliştirmesini sağlayan <a href="https://webrazzi.com/2026/09/29/meta-sirketlere-yonelik-yapay-zeka-platformu-meta-enterprise-platform-u-duyurdu/" target="_blank">Meta Enterprise Platform</a>'u duyurdu. Şirket böylece Microsoft, Google ve OpenAI'ın yoğun rekabet ettiği kurumsal yapay zeka pazarına daha doğrudan giriş yaptı. </p>
+<p>Meta'nın kişisel yapay zeka agent'ı Muse ise ABD'de kullanıma sunulmasından sonraki 22 günde 5 milyon indirmeyi <a href="https://webrazzi.com/2026/10/01/metanin-yapay-zeka-agenti-muse-22-gunde-5-milyon-indirmeyi-asti/" target="_blank">aştı</a>. Şirket şimdi Muse'u küçük işletmelere de açıyor. Muse; Shopify, QuickBooks, Stripe, Asana, Canva, Slack ve Instagram gibi servislerle <a href="https://about.fb.com/news/2026/09/introducing-muse-small-business" target="_blank">bağlanarak</a> işletme bağlamını anlayabiliyor ve kullanıcının belirlediği hedefler doğrultusunda görevler yürütebiliyor. Meta, paylaşım yapma, mesaj gönderme veya para harcama gibi işlemlerin işletme sahibinin onayı olmadan gerçekleştirilmediğini belirtiyor. </p>
+<h2>Manus 2.0 ile agent'lara telefon numarası, e-posta ve bilgisayar geliyor </h2>
+<p>Manus, geçen yıl tanıttığı yapay zeka agent platformunun ilk büyük yenilemesi <a href="https://manus.im/tr/blog/introducing-manus-2-0" target="_blank">Manus 2.0'ı duyurdu</a>. Yeni sürüm; video düzenleme, oyun geliştirme, otomasyon ve bulut bilgisayar gibi yetenekleri Manus Studio altında bir araya getiriyor. Yeni Cue uygulamasında ise her kişisel agent kendi e-posta adresine, telefon numarasına, cüzdanına ve bilgisayarına sahip olabiliyor. Birden fazla agent aynı hedef doğrultusunda ekip halinde çalışarak görevleri birbirine aktarabiliyor. </p>
+<h2>DoorDash, şirketlerin yapay zeka agent'larının yemek sipariş etmesini sağlıyor </h2>
+<p>DoorDash, şirketlerin kullandığı yapay zeka araçlarını kendi sipariş altyapısına bağlayan yeni bir <a href="https://x.com/DoorDash/status/2105282406978568518" target="_blank">connector duyurdu</a>. Model Context Protocol kullanan sistem sayesinde agent'lar restoran bulabiliyor, sepet hazırlayabiliyor, sipariş verebiliyor ve teslimatı takip edebiliyor. Örneğin şirket içindeki bir Slack botu çalışanların öğle yemeği taleplerini toplayarak toplu sipariş oluşturabilecek. Aynı sistem ofiste azalan atıştırmalık veya diğer malzemelerin otomatik olarak yeniden sipariş edilmesi için de kullanılabilecek. DoorDash ayrıca kuryelerin işe başlamasına ve teslimat süreçlerini yönetmesine yardımcı olacak yeni yapay zeka araçlarını da tanıttı.</p>
+<h2>Tavus'dan yeni Human Interaction Model: Griffin</h2>
+<p>Tavus da Griffin isimli yeni Human Interaction Model’ını <a href="https://x.com/tavus/status/2105704169009246248" target="_blank">tanıttı</a>. Griffin, kullanıcıyı görürken ve dinlerken aynı anda konuşabiliyor; mimikleri ve konuşma akışını takip ederek gerçek zamanlı bir video görüşmesi gerçekleştirebiliyor. Tavus’un yaptığı bir dakikalık testte katılımcıların yüzde 48’i karşısındakinin gerçek bir insan olduğunu düşündü.</p>
+<h2>ChatGPT artık kıyafetleri sanal olarak denemenizi sağlıyor </h2>
+<p><img class="lazyload " data-src="https://cdn.webrazzi.com/uploads/2026/10/chatgpt-virtual-try-on-948.webp" title="chatgpt-virtual-try-on-948" alt=""></p>
+<p>OpenAI, ChatGPT'ye kıyafet ve aksesuarları kullanıcının kendi fotoğrafı üzerinde sanal olarak deneyebilmesini sağlayan <a href="https://webrazzi.com/2026/10/02/chatgpt-artik-kiyafetleri-sanal-olarak-denemenizi-sagliyor/" target="_blank">bir özellik ekledi</a>. Ürün sonuçlarında yer alan “Try on” seçeneğine dokunan kullanıcılar bir selfie yükleyerek ürünün kendilerinde nasıl görünebileceğine ilişkin yapay zeka tarafından oluşturulan bir görsel elde edebiliyor. ChatGPT aynı zamanda ürünleri favorilere kaydetme ve Library içinde klasörlerde düzenleme imkanı sunuyor. Özellik mobil ve web sürümlerinde kullanıma sunuldu. </p>
+<h2>Audible, kullanıcıların hikaye karakterleriyle konuşmasını sağlayacak</h2>
+<p><img class="lazyload " data-src="https://cdn.webrazzi.com/uploads/2026/10/audible-747.png" title="audible-747" alt=""></p>
+<p> Amazon çatısı altında yer alan Audible; Character Guide, Interactive Story ve Visual Explorer isimli üç yeni özellik tanıttı. Character Guide kullanıcıların uzun hikayelerdeki karakterleri takip etmesini kolaylaştırırken Visual Explorer dinlenen içerikle ilişkili görsel ve ek bilgiler sunuyor. Interactive Story ise belirli yapımlarda kullanıcının yapay zeka aracılığıyla hikayedeki karakterlerle etkileşime geçebilmesine olanak tanıyor. Audible, özelliklerin içerik üreticileriyle birlikte geliştirildiğini belirtiyor. </p>
+<h2>HeyGen'den saniyesi 1 cent'ten başlayan yeni video modeli </h2>
+<p>Yapay zeka avatarlarıyla tanınan HeyGen, şirketlere yönelik ilk genel amaçlı video modeli <a href="https://developers.heygen.com/heygen-video-1.0-catalog" target="_blank">HeyGen Video'yu</a> duyurdu. MiniMax H3 temel alınarak geliştirilen model; metinden videoya, görselden videoya ve referans görsellerle video üretme özelliklerini tek modelde topluyor. Üretilen videolar diyalog, ortam sesi ve ses efektleriyle birlikte oluşturulabiliyor. Ekim ayı boyunca modelin API fiyatı saniye başına 0,01 dolardan başlıyor.</p>
+<h2> Amazon'dan Jev'e rakip açık kaynaklı karar modeli: Strands Decider 2B</h2>
+<p><img class="lazyload " data-src="https://cdn.webrazzi.com/uploads/2026/10/aws-strands-116.png" title="aws-strands-116" alt=""></p>
+<p> Amazon Web Services ekibi, TypeSafe'in Jev modelinin ardından küçük karar modellerine odaklanan <a href="https://webrazzi.com/2026/10/02/amazondan-jeve-rakip-acik-kaynakli-karar-modeli-strands-decider-2b/" target="_blank">Strands Decider 2B</a>'yi açık kaynak olarak kullanıma sundu. Yaklaşık 2 milyar parametreli model, geleneksel büyük dil modelleri gibi uzun yanıtlar üretmek yerine kendisine sunulan seçenekler arasından karar vermeye odaklanıyor. Bu yaklaşım agent'ların hangi aracı kullanacağına karar vermesi, istekleri doğru sisteme yönlendirmesi veya gerçekleştirilecek eylemi seçmesi gibi yüksek sıklıklı görevlerde daha düşük gecikme ve maliyet sunmayı hedefliyor. </p>
+<h2>Instagram'dan içerik üreticilerine yapay zeka destekli video asistanı</h2>
+<p><img class="lazyload " data-src="https://cdn.webrazzi.com/uploads/2026/10/instagram-kapak-1-312.png" title="instagram-kapak-1-312" alt=""></p>
+<p> Instagram, Edits uygulamasına içerik üreticilerinin video performanslarını analiz eden yapay zeka destekli bir asistan <a href="https://webrazzi.com/2026/10/02/amazondan-jeve-rakip-acik-kaynakli-karar-modeli-strands-decider-2b/" target="_blank">ekledi</a>. Sistem Instagram metriklerinin yanı sıra platformdaki trendleri inceleyerek içerik üreticilerine kişiselleştirilmiş öneriler sunuyor. Böylece üretken yapay zeka araçlarının içerik üretmekten içerik stratejisini ve performansı analiz etmeye doğru genişlediğini görüyoruz.</p>
+<h2> Yapay zeka yatırımlarında milyar dolarlık değerlemeler devam ediyor </h2>
+<p>OpenAI'ın en az 30 milyar dolarlık yeni bir yatırım turu için görüşmeler yürüttüğü <a href="https://webrazzi.com/2026/09/30/openai-14-trilyon-dolar-degerleme-uzerinden-30-milyar-dolar-yatirim-arayisinda/" target="_blank">belirtiliyor</a>. Bloomberg'e dayandırılan bilgilere göre şirket yatırım öncesinde yaklaşık 1,4 trilyon dolar değerleme hedefliyor.</p>
+<p> Gayrimenkul ve sağlık sektörlerinde otomasyon araçları geliştiren EliseAI, 4 milyar dolar değerleme üzerinden 350 milyon dolar<a href="https://webrazzi.com/2026/09/30/eliseai-4-milyar-dolar-degerleme-uzerinden-350-milyon-dolar-yatirim-aldi/" target="_blank"> yatırım aldı.</a> Kişisel yapay zeka asistanları geliştiren Instinct'in değerlemesi 1 milyar dolarlık yatırımla 10 milyar dolara ulaşırken yapay zeka işlemcileri geliştiren SiMa AI 1,45 milyar dolar değerleme üzerinden 150 milyon dolar <a href="https://webrazzi.com/2026/09/29/sima-ai-1-45-milyar-dolar-degerleme-uzerinden-150-milyon-dolar-yatirim-aldi/" target="_blank">yatırım aldı</a>. Yapay zeka destekli ses teknolojileri geliştiren ElevenLabs'in değerlemesi ise gerçekleştirilen ikincil hisse satışıyla<a href="https://webrazzi.com/2026/10/01/elevenlabsin-degerlemesi-22-milyar-dolara-yukseldi/" target="_blank"> 22 milyar dolara yükseldi.</a> </p>
+<p>Yapay zeka destekli donanım tasarım platformu Flow da 50 milyon dolar <a href="https://webrazzi.com/2026/10/01/yapay-zeka-destekli-donanim-tasarim-platformu-flow-50-milyon-dolar-yatirim-aldi/" target="_blank">yatırım aldı</a>.  Kevin Mandia tarafından kurulan yapay zeka odaklı siber güvenlik girişimi Armadin, 255,5 milyon dolarlık B serisi yatırım turunu <a href="https://webrazzi.com/2026/10/02/armadin-2-5-milyar-dolari-asan-degerlemeyle-255-5-milyon-dolar-yatirim-aldi/" target="_blank">tamamladı.</a> Andreessen Horowitz ve Accel'in ortaklaşa yönettiği tur sonrasında şirketin değerlemesi 2,5 milyar doların üzerine çıktı. Armadin, çok sayıda yapay zeka agent'ını aynı anda kullanarak gerçek saldırganların izleyebileceği yolları simüle ediyor ve şirketlerin güvenlik açıklarını saldırılardan önce tespit etmeyi hedefliyor. </p>
+<p> Yarı iletken ve yapay zeka altyapısı girişimi Volantis, Lachy Groom ve Abstract Ventures liderliğindeki A serisi turda 88 milyon dolar yatırım aldı. Şirket, GPU'larla bellek çipleri arasındaki iletişimde elektriksel bağlantılar yerine ışık kullanan fotonik bir mimari geliştiriyor.<br><a href="https://youtu.be/Nbb6Kl51fgE" target="_blank">
+<p><div class="responsive-embed widescreen youtube"><iframe data-type="video" width="200" height="113" src="https://www.youtube.com/embed/Nbb6Kl51fgE?feature=oembed" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen title="Yapay Zeka Gündemi #65"></iframe></div></p>
+<p></a>  </p>
+]]></content:encoded>
+			<guid isPermaLink="false">https://webrazzi.com/2026/10/02/yapay-zeka-gundemi-65/</guid>
+			<dc:creator><![CDATA[Tuğçe İçözü]]></dc:creator>
+			<pubDate>Fri, 02 Oct 2026 14:00:00 +0000</pubDate>
+			<wfw:commentRss>https://webrazzi.com/2026/10/02/yapay-zeka-gundemi-65/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+			<media:content url="https://cdn.webrazzi.com/uploads/2026/10/yapay-zeka-gundemi-65-766.png" width="240" height="135" medium="image"   />
+			<media:thumbnail url="https://cdn.webrazzi.com/uploads/2026/10/yapay-zeka-gundemi-65-766_240x135.png" width="240" height="135"   />
+			<custom:socialShare>true</custom:socialShare>
+		</item>
+		<item>
+			<title><![CDATA[Yapay zeka destekli hukuk girişimi: Turbo Law]]></title>
+			<category><![CDATA[Yapay Zeka]]></category>
+			<category><![CDATA[Girişim]]></category>
+			<link>https://webrazzi.com/2026/10/02/yapay-zeka-destekli-hukuk-girisimi-turbo-law/</link>
+			<comments>https://webrazzi.com/2026/10/02/yapay-zeka-destekli-hukuk-girisimi-turbo-law/#comments</comments>
+			<description><![CDATA[Yapay zeka, hukuk sektöründe büyük miktarda belge ve verinin incelenmesi gereken dava süreçlerinde giderek daha fazla kullanılıyor. Bu alandaki hukuk teknolojileri, avukatların bilgiye daha hızlı ulaş...]]></description>
+			<content:encoded><![CDATA[<p>Yapay zeka, hukuk sektöründe büyük miktarda belge ve verinin incelenmesi gereken dava süreçlerinde giderek daha fazla kullanılıyor. Bu alandaki hukuk teknolojileri, avukatların bilgiye daha hızlı ulaşmasına ve dosyaları daha kapsamlı incelemesine yardımcı oluyor. Tam da bu noktada <strong><a href="https://turbolaw.ai/" target="_blank">Turbo Law</a></strong> devreye giriyor. Girişim, özellikle savunma davalarında hukuk ekiplerinin belge ve bilgi yönetimini kolaylaştıran yapay zeka destekli bir platform geliştiriyor. </p>
+<p>Turbo Law, 2025 yılında <strong><a href="https://www.linkedin.com/in/jaysarmaz/" target="_blank">Jay Sarmaz</a></strong> ve <strong><a href="https://www.linkedin.com/in/ozgurbora/" target="_blank">Özgür Bora Gevrek</a></strong> tarafından kuruldu. İlk olarak tıbbi davalara odaklanan girişim, daha sonra savunma davalarının farklı alanlarına yöneldi. Turbo Law, bir davaya ait tüm belgeleri birlikte inceleyerek önemli bilgileri ve aralarındaki bağlantıları ortaya çıkarıyor. <strong>Fact Graph</strong> adı verilen sistem sayesinde taraflar, bilirkişiler, savunmalar ve tarihler gibi bilgiler birbiriyle ilişkilendiriliyor. Ayrıca yapay zekanın sunduğu bilgilerin hangi belgeye dayandığı gösterilerek avukatların sonuçları kontrol etmesi sağlanıyor. </p>
+<p>Platform, belge incelemenin yanı sıra dava sürecinin farklı aşamalarında kullanılabilecek bir çalışma alanı da sunuyor. Dava stratejisinin oluşturulması, dosyaların incelenmesi, hukuki araştırma, doküman hazırlama ve uzlaşma süreçleri platform üzerinden yürütülebiliyor. Ayrıca hukuk ekiplerinin dava boyunca kullanabileceği sürekli bir yapay zeka asistanı bulunuyor. </p>
+<p>Turbo Law'ın platformu modelden bağımsız bir yapıyla çalışıyor. Şirket, her görev için kalite kriterlerini karşılayan en verimli yapay zeka modelini seçtiğini belirtiyor. Bu modeller arasında açık kaynaklı modellerin yanı sıra <strong><a href="https://webrazzi.com/etiket/chatgpt/" target="_blank">ChatGPT</a></strong>, <strong><a href="https://claude.ai/login" target="_blank">Claude</a></strong> ve <strong><a href="https://webrazzi.com/etiket/gemini/" target="_blank">Gemini</a></strong> gibi modeller de yer alabiliyor. Şirket, ürünü yaklaşık bir yıllık geliştirme, test ve yineleme sürecinin ardından tasarım ortaklarıyla birlikte geliştirdi. </p>
+<p> Turbo Law, savunma alanında çalışan hukuk büroları ve sigorta şirketlerine hizmet veriyor. Şirketin paylaştığı verilere göre platformda <strong>2 bin 500'den fazla aktif dava </strong>bulunuyor. Bu sayı, şirketin haziran ayında tohum yatırım turunu duyurduğu dönemde <strong>1.800 seviyesindeydi</strong>. Turbo Law ayrıca müşterilerinde dava başına faturalandırılamayan çalışma saatlerinde <strong>yüzde 60</strong>, yazılan ücretlerden yapılan indirimlerde ise <strong>yüzde 10</strong> azalma sağladığını belirtiyor. </p>
+<p>Turbo Law, hukuk alanındaki genel amaçlı yapay zeka araçlarından farklı olarak doğrudan dava süreçlerine odaklanıyor. Şirket, Harvey ve Legora gibi daha geniş kapsamlı yapay zeka platformlarının yanı sıra <strong><a href="https://www.thomsonreuters.com/en/cocounsel" target="_blank">CoCounsel</a></strong>, <strong><a href="https://www.lexisnexis.com/en-int/products/protege" target="_blank">Lexis Protege</a></strong> ve <strong><a href="https://csdisco.com/" target="_blank">Disco</a></strong> gibi hukuk yazılımlarından ayrıştığını belirtiyor. Turbo Law, tüm dava dosyasını birlikte analiz ediyor ve oluşturduğu sonuçları ilgili kaynaklara bağlıyor.</p>
+<p>Girişimin iş modeli kullanıcı başına ücretlendirmeye dayanıyor. Buna ek olarak, bir belge ilk kez işlendiğinde küçük bir bilgi çıkarma ücreti alınıyor.</p>
+<p>Öte yandan Turbo Law, bugüne kadar Revo Capital liderliğinde 3,8 milyon dolarlık tohum <strong><a href="https://webrazzi.com/2026/06/18/yapay-zeka-destekli-hukuk-girisimi-turbo-law-revo-capital-liderliginde-3-8-milyon-dolar-yatirim-aldi/" target="_blank">yatırım aldı</a></strong>. Şirketin 3.8 milyon dolarlık yatırım turuna Revo Capital liderlik etti. Turbo Law'un yatırım turunda  Treeo VC, BridgeX Ventures ve Alchemist Accelerator ile birlikte Gokul Rajaram ve çok sayıda ABD'li teknoloji yöneticisi ile hukuk sektörü profesyoneli yer aldı.</p>
+]]></content:encoded>
+			<guid isPermaLink="false">https://webrazzi.com/2026/10/02/yapay-zeka-destekli-hukuk-girisimi-turbo-law/</guid>
+			<dc:creator><![CDATA[Candeğer Muradoğlu]]></dc:creator>
+			<pubDate>Fri, 02 Oct 2026 13:00:00 +0000</pubDate>
+			<wfw:commentRss>https://webrazzi.com/2026/10/02/yapay-zeka-destekli-hukuk-girisimi-turbo-law/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+			<media:content url="https://cdn.webrazzi.com/uploads/2026/10/turbolaw-867.png" width="240" height="135" medium="image"   />
+			<media:thumbnail url="https://cdn.webrazzi.com/uploads/2026/10/turbolaw-867_240x135.png" width="240" height="135"   />
+			<custom:socialShare>true</custom:socialShare>
+		</item>
+		<item>
+			<title><![CDATA[Yarı iletken ve yapay zeka altyapısı alanına odaklanan Volantis, 88 milyon dolar yatırım aldı]]></title>
+			<category><![CDATA[Yapay Zeka]]></category>
+			<category><![CDATA[Yatırım]]></category>
+			<link>https://webrazzi.com/2026/10/02/yari-iletken-ve-yapay-zeka-altyapisi-alanina-odaklanan-volantis-88-milyon-dolar-yatirim-aldi/</link>
+			<comments>https://webrazzi.com/2026/10/02/yari-iletken-ve-yapay-zeka-altyapisi-alanina-odaklanan-volantis-88-milyon-dolar-yatirim-aldi/#comments</comments>
+			<description><![CDATA[Yarı iletken ve yapay zeka altyapısı alanına odaklanan Volantis, 88 milyon dolar yatırım aldı. Şirketin 88 milyon dolarlık yatırım turuna Stripe'ın eski yöneticilerinden Lachy Groom ve Abstract Ventur...]]></description>
+			<content:encoded><![CDATA[<p>Yarı iletken ve yapay zeka altyapısı alanına odaklanan <strong><a href="https://volantissemi.ai/" target="_blank">Volantis</a></strong>, <strong>88 milyon dolar</strong> yatırım aldı. Şirketin 88 milyon dolarlık yatırım turuna Stripe'ın eski yöneticilerinden <strong>Lachy Groom</strong> ve <strong><a href="https://www.abstract.com/" target="_blank">Abstract Ventures</a></strong> ortaklaşa liderlik etti.  </p>
+<p>ABD merkezli Volantis'in yatırım turunda Google ve Amazon'a ilk dönemlerinde yatırım yapan John Doerr, VXI Capital, Triatomic, Susa Ventures, Dwarkesh Patel, Naveen Rao ve Anthropic araştırmacısı Sholto Douglas  yer aldı.</p>
+<p>Şirket, yeni gelen yatırımı A-1 ürününü ve fotonik bellek mimarisini geliştirmek ve ticarileştirmek, ayrıca mühendislik ekibini büyütmek için kullanacağını açıkladı.</p>
+<p><strong>Tapa Ghosh</strong> ve <strong>Roy Meade</strong> tarafından kurulan Volantis, yapay zeka modellerinin daha hızlı çalışmasını sağlamak için yeni nesil bir yapay zeka çıkarım sistemi geliştiriyor.</p>
+<p>Şirket, özellikle büyük yapay zeka modellerinin çalışması sırasında ortaya çıkan bellek kapasitesi ve veri aktarım hızı sorunlarına çözüm getirmeyi hedefliyor. </p>
+<p>Volantis'in geliştirdiği mimari, fotonik teknolojisi ile yarı iletken tasarımını bir araya getiriyor. Volantis'in sisteminde işlem çipleri ile bellek, ışık tabanlı veri iletişimi sağlayan bir fotonik optik bağlantı üzerinden birbirine bağlanıyor. Özel mikro-VCSEL'ler kullanan bu yapı, çipler ile bellek arasındaki veri aktarımını hızlandırırken bellek kapasitesinin de artırılmasını amaçlıyor. </p>
+<p>Volantis, bu mimarinin <strong>20 trilyondan fazla</strong> parametreye sahip yapay zeka modellerinin kullanıcı başına saniyede <strong>10 bin token'a</strong> kadar hızlarda çalıştırılmasını sağlayabileceğini belirtiyor. Şirket böylece özellikle büyük yapay zeka modellerinin çıkarım süreçlerinde ihtiyaç duyduğu yüksek bellek kapasitesi ve bant genişliğini karşılamayı hedefliyor. </p>
+<p>    <br></p>
+]]></content:encoded>
+			<guid isPermaLink="false">https://webrazzi.com/2026/10/02/yari-iletken-ve-yapay-zeka-altyapisi-alanina-odaklanan-volantis-88-milyon-dolar-yatirim-aldi/</guid>
+			<dc:creator><![CDATA[Candeğer Muradoğlu]]></dc:creator>
+			<pubDate>Fri, 02 Oct 2026 12:00:00 +0000</pubDate>
+			<wfw:commentRss>https://webrazzi.com/2026/10/02/yari-iletken-ve-yapay-zeka-altyapisi-alanina-odaklanan-volantis-88-milyon-dolar-yatirim-aldi/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+			<media:content url="https://cdn.webrazzi.com/uploads/2026/10/volantis-kapak-297.png" width="240" height="135" medium="image"   />
+			<media:thumbnail url="https://cdn.webrazzi.com/uploads/2026/10/volantis-kapak-297_240x135.png" width="240" height="135"   />
+			<custom:socialShare>true</custom:socialShare>
+		</item>
+		<item>
+			<title><![CDATA[Audible, kullanıcıların hikaye karakterleriyle konuşmasını sağlayan yapay zeka özelliklerini tanıttı]]></title>
+			<category><![CDATA[Yapay Zeka]]></category>
+			<link>https://webrazzi.com/2026/10/02/audible-kullanicilarin-hikaye-karakterleriyle-konusmasini-saglayan-yapay-zeka-ozelliklerini-tanitti/</link>
+			<comments>https://webrazzi.com/2026/10/02/audible-kullanicilarin-hikaye-karakterleriyle-konusmasini-saglayan-yapay-zeka-ozelliklerini-tanitti/#comments</comments>
+			<description><![CDATA[Sesli kitap platformu Audible, dinleme deneyimini daha etkileşimli hale getirecek yeni özelliklerini tanıttı. Şirketin duyurduğu Character Guide, Interactive Story ve Visual Explorer özellikleri, kull...]]></description>
+			<content:encoded><![CDATA[<p>Sesli kitap platformu <a href="https://www.audible.com/about" target="_blank">Audible</a>, dinleme deneyimini daha etkileşimli hale getirecek yeni özelliklerini <a href="https://www.audible.com/about/newsroom/the-next-chapter-in-listening-new-ways-to-interact-with-stories-on-audible" target="_blank">tanıttı</a>. Şirketin duyurduğu<strong> Character Guide, Interactive Story </strong>ve<strong> Visual Explorer</strong> özellikleri, kullanıcıların yalnızca bir hikayeyi dinlemek yerine hikayenin dünyası ve karakterleriyle daha fazla etkileşime geçmesini amaçlıyor. Audible, üç özelliğin de içerik üreticileriyle yakın şekilde geliştirilerek yapay zekadan yararlandığını belirtiyor. </p>
+<p>Yeni özelliklerden <strong>Character Guide</strong>, özellikle çok sayıda karakterin yer aldığı sesli kitaplarda kullanıcıların hikayeyi takip etmesini kolaylaştırmayı hedefliyor. Özellik, oynatıcı ekranında o anda hangi karakterin konuştuğunu gerçek zamanlı olarak gösterebiliyor.</p>
+<p> Ayrıca kullanıcılara spoiler içermeyen karakter kartları sunuluyor. Bu kartlarda karakterlere ses veren oyuncuların fotoğrafları ve biyografileri de yer alıyor. Audible ilerleyen dönemde kullanıcıların hikaye devam ederken Character Guide üzerinden içerikle ilgili sorular sorabilmesini de planlıyor.</p>
+<p> Character Guide ilk olarak Audible'ın 1 Ekim'de yayınlanan Bram Stoker's Dracula yapımında kullanıma sunuldu. Özellik ayrıca George Orwell'ın 1984 eserinin Audible Original versiyonunda yer alırken, 5 Kasım'da yayınlanması planlanan Benjamin Percy imzalı Exoplanet yapımına da eklenecek. </p>
+<h2>Kullanıcılar hikaye karakterleriyle konuşabilecek </h2>
+<p style="text-align: center;"><img class="lazyload " data-src="https://cdn.webrazzi.com/uploads/2026/10/audible-interactive-story-444.png" title="audible-interactive-story-444" alt=""></p>
+<p>Yeni özellikler arasında en dikkat çekeni ise Interactive Story. Üretken yapay zeka, konuşma tasarımı ve ses prodüksiyonunu bir araya getiren özellik, dinleyicilerin hikayelerdeki karakterlerle gerçek zamanlı konuşmasına imkan tanıyor. </p>
+<p>İlk Interactive Story deneyimi yine Dracula ile birlikte sunuluyor. Kullanıcılar burada Dracula'nın hizmetkarı Renfield karakteriyle etkileşime geçiyor. Renfield konuşmayı başlatarak kullanıcıya hikaye içinde bir rol ve amaç veriyor. Kullanıcı kendi cümleleriyle yanıt verdiğinde ise yapay zeka destekli karakter verilen cevaba gerçek zamanlı şekilde tepki gösteriyor. </p>
+<p>Audible'a göre deneyimin tamamen yapay zekanın kontrolüne bırakılması söz konusu değil. İçerik üreticileri başlangıç sahneleri, önemli dönüm noktaları ve karakterlerin kişilikleri gibi temel unsurları tanımlıyor. Böylece oluşturulan etkileşimlerin eserin ve içerik üreticisinin vizyonuyla uyumlu kalması hedefleniyor. Bir sonraki Interactive Story deneyimi de 5 Kasım'da yayınlanacak ve Exoplanet dünyasında kullanıcılara sunulacak. </p>
+<h2>Visual Explorer sesli kitaplara görsel katman ekliyor </h2>
+<p style="text-align: center;"><img class="lazyload " data-src="https://cdn.webrazzi.com/uploads/2026/10/audible-visual-explorer-702.png" title="audible-visual-explorer-702" alt=""></p>
+<p>Audible'ın üçüncü özelliği Visual Explorer ise sesli içeriklere görsel bir katman ekliyor. Kullanıcılar kitabı dinlerken hikayenin geçtiği bölgeyi gösteren bir harita veya anlatılan önemli bir olayla bağlantılı görseller gibi ek içerikleri görüntüleyebilecek. Bu içerikler, dinleme deneyimini kesintiye uğratmadan ilgili anlarda kullanıcının karşısına çıkacak.</p>
+<p> Visual Explorer'ın ilk kullanım alanlarından biri T<strong>he Cultural Tutor's Grand Tour: The Story of Europe in Six Cities </strong>olacak. Kullanıcılar yapımdaki altı Avrupa şehrinde anlatılan önemli yapılar, kişiler ve mekanlarla ilgili ek görselleri ve bilgileri inceleyebilecek.</p>
+<p> Audible'ın  daha önce yapay zeka destekli konuşmaya dayalı arama özelliği Maven ve kişiselleştirilmiş içerik keşif araçlarını kullanıma sunduğunu hatırlatalım. Character Guide, Interactive Story ve Visual Explorer şu anda ABD ve Birleşik Krallık'taki Audible kullanıcıları için sınırlı beta kapsamında kullanıma sunuluyor. Şirket, kullanıcılar ve içerik üreticilerinden alınacak geri bildirimlere göre özellikleri geliştirmeyi ve zaman içinde daha fazla yapıma yaymayı planlıyor.</p>
+]]></content:encoded>
+			<guid isPermaLink="false">https://webrazzi.com/2026/10/02/audible-kullanicilarin-hikaye-karakterleriyle-konusmasini-saglayan-yapay-zeka-ozelliklerini-tanitti/</guid>
+			<dc:creator><![CDATA[Tuğçe İçözü]]></dc:creator>
+			<pubDate>Fri, 02 Oct 2026 11:00:00 +0000</pubDate>
+			<wfw:commentRss>https://webrazzi.com/2026/10/02/audible-kullanicilarin-hikaye-karakterleriyle-konusmasini-saglayan-yapay-zeka-ozelliklerini-tanitti/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+			<media:content url="https://cdn.webrazzi.com/uploads/2026/10/audible-747.png" width="240" height="135" medium="image"   />
+			<media:thumbnail url="https://cdn.webrazzi.com/uploads/2026/10/audible-747_240x135.png" width="240" height="135"   />
+			<custom:socialShare>true</custom:socialShare>
+		</item>
+		<item>
+			<title><![CDATA[Armadin, 2,5 milyar doları aşan değerlemeyle 255,5 milyon dolar yatırım aldı]]></title>
+			<category><![CDATA[Yatırım]]></category>
+			<category><![CDATA[Yapay Zeka]]></category>
+			<link>https://webrazzi.com/2026/10/02/armadin-2-5-milyar-dolari-asan-degerlemeyle-255-5-milyon-dolar-yatirim-aldi/</link>
+			<comments>https://webrazzi.com/2026/10/02/armadin-2-5-milyar-dolari-asan-degerlemeyle-255-5-milyon-dolar-yatirim-aldi/#comments</comments>
+			<description><![CDATA[Yapay zeka destekli siber güvenlik şirketi Armadin, 255,5 milyon dolar yatırım aldı. Şirketin 255,5 milyon dolarlık B serisi yatırım turunu Andreessen Horowitz (a16z) ve Accel ortaklaşa yönetti. ABD m...]]></description>
+			<content:encoded><![CDATA[<p>Yapay zeka destekli siber güvenlik şirketi <strong><a href="https://www.armadin.com/" target="_blank">Armadin</a></strong>,<strong> 255,5 milyon dolar</strong> yatırım aldı. Şirketin 255,5 milyon dolarlık B serisi yatırım turunu <strong><a href="https://a16z.com/" target="_blank">Andreessen Horowitz</a></strong> (a16z) ve <strong><a href="https://www.accel.com/" target="_blank">Accel</a></strong> ortaklaşa yönetti. ABD merkezli Armadin'in yatırım turunda Bain Capital Ventures ve Redpoint katılırken, 8VC, Ballistic Ventures, Google Ventures, In-Q-Tel, Kleiner Perkins ve Menlo Ventures yer aldı.</p>
+<p>Şirketin toplam yatırım miktarı <strong>445 milyon dolar</strong> olurken değerlemesi ise <strong>2,5 milyar doların üzerine</strong> çıktı. Armadin, yeni gelen yatırımı yapay zeka tabanlı güvenlik platformunu ölçeklendirmek, araştırma ve eğitim çalışmalarını geliştirmek ve satış-pazarlama faaliyetlerini büyütmek için kullanacağını açıkladı. </p>
+<p>Armadin; <strong>Kevin Mandia</strong>, <strong>Travis Lanham</strong>, <strong>Evan Peña</strong> ve <strong>David Slater</strong> tarafından hayata geçirildi. Platform, şirketlerin ve kamu kurumlarının siber güvenlik açıklarını saldırganlardan önce tespit etmelerine yardımcı olan yapay zeka tabanlı bir siber güvenlik platformu geliştiriyor. Armadin, bir kurumun sistemlerini gerçek bir saldırganın bakış açısıyla inceleyerek hangi güvenlik açıklarının bir araya geldiğinde daha büyük bir riske dönüşebileceğini ortaya çıkarmayı amaçlıyor.</p>
+<p> Şirketin platformunda farklı görevlerde uzmanlaşmış otonom yapay zeka ajanları birlikte çalışıyor. Bu ajanlar, bir kurumun saldırı yüzeyini analiz ederek tek başına düşük seviyeli görünen güvenlik açıklarını birbirine bağlayabiliyor ve bunların nasıl bir saldırı zincirine dönüşebileceğini doğrulayabiliyor. Armadin bu yaklaşımı <strong>AI Hyperattacks</strong> olarak adlandırıyor. </p>
+<p>Armadin, bu yapay zeka destekli saldırı simülasyonlarını Fortune 500 şirketleri ve kamu kurumlarının üretim ortamlarında gerçekleştiriyor. Böylece güvenlik ekiplerinin yalnızca mevcut açıkları listelemek yerine, bir saldırganın bu açıkları kullanarak hangi sistemlere ulaşabileceğini görmesini ve olası saldırı yollarını önceden kapatmasını hedefliyor. </p>
+<p> <br></p>
+<p> <br></p>
+]]></content:encoded>
+			<guid isPermaLink="false">https://webrazzi.com/2026/10/02/armadin-2-5-milyar-dolari-asan-degerlemeyle-255-5-milyon-dolar-yatirim-aldi/</guid>
+			<dc:creator><![CDATA[Candeğer Muradoğlu]]></dc:creator>
+			<pubDate>Fri, 02 Oct 2026 10:00:00 +0000</pubDate>
+			<wfw:commentRss>https://webrazzi.com/2026/10/02/armadin-2-5-milyar-dolari-asan-degerlemeyle-255-5-milyon-dolar-yatirim-aldi/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+			<media:content url="https://cdn.webrazzi.com/uploads/2026/10/armadin-kapak-844.png" width="240" height="135" medium="image"   />
+			<media:thumbnail url="https://cdn.webrazzi.com/uploads/2026/10/armadin-kapak-844_240x135.png" width="240" height="135"   />
+			<custom:socialShare>true</custom:socialShare>
+		</item>
+		<item>
+			<title><![CDATA[Amazon'dan Jev’e rakip açık kaynaklı karar modeli: Strands Decider 2B]]></title>
+			<category><![CDATA[Yapay Zeka]]></category>
+			<link>https://webrazzi.com/2026/10/02/amazondan-jeve-rakip-acik-kaynakli-karar-modeli-strands-decider-2b/</link>
+			<comments>https://webrazzi.com/2026/10/02/amazondan-jeve-rakip-acik-kaynakli-karar-modeli-strands-decider-2b/#comments</comments>
+			<description><![CDATA[Yapay zeka ajanlarının yaygınlaşmasıyla birlikte, her görev için büyük dil modellerini kullanmanın gerekli olup olmadığı tartışılmaya devam ediyor. Amazon Web Services (AWS) de bu alandaki yeni yaklaş...]]></description>
+			<content:encoded><![CDATA[<p> Yapay zeka ajanlarının yaygınlaşmasıyla birlikte, her görev için büyük dil modellerini kullanmanın gerekli olup olmadığı tartışılmaya devam ediyor. <a href="https://webrazzi.com/arama/?q=amazon+web+services" target="_blank">Amazon Web Services</a> (AWS) de bu alandaki yeni yaklaşımını <a href="https://strandsagents.com/blog/introducing-strands-decider/" target="_blank">Strands Decider 2B </a>isimli açık kaynaklı karar modeliyle ortaya koydu. <a href="https://typesafe.ai/" target="_blank">TypeSafe</a> tarafından geliştirilen <a href="https://webrazzi.com/2026/09/18/yapay-zeka-gundemi/" target="_blank">Jev modelinden</a> ilham alan <strong>Strands Decider 2B</strong>, özellikle yapay zeka ajanlarının iş akışlarındaki karar adımlarını hedefliyor. </p>
+<p>Strands Decider 2B, klasik büyük dil modelleri gibi yeni metin üretmek yerine kendisine sunulan önceden tanımlanmış seçenekler arasından seçim yapıyor. Model aynı zamanda verdiği kararın ne kadar güvenilir olduğuna ilişkin bir güven skoru sunuyor. Tamamen açık kaynaklı olan model, yerel cihazlarda çalıştırılabilecek kadar küçük bir yapıya sahip.</p>
+<p><img class="lazyload " data-src="https://cdn.webrazzi.com/uploads/2026/10/architecturectomfg7u-zauu9b-913.webp" title="architecturectomfg7u-zauu9b-913" alt=""></p>
+<p><strong>AWS'in seçkin mühendislerinden Marc Brooker</strong> tarafından geliştirilen projenin çıkış noktası ise Jev oldu. Brooker'ın Jev'i gördükten sonra geliştirmeye başladığı deneysel model, kendi boyut kategorisinde <a href="https://benchmarkheaven.com/jev-models" target="_blank">Jevbench sıralamasında</a> kısa süreliğine ilk sıraya kadar yükseldi. Bunun ardından Amazon mühendisleri projeyi geliştirerek şirketin yapay zeka ajanlarına yönelik araç ve protokoller geliştiren <a href="https://strandsagents.com/" target="_blank">Strands Labs</a> çatısı altında yayınladı. </p>
+<p>Amazon'un paylaştığına göre böyle bir modele duyulan ihtiyaç, AWS müşterileriyle yapılan görüşmelerde de ortaya çıktı. Yapay zeka ajanlarının oluşturduğu iş akışlarında bazı adımlar, büyük dil modellerinin sahip olduğu geniş kapsamlı yeteneklere ihtiyaç duymuyor. Buna rağmen bu adımlarda büyük modelleri kullanmak daha yüksek gecikme ve maliyet anlamına gelebiliyor.</p>
+<p> Strands Decider 2B ise bir ajanın, içinde bulunduğu duruma göre sıradaki işlemin ne olması gerektiğini seçmesi gibi daha sınırlı görevleri yerine getirmek üzere konumlandırılıyor. Seçeneklerin önceden belirlenmiş olması ve modelin güven skoru üretmesi, karar adımlarının daha öngörülebilir bir yapıya kavuşmasını da sağlayabilir. </p>
+<p>Strands Decider 2B, Qwen3.5-2B temelli Strands Decider 2B'nin temelinde <strong><a href="https://webrazzi.com/2026/03/03/alibaba-dan-openai-in-gpt-oss-120b-sini-geride-birakan-yeni-model-serisi-qwen-3-5-small-model-series/" target="_blank">Qwen3.5-2B</a> </strong>yer alıyor. Ancak model, büyük dil modellerinde olduğu gibi metin üreten bir yapıyla çalışmıyor. Bunun yerine modelin temel yapısı kullanılarak belirli seçenekler arasında kalibre edilmiş kararlar vermesi sağlanıyor.</p>
+<p><img class="lazyload " data-src="https://cdn.webrazzi.com/uploads/2026/10/trajectory-brieruecm8bdm-20d8ch-108.webp" title="trajectory-brieruecm8bdm-20d8ch-108" alt=""></p>
+<p> TypeSafe'in Jev'i tanıtmasının ardından araştırmacılar tarafından onlarca benzer model geliştirilmiş durumda. Amazon'un yanı sıra OpenAI da bu hafta benzer bir yaklaşım üzerinde çalışan Decisions API adlı bir çözüm duyurdu. Böylece büyük dil modellerinin her yapay zeka görevinin merkezinde yer alması yerine, farklı görevler için daha küçük ve özelleşmiş modellerin kullanılabileceği bir yapı öne çıkıyor. </p>
+<p> <strong>TypeSafe CEO'su ve kurucusu Diogo Almeida</strong> ise ortaya çıkan çok sayıda modele rağmen şirketin şu aşamada ciddi bir rekabet görmediğini belirtiyor. Almeida'ya göre karar modellerinde asıl zorluk yalnızca yeni bir mimari uygulamak değil, modelleri gerçekten kullanışlı ve akıllı hale getirmek. </p>
+<p>Amazon'un Strands Decider 2B hamlesi, yapay zeka ajanlarının gelişimiyle birlikte model pazarında yeni bir ayrışmaya işaret ediyor. Büyük dil modelleri planlama, analiz ve içerik üretimi gibi karmaşık görevlerde kullanılmaya devam ederken; yönlendirme, sınıflandırma ve bir sonraki eylemi seçme gibi daha dar kapsamlı görevlerde küçük karar modelleri öne çıkabilir. Bu yaklaşım, özellikle çok sayıda karar adımının bulunduğu ajan sistemlerinde hem maliyet hem de gecikme açısından önemli bir avantaj yaratabilir.</p>
+]]></content:encoded>
+			<guid isPermaLink="false">https://webrazzi.com/2026/10/02/amazondan-jeve-rakip-acik-kaynakli-karar-modeli-strands-decider-2b/</guid>
+			<dc:creator><![CDATA[Tuğçe İçözü]]></dc:creator>
+			<pubDate>Fri, 02 Oct 2026 09:00:00 +0000</pubDate>
+			<wfw:commentRss>https://webrazzi.com/2026/10/02/amazondan-jeve-rakip-acik-kaynakli-karar-modeli-strands-decider-2b/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+			<media:content url="https://cdn.webrazzi.com/uploads/2026/10/aws-strands-116.png" width="240" height="135" medium="image"   />
+			<media:thumbnail url="https://cdn.webrazzi.com/uploads/2026/10/aws-strands-116_240x135.png" width="240" height="135"   />
+			<custom:socialShare>true</custom:socialShare>
+		</item>
+		<item>
+			<title><![CDATA[Google, Gemini Live'a Guided Vision özelliğini ekledi]]></title>
+			<category><![CDATA[Yapay Zeka]]></category>
+			<link>https://webrazzi.com/2026/10/02/google-gemini-livea-guided-vision-ozelligini-ekledi/</link>
+			<comments>https://webrazzi.com/2026/10/02/google-gemini-livea-guided-vision-ozelligini-ekledi/#comments</comments>
+			<description><![CDATA[Google, Gemini Live için görsel çevrede gerçek zamanlı yardım sunan Guided Vision özelliğini kullanıma sundu. Özellik, uyumlu Android cihazlarda kamerayı paylaşarak çevredeki nesneler ve metinler hakk...]]></description>
+			<content:encoded><![CDATA[<p><strong><a href="https://webrazzi.com/etiket/google/" target="_blank">Google</a></strong>, <strong><a href="https://webrazzi.com/etiket/gemini-live/" target="_blank">Gemini Live</a></strong> için görsel çevrede gerçek zamanlı yardım sunan <strong><a href="https://blog.google/innovation-and-ai/products/gemini-app/guided-vision-gemini-live/" target="_blank">Guided Vision</a></strong> özelliğini kullanıma sundu. Özellik, uyumlu Android cihazlarda kamerayı paylaşarak çevredeki nesneler ve metinler hakkında sesli açıklamalar alınmasını sağlıyor.</p>
+<p>Guided Vision, özellikle görme engelli veya az gören kullanıcılar için geliştirildi. Kullanıcılar kamerayı açarak çevrelerinin betimlenmesini isteyebiliyor, gördükleri nesneler hakkında takip soruları sorabiliyor ve kameranın doğru görüntüyü yakalayabilmesi için sesli yönlendirmeler alabiliyor. Kamera fazla yukarıda, yakında veya yana dönük olduğunda Gemini; sağa doğru yavaşça çevirmek, aşağı eğmek ya da biraz geri çekilmek gibi doğal sözlü yönlendirmeler sunuyor.</p>
+<p>Özellik, küçük yazıları ve karmaşık metinleri okumak, çevredeki nesneleri bulmak, nesnelerin renk, desen ve şekilleri hakkında bilgi almak ve bilinmeyen ortamların genel görünümünü tarif etmek için kullanılabiliyor. <strong><a href="https://blog.google/innovation-and-ai/products/gemini-app/guided-vision-gemini-live/" target="_blank">Google tarafından paylaşılan örneklere göre</a></strong> yiyecek paketlerindeki küçük besin etiketleri, çamaşır makinesi programları veya loş bir restorandaki menüler okunabiliyor. Kullanıcılar ayrıca yerde düşen bir kulaklığı ya da kalabalık bir baharat dolabındaki karabiberi bulmak için Gemini'dan yardım isteyebiliyor.</p>
+<p>Google, Guided Vision'ın <strong><a href="https://aira.io/" target="_blank">Aira</a></strong> ile iş birliği içinde geliştirildiğini ve Aira'nın Trusted Tester ağına dahil <strong>1000'den fazla</strong> kişinin özelliği test ederek geliştirilmesine katkı sağladığını belirtiyor. Özellik, Gemini uygulaması, Android erişilebilirlik kısayolları ve TalkBack üzerinden kullanılabiliyor.</p>
+<p>Guided Vision, Android 9 ve üzeri cihazlarda, Gemini Live'ın desteklendiği bölge ve dillerde sunuluyor. Google, özelliğin üretken yapay zeka nedeniyle hata yapabileceğini ve navigasyon, güvenli seyahat, engel tespiti veya baston gibi hareketlilik yardımcılarının yerine kullanılmaması gerektiğini de ayrıca belirtiyor.</p>
+]]></content:encoded>
+			<guid isPermaLink="false">https://webrazzi.com/2026/10/02/google-gemini-livea-guided-vision-ozelligini-ekledi/</guid>
+			<dc:creator><![CDATA[İdil Dilber]]></dc:creator>
+			<pubDate>Fri, 02 Oct 2026 08:00:00 +0000</pubDate>
+			<wfw:commentRss>https://webrazzi.com/2026/10/02/google-gemini-livea-guided-vision-ozelligini-ekledi/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+			<media:content url="https://cdn.webrazzi.com/uploads/2026/10/guided-vision-826.png" width="240" height="135" medium="image"   />
+			<media:thumbnail url="https://cdn.webrazzi.com/uploads/2026/10/guided-vision-826_240x135.png" width="240" height="135"   />
+			<custom:socialShare>true</custom:socialShare>
+		</item>
+		<item>
+			<title><![CDATA[ChatGPT artık kıyafetleri sanal olarak denemenizi sağlıyor]]></title>
+			<category><![CDATA[Yapay Zeka]]></category>
+			<link>https://webrazzi.com/2026/10/02/chatgpt-artik-kiyafetleri-sanal-olarak-denemenizi-sagliyor/</link>
+			<comments>https://webrazzi.com/2026/10/02/chatgpt-artik-kiyafetleri-sanal-olarak-denemenizi-sagliyor/#comments</comments>
+			<description><![CDATA[OpenAI, ChatGPT'nin alışveriş yeteneklerini genişletmeye devam ediyor. Şirket, kullanıcıların kıyafet ve aksesuarları satın almadan önce kendi fotoğrafları üzerinde görselleştirmesine imkan tanıyan sa...]]></description>
+			<content:encoded><![CDATA[<p>  <a href="https://webrazzi.com/etiket/openai" target="_blank">OpenAI</a>, <a href="https://webrazzi.com/etiket/chatgpt" target="_blank">ChatGPT</a>'nin alışveriş yeteneklerini genişletmeye devam ediyor. Şirket, kullanıcıların kıyafet ve aksesuarları satın almadan önce kendi fotoğrafları üzerinde görselleştirmesine imkan tanıyan <strong>sanal deneme (virtual try-on) </strong>özelliğini küresel olarak kullanıma sunmaya başladı. Özellikle online alışveriş deneyimine odaklanan özellik, ChatGPT'nin ürün keşfinden satın alma kararına uzanan süreçte daha aktif bir rol üstlenmesini hedefliyor. </p>
+<p>Yeni özellik kapsamında ChatGPT'nin alışveriş sonuçlarında kıyafet ve aksesuarların yanında Try On butonu görülebiliyor. Kullanıcıların bir selfie veya tam boy fotoğraf yüklemesi yeterli oluyor. ChatGPT daha sonra seçilen ürünü kullanıcının üzerinde gösteren yapay zeka destekli bir görsel oluşturuyor. Bunun yanı sıra kullanıcılar internette karşılaştıkları bir kıyafetin ekran görüntüsünü veya doğrudan ürün görselini ChatGPT'ye yükleyerek söz konusu ürünü kendi üzerlerinde görselleştirmesini isteyebiliyor.</p>
+<p>Sanal deneme özelliğinin arkasında OpenAI'ın yeni <strong><a href="https://webrazzi.com/2026/09/09/openai-chatgpt-images-2-5-i-tanitti-sketch-ile-cizimler-yapay-zeka-gorsellerine-donusuyor/" target="_blank">ChatGPT Images 2.5 modeli</a> </strong>bulunuyor. OpenAI'a göre yeni model, önceki sürümlere kıyasla daha doğal ışıklandırma ve daha zengin dokular oluşturabiliyor. Model aynı zamanda görsel düzenleme talimatlarını daha doğru takip ederken görsel oluşturma süresini de azaltıyor. Bu yetenekler, özellikle kumaş, kıyafet ve aksesuar gibi görsel ayrıntıların önemli olduğu sanal deneme deneyiminde öne çıkıyor. OpenAI'ın duyurduğu bir diğer alışveriş özelliği ise Favorites oldu. </p>
+<p>Kullanıcılar ChatGPT içinde keşfettikleri ürünleri favorilerine ekleyerek daha sonra tekrar inceleyebiliyor. Kaydedilen ürünler ve sanal deneme sırasında oluşturulan görseller ChatGPT'nin Library bölümünde saklanıyor. Böylece kullanıcıların farklı ürünleri araştırdığı alışveriş sürecini tek bir sohbetin ötesine taşıması amaçlanıyor.</p>
+<p><img class="lazyload " data-src="https://cdn.webrazzi.com/uploads/2026/10/favorites-930.webp" title="favorites-930" alt=""></p>
+<p>ChatGPT'nin alışveriş tarafındaki yetenekleri yalnızca belirli bir ürünü denemekle sınırlı değil. Kullanıcılar denemek istedikleri bir tarzı tarif ederek ChatGPT'den bu görünümü oluşturabilecek parçaları bulmasını isteyebiliyor. Benzer şekilde bir ünlünün veya başka bir kişinin kıyafet fotoğrafını yükleyip görseldeki stile benzeyen ve satın alınabilen ürünleri aratmak da mümkün.</p>
+<p>OpenAI'ın hamlesi aynı zamanda yapay zeka şirketlerinin e-ticarette giderek büyüyen rolünü de ortaya koyuyor. Google daha önce kendi <a href="https://webrazzi.com/2025/10/09/googlein-sanal-deneme-ozelligi-artik-ayakkabilar-icin-de-kullanilabiliyor/" target="_blank">sanal kıyafet deneme çözümünü </a>kullanıma sunarken Pinterest uzun süredir görsel keşif ve moda ilhamı alanında güçlü bir konumda bulunuyor. ChatGPT'nin yeni özellikleriyle OpenAI da ürün keşfinden görsel denemeye kadar uzanan bu sürecin daha büyük bir bölümünü kendi platformunun içinde tutmaya çalışıyor. </p>
+<p>OpenAI'ın daha önce ChatGPT üzerinden doğrudan satın alma sürecini kolaylaştırmaya yönelik farklı denemeleri de olmuştu. Şirketin şimdi sanal deneme ve favoriler gibi satın alma kararından önceki aşamalara odaklanması, ChatGPT'nin e-ticaretteki rolünü ödemenin ötesine taşıdığını gösteriyor. </p>
+]]></content:encoded>
+			<guid isPermaLink="false">https://webrazzi.com/2026/10/02/chatgpt-artik-kiyafetleri-sanal-olarak-denemenizi-sagliyor/</guid>
+			<dc:creator><![CDATA[Tuğçe İçözü]]></dc:creator>
+			<pubDate>Fri, 02 Oct 2026 07:00:00 +0000</pubDate>
+			<wfw:commentRss>https://webrazzi.com/2026/10/02/chatgpt-artik-kiyafetleri-sanal-olarak-denemenizi-sagliyor/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+			<media:content url="https://cdn.webrazzi.com/uploads/2026/10/chatgpt-sanal-urun-deneme-871.png" width="240" height="135" medium="image"   />
+			<media:thumbnail url="https://cdn.webrazzi.com/uploads/2026/10/chatgpt-sanal-urun-deneme-871_240x135.png" width="240" height="135"   />
+			<custom:socialShare>true</custom:socialShare>
+		</item>
+		<item>
+			<title><![CDATA[ElevenLabs'in değerlemesi 22 milyar dolara yükseldi]]></title>
+			<category><![CDATA[Yatırım]]></category>
+			<category><![CDATA[Yapay Zeka]]></category>
+			<link>https://webrazzi.com/2026/10/01/elevenlabsin-degerlemesi-22-milyar-dolara-yukseldi/</link>
+			<comments>https://webrazzi.com/2026/10/01/elevenlabsin-degerlemesi-22-milyar-dolara-yukseldi/#comments</comments>
+			<description><![CDATA[Yapay zeka ses teknolojileri alanında faaliyet gösteren ElevenLabs, değerlemesini 22 milyar dolara çıkardı. Paylaşılan bilgilere göre şirket, çalışanların ellerindeki hisselerin bir bölümünü yatırımcı...]]></description>
+			<content:encoded><![CDATA[<p> Yapay zeka ses teknolojileri alanında faaliyet gösteren <a href="https://webrazzi.com/etiket/elevenlabs" target="_blank">ElevenLabs</a>, değerlemesini 22 milyar dolara çıkardı. <a href="https://www.ft.com/content/08a71b38-d98c-472a-9576-e40ae2cfdf19?syn-25a6b1a6=1" target="_blank">Paylaşılan bilgilere göre</a> şirket, çalışanların ellerindeki hisselerin bir bölümünü yatırımcılara satmasına olanak tanıyan 300 milyon dolarlık ikincil hisse satışı gerçekleştirdi. İşleme <strong>Wellington Management </strong>ve<strong> T. Rowe Price</strong> liderlik etti. </p>
+<p>Söz konusu işlem doğrudan ElevenLabs'in kasasına giren yeni bir yatırım niteliği taşımıyor. Şirket çalışanlarının hak edilmiş hisselerinin bir bölümünü yatırımcılara satabilmesini sağlayan işlem, ElevenLabs'in değerlemesini 22 milyar dolara taşıdı. Böylece şirketin değerlemesi yalnızca birkaç ay içinde iki katına çıkmış oldu. </p>
+<p>Hatırlatmak gerekirse Şubat 2026'da Sequoia Capital liderliğinde <a href="https://webrazzi.com/2026/02/04/yapay-zeka-girisimi-elevenlabs-500-milyon-dolar-yatirim-aldi/" target="_blank">500 milyon dolar yatırım alan</a> Elevenlabs,11 milyar dolar değerlemeye ulaşmıştı. Bu turda Andreessen Horowitz'in de aralarında bulunduğu yatırımcılar şirkete destek vermişti. Financial Times'a göre son ikincil hisse satışına Goldman Sachs ve Singapur'un devlet yatırım fonu GIC gibi kurumsal yatırımcılar da katıldı. </p>
+<p>2022 yılında <strong>Mati Staniszewski </strong>ve <strong>Piotr Dąbkowski</strong> tarafından kurulan ElevenLabs, metni doğal sese dönüştüren yapay zeka modellerinin yanı sıra ses klonlama, dublaj ve yapay zeka destekli sesli ajanlar geliştiriyor. Şirketin müşterileri arasında Deutsche Telekom, KPN, Stripe ve Klarna'nın yanı sıra Ukrayna ve Yunanistan hükümetleri de bulunuyor.</p>
+<p> ElevenLabs bugün 20 ülkede yaklaşık 800 çalışanla faaliyet gösteriyor. Şirketin büyümesi gelir tarafında da sürüyor. ElevenLabs'in yıllıklandırılmış tekrarlayan geliri yılın başındaki <strong>yaklaşık 330 milyon dolar </strong>seviyesinden<strong> 600 milyon doların üzerine</strong> çıktı. </p>
+<p>Şirket ayrıca geçtiğimiz günlerde daha gelişmiş ifade kontrolü, düşük gecikme ve 90'dan fazla dil desteği sunan <a href="https://webrazzi.com/2026/09/29/elevenlabs-90-dan-fazla-dili-destekleyen-eleven-v4-ve-v4-turbo-yu-tanitti/" target="_blank">ElevenLabs v4 ve v4 Turbo</a> modellerini tanıttı. <strong>ElevenLabs CEO'su Mati Staniszewski </strong>ise şirketi önümüzdeki dönemde halka arza hazırlamayı planlıyor. Financial Times'a göre Staniszewski, ElevenLabs'in önümüzdeki iki ila iki buçuk yıl içinde halka arza hazır hale gelmesini hedeflediklerini belirtiyor. Yeni değerlemeyle ElevenLabs, Avrupa'nın en değerli teknoloji girişimleri arasındaki konumunu da güçlendirmiş durumda.</p>
+]]></content:encoded>
+			<guid isPermaLink="false">https://webrazzi.com/2026/10/01/elevenlabsin-degerlemesi-22-milyar-dolara-yukseldi/</guid>
+			<dc:creator><![CDATA[Tuğçe İçözü]]></dc:creator>
+			<pubDate>Thu, 01 Oct 2026 09:30:00 +0000</pubDate>
+			<wfw:commentRss>https://webrazzi.com/2026/10/01/elevenlabsin-degerlemesi-22-milyar-dolara-yukseldi/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+			<media:content url="https://cdn.webrazzi.com/uploads/2025/01/elevenlabs-360.png" width="240" height="135" medium="image"   />
+			<media:thumbnail url="https://cdn.webrazzi.com/uploads/2025/01/elevenlabs-360_240x135.png" width="240" height="135"   />
+			<custom:socialShare>true</custom:socialShare>
+		</item>
+		<item>
+			<title><![CDATA[Meta'nın yapay zeka agent'ı Muse, 22 günde 5 milyon indirmeyi aştı]]></title>
+			<category><![CDATA[Yapay Zeka]]></category>
+			<link>https://webrazzi.com/2026/10/01/metanin-yapay-zeka-agenti-muse-22-gunde-5-milyon-indirmeyi-asti/</link>
+			<comments>https://webrazzi.com/2026/10/01/metanin-yapay-zeka-agenti-muse-22-gunde-5-milyon-indirmeyi-asti/#comments</comments>
+			<description><![CDATA[Meta'nın 8 Eylül'de kullanıma sunduğu Muse, Sensor Tower'ın tahminlerine göre ABD'de 5 milyon indirmeyi geride bıraktı. Kullanıcı adına internette gezinebilen, e-posta gönderebilen ve seyahat rezervas...]]></description>
+			<content:encoded><![CDATA[<p><strong>Meta</strong>'nın 8 Eylül'de kullanıma sunduğu <a href="https://ai.meta.com/muse/" target="_blank">Muse</a>, <a href="https://sensortower.com/" target="_blank">Sensor Tower</a>'ın tahminlerine göre ABD'de <strong>5 milyon indirmeyi </strong>geride bıraktı. Kullanıcı adına internette gezinebilen, e-posta gönderebilen ve seyahat rezervasyonu yapabilen uygulama, bu seviyeye 22 günde ulaştı. </p>
+<p>Aynı şirketin verilerine göre ChatGPT'nin mobil uygulaması 5 milyon indirmeye 56 günde ulaşırken, Grok için bu süre 103 gün, Claude için ise 492 gün oldu. </p>
+<p>Muse, ABD App Store'un ücretsiz uygulamalar sıralamasında da <strong>12 gün boyunca ilk sırada</strong> kaldı. Ancak uygulamaların kullanıma sunulma koşulları birebir aynı değil. Muse, ABD ve Kanada'da hem iOS hem de Android üzerinden erişilebilirken, Grok ve Claude ilk beş günlerinde yalnızca iOS'te bulunuyordu.</p>
+<p>Muse'un sunduğu işlevler, kullanıcıların yapay zekaya günlük işlerini devretmesine dayanıyor. Meta'nın açıklamasına göre agent, kendisine ayrılmış bulut tabanlı bir bilgisayarda çalışıyor ve kendi tarayıcısını kullanarak form doldurabiliyor, alışveriş yapabiliyor veya bir seyahatin organizasyonunu üstlenebiliyor. Kullanıcı uygulamayı kapattığında da uzun süren görevleri yürütmeye devam ediyor. Bir gelişme olduğunda ya da onay gerektiğinde kullanıcıya dönüyor.</p>
+<p>Örneğin Instagram'da kaydedilen bir yemek tarifini alışveriş listesine dönüştürebiliyor veya kullanıcının paylaştığı bir hedef için plan hazırlayıp bu planın gerektirdiği işleri takip edebiliyor. Muse ile uygulama üzerinden ya da WhatsApp'ta mesajlaşarak iletişim kurulabiliyor. Meta, e-posta gönderme ve satın alma gibi işlemler öncesinde kullanıcı onayı alındığını, bağlı hizmetlere verilecek erişimin de kullanıcı tarafından belirlendiğini söylüyor.</p>
+<p>İndirmelerdeki artışın arkasında güçlü bir tanıtım desteği de var. Sensor Tower'a göre Meta, 16 Eylül'de Muse'a yönelik reklam harcamalarını artırırken, uygulamanın günlük indirmeleri bir önceki güne kıyasla <strong>yüzde 73 yükseldi</strong>. 14-27 Eylül döneminde Muse'un, Meta'nın kendi ürünlerini tanıttığı reklamların günlük gösterimlerindeki payı bazı günlerde <strong>yüzde 50'ye ulaştı.</strong> Uygulama, 21-27 Eylül haftasında ABD'de reklam gösterimi açısından ilk 15 marka arasına da girdi. </p>
+<p>Meta'nın Muse için gelir modeli ise abonelikler ve kullanıcı adına gerçekleştirilen işlemler üzerine kuruluyor. Ücretsiz kullanımın yanında, arka planda yürütülen görevler ve otomasyonlar için daha yüksek kullanım limitleri sunan aylık 20 dolarlık bir paket bulunuyor. Daha yoğun agent kullanımı için fiyat aylık 100 dolara çıkıyor. Şirket ayrıca Muse üzerinden yapılan alışveriş ve rezervasyonlardan komisyon almayı planlıyor. </p>
+<p>Bununla birlikte, 5 milyon indirme Muse'un kaç kişi tarafından düzenli kullanıldığını veya kaç kullanıcının ücretli aboneliğe geçtiğini ortaya koymuyor. İlk haftalardaki ilginin kalıcı bir alışkanlığa dönüşüp dönüşmeyeceğini anlamak için aktif kullanım, kullanıcıların uygulamaya geri dönme oranı ve abonelik verileri gerekecek. Meta açısından asıl sınav, geniş reklam erişimiyle uygulamayı indiren kişilerin günlük işlerini Muse'a devretmeye devam edip etmeyeceği olacak.</p>
+]]></content:encoded>
+			<guid isPermaLink="false">https://webrazzi.com/2026/10/01/metanin-yapay-zeka-agenti-muse-22-gunde-5-milyon-indirmeyi-asti/</guid>
+			<dc:creator><![CDATA[Gözde Ulukan]]></dc:creator>
+			<pubDate>Thu, 01 Oct 2026 08:30:00 +0000</pubDate>
+			<wfw:commentRss>https://webrazzi.com/2026/10/01/metanin-yapay-zeka-agenti-muse-22-gunde-5-milyon-indirmeyi-asti/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+			<media:content url="https://cdn.webrazzi.com/uploads/2026/10/muse-520.png" width="240" height="135" medium="image"   />
+			<media:thumbnail url="https://cdn.webrazzi.com/uploads/2026/10/muse-520_240x135.png" width="240" height="135"   />
+			<custom:socialShare>true</custom:socialShare>
+		</item>
+		<item>
+			<title><![CDATA[Google, yeni amiral gemisi yapay zeka modeli Gemini 4 Argon'u tanıttı]]></title>
+			<category><![CDATA[Yapay Zeka]]></category>
+			<link>https://webrazzi.com/2026/10/01/google-yeni-amiral-gemisi-yapay-zeka-modeli-gemini-4-argonu-tanitti/</link>
+			<comments>https://webrazzi.com/2026/10/01/google-yeni-amiral-gemisi-yapay-zeka-modeli-gemini-4-argonu-tanitti/#comments</comments>
+			<description><![CDATA[Google, Gemini model ailesinin yeni neslini temsil eden Gemini 4 Argon modelini duyurdu. Şirketin yeni amiral gemisi yapay zeka modeli olan Argon; yazılım geliştirme, kurumsal bilgi çalışmaları ve sib...]]></description>
+			<content:encoded><![CDATA[<p><a href="https://webrazzi.com/etiket/google/" target="_blank">Google</a>, Gemini model ailesinin yeni neslini temsil eden <strong>Gemini 4 Argon</strong> modelini <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/" target="_blank">duyurdu</a>. Şirketin yeni amiral gemisi yapay zeka modeli olan Argon; y<strong>azılım geliştirme, kurumsal bilgi çalışmaları </strong>ve <strong>siber güvenlik </strong>gibi karmaşık iş yüklerine odaklanıyor. Google, modeli ilk aşamada geniş çaplı olarak kullanıma açmak yerine seçili siber güvenlik ortaklarına sunmayı tercih etti. </p>
+<p><strong>Google DeepMind Kıdemli Başkan Yardımcısı ve baş yapay zeka mimarı Koray Kavukcuoglu,</strong> Gemini 4 Argon'un gerçek dünya yazılım mühendisliği, hukuk ve finans gibi kurumsal kullanım senaryoları ile siber güvenlik savunmasında yüksek performans göstermek üzere geliştirildiğini belirtiyor. Model hâlihazırda Google'ın kendi iç süreçlerinde de kullanılıyor. Şirket, büyük ölçekli kod tabanı geçişlerini bu kullanım alanlarına örnek olarak gösteriyor.</p>
+<p><img class="lazyload " data-src="https://cdn.webrazzi.com/uploads/2026/10/gemini-4-cyber-evals-deepswe-199.gif" title="gemini-4-cyber-evals-deepswe-199" alt=""></p>
+<p>Google'ın önceki "Pro" modellerinden daha büyük bir model olarak konumlanıyor. Şirket, Argon'un bazı kodlama ve siber güvenlik testlerinde OpenAI'ın Astra ve Anthropic'in Opus modelleriyle benzer seviyede performans gösterdiğini ifade ediyor. Google tarafından paylaşılan test sonuçlarında Argon bazı alanlarda rakiplerinin önüne geçerken, şirketin açıkladığı dört kodlama testinin ikisinde rakip modellerin gerisinde kalıyor.</p>
+<p><img class="lazyload " data-src="https://cdn.webrazzi.com/uploads/2026/10/gemini-4-argon-table-blog-799.gif" title="gemini-4-argon-table-blog-799" alt=""></p>
+<p>Gemini 4 Argon'un en dikkat çekici noktalarından biri ise Google'ın modeli doğrudan genel kullanıma açmaması. Şirket, modeli şimdilik "güvenilir siber güvenlik savunucuları" olarak tanımladığı sınırlı sayıdaki kullanıcıya sunuyor. Google aynı zamanda ABD hükümetinin gelişmiş yapay zeka modellerinin piyasaya çıkmadan önce değerlendirilmesine yönelik gönüllü sürecine de katılıyor.</p>
+<p>Gemini 4 Argon'un genel kullanıma ne zaman açılacağı ise henüz açıklanmadı. Google, daha geniş çaplı bir lansmandan önce modelin güvenlik önlemlerini güçlendirmeyi planlıyor. Bunların arasında modelin kötüye kullanılmasının önlenmesi, <strong>prompt injection</strong> saldırılarına karşı korunması ve modelde olası uyumsuz davranışların izlenmesi yer alıyor.</p>
+<p> Gemini 4'ün duyurulması aynı zamanda Google'ın model yol haritasında da bir değişikliğe işaret ediyor. Şirket, daha önce haziran ayında yayınlanması planlanan Gemini 3.5 Pro'yu artık piyasaya sürmeyeceğini açıkladı. Böylece Google, aylar süren gecikmelerin ardından doğrudan Gemini 4 nesline geçmiş oldu. </p>
+<p>Gemini 4 Argon'un duyurusu, OpenAI ve Anthropic'in üst seviye modeller konusundaki rekabeti hızlandırdığı bir döneme denk geliyor. Google ise Argon ile özellikle karmaşık iş akışları, yazılım geliştirme ve siber güvenlik gibi profesyonel kullanım senaryolarında yeniden yapay zeka yarışının ön sıralarında konumlanmayı hedefliyor.</p>
+]]></content:encoded>
+			<guid isPermaLink="false">https://webrazzi.com/2026/10/01/google-yeni-amiral-gemisi-yapay-zeka-modeli-gemini-4-argonu-tanitti/</guid>
+			<dc:creator><![CDATA[Tuğçe İçözü]]></dc:creator>
+			<pubDate>Thu, 01 Oct 2026 07:30:00 +0000</pubDate>
+			<wfw:commentRss>https://webrazzi.com/2026/10/01/google-yeni-amiral-gemisi-yapay-zeka-modeli-gemini-4-argonu-tanitti/feed</wfw:commentRss>
+			<slash:comments>0</slash:comments>
+			<media:content url="https://cdn.webrazzi.com/uploads/2026/10/gemini-4-argon-444.png" width="240" height="135" medium="image"   />
+			<media:thumbnail url="https://cdn.webrazzi.com/uploads/2026/10/gemini-4-argon-444_240x135.png" width="240" height="135"   />
+			<custom:socialShare>true</custom:socialShare>
+		</item>
+	</channel>
+</rss>
