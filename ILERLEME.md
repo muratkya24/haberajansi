@@ -4,8 +4,8 @@ Bu dosya her adımdan sonra güncellenir. Yeni bir oturum önce `PLAN.md` bölü
 
 ## Şu anki durum
 
-- **Son tamamlanan adım:** 4.7 Ana özetler ve abartı freni (2026-10-05)
-- **Sıradaki adım:** 4.8 Göz at satırlarını iyileştirme
+- **Son tamamlanan adım:** 4.8 Göz at satırlarını iyileştirme (2026-10-05)
+- **Sıradaki adım:** 4.9 Bülten bileşimi ve kuru çalıştırma
 - **Yarım kalan iş:** yok
 - **Kullanıcıyı bekleyen:** yok
 
@@ -54,7 +54,7 @@ Adımların ayrıntısı `docs/06-adimlar.md` içinde.
 - [x] 4.5 Puan ve kademeler
 - [x] 4.6 Tam metin okuma
 - [x] 4.7 Ana özetler ve abartı freni
-- [ ] 4.8 Göz at satırlarını iyileştirme
+- [x] 4.8 Göz at satırlarını iyileştirme
 - [ ] 4.9 Bülten bileşimi ve kuru çalıştırma
 
 ### Aşama 5 · Telegram
@@ -143,6 +143,7 @@ Adım 14.5'te anahtarsız maddeler, Aşama 15'te canlı maddeler buraya işlenir
 
 En yeni kayıt üstte. Biçim: tarih, adım, ne yapıldı, varsa sorun.
 
+- 2026-10-05 · 4.8 · refine_skim: göz at haberlerinin ilk 1.500 karakteri tek skim_refine çağrısıyla verilir, dönen satırlar yazılır (girdide olmayan kimlik atılır); refine_skim kapalıyken çağrı yapılmaz ve sayfalar çekilmez; hata durumunda eski satırlar kalır; bülten başına bir kez. 4 test geçiyor.
 - 2026-10-05 · 4.7 · write_briefs: her mutlaka oku haberi için brief görevi; isteme metnin durumu girer (tam metin, metnin ilk bölümü, yalnızca başlık ve kısa özet); guven alanı kodun bildiği durumla düşük olana çekilir; abartılı yanıt çalıştırıcıda bir kez yeniden yazdırılır; hata durumunda brief_status failed, kota dolunca kalanlar çağrılmaz; yazılmış özet yeniden istenmez. Zenginleştirme aşaması hatta bağlandı. 7 test geçiyor.
 - 2026-10-05 · 4.6 · deep_read: üst kademe haberlerinin ana maddesinin sayfası çekilir, trafilatura ile ayıklanır; tam sayfa ok, 1.200 karakterden kısa metin partial, çekme ya da ayıklama hatası failed; metni olan ya da denenmiş madde yeniden çekilmez; 24.000 karakterde kesilir; Reddit, Hacker News ve YouTube sayfaları çekilmez. story_text ana maddenin metni yoksa aynı haberin başka maddesine düşer. Üç yazı sayfası kaydedildi (Simon Willison, Hugging Face, Webrazzi). 6 test geçiyor.
 - 2026-10-05 · 4.5 · Popülerlik (kaynak sayısı, Hacker News, Reddit, Hugging Face sinyalleri), tazelik ve puan formülü; parçalar score_parts içinde. Aday kümesi, yeniden yükselme kuralı (bir kez), bölümlere dağıtım: must, skim, focus, tools, rest, digest, offtopic. Plandaki elle hesaplanmış örnek 13,8 veriyor. 26 test geçiyor.
