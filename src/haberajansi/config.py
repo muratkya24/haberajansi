@@ -46,6 +46,7 @@ class BulletinSettings(_Strict):
     refine_skim: bool = True
     rest_page_size: int = 25
     max_failures: int = 3
+    triage_batch: int = 20
     raw_count: int = 20
 
 

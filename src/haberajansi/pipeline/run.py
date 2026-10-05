@@ -80,12 +80,18 @@ async def _step_cluster(ctx: RunContext) -> None:
     await step_cluster(ctx)
 
 
+async def _step_triage(ctx: RunContext) -> None:
+    from haberajansi.pipeline.triage import step_triage
+
+    await step_triage(ctx)
+
+
 # Her adım, bülteni adını taşıdığı aşamaya getirir. Gövdeler kendi modüllerinde.
 STEPS: list[tuple[str, Step]] = [
     ("fetched", _step_fetch),
     ("digested", _step_digest),
     ("clustered", _step_cluster),
-    ("triaged", _noop),
+    ("triaged", _step_triage),
     ("ranked", _noop),
     ("enriched", _noop),
     ("composed", _noop),

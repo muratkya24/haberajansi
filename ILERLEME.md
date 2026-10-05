@@ -4,8 +4,8 @@ Bu dosya her adımdan sonra güncellenir. Yeni bir oturum önce `PLAN.md` bölü
 
 ## Şu anki durum
 
-- **Son tamamlanan adım:** 4.3 Kümeleme (2026-10-05)
-- **Sıradaki adım:** 4.4 Ön değerlendirme
+- **Son tamamlanan adım:** 4.4 Ön değerlendirme (2026-10-05)
+- **Sıradaki adım:** 4.5 Puan ve kademeler
 - **Yarım kalan iş:** yok
 - **Kullanıcıyı bekleyen:** yok
 
@@ -50,7 +50,7 @@ Adımların ayrıntısı `docs/06-adimlar.md` içinde.
 - [x] 4.1 Hat orkestrasyonu ve devam ettirme
 - [x] 4.2 Bülten ayıklama
 - [x] 4.3 Kümeleme
-- [ ] 4.4 Ön değerlendirme
+- [x] 4.4 Ön değerlendirme
 - [ ] 4.5 Puan ve kademeler
 - [ ] 4.6 Tam metin okuma
 - [ ] 4.7 Ana özetler ve abartı freni
@@ -143,6 +143,7 @@ Adım 14.5'te anahtarsız maddeler, Aşama 15'te canlı maddeler buraya işlenir
 
 En yeni kayıt üstte. Biçim: tarih, adım, ne yapıldı, varsa sorun.
 
+- 2026-10-05 · 4.4 · Bekleyen haberler 20'lik gruplarla triage görevine verilir; eksik kalan kimlikler bir kez daha istenir; sözlükte olmayan etiket atılır, new_tag önerisi olay olarak yazılır; hata durumunda ilgi 3, kategori diger, özgün başlık; kota ya da anahtar hatasında kalan gruplar için model çağrılmaz. Profil ve etiket sözlüğü erişimi için personalization/profile.py ve tags.py açıldı (odak komutları 7.1'de). 7 test geçiyor.
 - 2026-10-05 · 4.3 · Üç kademe: aynı kanonik adres, başlık benzerliği (difflib, 0,88, 72 saat), tek model çağrısıyla gruplama ve çıktının doğrulanması. Son günlerin haberlerine bağlama ya da yeni haber açma, ana maddenin öncelik sırasıyla seçimi, haber birleştirme (bağlı kayıtlar taşınır). repo_stories ve text/similarity yazıldı. 12 test geçiyor.
 - 2026-10-05 · 4.2 · Çekme aşaması hatta bağlandı. Bülten ayıklama: sayının metni akıştan ya da sayfasından alınır, digest_extract çağrılır, dönen adres sayının gerçek bağlantı listesiyle (kanonik adres) karşılaştırılır, listede olmayan atılır, kalanlar via_item_id ile yazılır; sayfa bağlantıları anma olarak kaydedilir; model ya da sayfa hatasında sayı tek madde kalır; her sayı bir kez işlenir. Kayıt olarak adım 0.3'teki iki sayı sayfası kullanıldı. 7 test geçiyor.
 - 2026-10-05 · 4.1 · run_daily: bülten kaydını açar ya da bulur, aşama makinesini yürütür, hata olursa aşama yerinde kalır ve yeniden çalıştırma oradan sürer, üç düşüşte failed ve tek hata mesajı, tek hat kilidi, kuru kayıt her seferinde yenilenir. repo_bulletins yazıldı. Aşama gövdeleri sonraki adımlarda dolacak. 6 test geçiyor.
