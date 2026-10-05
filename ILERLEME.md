@@ -4,8 +4,8 @@ Bu dosya her adımdan sonra güncellenir. Yeni bir oturum önce `PLAN.md` bölü
 
 ## Şu anki durum
 
-- **Son tamamlanan adım:** 1.4 Test altyapısı (2026-10-05)
-- **Sıradaki adım:** 2.1 Ortak HTTP istemcisi
+- **Son tamamlanan adım:** 2.1 Ortak HTTP istemcisi (2026-10-05)
+- **Sıradaki adım:** 2.2 Kaynak eşitleme ve kayıt defteri
 - **Yarım kalan iş:** yok
 - **Kullanıcıyı bekleyen:** yok
 
@@ -26,7 +26,7 @@ Adımların ayrıntısı `docs/06-adimlar.md` içinde.
 - [x] 1.4 Test altyapısı
 
 ### Aşama 2 · Kaynak çekme
-- [ ] 2.1 Ortak HTTP istemcisi
+- [x] 2.1 Ortak HTTP istemcisi
 - [ ] 2.2 Kaynak eşitleme ve kayıt defteri
 - [ ] 2.3 RSS çekici ve normalizasyon
 - [ ] 2.4 Reddit çekici
@@ -143,6 +143,7 @@ Adım 14.5'te anahtarsız maddeler, Aşama 15'te canlı maddeler buraya işlenir
 
 En yeni kayıt üstte. Biçim: tarih, adım, ne yapıldı, varsa sorun.
 
+- 2026-10-05 · 2.1 · HttpClient: yeniden deneme, ana makine başına 2 ve toplam 8 eşzamanlılık, koşullu istek, Reddit için tek sıra ve 65 sn aralık, 429 beklemesi. 9 test geçiyor.
 - 2026-10-05 · 1.4 · conftest: geçici proje kökü, göçü yapılmış veritabanı, sahte saat ve kaydedilen bekleme, FakeMessenger. Messenger arayüzü reply_to ile tanımlandı. uv run pytest: 28 test yeşil.
 - 2026-10-05 · 1.3 · connect, migrate, transaction, ayar okuma ve yazma. 001_init.sql belgedeki şemayla aynı. db goc komutu bağlandı. 6 test geçiyor (FTS 'zekâ' kaydını 'zeka' ile buluyor).
 - 2026-10-05 · 1.2 · Ayar dosyaları belgelerden aynen üretildi (50 kaynak, 47'si günlük). config.py pydantic ile doğruluyor, hataları Türkçe ve dosya/alan adıyla bildiriyor. 8 test geçiyor.
