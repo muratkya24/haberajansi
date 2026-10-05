@@ -92,6 +92,14 @@ async def _step_rank(ctx: RunContext) -> None:
     await step_rank(ctx)
 
 
+async def _step_enrich(ctx: RunContext) -> None:
+    from haberajansi.db import repo_bulletins
+    from haberajansi.pipeline import deepread
+
+    sections = repo_bulletins.entries(ctx.conn, ctx.bulletin.id)
+    ctx.stat(deep_read=await deepread.deep_read(ctx, [*sections.get("must", []), *sections.get("skim", [])]))
+
+
 # Her adım, bülteni adını taşıdığı aşamaya getirir. Gövdeler kendi modüllerinde.
 STEPS: list[tuple[str, Step]] = [
     ("fetched", _step_fetch),
@@ -99,7 +107,7 @@ STEPS: list[tuple[str, Step]] = [
     ("clustered", _step_cluster),
     ("triaged", _step_triage),
     ("ranked", _step_rank),
-    ("enriched", _noop),
+    ("enriched", _step_enrich),
     ("composed", _noop),
 ]
 # Bülten "composed" olduktan sonra: kuru çalıştırmada önizleme, gerçekte gönderim.

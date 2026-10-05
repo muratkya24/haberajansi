@@ -48,6 +48,7 @@ class BulletinSettings(_Strict):
     max_failures: int = 3
     triage_batch: int = 20
     release_top_relevance: float = 8
+    skim_refine_chars: int = 1500
     raw_count: int = 20
 
 

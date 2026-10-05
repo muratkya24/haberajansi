@@ -33,6 +33,12 @@ OTHERS = {
     "anthropic_sitemap.xml": "https://www.anthropic.com/sitemap.xml",
     "hf_daily_papers.json": "https://huggingface.co/api/daily_papers",
 }
+# Tam metin okuma (adım 4.6) için yazı sayfaları: uzun, orta ve Türkçe birer örnek.
+PAGES = {
+    "page_simonwillison.html": "https://simonwillison.net/2026/Oct/3/default-hard-budget-caps/",
+    "page_huggingface.html": "https://huggingface.co/blog/open-tts-leaderboard",
+    "page_webrazzi.html": "https://webrazzi.com/2026/10/05/google-gemini-da-ucretsiz-ve-ai-plus-kullanicilarinin-model-erisimini-kisitliyor/",
+}
 ENTRY = re.compile(rb"<(item|entry)[\s>].*?</\1>", re.S)
 
 
@@ -54,7 +60,7 @@ def trim_feed(data: bytes, limit: int = MAX_BYTES) -> bytes:
 
 
 def main(names: list[str]) -> None:
-    targets = {**FEEDS, **OTHERS}
+    targets = {**FEEDS, **OTHERS, **PAGES}
     if names:
         targets = {k: v for k, v in targets.items() if k in names}
     with httpx.Client(headers={"User-Agent": UA}, timeout=20, follow_redirects=True) as client:
@@ -64,6 +70,8 @@ def main(names: list[str]) -> None:
             data = response.content
             if name in FEEDS:
                 data = trim_feed(data)
+            elif name in PAGES:
+                data = data[:MAX_BYTES]
             elif name.endswith(".json"):
                 data = json.dumps(response.json()[:25], ensure_ascii=False).encode()
             (HERE / name).write_bytes(data)

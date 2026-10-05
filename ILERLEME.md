@@ -4,8 +4,8 @@ Bu dosya her adımdan sonra güncellenir. Yeni bir oturum önce `PLAN.md` bölü
 
 ## Şu anki durum
 
-- **Son tamamlanan adım:** 4.5 Puan ve kademeler (2026-10-05)
-- **Sıradaki adım:** 4.6 Tam metin okuma
+- **Son tamamlanan adım:** 4.6 Tam metin okuma (2026-10-05)
+- **Sıradaki adım:** 4.7 Ana özetler ve abartı freni
 - **Yarım kalan iş:** yok
 - **Kullanıcıyı bekleyen:** yok
 
@@ -52,7 +52,7 @@ Adımların ayrıntısı `docs/06-adimlar.md` içinde.
 - [x] 4.3 Kümeleme
 - [x] 4.4 Ön değerlendirme
 - [x] 4.5 Puan ve kademeler
-- [ ] 4.6 Tam metin okuma
+- [x] 4.6 Tam metin okuma
 - [ ] 4.7 Ana özetler ve abartı freni
 - [ ] 4.8 Göz at satırlarını iyileştirme
 - [ ] 4.9 Bülten bileşimi ve kuru çalıştırma
@@ -143,6 +143,7 @@ Adım 14.5'te anahtarsız maddeler, Aşama 15'te canlı maddeler buraya işlenir
 
 En yeni kayıt üstte. Biçim: tarih, adım, ne yapıldı, varsa sorun.
 
+- 2026-10-05 · 4.6 · deep_read: üst kademe haberlerinin ana maddesinin sayfası çekilir, trafilatura ile ayıklanır; tam sayfa ok, 1.200 karakterden kısa metin partial, çekme ya da ayıklama hatası failed; metni olan ya da denenmiş madde yeniden çekilmez; 24.000 karakterde kesilir; Reddit, Hacker News ve YouTube sayfaları çekilmez. story_text ana maddenin metni yoksa aynı haberin başka maddesine düşer. Üç yazı sayfası kaydedildi (Simon Willison, Hugging Face, Webrazzi). 6 test geçiyor.
 - 2026-10-05 · 4.5 · Popülerlik (kaynak sayısı, Hacker News, Reddit, Hugging Face sinyalleri), tazelik ve puan formülü; parçalar score_parts içinde. Aday kümesi, yeniden yükselme kuralı (bir kez), bölümlere dağıtım: must, skim, focus, tools, rest, digest, offtopic. Plandaki elle hesaplanmış örnek 13,8 veriyor. 26 test geçiyor.
 - 2026-10-05 · 4.4 · Bekleyen haberler 20'lik gruplarla triage görevine verilir; eksik kalan kimlikler bir kez daha istenir; sözlükte olmayan etiket atılır, new_tag önerisi olay olarak yazılır; hata durumunda ilgi 3, kategori diger, özgün başlık; kota ya da anahtar hatasında kalan gruplar için model çağrılmaz. Profil ve etiket sözlüğü erişimi için personalization/profile.py ve tags.py açıldı (odak komutları 7.1'de). 7 test geçiyor.
 - 2026-10-05 · 4.3 · Üç kademe: aynı kanonik adres, başlık benzerliği (difflib, 0,88, 72 saat), tek model çağrısıyla gruplama ve çıktının doğrulanması. Son günlerin haberlerine bağlama ya da yeni haber açma, ana maddenin öncelik sırasıyla seçimi, haber birleştirme (bağlı kayıtlar taşınır). repo_stories ve text/similarity yazıldı. 12 test geçiyor.
