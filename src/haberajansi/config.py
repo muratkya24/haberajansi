@@ -45,6 +45,8 @@ class BulletinSettings(_Strict):
     partial_content_chars: int = 1200
     refine_skim: bool = True
     rest_page_size: int = 25
+    max_failures: int = 3
+    raw_count: int = 20
 
 
 class WeeklySettings(_Strict):

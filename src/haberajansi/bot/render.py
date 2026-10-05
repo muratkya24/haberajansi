@@ -19,3 +19,8 @@ def notice_sources_broken(names: Sequence[str], days: int) -> str:
     """Günlerdir yanıt vermeyen kaynaklar (docs/05 bölüm 3.1)."""
     listed = ", ".join(names)
     return f"{len(names)} kaynak {days} gündür yanıt vermiyor ({listed})."
+
+
+def bulletin_failed(reason: str) -> str:
+    """Bülten üç kez hazırlanamadığında gönderilen tek mesaj (docs/05 bölüm 8)."""
+    return f"Bugünkü bülteni hazırlayamadım: {esc(reason)}. /bulten ile yeniden deneyebilirsin."

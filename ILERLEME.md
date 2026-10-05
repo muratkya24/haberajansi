@@ -4,8 +4,8 @@ Bu dosya her adımdan sonra güncellenir. Yeni bir oturum önce `PLAN.md` bölü
 
 ## Şu anki durum
 
-- **Son tamamlanan adım:** 3.7 Rol çözümleme, yedek zinciri ve doktorun model bölümü (2026-10-05)
-- **Sıradaki adım:** 4.1 Hat orkestrasyonu ve devam ettirme
+- **Son tamamlanan adım:** 4.1 Hat orkestrasyonu ve devam ettirme (2026-10-05)
+- **Sıradaki adım:** 4.2 Bülten ayıklama
 - **Yarım kalan iş:** yok
 - **Kullanıcıyı bekleyen:** yok
 
@@ -47,7 +47,7 @@ Adımların ayrıntısı `docs/06-adimlar.md` içinde.
 - [x] 3.7 Rol çözümleme, yedek zinciri ve doktorun model bölümü
 
 ### Aşama 4 · Günlük işleme hattı
-- [ ] 4.1 Hat orkestrasyonu ve devam ettirme
+- [x] 4.1 Hat orkestrasyonu ve devam ettirme
 - [ ] 4.2 Bülten ayıklama
 - [ ] 4.3 Kümeleme
 - [ ] 4.4 Ön değerlendirme
@@ -143,6 +143,7 @@ Adım 14.5'te anahtarsız maddeler, Aşama 15'te canlı maddeler buraya işlenir
 
 En yeni kayıt üstte. Biçim: tarih, adım, ne yapıldı, varsa sorun.
 
+- 2026-10-05 · 4.1 · run_daily: bülten kaydını açar ya da bulur, aşama makinesini yürütür, hata olursa aşama yerinde kalır ve yeniden çalıştırma oradan sürer, üç düşüşte failed ve tek hata mesajı, tek hat kilidi, kuru kayıt her seferinde yenilenir. repo_bulletins yazıldı. Aşama gövdeleri sonraki adımlarda dolacak. 6 test geçiyor.
 - 2026-10-05 · 3.7 · Görevden role ve istemciye çözümleme testleri, sahte kip (bayrak ve HABERAJANSI_FAKE_LLM=1), anahtar yokken Türkçe AuthError. doktor komutu her rol için anahtarın varlığını (değeri basmadan), deneme çağrısını ve model listesini denetliyor; anahtarsız çalışınca GEMINI_API_KEY eksik diyor ve 0 ile çıkıyor. Aşama 3 tamam: uv run pytest 254 test yeşil.
 - 2026-10-05 · 3.6 · AnthropicClient: claude-api becerisi yüklenip kurallarına uyuldu. output_config.format ile yapılandırılmış çıktı (şema yalnızca yapıya indirgenir), Haiku 4.5'te thinking ve effort gönderilmez, diğer modellerde effort ile derinlik ve düşünme için token payı, temperature yok, refusal Refused, hata eşlemesi. Taklit istemciyle 13 test geçiyor.
 - 2026-10-05 · 3.5 · OpenAICompatClient: base_url ile istemci, yanıt biçiminde üç basamak (JSON şeması, düz JSON, yalnızca istem) ve max_completion_tokens yerine max_tokens geri düşmesi sağlayıcı başına hatırlanıyor; content_filter ve refusal Refused; hata eşlemesi. Taklit istemciyle 13 test geçiyor.
