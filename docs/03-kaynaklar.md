@@ -4,7 +4,7 @@ Bu belge kaynak listesinin tamamını ve her kaynak türünün nasıl çekilece�
 
 ## 1. `config/sources.yaml`
 
-Bu içerik adım 1.2'de dosyaya aynen yazılır. 49 kaynak: 46'sı günlük, 3'ü haftalık.
+Bu içerik adım 1.2'de dosyaya aynen yazılır. 50 kaynak: 47'si günlük, 3'ü haftalık. (Plan 49 kaynakla yazıldı; Google DeepMind adım 0.4'te, S3 denemesi geçince eklendi. Diğer belgelerdeki 49 ve 46 sayıları bu yüzden 50 ve 47 olarak okunur.)
 
 Alanlar: `key` (benzersiz kısa ad), `name`, `kind`, `category`, `url`, `lang` (varsayılan `en`), `weight` (varsayılan 1.0), `schedule` (varsayılan `daily`), `options`.
 
@@ -46,7 +46,7 @@ sources:
   - {key: karpathy, name: Andrej Karpathy, kind: rss, category: blog, weight: 1.2,
      url: "https://karpathy.bearblog.dev/feed/", options: {sparse: true}}
 
-  # --- Resmî bloglar (7) ---
+  # --- Resmî bloglar (8) ---
   - {key: openai-news, name: OpenAI, kind: rss, category: resmi, weight: 1.1,
      url: "https://openai.com/news/rss.xml"}
   - {key: google-ai, name: Google AI, kind: rss, category: resmi, weight: 1.1,
@@ -59,6 +59,8 @@ sources:
      url: "https://ollama.com/blog/rss.xml"}
   - {key: langchain-blog, name: LangChain, kind: rss, category: resmi, weight: 1.0,
      url: "https://blog.langchain.com/rss.xml"}
+  - {key: deepmind, name: Google DeepMind, kind: rss, category: resmi, weight: 1.1,
+     url: "https://deepmind.google/blog/rss.xml"}
   - {key: anthropic, name: Anthropic, kind: sitemap, category: resmi, weight: 1.1,
      url: "https://www.anthropic.com/sitemap.xml",
      options: {include: ["/news/", "/engineering/"]}}
@@ -140,7 +142,7 @@ sources:
      options: {since: weekly, languages: ["", "python"]}}
 ```
 
-Deneme adayı (adım 0.3, S3 sonucuna göre eklenir): Google DeepMind, `https://deepmind.google/blog/rss.xml`. 4 Ekim'de 200 ve RSS başlığı döndü ama standart kütüphane ayrıştırıcısı hata verdi. `feedparser` ayrıştırabiliyorsa `category: resmi`, `weight: 1.1` ile 50. kaynak olarak ekle.
+Google DeepMind (`https://deepmind.google/blog/rss.xml`) planda deneme adayıydı. 5 Ekim 2026'daki S3 denemesinde `feedparser` akışı sorunsuz ayrıştırdı (100 girdi, hepsi tarihli), bu yüzden 50. kaynak olarak listeye girdi.
 
 ### Eşitleme kuralı
 

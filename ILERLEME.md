@@ -4,8 +4,8 @@ Bu dosya her adımdan sonra güncellenir. Yeni bir oturum önce `PLAN.md` bölü
 
 ## Şu anki durum
 
-- **Son tamamlanan adım:** 0.3 Risk denemeleri (2026-10-05)
-- **Sıradaki adım:** 0.4 Planı denemelere göre düzelt
+- **Son tamamlanan adım:** 0.4 Planı denemelere göre düzelt (2026-10-05)
+- **Sıradaki adım:** 1.1 Paket iskeleti ve komut satırı
 - **Yarım kalan iş:** yok
 - **Kullanıcıyı bekleyen:** yok
 
@@ -17,7 +17,7 @@ Adımların ayrıntısı `docs/06-adimlar.md` içinde.
 - [x] 0.1 Depo ve ortam
 - [x] 0.2 Kütüphane belgelerini doğrula
 - [x] 0.3 Risk denemeleri
-- [ ] 0.4 Planı denemelere göre düzelt
+- [x] 0.4 Planı denemelere göre düzelt
 
 ### Aşama 1 · İskelet
 - [ ] 1.1 Paket iskeleti ve komut satırı
@@ -143,6 +143,7 @@ Adım 14.5'te anahtarsız maddeler, Aşama 15'te canlı maddeler buraya işlenir
 
 En yeni kayıt üstte. Biçim: tarih, adım, ne yapıldı, varsa sorun.
 
+- 2026-10-05 · 0.4 · Denemelerin sonuçları plana işlendi: DeepMind 50. kaynak olarak eklendi (docs/03 ve sources.yaml). Başarısız deneme yok; S7'deki Ars Technica notu sapmalara yazıldı.
 - 2026-10-05 · 0.3 · Sekiz risk denemesi çalıştırıldı, hepsi geçti (S7'de yalnızca Ars Technica yazı sayfası 405 verdi). Sonuçlar tabloda. Kayıtlar tests/fixtures altına alındı.
 - 2026-10-05 · 0.2 · Sekiz kütüphanenin kurulu sürümü incelendi, docs/NOTLAR-kutuphaneler.md yazıldı. Ağsız örnekler çalıştırıldı. Not: openai 3.x ve anthropic 1.x httpx2 kullanıyor; anthropic create imzasında temperature yok.
 - 2026-10-05 · 0.1 · git deposu açıldı, pyproject ve .gitignore yazıldı, paketler kuruldu (uv sync). İçe aktarma denetimi geçti.
@@ -152,7 +153,10 @@ En yeni kayıt üstte. Biçim: tarih, adım, ne yapıldı, varsa sorun.
 
 Plandan her sapma buraya gerekçesiyle yazılır.
 
-_Henüz yok._
+- **2026-10-05 · adım 0.4 · Google DeepMind 50. kaynak oldu.** S3 denemesinde akış `feedparser` ile ayrıştı. Plan bunu öngörüyordu (`docs/03` bölüm 1). Kaynak sayısı 50, günlük kaynak 47 oldu. `docs/03` ve `config/sources.yaml` güncellendi; `PLAN.md`, `docs/01` ve `docs/06` içindeki 49 ve 46 sayıları 50 ve 47 olarak okunur. Kabul eşiği (günlük kaynakların en az 42'si "tamam") aynı kaldı.
+- **2026-10-05 · adım 0.4 · Ars Technica yazı sayfaları çekilemiyor (405, bot koruması).** Akışı tam metin verdiği için sayfa çekimine gerek yok, davranış değişmiyor. Başka bir kaynakta aynı durum olursa Ö5'teki "tam metni okuyamadım" yolu çalışır.
+- **2026-10-05 · adım 0.4 · Reddit'in kendi medya adresleri dış bağlantı sayılmaz.** `i.redd.it`, `v.redd.it` ve `reddit.com` adreslerine giden `[link]` bağlantısında maddenin adresi gönderinin kendisi olur (`docs/03` bölüm 2.2'deki "Reddit dışına gidiyorsa" kuralının netleştirilmesi).
+- **2026-10-05 · adım 0.2 · `openai` 3.x ve `anthropic` 1.x `httpx2` üzerine kurulu.** Kaynak çekme kodu `httpx` kullanır, model SDK'larına `httpx` nesnesi verilmez. Anthropic `messages.create` imzasında `temperature` yok; Anthropic adaptörü bu değeri göndermeyecek (`docs/NOTLAR-kutuphaneler.md`).
 
 ## Kullanıcıdan beklenenler
 
