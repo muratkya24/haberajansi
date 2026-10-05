@@ -4,8 +4,8 @@ Bu dosya her adımdan sonra güncellenir. Yeni bir oturum önce `PLAN.md` bölü
 
 ## Şu anki durum
 
-- **Son tamamlanan adım:** 0.1 Depo ve ortam (2026-10-05)
-- **Sıradaki adım:** 0.2 Kütüphane belgelerini doğrula
+- **Son tamamlanan adım:** 0.2 Kütüphane belgelerini doğrula (2026-10-05)
+- **Sıradaki adım:** 0.3 Risk denemeleri
 - **Yarım kalan iş:** yok
 - **Kullanıcıyı bekleyen:** yok
 
@@ -15,7 +15,7 @@ Adımların ayrıntısı `docs/06-adimlar.md` içinde.
 
 ### Aşama 0 · Hazırlık ve doğrulama
 - [x] 0.1 Depo ve ortam
-- [ ] 0.2 Kütüphane belgelerini doğrula
+- [x] 0.2 Kütüphane belgelerini doğrula
 - [ ] 0.3 Risk denemeleri
 - [ ] 0.4 Planı denemelere göre düzelt
 
@@ -141,6 +141,7 @@ Adım 14.5'te anahtarsız maddeler, Aşama 15'te canlı maddeler buraya işlenir
 
 En yeni kayıt üstte. Biçim: tarih, adım, ne yapıldı, varsa sorun.
 
+- 2026-10-05 · 0.2 · Sekiz kütüphanenin kurulu sürümü incelendi, docs/NOTLAR-kutuphaneler.md yazıldı. Ağsız örnekler çalıştırıldı. Not: openai 3.x ve anthropic 1.x httpx2 kullanıyor; anthropic create imzasında temperature yok.
 - 2026-10-05 · 0.1 · git deposu açıldı, pyproject ve .gitignore yazıldı, paketler kuruldu (uv sync). İçe aktarma denetimi geçti.
 - 2026-10-05 · plan · Plan belgeleri yazıldı. Kod yok.
 
