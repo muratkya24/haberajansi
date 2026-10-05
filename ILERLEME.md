@@ -4,8 +4,8 @@ Bu dosya her adımdan sonra güncellenir. Yeni bir oturum önce `PLAN.md` bölü
 
 ## Şu anki durum
 
-- **Son tamamlanan adım:** 4.4 Ön değerlendirme (2026-10-05)
-- **Sıradaki adım:** 4.5 Puan ve kademeler
+- **Son tamamlanan adım:** 4.5 Puan ve kademeler (2026-10-05)
+- **Sıradaki adım:** 4.6 Tam metin okuma
 - **Yarım kalan iş:** yok
 - **Kullanıcıyı bekleyen:** yok
 
@@ -51,7 +51,7 @@ Adımların ayrıntısı `docs/06-adimlar.md` içinde.
 - [x] 4.2 Bülten ayıklama
 - [x] 4.3 Kümeleme
 - [x] 4.4 Ön değerlendirme
-- [ ] 4.5 Puan ve kademeler
+- [x] 4.5 Puan ve kademeler
 - [ ] 4.6 Tam metin okuma
 - [ ] 4.7 Ana özetler ve abartı freni
 - [ ] 4.8 Göz at satırlarını iyileştirme
@@ -143,6 +143,7 @@ Adım 14.5'te anahtarsız maddeler, Aşama 15'te canlı maddeler buraya işlenir
 
 En yeni kayıt üstte. Biçim: tarih, adım, ne yapıldı, varsa sorun.
 
+- 2026-10-05 · 4.5 · Popülerlik (kaynak sayısı, Hacker News, Reddit, Hugging Face sinyalleri), tazelik ve puan formülü; parçalar score_parts içinde. Aday kümesi, yeniden yükselme kuralı (bir kez), bölümlere dağıtım: must, skim, focus, tools, rest, digest, offtopic. Plandaki elle hesaplanmış örnek 13,8 veriyor. 26 test geçiyor.
 - 2026-10-05 · 4.4 · Bekleyen haberler 20'lik gruplarla triage görevine verilir; eksik kalan kimlikler bir kez daha istenir; sözlükte olmayan etiket atılır, new_tag önerisi olay olarak yazılır; hata durumunda ilgi 3, kategori diger, özgün başlık; kota ya da anahtar hatasında kalan gruplar için model çağrılmaz. Profil ve etiket sözlüğü erişimi için personalization/profile.py ve tags.py açıldı (odak komutları 7.1'de). 7 test geçiyor.
 - 2026-10-05 · 4.3 · Üç kademe: aynı kanonik adres, başlık benzerliği (difflib, 0,88, 72 saat), tek model çağrısıyla gruplama ve çıktının doğrulanması. Son günlerin haberlerine bağlama ya da yeni haber açma, ana maddenin öncelik sırasıyla seçimi, haber birleştirme (bağlı kayıtlar taşınır). repo_stories ve text/similarity yazıldı. 12 test geçiyor.
 - 2026-10-05 · 4.2 · Çekme aşaması hatta bağlandı. Bülten ayıklama: sayının metni akıştan ya da sayfasından alınır, digest_extract çağrılır, dönen adres sayının gerçek bağlantı listesiyle (kanonik adres) karşılaştırılır, listede olmayan atılır, kalanlar via_item_id ile yazılır; sayfa bağlantıları anma olarak kaydedilir; model ya da sayfa hatasında sayı tek madde kalır; her sayı bir kez işlenir. Kayıt olarak adım 0.3'teki iki sayı sayfası kullanıldı. 7 test geçiyor.
@@ -178,6 +179,8 @@ En yeni kayıt üstte. Biçim: tarih, adım, ne yapıldı, varsa sorun.
 
 Plandan her sapma buraya gerekçesiyle yazılır.
 
+- **2026-10-05 · adım 4.5 · Geri bildirim terimi ve yeniden yükselme için teslim anı sinyalleri.** Puandaki geri bildirim, haberin etiket ağırlıklarının toplamı ile ana kaynağın `feedback_adj` değeridir, ±2,0 ile sınırlanır (`scoring.feedback.total_clip`). Yeniden yükselme kuralı için haberin teslim anındaki kaynak sayısı ve Hacker News puanı `score_parts.delivered` içinde saklanır (`repo_stories.mark_delivered`, adım 5.3'te gönderimden sonra çağrılacak). "Geri kalan"da gönderilmiş haber, kural tutmadıkça üst kademeye çıkmaz; pencerede yeni maddesi varsa yine "geri kalan"da görünür. Yeni maddesi olmayan haberlerden yalnızca son 3 günde gönderilmiş ve Hacker News maddesi olanlar yükselme için yeniden puanlanır.
+- **2026-10-05 · adım 4.5 · Araçlar ve odak bölümleri dağıtımda şimdiden dolduruluyor.** Üst kademeye girmeyen sürümlerin ilk 3'ü `tools`, odak etiketi taşıyanların ilk 5'i `focus` bölümüne yazılır; ilgi puanı 8 ve üstü sürüm üst kademeye de adaydır (`bulletin.release_top_relevance`). Videolar şimdilik `rest` içinde, "Günün videosu" Aşama 9'da.
 - **2026-10-05 · adım 4.3 · Sahte modelle üretilen sonuçlar gerçek modelle çalışırken sıfırlanır.** Kuru çalıştırma sahte modelle yapılınca değerlendirme, özet ve bülten ayıklama sonuçları veritabanında kalıyor; kural gereği değerlendirilmiş haber yeniden değerlendirilmediği için gerçek bültene "[sahte]" metinler sızardı. `stories.fake` sütunu (003 numaralı göç) ve maddelerdeki `extra.fake` işareti eklendi; gerçek modelle başlayan hat, gönderilmemiş haberlerdeki bu izleri temizler (`pipeline/fakes.py`).
 - **2026-10-05 · adım 4.3 · Video, sürüm ve bülten sayısı başlıkla ya da modelle birleştirilmez.** Bunlar kendi bölümlerinde gösterildiği için yalnızca aynı adres üzerinden birleşirler (Hacker News gönderisi bağladığı videoyla); bülten sayısı her zaman kendi haberidir. Model kümelemesine pencerede yeni maddesi olan gönderilmemiş haberler ve son 3 günde gönderilenler ("eski", en çok 300) girer; grupta eski haber varsa yeniler ona katılır.
 - **2026-10-05 · adım 4.2 · Bültenin penceresi madde ekleyen son aşamada kapanır.** `window_end` bülten ayıklama bittiğinde "şimdi" olarak güncellenir; bir bültenin maddeleri `fetched_at > window_start` ile seçilir. Böylece bu çalıştırmada çekilen maddeler ertesi günün penceresine yeniden girmez. Ayıklanan haberin `external_id` değeri sayının kimliği ve adresin özetidir, yeniden çalıştırmada çoğalmaz.

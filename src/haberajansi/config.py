@@ -47,6 +47,7 @@ class BulletinSettings(_Strict):
     rest_page_size: int = 25
     max_failures: int = 3
     triage_batch: int = 20
+    release_top_relevance: float = 8
     raw_count: int = 20
 
 
@@ -67,6 +68,7 @@ class FeedbackSettings(_Strict):
     source_step: float = 0.1
     source_clip: float = 0.5
     weekly_decay: float = 0.95
+    total_clip: float = 2.0
 
 
 class ScoringSettings(_Strict):
