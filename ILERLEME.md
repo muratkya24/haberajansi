@@ -4,8 +4,8 @@ Bu dosya her adımdan sonra güncellenir. Yeni bir oturum önce `PLAN.md` bölü
 
 ## Şu anki durum
 
-- **Son tamamlanan adım:** 3.1 Tipler, istemler ve şemalar (2026-10-05)
-- **Sıradaki adım:** 3.2 Sahte sağlayıcı
+- **Son tamamlanan adım:** 3.2 Sahte sağlayıcı (2026-10-05)
+- **Sıradaki adım:** 3.3 Çalıştırıcı, sınırlar ve kullanım kaydı
 - **Yarım kalan iş:** yok
 - **Kullanıcıyı bekleyen:** yok
 
@@ -39,7 +39,7 @@ Adımların ayrıntısı `docs/06-adimlar.md` içinde.
 
 ### Aşama 3 · Model katmanı
 - [x] 3.1 Tipler, istemler ve şemalar
-- [ ] 3.2 Sahte sağlayıcı
+- [x] 3.2 Sahte sağlayıcı
 - [ ] 3.3 Çalıştırıcı, sınırlar ve kullanım kaydı
 - [ ] 3.4 Gemini adaptörü
 - [ ] 3.5 OpenAI uyumlu adaptör
@@ -143,6 +143,7 @@ Adım 14.5'te anahtarsız maddeler, Aşama 15'te canlı maddeler buraya işlenir
 
 En yeni kayıt üstte. Biçim: tarih, adım, ne yapıldı, varsa sorun.
 
+- 2026-10-05 · 3.2 · FakeLLM: 14 görevin her biri için şemaya uyan belirlenimli yanıt, script() ile sıralı yanıt ve hata, çağrı kaydı, token tahmini. LLMRequest'e yalnızca sahte sağlayıcının baktığı task ve variables alanları eklendi. 4 test geçiyor.
 - 2026-10-05 · 3.1 · LLMRequest, LLMResult, hata sınıfları; istem yükleyici (tek geçişte yerleştirme, <icerik> etiketlerinin silinmesi); 15 istem dosyası ve abartı listesi docs/04'ten birebir çıkarıldı; 14 görevin pydantic çıktı modeli; metinden JSON çıkarma. 27 test geçiyor.
 - 2026-10-05 · 2.10 · Hacker News ve Reddit dış bağlantıları ile bülten içerik bağlantıları link_mentions tablosuna yazılıyor. 9 test geçiyor. Canlı uçtan uca deneme (geçici veritabanı, Reddit hariç 44 kaynak): 3.770 madde yazıldı, 3.661'i geçmiş, 109'u bültene aday; ikinci çalıştırma hiç madde eklemedi (24 kaynak 304 döndü). Aşama 2 tamam: uv run pytest 158 test yeşil.
 - 2026-10-05 · 2.9 · Pencere hesabı, eşzamanlı çekim, geçmiş işaretleme, sağlık sayaçları, bülten notları, kaynaklar kontrol ve liste komutları. 13 test geçiyor. Canlı: kaynaklar kontrol 47 günlük kaynağın 47'sinde tamam gösterdi (yaklaşık 2,5 dakika; Reddit 3 istek 65 sn arayla). Hacker News 23, Hugging Face makaleler 18 madde; OpenAI akışı 1.247, Hugging Face blogu 874 girdi tutuyor (ilk çalıştırmada geçmiş olarak yazılacak).
