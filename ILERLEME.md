@@ -4,8 +4,8 @@ Bu dosya her adımdan sonra güncellenir. Yeni bir oturum önce `PLAN.md` bölü
 
 ## Şu anki durum
 
-- **Son tamamlanan adım:** 2.7 Site haritası çekici ve metin ayıklama (2026-10-05)
-- **Sıradaki adım:** 2.8 Hugging Face makaleler çekici
+- **Son tamamlanan adım:** 2.8 Hugging Face makaleler çekici (2026-10-05)
+- **Sıradaki adım:** 2.9 Çekme orkestrasyonu ve sağlık
 - **Yarım kalan iş:** yok
 - **Kullanıcıyı bekleyen:** yok
 
@@ -33,7 +33,7 @@ Adımların ayrıntısı `docs/06-adimlar.md` içinde.
 - [x] 2.5 Hacker News çekici
 - [x] 2.6 YouTube kanal çekici
 - [x] 2.7 Site haritası çekici ve metin ayıklama
-- [ ] 2.8 Hugging Face makaleler çekici
+- [x] 2.8 Hugging Face makaleler çekici
 - [ ] 2.9 Çekme orkestrasyonu ve sağlık
 - [ ] 2.10 Bağlantı anmalarının kaydı
 
@@ -143,6 +143,7 @@ Adım 14.5'te anahtarsız maddeler, Aşama 15'te canlı maddeler buraya işlenir
 
 En yeni kayıt üstte. Biçim: tarih, adım, ne yapıldı, varsa sorun.
 
+- 2026-10-05 · 2.8 · Hugging Face makaleler çekici: 20 oy eşiği, adres ve oy alanı. Liste oya göre sıralı değil, tarih olarak listeye giriş anı kullanılıyor. 3 test geçiyor.
 - 2026-10-05 · 2.7 · extract_article ve extract_with_links (trafilatura), site haritası çekici: desen ve lastmod süzgeci, ilk çalıştırmada eski adreslerin sayfası çekilmiyor, sayfa çekilemezse başlık adresin son parçası. 16 test geçiyor.
 - 2026-10-05 · 2.6 · YouTube kanal çekici: video kimliği, adres, açıklama özeti, Shorts atlanıyor. 3 test geçiyor.
 - 2026-10-05 · 2.5 · Hacker News çekici: 48 saat geri bakışlı sorgu, ön elek (12 olumlu, 12 olumsuz başlık), kayıtlı hikâyenin puanı güncelleniyor. 4 Ekim kaydında 81 hikâyeden 18'i ön eleği geçti. 29 test geçiyor.
