@@ -1,0 +1,170 @@
+# İlerleme
+
+Bu dosya her adımdan sonra güncellenir. Yeni bir oturum önce `PLAN.md` bölüm 1'i, sonra bu dosyayı okur ve ilk işaretsiz adımdan devam eder.
+
+## Şu anki durum
+
+- **Son tamamlanan adım:** 0.1 Depo ve ortam (2026-10-05)
+- **Sıradaki adım:** 0.2 Kütüphane belgelerini doğrula
+- **Yarım kalan iş:** yok
+- **Kullanıcıyı bekleyen:** yok
+
+## Adımlar
+
+Adımların ayrıntısı `docs/06-adimlar.md` içinde.
+
+### Aşama 0 · Hazırlık ve doğrulama
+- [x] 0.1 Depo ve ortam
+- [ ] 0.2 Kütüphane belgelerini doğrula
+- [ ] 0.3 Risk denemeleri
+- [ ] 0.4 Planı denemelere göre düzelt
+
+### Aşama 1 · İskelet
+- [ ] 1.1 Paket iskeleti ve komut satırı
+- [ ] 1.2 Ayar dosyaları ve yükleme
+- [ ] 1.3 Veritabanı
+- [ ] 1.4 Test altyapısı
+
+### Aşama 2 · Kaynak çekme
+- [ ] 2.1 Ortak HTTP istemcisi
+- [ ] 2.2 Kaynak eşitleme ve kayıt defteri
+- [ ] 2.3 RSS çekici ve normalizasyon
+- [ ] 2.4 Reddit çekici
+- [ ] 2.5 Hacker News çekici
+- [ ] 2.6 YouTube kanal çekici
+- [ ] 2.7 Site haritası çekici ve metin ayıklama
+- [ ] 2.8 Hugging Face makaleler çekici
+- [ ] 2.9 Çekme orkestrasyonu ve sağlık
+- [ ] 2.10 Bağlantı anmalarının kaydı
+
+### Aşama 3 · Model katmanı
+- [ ] 3.1 Tipler, istemler ve şemalar
+- [ ] 3.2 Sahte sağlayıcı
+- [ ] 3.3 Çalıştırıcı, sınırlar ve kullanım kaydı
+- [ ] 3.4 Gemini adaptörü
+- [ ] 3.5 OpenAI uyumlu adaptör
+- [ ] 3.6 Anthropic adaptörü
+- [ ] 3.7 Rol çözümleme, yedek zinciri ve doktorun model bölümü
+
+### Aşama 4 · Günlük işleme hattı
+- [ ] 4.1 Hat orkestrasyonu ve devam ettirme
+- [ ] 4.2 Bülten ayıklama
+- [ ] 4.3 Kümeleme
+- [ ] 4.4 Ön değerlendirme
+- [ ] 4.5 Puan ve kademeler
+- [ ] 4.6 Tam metin okuma
+- [ ] 4.7 Ana özetler ve abartı freni
+- [ ] 4.8 Göz at satırlarını iyileştirme
+- [ ] 4.9 Bülten bileşimi ve kuru çalıştırma
+
+### Aşama 5 · Telegram
+- [ ] 5.1 PTB uygulaması, sahiplik ve eşleştirme
+- [ ] 5.2 Kalan şablonlar ve klavyeler
+- [ ] 5.3 Gönderim kuyruğu
+- [ ] 5.4 Düğmeler
+- [ ] 5.5 Temel komutlar
+- [ ] 5.6 Sahte Bot API sunucusuyla uçtan uca deneme
+
+### Aşama 6 · Zamanlama ve arka plan
+- [ ] 6.1 Zamanlayıcı ve tek örnek kilidi
+- [ ] 6.2 Uyku engelleme, ağ denetimi ve düzgün kapanış
+- [ ] 6.3 `calistir` komutu ve launchd betikleri
+
+### Aşama 7 · Kişiselleştirme
+- [ ] 7.1 Etiket sözlüğü ve odak
+- [ ] 7.2 Oylardan öğrenme
+- [ ] 7.3 Akşam hatırlatması
+
+### Aşama 8 · Zenginleştirme
+- [ ] 8.1 Topluluk özeti
+- [ ] 8.2 Bunu dene
+- [ ] 8.3 Araçlar köşesi
+
+### Aşama 9 · Video
+- [ ] 9.1 Altyazı çekme
+- [ ] 9.2 Video özeti ve günün videosu
+
+### Aşama 10 · Haftalık rapor
+- [ ] 10.1 Haftalık hat ve zamanlama
+- [ ] 10.2 Haftanın 10'u ve haftanın özeti
+- [ ] 10.3 Karne
+- [ ] 10.4 Model durumu
+- [ ] 10.5 Yükselen depolar
+
+### Aşama 11 · Kaynak keşfi
+- [ ] 11.1 Aday hesaplama
+- [ ] 11.2 Akış bulma ve adres çözümleme
+- [ ] 11.3 Öneri akışı ve kaynak yaşam döngüsü
+- [ ] 11.4 `/kaynaklar` ve `/kaynak_ekle`
+
+### Aşama 12 · Öğrenme yolu
+- [ ] 12.1 Üretim
+- [ ] 12.2 Gönderim, düğmeler ve `/ogren`
+
+### Aşama 13 · Arşiv ve soru sorma
+- [ ] 13.1 Arama dizini ve `/ara`
+- [ ] 13.2 Habere yanıtla soru
+- [ ] 13.3 `/sor` ve serbest metin
+
+### Aşama 14 · Sağlamlaştırma
+- [ ] 14.1 Bozulma modları
+- [ ] 14.2 Yedekleme ve bakım
+- [ ] 14.3 Doktor ve model karşılaştırma
+- [ ] 14.4 Belgeler
+- [ ] 14.5 Uçtan uca prova
+
+### Aşama 15 · Canlıya alma (kullanıcıyla)
+- [ ] 15.1 Telegram botu
+- [ ] 15.2 Model anahtarı ve model seçimi
+- [ ] 15.3 Eşleştirme ve ilk gerçek bülten
+- [ ] 15.4 Düzeltmeler
+- [ ] 15.5 Arka planda çalıştırma
+
+## Doğrulama sonuçları (adım 0.3)
+
+| No | Deneme | Sonuç | Karar |
+|---|---|---|---|
+| S1 | YouTube altyazısı ev bağlantısından | | |
+| S2 | Reddit 65 saniye aralıkla, bağlantı ve yorum ayrıştırma | | |
+| S3 | 30 RSS akışı ve DeepMind, feedparser ile | | |
+| S4 | The Rundown AI ve TLDR AI sayı sayfası ayıklama | | |
+| S5 | Anthropic site haritası | | |
+| S6 | Hacker News arama ve yorum ağacı | | |
+| S7 | Sekiz yazı sayfasında trafilatura | | |
+| S8 | SDK'ların ve PTB'nin anahtarsız kurulumu | | |
+
+## Kabul listesi (docs/07 bölüm 7)
+
+Adım 14.5'te anahtarsız maddeler, Aşama 15'te canlı maddeler buraya işlenir.
+
+## Günlük
+
+En yeni kayıt üstte. Biçim: tarih, adım, ne yapıldı, varsa sorun.
+
+- 2026-10-05 · 0.1 · git deposu açıldı, pyproject ve .gitignore yazıldı, paketler kuruldu (uv sync). İçe aktarma denetimi geçti.
+- 2026-10-05 · plan · Plan belgeleri yazıldı. Kod yok.
+
+## Sapmalar ve kararlar
+
+Plandan her sapma buraya gerekçesiyle yazılır.
+
+_Henüz yok._
+
+## Kullanıcıdan beklenenler
+
+| Ne | Hangi adımda | Durum |
+|---|---|---|
+| Paket kurulum onayı | 0.1 | verildi (2026-10-05) |
+| git kimliği (ayarlı değilse) | 0.1 | gerekmedi, genel ayarda vardı |
+| Telegram botu ve belirteç | 15.1 | uygulama bitince |
+| Gemini API anahtarı ve AI Studio sınırları | 15.2 | uygulama bitince |
+| Model seçimi (karşılaştırma raporuna göre) | 15.2 | uygulama bitince |
+| launchd kurulumu için onay | 15.5 | uygulama bitince |
+
+## Sonraya fikirler
+
+Kapsam dışı ama akla gelen iyileştirmeler buraya yazılır, uygulanmaz.
+
+- Ayda bir web aramasıyla "en çok takip edilen kaynaklar" taraması (model sağlayıcısının arama aracı gerekir, ücretli).
+- Sesli bülten (Telegram sesli mesajı olarak).
+- Mac kapalıyken de çalışması için ücretsiz bulut zamanlayıcısı (Reddit ve YouTube oradan engelleniyor).
