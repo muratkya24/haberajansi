@@ -6,7 +6,7 @@ Bu dosya her adımdan sonra güncellenir. Yeni bir oturum önce `PLAN.md` bölü
 
 - **Son tamamlanan adım:** 4.9 Bülten bileşimi ve kuru çalıştırma (2026-10-05)
 - **Sıradaki adım:** 5.1 PTB uygulaması, sahiplik ve eşleştirme
-- **Yarım kalan iş:** yok
+- **Yarım kalan iş:** yok. Kullanıcı bu oturumda Aşama 4'ün sonunda durulmasını istedi; Aşama 5 sıradaki oturumda başlar. `data/haberajansi.db` içinde 5 Ekim'in sahte modelle yapılmış kuru çalıştırması duruyor; gerçek modelle ilk çalıştırmada sahte sonuçlar kendiliğinden temizlenir
 - **Kullanıcıyı bekleyen:** yok
 
 ## Adımlar
