@@ -4,8 +4,8 @@ Bu dosya her adımdan sonra güncellenir. Yeni bir oturum önce `PLAN.md` bölü
 
 ## Şu anki durum
 
-- **Son tamamlanan adım:** 3.5 OpenAI uyumlu adaptör (2026-10-05)
-- **Sıradaki adım:** 3.6 Anthropic adaptörü
+- **Son tamamlanan adım:** 3.6 Anthropic adaptörü (2026-10-05)
+- **Sıradaki adım:** 3.7 Rol çözümleme, yedek zinciri ve doktorun model bölümü
 - **Yarım kalan iş:** yok
 - **Kullanıcıyı bekleyen:** yok
 
@@ -43,7 +43,7 @@ Adımların ayrıntısı `docs/06-adimlar.md` içinde.
 - [x] 3.3 Çalıştırıcı, sınırlar ve kullanım kaydı
 - [x] 3.4 Gemini adaptörü
 - [x] 3.5 OpenAI uyumlu adaptör
-- [ ] 3.6 Anthropic adaptörü
+- [x] 3.6 Anthropic adaptörü
 - [ ] 3.7 Rol çözümleme, yedek zinciri ve doktorun model bölümü
 
 ### Aşama 4 · Günlük işleme hattı
@@ -143,6 +143,7 @@ Adım 14.5'te anahtarsız maddeler, Aşama 15'te canlı maddeler buraya işlenir
 
 En yeni kayıt üstte. Biçim: tarih, adım, ne yapıldı, varsa sorun.
 
+- 2026-10-05 · 3.6 · AnthropicClient: claude-api becerisi yüklenip kurallarına uyuldu. output_config.format ile yapılandırılmış çıktı (şema yalnızca yapıya indirgenir), Haiku 4.5'te thinking ve effort gönderilmez, diğer modellerde effort ile derinlik ve düşünme için token payı, temperature yok, refusal Refused, hata eşlemesi. Taklit istemciyle 13 test geçiyor.
 - 2026-10-05 · 3.5 · OpenAICompatClient: base_url ile istemci, yanıt biçiminde üç basamak (JSON şeması, düz JSON, yalnızca istem) ve max_completion_tokens yerine max_tokens geri düşmesi sağlayıcı başına hatırlanıyor; content_filter ve refusal Refused; hata eşlemesi. Taklit istemciyle 13 test geçiyor.
 - 2026-10-05 · 3.4 · GeminiClient: sistem iletisi, JSON şeması, düşünme ayarı (MINIMAL reddedilirse bütçe 0'a düşer ve hatırlanır), token sayıları (düşünme token'ları çıktıya eklenir), güvenlik engeli Refused, 429/401/403 eşlemesi, model listesi. SDK istemcisi taklit edilerek 10 test geçiyor, ağ çağrısı yok.
 - 2026-10-05 · 3.3 · run_task(conn, görev, değişkenler): günlük ve rol sınırı, rpm beklemesi, geçersiz çıktıda bir kez yeniden isteme (ikincide uzun alan cümle sonundan kesilir), hız sınırında bekleme, yedek zinciri, her denemenin llm_calls kaydı, abartı freni, aylık maliyet özeti. Rol çözümleme (llm/registry.py) çalıştırıcı için şimdiden yazıldı. 21 test geçiyor.

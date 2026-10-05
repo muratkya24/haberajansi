@@ -249,15 +249,9 @@ MAX_OUTPUT_TOKENS: dict[str, int] = {
 _STRIP_KEYS = ("maxLength", "minLength", "maximum", "minimum", "maxItems", "minItems", "title", "default")
 
 
-def json_schema(task: str, *, strict: bool = False) -> dict[str, Any]:
-    """Sağlayıcıya verilecek JSON şeması.
-
-    strict: yalnızca yapı kalır (uzunluk ve aralık kısıtları atılır), her nesne
-    additionalProperties=false ve bütün alanları zorunlu olur. Kısıtları yine pydantic denetler.
-    """
-    schema = SCHEMAS[task].model_json_schema()
-    if not strict:
-        return schema
+def strictify(schema: dict[str, Any]) -> dict[str, Any]:
+    """Şemadan yalnızca yapıyı bırakır: uzunluk ve aralık kısıtları atılır, her nesne
+    additionalProperties=false ve bütün alanları zorunlu olur. Kısıtları yine pydantic denetler."""
 
     def walk(node: Any, *, names: bool = False) -> Any:
         # names: düğüm bir "properties" ya da "$defs" eşlemesi, anahtarları alan adıdır.
@@ -274,6 +268,12 @@ def json_schema(task: str, *, strict: bool = False) -> dict[str, Any]:
         return out
 
     return walk(schema)
+
+
+def json_schema(task: str, *, strict: bool = False) -> dict[str, Any]:
+    """Sağlayıcıya verilecek JSON şeması."""
+    schema = SCHEMAS[task].model_json_schema()
+    return strictify(schema) if strict else schema
 
 
 def truncate_sentence(text: str, limit: int) -> str:
