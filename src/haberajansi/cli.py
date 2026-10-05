@@ -2,9 +2,84 @@
 from __future__ import annotations
 
 import argparse
+import asyncio
+import sqlite3
 from collections.abc import Sequence
 
 from haberajansi import __version__
+from haberajansi.config import Config, ConfigError
+
+STATUS_LABELS = {"ok": "tamam", "not_modified": "değişmedi", "failed": "HATA", "skipped": "atlandı"}
+
+
+def _bootstrap() -> tuple[Config, sqlite3.Connection]:
+    """Ayarları yükler, günlüğü ve veritabanını hazırlar, kaynak listesini eşitler."""
+    from haberajansi import config, db, log, timeutil
+    from haberajansi.sources.sync import sync_sources
+
+    cfg = config.get()
+    timeutil.set_timezone(cfg.settings.timezone)
+    log.setup_logging()
+    conn = db.open_db()
+    sync_sources(conn, cfg.sources)
+    return cfg, conn
+
+
+def _table(headers: Sequence[str], rows: Sequence[Sequence[str]]) -> str:
+    widths = [max(len(str(r[i])) for r in [headers, *rows]) for i in range(len(headers))]
+    lines = ["  ".join(str(c).ljust(w) for c, w in zip(row, widths)).rstrip() for row in [headers, *rows]]
+    lines.insert(1, "  ".join("-" * w for w in widths))
+    return "\n".join(lines)
+
+
+async def _sources_check(args: argparse.Namespace) -> int:
+    from haberajansi import timeutil
+    from haberajansi.pipeline.window import compute_window
+    from haberajansi.sources.orchestrate import fetch_sources, select_sources
+
+    cfg, conn = _bootstrap()
+    try:
+        sources = select_sources(conn, kind=args.tur, key=args.anahtar)
+        if not sources:
+            print("Süzgece uyan günlük kaynak yok.")
+            return 1
+        reddit = sum(1 for s in sources if s.kind == "reddit")
+        note = f" Reddit kaynakları {cfg.settings.fetch.reddit_min_interval_s:.0f} sn arayla çekilir." if reddit > 1 else ""
+        print(f"{len(sources)} kaynak çekiliyor, hiçbir şey kaydedilmiyor.{note}")
+        report = await fetch_sources(conn, cfg, compute_window(conn, cfg.settings), sources=sources, save=False)
+    finally:
+        conn.close()
+    rows = []
+    for o in sorted(report.outcomes, key=lambda o: (o.succeeded, o.source.category, o.source.key)):
+        newest = timeutil.to_local(o.newest).strftime("%d.%m %H:%M") if o.newest else "-"
+        detail = STATUS_LABELS[o.status] + (f": {o.error}" if o.error else "")
+        rows.append([o.source.key, o.source.kind, detail, str(o.item_count), newest, f"{o.duration_s:.1f} sn"])
+    print(_table(["kaynak", "tür", "durum", "madde", "en yeni", "süre"], rows))
+    ok = len(report.succeeded)
+    print(f"\n{len(report.outcomes)} kaynağın {ok} tanesi tamam, {len(report.failed)} tanesi hatalı.")
+    return 0
+
+
+def _cmd_sources_check(args: argparse.Namespace) -> int:
+    return asyncio.run(_sources_check(args))
+
+
+def _cmd_sources_list(args: argparse.Namespace) -> int:
+    from haberajansi import timeutil
+    from haberajansi.db import repo_sources
+
+    _, conn = _bootstrap()
+    sources = repo_sources.list_sources(conn)
+    conn.close()
+    rows = []
+    for s in sources:
+        last_ok = timeutil.parse_iso(s.last_ok_at)
+        rows.append([s.key, s.kind, s.category, s.schedule, s.status, f"{s.weight:.1f}",
+                     timeutil.to_local(last_ok).strftime("%d.%m %H:%M") if last_ok else "-",
+                     str(s.fail_streak_days) if s.fail_streak_days else ""])
+    print(_table(["kaynak", "tür", "kategori", "sıklık", "durum", "ağırlık", "son başarılı", "bozuk gün"], rows))
+    print(f"\n{len(sources)} kaynak.")
+    return 0
 
 
 def _not_yet(args: argparse.Namespace) -> int:
@@ -50,10 +125,11 @@ def build_parser() -> argparse.ArgumentParser:
     sources = sub.add_parser("kaynaklar", help="Kaynak işlemleri.", description="Kaynak işlemleri.")
     sources.set_defaults(func=lambda a: (sources.print_help(), 0)[1])
     ssub = sources.add_subparsers(dest="subcommand", metavar="işlem")
-    p = add(ssub, "kontrol", "Kaynakları kaydetmeden çeker ve durum tablosu basar.", "kaynaklar kontrol")
+    p = add(ssub, "kontrol", "Günlük kaynakları kaydetmeden çeker ve durum tablosu basar.", "kaynaklar kontrol")
+    p.set_defaults(func=_cmd_sources_check)
     p.add_argument("--tur", help="Yalnızca bu türdeki kaynaklar (rss, reddit, hackernews, youtube, sitemap, hf_papers).")
     p.add_argument("--anahtar", help="Yalnızca bu anahtara sahip kaynak.")
-    add(ssub, "liste", "Kayıtlı kaynakları listeler.", "kaynaklar liste")
+    add(ssub, "liste", "Kayıtlı kaynakları listeler.", "kaynaklar liste").set_defaults(func=_cmd_sources_list)
     add(ssub, "disa-aktar", "Sonradan eklenen kaynakları YAML olarak yazar.", "kaynaklar disa-aktar")
 
     add(sub, "doktor", "Kurulumu denetler: ayarlar, veritabanı, anahtarlar, modeller, Telegram.")
@@ -79,4 +155,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     if not getattr(args, "func", None):
         parser.print_help()
         return 0
-    return int(args.func(args) or 0)
+    try:
+        return int(args.func(args) or 0)
+    except ConfigError as exc:
+        print(exc)
+        return 2
