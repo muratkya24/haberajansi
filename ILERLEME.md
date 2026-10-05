@@ -4,9 +4,9 @@ Bu dosya her adımdan sonra güncellenir. Yeni bir oturum önce `PLAN.md` bölü
 
 ## Şu anki durum
 
-- **Son tamamlanan adım:** 2.9 Çekme orkestrasyonu ve sağlık (2026-10-05)
-- **Sıradaki adım:** 2.10 Bağlantı anmalarının kaydı
-- **Yarım kalan iş:** yok
+- **Son tamamlanan adım:** 2.10 Bağlantı anmalarının kaydı (2026-10-05)
+- **Sıradaki adım:** 3.1 Tipler, istemler ve şemalar
+- **Yarım kalan iş:** yok. Kullanıcı bu oturumda Aşama 2'nin sonunda durulmasını istedi; Aşama 3 sıradaki oturumda başlar
 - **Kullanıcıyı bekleyen:** yok
 
 ## Adımlar
@@ -35,7 +35,7 @@ Adımların ayrıntısı `docs/06-adimlar.md` içinde.
 - [x] 2.7 Site haritası çekici ve metin ayıklama
 - [x] 2.8 Hugging Face makaleler çekici
 - [x] 2.9 Çekme orkestrasyonu ve sağlık
-- [ ] 2.10 Bağlantı anmalarının kaydı
+- [x] 2.10 Bağlantı anmalarının kaydı
 
 ### Aşama 3 · Model katmanı
 - [ ] 3.1 Tipler, istemler ve şemalar
@@ -143,6 +143,7 @@ Adım 14.5'te anahtarsız maddeler, Aşama 15'te canlı maddeler buraya işlenir
 
 En yeni kayıt üstte. Biçim: tarih, adım, ne yapıldı, varsa sorun.
 
+- 2026-10-05 · 2.10 · Hacker News ve Reddit dış bağlantıları ile bülten içerik bağlantıları link_mentions tablosuna yazılıyor. 9 test geçiyor. Canlı uçtan uca deneme (geçici veritabanı, Reddit hariç 44 kaynak): 3.770 madde yazıldı, 3.661'i geçmiş, 109'u bültene aday; ikinci çalıştırma hiç madde eklemedi (24 kaynak 304 döndü). Aşama 2 tamam: uv run pytest 158 test yeşil.
 - 2026-10-05 · 2.9 · Pencere hesabı, eşzamanlı çekim, geçmiş işaretleme, sağlık sayaçları, bülten notları, kaynaklar kontrol ve liste komutları. 13 test geçiyor. Canlı: kaynaklar kontrol 47 günlük kaynağın 47'sinde tamam gösterdi (yaklaşık 2,5 dakika; Reddit 3 istek 65 sn arayla). Hacker News 23, Hugging Face makaleler 18 madde; OpenAI akışı 1.247, Hugging Face blogu 874 girdi tutuyor (ilk çalıştırmada geçmiş olarak yazılacak).
 - 2026-10-05 · 2.8 · Hugging Face makaleler çekici: 20 oy eşiği, adres ve oy alanı. Liste oya göre sıralı değil, tarih olarak listeye giriş anı kullanılıyor. 3 test geçiyor.
 - 2026-10-05 · 2.7 · extract_article ve extract_with_links (trafilatura), site haritası çekici: desen ve lastmod süzgeci, ilk çalıştırmada eski adreslerin sayfası çekilmiyor, sayfa çekilemezse başlık adresin son parçası. 16 test geçiyor.
@@ -166,6 +167,12 @@ En yeni kayıt üstte. Biçim: tarih, adım, ne yapıldı, varsa sorun.
 
 Plandan her sapma buraya gerekçesiyle yazılır.
 
+- **2026-10-05 · adım 2.10 · Geçmiş maddeler ve görsel bağlantıları anma sayılmıyor.** İlk canlı çekimde eski bülten sayılarındaki bağlantılar bugünün tarihiyle 1.257 anma üretti, 553'ü `substackcdn.com` görseliydi. Karar: `is_backfill=1` maddelerden anma çıkarılmaz (kanıt, tarandığı günü yansıtmalı); görsel dosyalarına ve içerik dağıtım sunucularına (`cdn.`, `static01.`, `...cdn.com`) giden bağlantılar atlanır. Düzeltmeden sonra aynı çekim 19 anma üretti.
+- **2026-10-05 · adım 2.10 · Genel site eşleşmesi alt alan adlarını da kapsar, barındırıcılar hariç.** `en.wikipedia.org` genel sayılır; `ad.substack.com`, `ad.github.io` gibi alt alan adı ayrı site olan barındırıcılarda yalnızca ana alan adı geneldir (`docs/03` bölüm 3.2 ile uyumlu). Bir anmanın gücü sonradan artarsa (hikâye 100 puanı geçerse) kayıt güncellenir, yeni satır eklenmez.
+- **2026-10-05 · adım 2.9 · Sağlık sayacı günün ilk başarısız denemesinde artar.** "Gün içindeki bütün denemeler başarısızsa" kuralı şöyle uygulanıyor: o gün daha önce deneme yapıldıysa sayaç artmaz (ya başarılıydı ya da zaten arttı), aynı gün gelen başarılı çekim sayacı sıfırlar. Gün sonunu beklemeye gerek kalmıyor, sonuç aynı.
+- **2026-10-05 · adım 2.9 · "Geçmiş" kuralı kaynak bazında.** Bir kaynak ilk kez çekiliyorsa (`last_ok_at` boş) pencere başlangıcından eski maddeleri geçmiştir; bu, sonradan eklenen deneme kaynaklarını da kapsar. Sonraki çekimlerde yalnızca pencere başlangıcından 7 günden eski maddeler geçmiş sayılır (`docs/02` bölüm 7).
+- **2026-10-05 · adım 2.9 · `kaynaklar kontrol` kaynak listesini eşitler.** Komut madde ve sağlık bilgisi yazmaz, ama her komut gibi başlarken `sources.yaml` dosyasını veritabanına eşitler.
+- **2026-10-05 · adım 2.3 · Akıştaki `comments` alanı tartışma adresi olarak alınır.** Lobsters akışında bağlantı dış yazıya, `comments` alanı Lobsters tartışmasına gidiyor. Bülten kategorisindeki maddelerin içerik bağlantıları `items.extra.links` içinde saklanır (en çok 150).
 - **2026-10-05 · adım 0.4 · Google DeepMind 50. kaynak oldu.** S3 denemesinde akış `feedparser` ile ayrıştı. Plan bunu öngörüyordu (`docs/03` bölüm 1). Kaynak sayısı 50, günlük kaynak 47 oldu. `docs/03` ve `config/sources.yaml` güncellendi; `PLAN.md`, `docs/01` ve `docs/06` içindeki 49 ve 46 sayıları 50 ve 47 olarak okunur. Kabul eşiği (günlük kaynakların en az 42'si "tamam") aynı kaldı.
 - **2026-10-05 · adım 0.4 · Ars Technica yazı sayfaları çekilemiyor (405, bot koruması).** Akışı tam metin verdiği için sayfa çekimine gerek yok, davranış değişmiyor. Başka bir kaynakta aynı durum olursa Ö5'teki "tam metni okuyamadım" yolu çalışır.
 - **2026-10-05 · adım 0.4 · Reddit'in kendi medya adresleri dış bağlantı sayılmaz.** `i.redd.it`, `v.redd.it` ve `reddit.com` adreslerine giden `[link]` bağlantısında maddenin adresi gönderinin kendisi olur (`docs/03` bölüm 2.2'deki "Reddit dışına gidiyorsa" kuralının netleştirilmesi).

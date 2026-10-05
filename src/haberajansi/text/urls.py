@@ -7,6 +7,8 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 DROP_PARAMS = {"ref", "ref_src", "fbclid", "gclid", "mc_cid", "mc_eid", "source", "via", "s", "share"}
 # Ortak barındırma siteleri: ana makine tek başına siteyi ayırt etmez, ilk yol parçası eklenir.
 SHARED_HOSTS = {"medium.com", "github.com", "dev.to"}
+# Alt alan adı ayrı bir site olan barındırıcılar (ad.substack.com gibi).
+SUBDOMAIN_SITE_HOSTS = {"substack.com", "github.io", "bearblog.dev", "blogspot.com", "medium.com", "wordpress.com"}
 YOUTUBE_HOSTS = {"youtube.com", "youtu.be", "youtube-nocookie.com", "music.youtube.com"}
 REDDIT_HOSTS = ("reddit.com", "redd.it")
 

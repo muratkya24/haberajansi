@@ -14,7 +14,7 @@ from haberajansi.config import Config
 from haberajansi.db import repo_items, repo_sources
 from haberajansi.db.repo_sources import Source
 from haberajansi.pipeline.window import Window
-from haberajansi.sources import health, registry
+from haberajansi.sources import health, mentions, registry
 from haberajansi.sources.base import FetchContext, FetchError, FetchResult, RawItem
 from haberajansi.sources.http import HttpClient, HttpError
 from haberajansi.text import urls
@@ -32,7 +32,9 @@ class SourceOutcome:
     status: str                                    # ok|not_modified|failed|skipped
     item_count: int = 0
     new_ids: list[int] = field(default_factory=list)
+    updated_ids: list[int] = field(default_factory=list)
     backfill: int = 0
+    mentions: int = 0
     newest: datetime | None = None
     duration_s: float = 0.0
     error: str | None = None
@@ -62,7 +64,8 @@ class FetchReport:
     def stats(self) -> dict[str, int]:
         return {"sources": len(self.outcomes), "sources_ok": len(self.succeeded),
                 "sources_failed": len(self.failed), "items_new": len(self.new_item_ids),
-                "items_backfill": sum(o.backfill for o in self.outcomes)}
+                "items_backfill": sum(o.backfill for o in self.outcomes),
+                "mentions_new": sum(o.mentions for o in self.outcomes)}
 
 
 def followed_site_keys(sources: Iterable[Source], generic_sites: Sequence[str]) -> frozenset[str]:
@@ -159,6 +162,10 @@ async def _fetch_one(conn: sqlite3.Connection, cfg: Config, window: Window, sour
                     partial_chars=cfg.settings.bulletin.partial_content_chars,
                     is_backfill=backfill_rule(source, window, cfg.settings.bulletin.max_window_days))
                 outcome.new_ids, outcome.backfill = inserted.new_ids, inserted.backfill
+                outcome.updated_ids = inserted.updated_ids
+                # Puanı güncellenen hikâyenin anma gücü de artabilir, bu yüzden onlar da geçirilir.
+                outcome.mentions = mentions.record_for_items(
+                    conn, cfg, ctx.followed_sites, [*inserted.new_ids, *inserted.updated_ids])
             health.mark_success(conn, source, etag=result.etag, last_modified=result.last_modified,
                                 last_item_at=timeutil.iso(outcome.newest) if outcome.newest else None,
                                 not_modified=result.not_modified)
