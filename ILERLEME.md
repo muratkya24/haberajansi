@@ -4,8 +4,8 @@ Bu dosya her adımdan sonra güncellenir. Yeni bir oturum önce `PLAN.md` bölü
 
 ## Şu anki durum
 
-- **Son tamamlanan adım:** 4.2 Bülten ayıklama (2026-10-05)
-- **Sıradaki adım:** 4.3 Kümeleme
+- **Son tamamlanan adım:** 4.3 Kümeleme (2026-10-05)
+- **Sıradaki adım:** 4.4 Ön değerlendirme
 - **Yarım kalan iş:** yok
 - **Kullanıcıyı bekleyen:** yok
 
@@ -49,7 +49,7 @@ Adımların ayrıntısı `docs/06-adimlar.md` içinde.
 ### Aşama 4 · Günlük işleme hattı
 - [x] 4.1 Hat orkestrasyonu ve devam ettirme
 - [x] 4.2 Bülten ayıklama
-- [ ] 4.3 Kümeleme
+- [x] 4.3 Kümeleme
 - [ ] 4.4 Ön değerlendirme
 - [ ] 4.5 Puan ve kademeler
 - [ ] 4.6 Tam metin okuma
@@ -143,6 +143,7 @@ Adım 14.5'te anahtarsız maddeler, Aşama 15'te canlı maddeler buraya işlenir
 
 En yeni kayıt üstte. Biçim: tarih, adım, ne yapıldı, varsa sorun.
 
+- 2026-10-05 · 4.3 · Üç kademe: aynı kanonik adres, başlık benzerliği (difflib, 0,88, 72 saat), tek model çağrısıyla gruplama ve çıktının doğrulanması. Son günlerin haberlerine bağlama ya da yeni haber açma, ana maddenin öncelik sırasıyla seçimi, haber birleştirme (bağlı kayıtlar taşınır). repo_stories ve text/similarity yazıldı. 12 test geçiyor.
 - 2026-10-05 · 4.2 · Çekme aşaması hatta bağlandı. Bülten ayıklama: sayının metni akıştan ya da sayfasından alınır, digest_extract çağrılır, dönen adres sayının gerçek bağlantı listesiyle (kanonik adres) karşılaştırılır, listede olmayan atılır, kalanlar via_item_id ile yazılır; sayfa bağlantıları anma olarak kaydedilir; model ya da sayfa hatasında sayı tek madde kalır; her sayı bir kez işlenir. Kayıt olarak adım 0.3'teki iki sayı sayfası kullanıldı. 7 test geçiyor.
 - 2026-10-05 · 4.1 · run_daily: bülten kaydını açar ya da bulur, aşama makinesini yürütür, hata olursa aşama yerinde kalır ve yeniden çalıştırma oradan sürer, üç düşüşte failed ve tek hata mesajı, tek hat kilidi, kuru kayıt her seferinde yenilenir. repo_bulletins yazıldı. Aşama gövdeleri sonraki adımlarda dolacak. 6 test geçiyor.
 - 2026-10-05 · 3.7 · Görevden role ve istemciye çözümleme testleri, sahte kip (bayrak ve HABERAJANSI_FAKE_LLM=1), anahtar yokken Türkçe AuthError. doktor komutu her rol için anahtarın varlığını (değeri basmadan), deneme çağrısını ve model listesini denetliyor; anahtarsız çalışınca GEMINI_API_KEY eksik diyor ve 0 ile çıkıyor. Aşama 3 tamam: uv run pytest 254 test yeşil.
@@ -176,6 +177,9 @@ En yeni kayıt üstte. Biçim: tarih, adım, ne yapıldı, varsa sorun.
 
 Plandan her sapma buraya gerekçesiyle yazılır.
 
+- **2026-10-05 · adım 4.3 · Sahte modelle üretilen sonuçlar gerçek modelle çalışırken sıfırlanır.** Kuru çalıştırma sahte modelle yapılınca değerlendirme, özet ve bülten ayıklama sonuçları veritabanında kalıyor; kural gereği değerlendirilmiş haber yeniden değerlendirilmediği için gerçek bültene "[sahte]" metinler sızardı. `stories.fake` sütunu (003 numaralı göç) ve maddelerdeki `extra.fake` işareti eklendi; gerçek modelle başlayan hat, gönderilmemiş haberlerdeki bu izleri temizler (`pipeline/fakes.py`).
+- **2026-10-05 · adım 4.3 · Video, sürüm ve bülten sayısı başlıkla ya da modelle birleştirilmez.** Bunlar kendi bölümlerinde gösterildiği için yalnızca aynı adres üzerinden birleşirler (Hacker News gönderisi bağladığı videoyla); bülten sayısı her zaman kendi haberidir. Model kümelemesine pencerede yeni maddesi olan gönderilmemiş haberler ve son 3 günde gönderilenler ("eski", en çok 300) girer; grupta eski haber varsa yeniler ona katılır.
+- **2026-10-05 · adım 4.2 · Bültenin penceresi madde ekleyen son aşamada kapanır.** `window_end` bülten ayıklama bittiğinde "şimdi" olarak güncellenir; bir bültenin maddeleri `fetched_at > window_start` ile seçilir. Böylece bu çalıştırmada çekilen maddeler ertesi günün penceresine yeniden girmez. Ayıklanan haberin `external_id` değeri sayının kimliği ve adresin özetidir, yeniden çalıştırmada çoğalmaz.
 - **2026-10-05 · adım 3.3 · `run_task` ilk değişken olarak veritabanı bağlantısını alır.** İmza `run_task(conn, task, variables, *, bulletin_id=None, cfg=None)`. Sınır sayaçları ve kullanım kaydı `llm_calls` tablosunda olduğu için bağlantı açıkça verilir (`docs/04` bölüm 2'deki imza taslaktı).
 - **2026-10-05 · adım 3.3 · Sahte sağlayıcının çağrıları kota ve maliyete sayılmaz.** Sahte kipte (`--sahte-model`) günlük sınırlar ve rpm beklemesi uygulanmaz; satırlar `provider='fake'` ile yazılır ve sayaç sorgularının dışında kalır. Böylece kuru çalıştırmalar gerçek kotayı tüketmez ve `/maliyet` yalnızca gerçek çağrıları gösterir.
 - **2026-10-05 · adım 3.3 · Geçersiz çıktı yedek role geçmez; ücretli rol aylık bütçe dolunca atlanır.** İki kez geçersiz yanıt `InvalidOutput` olarak çağırana döner (model yanıt vermiştir, sorun kota değil). `free_tier: false` bir rolün fiilen ödenen aylık tutarı `monthly_budget_tl` değerine ulaşırsa o rol çağrılmaz, zincirdeki ücretsiz role geçilir. Bütçe uyarısı da fiilen ödenen tutara göre hesaplanır (`docs/04` bölüm 6; `docs/01` D2'deki "liste fiyatı karşılığı" ifadesi ücretsiz katmanda yanlış alarm verirdi).

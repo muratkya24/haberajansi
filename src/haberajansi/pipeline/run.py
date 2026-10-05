@@ -12,6 +12,8 @@ from haberajansi.bot.messenger import Messenger
 from haberajansi.config import Config
 from haberajansi.db import repo_bulletins
 from haberajansi.db.repo_bulletins import Bulletin
+from haberajansi.llm import registry
+from haberajansi.pipeline import fakes
 from haberajansi.pipeline.window import Window, compute_window
 from haberajansi.sources.http import HttpClient
 
@@ -72,11 +74,17 @@ async def _step_digest(ctx: RunContext) -> None:
     await step_digest(ctx)
 
 
+async def _step_cluster(ctx: RunContext) -> None:
+    from haberajansi.pipeline.cluster import step_cluster
+
+    await step_cluster(ctx)
+
+
 # Her adım, bülteni adını taşıdığı aşamaya getirir. Gövdeler kendi modüllerinde.
 STEPS: list[tuple[str, Step]] = [
     ("fetched", _step_fetch),
     ("digested", _step_digest),
-    ("clustered", _noop),
+    ("clustered", _step_cluster),
     ("triaged", _noop),
     ("ranked", _noop),
     ("enriched", _noop),
@@ -151,6 +159,10 @@ async def run_daily(conn: sqlite3.Connection, cfg: Config | None = None, *, dry_
     own_http = http is None
     http = http or HttpClient(cfg.settings.fetch)
     try:
+        if not registry.fake_mode():
+            purged = fakes.purge_fake(conn)
+            if any(purged.values()):
+                logger.info("sahte model kalıntıları temizlendi: %s", purged)
         bulletin = _open(conn, cfg, dry_run)
         if bulletin.stage == "sent":
             return bulletin
