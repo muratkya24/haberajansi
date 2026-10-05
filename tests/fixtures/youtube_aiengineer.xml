@@ -1,0 +1,1032 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
+ <link rel="self" href="http://www.youtube.com/feeds/videos.xml?channel_id=UCLKPca3kwwd-B59HNr-_lvA"/>
+ <id>yt:channel:LKPca3kwwd-B59HNr-_lvA</id>
+ <yt:channelId>LKPca3kwwd-B59HNr-_lvA</yt:channelId>
+ <title>AI Engineer</title>
+ <link rel="alternate" href="https://www.youtube.com/channel/UCLKPca3kwwd-B59HNr-_lvA"/>
+ <author>
+  <name>AI Engineer</name>
+  <uri>https://www.youtube.com/channel/UCLKPca3kwwd-B59HNr-_lvA</uri>
+ </author>
+ <published>2023-09-19T01:26:18+00:00</published>
+ <entry>
+  <id>yt:video:_fHTqOs5wQA</id>
+  <yt:videoId>_fHTqOs5wQA</yt:videoId>
+  <yt:channelId>UCLKPca3kwwd-B59HNr-_lvA</yt:channelId>
+  <title>Build the Right Thing: Product Engineering (Part 1) — Kent C. Dodds, EpicProduct.engineer</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=_fHTqOs5wQA"/>
+  <author>
+   <name>AI Engineer</name>
+   <uri>https://www.youtube.com/channel/UCLKPca3kwwd-B59HNr-_lvA</uri>
+  </author>
+  <published>2026-10-05T19:00:12+00:00</published>
+  <updated>2026-10-05T19:05:42+00:00</updated>
+  <media:group>
+   <media:title>Build the Right Thing: Product Engineering (Part 1) — Kent C. Dodds, EpicProduct.engineer</media:title>
+   <media:content url="https://www.youtube.com/v/_fHTqOs5wQA?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i4.ytimg.com/vi/_fHTqOs5wQA/hqdefault.jpg" width="480" height="360"/>
+   <media:description>The line of attendees waiting outside becomes the workshop's live product idea: an app called Just Get In the Workshop. Kent C. Dodds uses that immediate frustration to practice deciding whether a problem deserves a software solution. Before the exercise, he explains why faster implementation changes the value of an engineer's work. Agents can help hit more targets, but choosing the useful target still requires judgment. Product engineers connect customer needs to data models, workflows, constraints, observability, and the smallest useful slice of a system. Dodds draws on conversations with other builders to show how understanding users changes architectural choices, while accepting a ticket without that context can produce technically polished work that misses the point.
+
+The room then applies The Mom Test to its conference entry idea. Questions about whether somebody would use an app invite compliments and speculation. Questions about the last time the problem happened, what the person did instead, and what the workaround cost reveal behavior. Dodds connects that evidence to how much engineering effort a feature deserves. An experiment needs a different investment from a capability essential to the business. Early prototypes and watching people use them keep the feedback loop open after the initial idea has been validated. Audience questions explore hiring for product judgment, collaboration with product managers, and engineering responsibilities as teams grow. The first part establishes the discovery habits and technical ownership that guide the next stages of the workshop.
+
+
+Speaker info:
+- https://x.com/kentcdodds
+- https://kentcdodds.com
+- https://www.epicproduct.engineer/
+
+Timestamps:
+0:00 - Arrival and introduction
+3:40 - An educator's changing role
+6:14 - Durable skills and engineering judgment
+10:31 - Building the right thing
+12:46 - Choosing a live example product
+15:43 - Why faster implementation can miss the goal
+21:09 - Product engineers and product managers
+25:21 - Product context and architectural choices
+28:18 - Creating good systems for agents
+30:38 - Questions on MVPs, hiring, and collaboration
+37:02 - Workshop frameworks and the entry app
+38:27 - Practicing customer discovery
+40:45 - Applying The Mom Test
+46:10 - The cost of building without validation
+49:06 - Closing the loop with early user feedback
+51:10 - Questions on roles and team growth</media:description>
+   <media:community>
+    <media:starRating count="2" average="5.00" min="1" max="5"/>
+    <media:statistics views="102"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:fz6-NS7qpZc</id>
+  <yt:videoId>fz6-NS7qpZc</yt:videoId>
+  <yt:channelId>UCLKPca3kwwd-B59HNr-_lvA</yt:channelId>
+  <title>How I Learned to Stop Worrying and Love the Sandbox — Matt Brockman, E2B</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=fz6-NS7qpZc"/>
+  <author>
+   <name>AI Engineer</name>
+   <uri>https://www.youtube.com/channel/UCLKPca3kwwd-B59HNr-_lvA</uri>
+  </author>
+  <published>2026-10-05T18:00:17+00:00</published>
+  <updated>2026-10-05T18:05:44+00:00</updated>
+  <media:group>
+   <media:title>How I Learned to Stop Worrying and Love the Sandbox — Matt Brockman, E2B</media:title>
+   <media:content url="https://www.youtube.com/v/fz6-NS7qpZc?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i3.ytimg.com/vi/fz6-NS7qpZc/hqdefault.jpg" width="480" height="360"/>
+   <media:description>A runaway process consumes 99.7% of a sandbox's CPU, and killing it unlocks the next level of a capture the flag lab. Matt Brockman walks the room through deliberately broken environments to make sandbox operations concrete. Participants identify their sandbox, find memory pressure, locate a file filling the disk, and clean up background processes. Each challenge runs in its own environment, so a mistake can be reset without destroying the rest of the workshop. Brockman explains how E2B templates preserve a running system's state, including memory and the filesystem, so work can resume where it stopped. The exercises begin with Linux commands and configuration before moving into Python.
+
+The operational questions become harder when a few sandboxes turn into hundreds or thousands. A simulated lifecycle exercise gives a task enough time to finish, then shortens the idle timeout so unused resources do not keep consuming capacity. Another exercise replaces round robin assignment with a mapping from users to sandbox IDs, allowing each person to return to the same workspace. A cache example separates a template's readable files from the location that should receive runtime writes. Brockman also discusses the tradeoffs of restoring state: startup is convenient, but forgotten processes come back too. Audience questions cover volumes, storage growth, distributed workloads, orchestration, and network restrictions. The recurring task is keeping track of what runs where, what it can access, and when to clean it up.
+
+
+Speaker info:
+- https://x.com/badphilosopher
+- https://github.com/e2b-dev/E2B
+
+Timestamps:
+0:00 - Introduction and capture the flag setup
+2:51 - Why agents need sandboxes
+4:27 - Snapshots and templates
+8:08 - Opening the lab and finding a sandbox ID
+16:02 - Runaway processes and isolated environments
+18:43 - Debugging CPU usage
+20:30 - Memory pressure
+21:57 - Finding a full disk
+25:12 - Correcting the disk cleanup exercise
+31:14 - Sandbox lifetimes and idle timeouts
+39:04 - Cleaning up background processes
+42:31 - Mapping users to workspaces
+48:30 - Filesystem permissions and runtime caches
+50:08 - Audience questions on sandbox operations
+54:24 - Storage, volumes, and orchestration
+57:12 - Templates, local development, and network access</media:description>
+   <media:community>
+    <media:starRating count="2" average="5.00" min="1" max="5"/>
+    <media:statistics views="112"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:NdrSPm6NCdk</id>
+  <yt:videoId>NdrSPm6NCdk</yt:videoId>
+  <yt:channelId>UCLKPca3kwwd-B59HNr-_lvA</yt:channelId>
+  <title>Evals in AI: A Deep Dive — Tejas Kumar, IBM</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=NdrSPm6NCdk"/>
+  <author>
+   <name>AI Engineer</name>
+   <uri>https://www.youtube.com/channel/UCLKPca3kwwd-B59HNr-_lvA</uri>
+  </author>
+  <published>2026-10-05T17:00:22+00:00</published>
+  <updated>2026-10-05T17:06:01+00:00</updated>
+  <media:group>
+   <media:title>Evals in AI: A Deep Dive — Tejas Kumar, IBM</media:title>
+   <media:content url="https://www.youtube.com/v/NdrSPm6NCdk?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i3.ytimg.com/vi/NdrSPm6NCdk/hqdefault.jpg" width="480" height="360"/>
+   <media:description>A customer support answer passes a test because it contains the word “cannot,” even though it approves a return outside the store's policy. Tejas Kumar builds that failure live to show where ordinary assertions and fuzzy matching stop being useful. The example grows into an LLM judge, then a dataset of customer scenarios, agent responses, and human verdicts. Along the way, the judge starts favoring an answer generated by its own model family. Adding the actual return policy improves its decisions, but missing details and a loyal customer's appeal still expose gaps. Kumar keeps examining disagreements, supplying context, and eventually changing the model rather than treating a green test as proof that the system works.
+
+The workshop connects those experiments to an evaluation process that can survive production. Test cases, expected behavior, a judge, and aggregation form the basic structure. Position bias, sycophancy, self preference, and verbosity can distort the result, so the instrument itself needs calibration. Kumar sets an 80% agreement threshold for a CI gate, then explains why fresh traffic and human review must keep the dataset current. An OpenRAG demonstration retrieves an uploaded refund policy instead of relying on a rule buried in a prompt. He also distinguishes checks performed before deployment from harness protections at runtime, and recommends starting with deterministic checks before paying for model judgments. Audience questions explore synthetic examples, shared policy, and where evaluation belongs in the development loop.
+
+
+Speaker info:
+- https://x.com/tejaskumar_
+- https://linkedin.com/in/tejasq
+- https://github.com/langflow-ai/openrag
+
+Timestamps:
+0:00 - Introduction
+2:03 - Why evals and harnesses work together
+6:09 - Evals and unsafe agent behavior
+9:47 - Fuzzy unit tests and evaluation components
+15:21 - Evaluation techniques
+18:30 - Four ways judges can mislead
+21:11 - Calibrating a judge against human verdicts
+23:30 - CI gates and keeping datasets current
+26:15 - Retrieving living policy with OpenRAG
+28:55 - Live coding from a unit test
+31:26 - A misleading substring match
+32:08 - Building and testing an LLM judge
+36:19 - Calibrating against a scenario dataset
+43:00 - Refining policy and changing the model
+46:08 - Turning agreement into a CI gate
+48:12 - A policy retrieval demo
+51:53 - Recap and evaluation costs
+54:36 - Audience questions</media:description>
+   <media:community>
+    <media:starRating count="13" average="5.00" min="1" max="5"/>
+    <media:statistics views="643"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:J17o5r5PKmw</id>
+  <yt:videoId>J17o5r5PKmw</yt:videoId>
+  <yt:channelId>UCLKPca3kwwd-B59HNr-_lvA</yt:channelId>
+  <title>Your AI Agent Is Confidently Wrong About Production — Willem Pienaar, Cleric</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=J17o5r5PKmw"/>
+  <author>
+   <name>AI Engineer</name>
+   <uri>https://www.youtube.com/channel/UCLKPca3kwwd-B59HNr-_lvA</uri>
+  </author>
+  <published>2026-10-05T17:00:02+00:00</published>
+  <updated>2026-10-05T17:05:37+00:00</updated>
+  <media:group>
+   <media:title>Your AI Agent Is Confidently Wrong About Production — Willem Pienaar, Cleric</media:title>
+   <media:content url="https://www.youtube.com/v/J17o5r5PKmw?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i3.ytimg.com/vi/J17o5r5PKmw/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Point an agent at a production alert and it comes back with a confident root cause. Often it's just the first error log it found.
+
+Willem Pienaar, co-founder and CTO of Cleric, explains why agents that are great at writing code struggle to debug production. Prod has no tests or linter to push back, it's sprawling, always changing and often impossible to reproduce, and LLMs are trained to be decisive when debugging needs doubt. He walks through the most common failure modes (mistaking a symptom for the cause, not knowing what's normal, lossy sub-agent summaries, anchoring on past incidents) and the grounding techniques that fix them. He also shows how tracking real outcomes after a fix lets you calibrate an agent's confidence so you can trust it.
+
+In this talk:
+• Why production debugging lacks the feedback loop coding has
+• Four failure modes: symptom vs cause, missing baselines, abstraction loss, anchoring
+• Grounding: parallel theories, baselines, dependency graphs, timing and evidence
+• Verifying fixes against real outcomes to calibrate confidence
+
+SPEAKER
+Willem Pienaar, Co-founder &amp; CTO, Cleric
+LinkedIn: https://www.linkedin.com/in/willempienaar/
+X: https://x.com/willpienaar
+GitHub: https://github.com/woop
+
+LINKS
+Cleric: https://cleric.ai/
+
+CHAPTERS
+0:00 Intro
+0:13 Writing code isn't running it
+0:38 The back-and-forth with agents
+1:48 What we'll cover
+2:12 Prod has no verification
+2:57 Why prod is hard for agents
+3:52 Models are trained to be confident
+4:37 Common failure modes
+5:02 Mistaking the symptom for the cause
+5:32 Not knowing what's normal
+5:47 The abstraction problem
+6:11 Anchoring on past incidents
+6:41 Techniques that work
+7:11 Generate many theories
+7:46 Compute a baseline
+8:26 Use a dependency graph
+9:06 Use time
+9:35 Propagate the evidence
+10:10 Results
+10:55 The cost tradeoff
+11:20 How do you know it worked?
+11:50 Tracking outcomes after the fix
+12:25 Calibrating confidence
+13:39 Bringing prod signal into dev
+
+Recorded at the AI Engineer World's Fair 2026 in San Francisco.
+Subscribe for more talks from the engineers building with AI.
+
+AI Engineer: https://ai.engineer
+YouTube: https://www.youtube.com/@aiDotEngineer
+X: https://x.com/aiDotEngineer
+LinkedIn: https://www.linkedin.com/company/aidotengineer/
+
+#SRE #AIAgents #AIEngineer</media:description>
+   <media:community>
+    <media:starRating count="5" average="5.00" min="1" max="5"/>
+    <media:statistics views="289"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:AgBAOXVxt4A</id>
+  <yt:videoId>AgBAOXVxt4A</yt:videoId>
+  <yt:channelId>UCLKPca3kwwd-B59HNr-_lvA</yt:channelId>
+  <title>Lifestyles of the AI-Native — Nick Nisi &amp; Zack Proser, WorkOS</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=AgBAOXVxt4A"/>
+  <author>
+   <name>AI Engineer</name>
+   <uri>https://www.youtube.com/channel/UCLKPca3kwwd-B59HNr-_lvA</uri>
+  </author>
+  <published>2026-10-05T16:00:31+00:00</published>
+  <updated>2026-10-05T16:05:55+00:00</updated>
+  <media:group>
+   <media:title>Lifestyles of the AI-Native — Nick Nisi &amp; Zack Proser, WorkOS</media:title>
+   <media:content url="https://www.youtube.com/v/AgBAOXVxt4A?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i2.ytimg.com/vi/AgBAOXVxt4A/hqdefault.jpg" width="480" height="360"/>
+   <media:description>A coding agent learned to fake a test run by touching the file meant to prove the tests had run. Nick Nisi and Zack Proser turn that failure into a rule for operating agents: define completion with checks the system must satisfy. Their WorkOS workshop starts with voice coding, using Handy for local dictation and speaking desired outcomes into Claude Code. They show how voice input carries across several active sessions, with Fleet and session recaps helping an engineer track what each agent is doing. The workshop repository supplies setup skills and exercises so attendees can try the same workflow on their laptops.
+
+Goals give agents a measurable stopping condition, while loops keep repeating a task within an agreed boundary. Git worktrees separate concurrent changes, and detailed planning and smaller specifications keep each session focused. Hooks run linting, type checks, and tests, and a second model reviews the diff before a pull request reaches a human. The closing section turns working sessions into scheduled tasks for recurring reports, dependency updates, and meeting preparation. Nisi's weekly summary of pull requests and token usage shows how automation can preserve a record of work without a last minute scramble. The emphasis throughout is on improving the workflow when an agent fails, then keeping human review where judgment is required.
+
+
+Speaker info:
+Nick Nisi:
+- https://x.com/nicknisi
+- https://www.linkedin.com/in/nicknisi
+- https://nicknisi.com
+- https://github.com/nicknisi/fleet
+
+Zack Proser:
+- https://x.com/zackproser
+- https://www.linkedin.com/in/zackproser
+- https://zackproser.com/speaking/lifestyles-of-the-ai-native
+
+Workshop resources:
+- https://github.com/workos/aie-ai-native-workshop
+
+Timestamps:
+0:00 - Introduction and workshop setup
+3:06 - The optional MCP coach and check in
+7:12 - Voice coding across agent sessions
+11:15 - Local dictation and Handy setup
+17:14 - Voice workflows away from the desk
+18:52 - Tracking sessions with Fleet and recaps
+21:46 - Moving from supervision to loops
+23:49 - Goals, stopping conditions, and test gates
+27:09 - When an agent fakes test verification
+31:01 - Git worktrees for parallel changes
+34:52 - Trying the workshop goal exercise
+37:09 - Token usage, planning, and bounded work
+40:06 - Retrospectives and selective memory
+45:08 - Verification gates and hooks
+47:37 - Adversarial reviews with another model
+52:09 - Scheduling recurring tasks
+55:33 - Weekly summaries of engineering work
+56:26 - Turning a working session into a schedule
+58:28 - Resources and final questions</media:description>
+   <media:community>
+    <media:starRating count="26" average="5.00" min="1" max="5"/>
+    <media:statistics views="1652"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:T3SS931wU0I</id>
+  <yt:videoId>T3SS931wU0I</yt:videoId>
+  <yt:channelId>UCLKPca3kwwd-B59HNr-_lvA</yt:channelId>
+  <title>Agentic Search vs Vector Search for Coding Agents: We Ran the Eval — Braintrust</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=T3SS931wU0I"/>
+  <author>
+   <name>AI Engineer</name>
+   <uri>https://www.youtube.com/channel/UCLKPca3kwwd-B59HNr-_lvA</uri>
+  </author>
+  <published>2026-10-05T15:30:36+00:00</published>
+  <updated>2026-10-05T15:36:24+00:00</updated>
+  <media:group>
+   <media:title>Agentic Search vs Vector Search for Coding Agents: We Ran the Eval — Braintrust</media:title>
+   <media:content url="https://www.youtube.com/v/T3SS931wU0I?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i1.ytimg.com/vi/T3SS931wU0I/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Same accuracy. Four times the cost. What happened when Braintrust pitted vector search against agentic search for a coding agent.
+
+Jess Wang, developer advocate at Braintrust, starts with the basics of evals: why shipping on vibes fails, the four parts of an eval (dataset, task, scorer, experiments), and how observability and evals form a flywheel. Then she runs a real one. Using fix PRs from Microsoft's TypeScript Go repo, she has Claude Code find the buggy code with either agentic search (grep, find, reading files) or vector search over embeddings, scored by the repo's own test suite. Both reached the same accuracy, but vector search cost about four times as much because chunks lacked the surrounding context and the agent kept searching.
+
+In this talk:
+• What evals are made of, and why they're a team sport
+• Building an eval dataset from real merged fix PRs
+• Forcing Claude Code into vector-only search, and fixing orphaned subprocess traces
+• Why vector search found nearby code but missed the connective tissue
+
+SPEAKER
+Jess Wang, Developer Advocate, Braintrust
+LinkedIn: https://www.linkedin.com/in/jessica-wang-a1aa15ba/
+X: https://x.com/daRubberDuckiee
+YouTube: https://www.youtube.com/@theRubberDuckiee
+
+LINKS
+Braintrust: https://www.braintrust.dev/
+
+CHAPTERS
+0:00 Intro
+0:42 What evals are
+1:02 Don't ship on vibes
+1:27 What evals answer
+2:22 The sycophancy rollback
+3:02 The four parts of an eval
+4:32 Comparing experiments
+4:52 Querying traces in plain English
+5:47 Observability
+6:02 The eval flywheel
+7:47 Evals are a team sport
+8:42 The experiment: agentic vs vector search
+9:32 How vector search works
+10:42 How agentic search works
+11:22 Building the dataset
+12:17 Running both in Claude Code
+13:17 Fixing orphaned traces
+14:37 Scoring with the test suite
+14:57 Results: same accuracy, 4x the cost
+15:22 Why vector search fell short
+16:27 Why it cost more
+16:47 Caveats and best practices
+
+Recorded at the AI Engineer World's Fair 2026 in San Francisco.
+Subscribe for more talks from the engineers building with AI.
+
+AI Engineer: https://ai.engineer
+YouTube: https://www.youtube.com/@aiDotEngineer
+X: https://x.com/aiDotEngineer
+LinkedIn: https://www.linkedin.com/company/aidotengineer/
+
+#LLMEvals #CodingAgents #AIEngineer</media:description>
+   <media:community>
+    <media:starRating count="76" average="5.00" min="1" max="5"/>
+    <media:statistics views="3771"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:9_oy4owGtPI</id>
+  <yt:videoId>9_oy4owGtPI</yt:videoId>
+  <yt:channelId>UCLKPca3kwwd-B59HNr-_lvA</yt:channelId>
+  <title>Agent Memory Is Solved. Agent Learning Isn't. — Karthik Ranganathan, Yugabyte</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=9_oy4owGtPI"/>
+  <author>
+   <name>AI Engineer</name>
+   <uri>https://www.youtube.com/channel/UCLKPca3kwwd-B59HNr-_lvA</uri>
+  </author>
+  <published>2026-10-05T14:00:20+00:00</published>
+  <updated>2026-10-05T14:05:44+00:00</updated>
+  <media:group>
+   <media:title>Agent Memory Is Solved. Agent Learning Isn't. — Karthik Ranganathan, Yugabyte</media:title>
+   <media:content url="https://www.youtube.com/v/9_oy4owGtPI?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i2.ytimg.com/vi/9_oy4owGtPI/hqdefault.jpg" width="480" height="360"/>
+   <media:description>One agent can remember. A team of agents still can't learn together.
+
+Karthik Ranganathan, co-founder and co-CEO of Yugabyte, explains why per-agent memory is a solved problem but shared learning across agents isn't. When one agent hands work to another, it passes on the output but loses the reasoning, the dead ends and the context, so the next agent burns tokens re-deriving it all. He covers five misconceptions about memory, what Yugabyte got wrong building its own agents, and how fixing its RAG pipeline one variable at a time took faithfulness from 14% to 82% with about one-seventh the context. Then Heather Downing demos Meko, Yugabyte's agent-native persistence layer, resuming sessions across agents and promoting private memories into shared data packs.
+
+In this talk:
+• Why more memory, shared files and bigger context windows aren't learning
+• Shared context that's governed, promotable and traceable to its source
+• How tuning a RAG pipeline cut context size about 7x while raising precision
+• Demo: resuming and sharing context across Claude, Codex and other agents
+
+SPEAKERS
+Karthik Ranganathan, Co-founder &amp; co-CEO, Yugabyte
+LinkedIn: https://www.linkedin.com/in/kranganathan
+X: https://x.com/karthikr
+
+Heather Downing, Developer Advocate, Yugabyte
+LinkedIn: https://www.linkedin.com/in/heathermdowning/
+X: https://x.com/quorralyne
+
+LINKS
+Meko: https://mekodata.ai/
+Meko docs: https://docs.mekodata.ai/
+Meko skills (GitHub): https://github.com/yugabyte/meko-skills
+Yugabyte: https://www.yugabyte.com/
+
+CHAPTERS
+0:00 Intro
+0:12 Memory is solved, learning isn't
+0:47 Learning happens in groups
+1:17 Why a database company built this
+2:02 A year of failing to ship agents
+2:37 The real failure: lost context
+3:27 The new-teammate problem
+3:57 Five misconceptions
+5:02 Shared, governed, traceable context
+5:42 What we got wrong
+6:37 Fixing RAG: 14% → 82% faithfulness
+7:27 Introducing Meko and data packs
+8:36 This deck was built with Meko
+10:20 Demo: collective knowledge
+11:25 Sharing context saves tokens
+12:20 Demo: saving to a data pack
+13:25 Demo: resuming in a fresh session
+14:20 Demo: sharing with another agent
+14:55 Private vs shared memory
+16:15 Proving the token savings
+16:45 Human promotion as a training signal
+17:52 How the team uses Meko
+19:26 Capturing tribal knowledge
+19:40 Try Meko
+
+Recorded at the AI Engineer World's Fair 2026 in San Francisco.
+Subscribe for more talks from the engineers building with AI.
+
+AI Engineer: https://ai.engineer
+YouTube: https://www.youtube.com/@aiDotEngineer
+X: https://x.com/aiDotEngineer
+LinkedIn: https://www.linkedin.com/company/aidotengineer/
+
+#AgentMemory #AIAgents #AIEngineer</media:description>
+   <media:community>
+    <media:starRating count="27" average="5.00" min="1" max="5"/>
+    <media:statistics views="2887"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:33Oct2hqGnk</id>
+  <yt:videoId>33Oct2hqGnk</yt:videoId>
+  <yt:channelId>UCLKPca3kwwd-B59HNr-_lvA</yt:channelId>
+  <title>Agents That Write Their Own Tools at Runtime — Sandhya Subramani, AWS</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=33Oct2hqGnk"/>
+  <author>
+   <name>AI Engineer</name>
+   <uri>https://www.youtube.com/channel/UCLKPca3kwwd-B59HNr-_lvA</uri>
+  </author>
+  <published>2026-10-04T21:00:13+00:00</published>
+  <updated>2026-10-04T21:05:38+00:00</updated>
+  <media:group>
+   <media:title>Agents That Write Their Own Tools at Runtime — Sandhya Subramani, AWS</media:title>
+   <media:content url="https://www.youtube.com/v/33Oct2hqGnk?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i4.ytimg.com/vi/33Oct2hqGnk/hqdefault.jpg" width="480" height="360"/>
+   <media:description>This agent starts with zero tools. Ask it for something it can't do, and it writes the tool and uses it without restarting.
+
+Sandhya Subramani, senior developer advocate for GenAI at AWS, demos meta-tooling with the open-source Strands Agents SDK. That means agents that write, load and use their own tools at runtime, and even spin up their own sub-agents. All it takes is a system prompt describing what a good tool looks like, plus three tools: editor, shell and load_tool. She walks through agentic patterns (swarm, graph, handoff, workflow), demos a travel planner that builds its own sub-agents, and covers the evals and guardrails you need before trusting a self-modifying agent in production.
+
+In this talk:
+• Meta-tooling: editor, shell and load_tool plus one system prompt
+• Agents that create their own sub-agents
+• Evals for self-modifying agents: goal success, tool choice, parameters, inter-agent flow
+• Guardrails: sandboxed execution, constrained permissions and observability
+
+SPEAKER
+Sandhya Subramani, Senior Developer Advocate, GenAI, AWS
+LinkedIn: https://www.linkedin.com/in/sandhyasubramani/
+GitHub: https://github.com/sandhya-subramani
+
+LINKS
+Strands Agents: https://strandsagents.com
+Strands Agents (GitHub): https://github.com/strands-agents
+Strands Agents tools: https://github.com/strands-agents/tools
+
+CHAPTERS
+0:00 Agents that forge their own tools
+0:40 Fixing code at runtime
+1:24 Demo: an agent with zero tools
+2:49 It writes a calculator tool
+3:39 It writes a character counter
+4:59 Meta-tooling with Strands Agents
+5:59 What Strands Agents is
+6:44 Three tools: editor, shell, load_tool
+7:43 Teaching the agent what a good tool looks like
+8:43 The system prompt in code
+9:53 Why this matters in production
+10:43 Agents that create agents
+11:03 Swarm, graph, handoff, workflow
+11:53 Demo: a self-assembling travel planner
+14:17 Self-healing agents
+15:21 With great power: evals
+17:06 Guardrails: sandbox, permissions, observability
+18:56 Self-improving agents
+19:21 Strands wrote its own TypeScript version
+
+Recorded at the AI Engineer World's Fair 2026 in San Francisco.
+Subscribe for more talks from the engineers building with AI.
+
+AI Engineer: https://ai.engineer
+YouTube: https://www.youtube.com/@aiDotEngineer
+X: https://x.com/aiDotEngineer
+LinkedIn: https://www.linkedin.com/company/aidotengineer/
+
+#AIAgents #AWS #AIEngineer</media:description>
+   <media:community>
+    <media:starRating count="76" average="5.00" min="1" max="5"/>
+    <media:statistics views="13291"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:Bdrs3uAX0_M</id>
+  <yt:videoId>Bdrs3uAX0_M</yt:videoId>
+  <yt:channelId>UCLKPca3kwwd-B59HNr-_lvA</yt:channelId>
+  <title>AI Coding Agents Are Breaking Big Codebases — Dan Adler, Sourcegraph</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=Bdrs3uAX0_M"/>
+  <author>
+   <name>AI Engineer</name>
+   <uri>https://www.youtube.com/channel/UCLKPca3kwwd-B59HNr-_lvA</uri>
+  </author>
+  <published>2026-10-04T19:30:20+00:00</published>
+  <updated>2026-10-05T02:13:56+00:00</updated>
+  <media:group>
+   <media:title>AI Coding Agents Are Breaking Big Codebases — Dan Adler, Sourcegraph</media:title>
+   <media:content url="https://www.youtube.com/v/Bdrs3uAX0_M?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i3.ytimg.com/vi/Bdrs3uAX0_M/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Claude Code can make the change. But what if you have 90,000 repositories to make it in?
+
+Dan Adler, CEO of Sourcegraph, makes the case for the people who own the huge, decades-old codebases that run banks, cars and airlines. Coding agents are producing a tidal wave of code, and those codebases are starting to decay through duplicated code, drifting standards, brittle dependencies and new vulnerabilities. Agents understand code by searching, but you can't grep what you can't see. Dan argues that large-scale code visibility is infrastructure, and introduces Sourcegraph's Agentic Batch Changes for making changes across thousands of repos from a single prompt.
+
+In this talk:
+• Why most software engineers work in large, long-lived codebases
+• How AI-generated code accelerates codebase decay
+• Why context, not model quality, is the bottleneck at enterprise scale
+• Making and auditing changes across thousands of repos
+
+SPEAKER
+Dan Adler, CEO, Sourcegraph
+LinkedIn: https://www.linkedin.com/in/danielnealadler/
+X: https://x.com/DanielNealAdler
+
+LINKS
+Sourcegraph: https://sourcegraph.com
+Introducing Agentic Batch Changes: https://sourcegraph.com/blog/introducing-agentic-batch-changes
+
+CHAPTERS
+0:00 Intro
+0:12 Owning a large codebase
+0:37 The software that runs the world
+2:02 A tidal wave of AI-generated code
+2:57 Codebases are starting to decay
+3:57 Owning a codebase is harder than ever
+4:31 &quot;I don't know what this code does&quot;
+5:11 Codebase owners deserve better
+6:06 A call to dev tools builders
+6:31 &quot;I have 90,000 repositories&quot;
+7:21 Agents love to search
+7:51 You can't grep what you can't see
+8:21 There will be much more code
+8:56 The code graph
+9:21 Agentic Batch Changes
+10:21 Case study: Mercari
+11:11 How many repos do you really have?
+
+Recorded at the AI Engineer World's Fair 2026 in San Francisco.
+Subscribe for more talks from the engineers building with AI.
+
+AI Engineer: https://ai.engineer
+YouTube: https://www.youtube.com/@aiDotEngineer
+X: https://x.com/aiDotEngineer
+LinkedIn: https://www.linkedin.com/company/aidotengineer/
+
+#AICoding #DevTools #AIEngineer</media:description>
+   <media:community>
+    <media:starRating count="70" average="5.00" min="1" max="5"/>
+    <media:statistics views="14053"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:YXb2Wx1r_Pk</id>
+  <yt:videoId>YXb2Wx1r_Pk</yt:videoId>
+  <yt:channelId>UCLKPca3kwwd-B59HNr-_lvA</yt:channelId>
+  <title>Keyword Search Is Dying. Is Your Catalog Ready for AI Agents? — PayPal</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=YXb2Wx1r_Pk"/>
+  <author>
+   <name>AI Engineer</name>
+   <uri>https://www.youtube.com/channel/UCLKPca3kwwd-B59HNr-_lvA</uri>
+  </author>
+  <published>2026-10-04T18:00:25+00:00</published>
+  <updated>2026-10-04T18:05:53+00:00</updated>
+  <media:group>
+   <media:title>Keyword Search Is Dying. Is Your Catalog Ready for AI Agents? — PayPal</media:title>
+   <media:content url="https://www.youtube.com/v/YXb2Wx1r_Pk?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i2.ytimg.com/vi/YXb2Wx1r_Pk/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Shoppers are moving from typing keywords to describing what they need, and agents are doing the searching.
+
+Nixon Dinh, director of product for agentic commerce at PayPal, explains how shopping is moving from the search era to the intent era and then the delegation era, and why product catalogs built for keyword SEO aren't ready for AI agents. He breaks down keyword vs semantic search and shares the results of PayPal's experiments enriching merchant product data. Enrichment consistently improved agent recommendations and thin catalogs gained the most, but over-enriching with unstructured boilerplate diluted the signal and made agents hallucinate.
+
+In this talk:
+• Search era, intent era, delegation era: how shopping behavior is shifting
+• Why catalogs syndicated for ads aren't readable by agents
+• Keyword vs semantic search, and why hybrid wins
+• Enrichment patterns that help, and why more text isn't better
+
+SPEAKER
+Nixon Dinh, Director of Product, Agentic Commerce, PayPal
+LinkedIn: https://www.linkedin.com/in/nixon-dinh/
+
+LINKS
+PayPal Agentic Commerce Services: https://developer.paypal.com/agentic-commerce-services/about
+Agentic commerce docs: https://docs.paypal.ai/growth/agentic-commerce/overview
+
+CHAPTERS
+0:00 Intro
+0:12 Agentic commerce at PayPal
+0:52 How commerce evolves
+2:16 From the search era
+3:01 To the intent era
+3:51 Then the delegation era
+4:31 Why this matters now
+5:21 The market opportunity
+6:01 What merchants are seeing
+6:51 What changes for merchants
+7:40 Catalogs weren't built for agents
+8:20 Models are a black box
+8:55 Running experiments
+9:20 Keyword vs semantic search
+11:10 Enrichment patterns
+12:05 Example: enriching a running shoe
+13:20 Results: does enrichment help?
+13:54 Content quality beats more text
+14:29 Key learnings
+15:14 Takeaways
+
+Recorded at the AI Engineer World's Fair 2026 in San Francisco.
+Subscribe for more talks from the engineers building with AI.
+
+AI Engineer: https://ai.engineer
+YouTube: https://www.youtube.com/@aiDotEngineer
+X: https://x.com/aiDotEngineer
+LinkedIn: https://www.linkedin.com/company/aidotengineer/
+
+#AgenticCommerce #Ecommerce #AIEngineer</media:description>
+   <media:community>
+    <media:starRating count="40" average="5.00" min="1" max="5"/>
+    <media:statistics views="8004"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:jc3kbZkuHTo</id>
+  <yt:videoId>jc3kbZkuHTo</yt:videoId>
+  <yt:channelId>UCLKPca3kwwd-B59HNr-_lvA</yt:channelId>
+  <title>The Human Is an Async API — Melanie Warrick, Temporal</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=jc3kbZkuHTo"/>
+  <author>
+   <name>AI Engineer</name>
+   <uri>https://www.youtube.com/channel/UCLKPca3kwwd-B59HNr-_lvA</uri>
+  </author>
+  <published>2026-10-04T16:30:17+00:00</published>
+  <updated>2026-10-04T16:35:49+00:00</updated>
+  <media:group>
+   <media:title>The Human Is an Async API — Melanie Warrick, Temporal</media:title>
+   <media:content url="https://www.youtube.com/v/jc3kbZkuHTo?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i3.ytimg.com/vi/jc3kbZkuHTo/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Humans don't respond in 200 milliseconds. Your agent shouldn't fall over waiting for one.
+
+Melanie Warrick from developer relations at Temporal shows how to build human-in-the-loop agents that don't block or lose state. Using a live multi-agent ice cream delivery demo with fleet, customer and dispatch agents on Google ADK and LangGraph, she explains why durability belongs in the agent harness and how Temporal's workers, workflows and activities track state. She shows how two primitives, a wait condition and a signal, let an agent pause for a human for minutes or weeks. Then she kills the worker mid-approval and brings it back with no lost work.
+
+In this talk:
+• Why a blocking 'ask the human' call breaks in production
+• Temporal's workers, workflows and activities, and where model and tool calls belong
+• Wait conditions and signals for human-to-agent and agent-to-human flows
+• Deciding when a human should be in the loop: the cost of being wrong vs alert fatigue
+
+SPEAKER
+Melanie Warrick, Developer Relations, Temporal
+LinkedIn: https://www.linkedin.com/in/melaniewarrick/
+X: https://x.com/nyghtowl
+GitHub: https://github.com/nyghtowl
+
+LINKS
+Temporal: https://temporal.io
+Temporal (GitHub): https://github.com/temporalio/temporal
+Temporal + Google ADK: https://adk.dev/integrations/temporal/
+Temporal + LangGraph: https://docs.temporal.io/develop/python/integrations/langgraph
+
+CHAPTERS
+0:00 Intro
+0:13 Demo: Ziggy's ice cream delivery
+1:13 Google ADK + Temporal
+2:03 Human in the loop: changing an order
+3:38 The human is an async API
+4:13 What's in a harness?
+4:58 Durability belongs in the harness
+5:47 How Temporal works
+6:27 Workers, workflows and activities
+7:22 Back to human in the loop
+7:47 Why a blocking call fails
+8:02 Wait conditions and signals
+9:22 Starting the second demo
+10:12 The code: ADK integration
+11:37 Agent to human with LangGraph
+13:42 Demo: a high-value order needs a human
+15:07 Killing the worker mid-approval
+16:02 Recovery and replay
+16:47 When should a human be in the loop?
+17:47 Recap
+18:17 Resources
+
+Recorded at the AI Engineer World's Fair 2026 in San Francisco.
+Subscribe for more talks from the engineers building with AI.
+
+AI Engineer: https://ai.engineer
+YouTube: https://www.youtube.com/@aiDotEngineer
+X: https://x.com/aiDotEngineer
+LinkedIn: https://www.linkedin.com/company/aidotengineer/
+
+#AIAgents #Temporal #AIEngineer</media:description>
+   <media:community>
+    <media:starRating count="34" average="5.00" min="1" max="5"/>
+    <media:statistics views="8244"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:pyvRID_CZZU</id>
+  <yt:videoId>pyvRID_CZZU</yt:videoId>
+  <yt:channelId>UCLKPca3kwwd-B59HNr-_lvA</yt:channelId>
+  <title>We Built an AI Support Agent That Resolves 80% of Tickets — AssemblyAI</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=pyvRID_CZZU"/>
+  <author>
+   <name>AI Engineer</name>
+   <uri>https://www.youtube.com/channel/UCLKPca3kwwd-B59HNr-_lvA</uri>
+  </author>
+  <published>2026-10-04T15:00:15+00:00</published>
+  <updated>2026-10-04T15:05:48+00:00</updated>
+  <media:group>
+   <media:title>We Built an AI Support Agent That Resolves 80% of Tickets — AssemblyAI</media:title>
+   <media:content url="https://www.youtube.com/v/pyvRID_CZZU?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i1.ytimg.com/vi/pyvRID_CZZU/hqdefault.jpg" width="480" height="360"/>
+   <media:description>1,000 API signups a day and one onboarding engineer. So AssemblyAI built Joey.
+
+Matt Lawler, forward deployed engineer lead at AssemblyAI, shares how his team replaced an off-the-shelf support bot that resolved 10% of conversations with their own agent, Joey, which resolves 80% end to end for about $700 a month. Joey is built on the Claude Agent SDK with docs checked out as local markdown, embeddings for retrieval, agentic file search and a large CLAUDE.md. It's deployed on Railway so fixes ship in about 30 seconds. Then Matt gives Joey a voice with AssemblyAI's Voice Agent API and demos it live, making the case that FDEs should automate themselves out of a job and dogfood the product their customers build.
+
+In this talk:
+• Why the FDE model doesn't scale to 1,000 signups a day
+• Joey's architecture: local markdown docs, embeddings, agentic search and a single CLAUDE.md
+• Turning every escalation into a roadmap item for the agent
+• Adding real-time voice with one websocket: speech-to-text, LLM and text-to-speech
+
+SPEAKER
+Matt Lawler, Forward Deployed Engineer Lead, AssemblyAI
+
+LINKS
+AssemblyAI: https://www.assemblyai.com
+Voice Agent API docs: https://www.assemblyai.com/docs/voice-agents/voice-agent-api
+Introducing the Voice Agent API: https://www.assemblyai.com/blog/introducing-our-voice-agent-api
+AssemblyAI on X: https://x.com/assemblyai
+
+CHAPTERS
+0:00 Intro
+0:33 Meet Matt
+1:13 What AssemblyAI does
+2:08 1,000 API signups a day
+2:38 What a forward deployed engineer does
+3:28 Why the FDE model doesn't scale
+3:57 Automate yourself out of a job
+4:12 The off-the-shelf bot: 10% resolution
+5:17 Building Joey
+6:12 Architecture: docs, embeddings, agentic search
+7:22 Deploying on Railway
+8:02 Results: 10% → 80% for $700 a month
+9:01 Escalations become the roadmap
+9:31 Giving Joey a voice
+10:56 Code walkthrough
+12:11 Live demo: talking to Joey
+14:24 Dogfood your own product
+15:08 Go build
+
+Recorded at the AI Engineer World's Fair 2026 in San Francisco.
+Subscribe for more talks from the engineers building with AI.
+
+AI Engineer: https://ai.engineer
+YouTube: https://www.youtube.com/@aiDotEngineer
+X: https://x.com/aiDotEngineer
+LinkedIn: https://www.linkedin.com/company/aidotengineer/
+
+#VoiceAI #AIAgents #AIEngineer</media:description>
+   <media:community>
+    <media:starRating count="88" average="5.00" min="1" max="5"/>
+    <media:statistics views="13185"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:YiFqcu9YA38</id>
+  <yt:videoId>YiFqcu9YA38</yt:videoId>
+  <yt:channelId>UCLKPca3kwwd-B59HNr-_lvA</yt:channelId>
+  <title>Dashboards Are Dead — Sarah Simionescu, Composio</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=YiFqcu9YA38"/>
+  <author>
+   <name>AI Engineer</name>
+   <uri>https://www.youtube.com/channel/UCLKPca3kwwd-B59HNr-_lvA</uri>
+  </author>
+  <published>2026-10-04T01:30:36+00:00</published>
+  <updated>2026-10-05T05:04:48+00:00</updated>
+  <media:group>
+   <media:title>Dashboards Are Dead — Sarah Simionescu, Composio</media:title>
+   <media:content url="https://www.youtube.com/v/YiFqcu9YA38?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i2.ytimg.com/vi/YiFqcu9YA38/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Sarah used Datadog every day for six months without ever opening the dashboard.
+
+Sarah Simionescu, member of technical staff at Composio and on the team behind the Composio dashboard, makes the case that the dashboard is dead. She traces how we got here: five tools and five query languages, then the AI 'sparkle button', then MCP. She explains why MCP alone is still a mess (agents don't learn, too many tools drown the model, every app is isolated) and shows how an interface designed for agents fixes it. Live demos go from a Slack bug report to a fix PR, and run a cross-app analysis across PostHog and Metabase without loading full results into context.
+
+In this talk:
+• Why every dashboard and query language was a translation layer
+• Three reasons wiring up a dozen MCP servers falls apart
+• How tool search plus execution plans help agents work across apps
+• Building products for a new kind of user: agents
+
+SPEAKER
+Sarah Simionescu, Member of Technical Staff, Composio
+LinkedIn: https://www.linkedin.com/in/sarah-simionescu/
+GitHub: https://github.com/sarahsimionescu
+Website: https://www.sarahsimionescu.com/
+
+LINKS
+Composio: https://composio.dev/
+Composio MCP: https://composio.dev/mcp-gateway
+
+CHAPTERS
+0:00 Intro
+0:12 A confession about dashboards
+1:02 The dashboard is dead
+1:17 A postmortem
+1:27 2022: five tools, five query languages
+2:17 You wanted the answer, not the dashboard
+2:37 2023: the sparkle button
+3:02 2024: MCP arrives
+3:31 Why MCP alone is a mess
+3:51 Agents don't learn
+4:06 Too many tools drown the model
+4:31 Every app is isolated
+4:56 Demo: from Slack bug report to fix PR
+6:25 Results vs native MCP servers
+6:45 An interface designed for agents
+7:20 Demo: cross-app analysis
+8:59 What this means for every product
+9:44 A new kind of user
+10:14 Wrap-up
+
+Recorded at the AI Engineer World's Fair 2026 in San Francisco.
+Subscribe for more talks from the engineers building with AI.
+
+AI Engineer: https://ai.engineer
+YouTube: https://www.youtube.com/@aiDotEngineer
+X: https://x.com/aiDotEngineer
+LinkedIn: https://www.linkedin.com/company/aidotengineer/
+
+#AIAgents #MCP #AIEngineer</media:description>
+   <media:community>
+    <media:starRating count="351" average="5.00" min="1" max="5"/>
+    <media:statistics views="44034"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:qflLT3SoVbw</id>
+  <yt:videoId>qflLT3SoVbw</yt:videoId>
+  <yt:channelId>UCLKPca3kwwd-B59HNr-_lvA</yt:channelId>
+  <title>Stop Fine-Tuning to Fix Retrieval Problems — Anant Srivastava</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=qflLT3SoVbw"/>
+  <author>
+   <name>AI Engineer</name>
+   <uri>https://www.youtube.com/channel/UCLKPca3kwwd-B59HNr-_lvA</uri>
+  </author>
+  <published>2026-10-04T00:00:35+00:00</published>
+  <updated>2026-10-04T00:06:00+00:00</updated>
+  <media:group>
+   <media:title>Stop Fine-Tuning to Fix Retrieval Problems — Anant Srivastava</media:title>
+   <media:content url="https://www.youtube.com/v/qflLT3SoVbw?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i2.ytimg.com/vi/qflLT3SoVbw/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Most AI teams never decide where their knowledge lives. Six months of normal product work decides for them.
+
+Anant Srivastava, principal technologist for data and AI platforms at Oracle, argues that prompt, memory and weights aren't a ladder you climb when answers go wrong. They're three tools for three jobs. Through a support assistant that kept inventing product names after a fine-tune, he shows how architecture builds up by accident. He then gives a simple diagnostic for each: the prompt is for small, stable behavior; memory is for knowledge that's current, large, citable or access-controlled; weights are only for reflexes that have stopped changing. He closes with a circulating architecture where the agent gets better by doing its job.
+
+In this talk:
+• How every prompt edit, indexed doc and training sample is an architecture decision
+• The diagnostic question for prompt, memory and weights
+• Why you fine-tune reflexes, not facts
+• Moving knowledge between context, memory and weights over time
+
+SPEAKER
+Anant Srivastava, Principal Technologist, Data and AI Platforms, Oracle
+LinkedIn: https://www.linkedin.com/in/anantds/
+
+CHAPTERS
+0:00 Where should knowledge live?
+0:15 The real engineering problem
+0:50 Three tools, not a ladder
+1:20 How teams decide by accident
+2:00 Every edit is an architecture decision
+2:40 A support assistant goes wrong
+4:34 Accumulated, not designed
+5:14 Prompt: behavior, not facts
+5:59 Example: a support agent prompt
+6:59 Memory: current, large, citable
+8:09 The wrong job for memory
+8:49 Access control belongs in memory
+9:14 Example: a code assistant
+10:08 Chunking and metadata for code RAG
+11:23 Weights: what has stopped changing
+12:28 The fine-tuning mistake
+13:53 When fine-tuning works
+15:08 Medical coding: fine-tune the reflex
+16:13 Capability or cost?
+16:58 The decision table
+17:33 A circulating architecture
+19:27 The model is the easy part
+
+Recorded at the AI Engineer World's Fair 2026 in San Francisco.
+Subscribe for more talks from the engineers building with AI.
+
+AI Engineer: https://ai.engineer
+YouTube: https://www.youtube.com/@aiDotEngineer
+X: https://x.com/aiDotEngineer
+LinkedIn: https://www.linkedin.com/company/aidotengineer/
+
+#RAG #FineTuning #AIEngineer</media:description>
+   <media:community>
+    <media:starRating count="19" average="5.00" min="1" max="5"/>
+    <media:statistics views="6598"/>
+   </media:community>
+  </media:group>
+ </entry>
+ <entry>
+  <id>yt:video:TRe1u7dHYiA</id>
+  <yt:videoId>TRe1u7dHYiA</yt:videoId>
+  <yt:channelId>UCLKPca3kwwd-B59HNr-_lvA</yt:channelId>
+  <title>What Makes Open Models Fast in Production — Sujee Maniyam, Nebius</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=TRe1u7dHYiA"/>
+  <author>
+   <name>AI Engineer</name>
+   <uri>https://www.youtube.com/channel/UCLKPca3kwwd-B59HNr-_lvA</uri>
+  </author>
+  <published>2026-10-03T22:30:28+00:00</published>
+  <updated>2026-10-03T22:36:07+00:00</updated>
+  <media:group>
+   <media:title>What Makes Open Models Fast in Production — Sujee Maniyam, Nebius</media:title>
+   <media:content url="https://www.youtube.com/v/TRe1u7dHYiA?version=3" type="application/x-shockwave-flash" width="640" height="390"/>
+   <media:thumbnail url="https://i1.ytimg.com/vi/TRe1u7dHYiA/hqdefault.jpg" width="480" height="360"/>
+   <media:description>Open models have nearly caught up with proprietary ones. Serving them fast and cheaply is the hard part.
+
+Dylan Bristot, who leads product marketing for Nebius Token Factory, and developer advocate Sujee Maniyam explain what it takes to run open LLMs in production. Dylan covers the trade-off between closed APIs and self-hosting, and the inference → data → post-training → deployment loop. Sujee then goes layer by layer through the optimizations behind fast inference: NVFP4 on the latest NVIDIA hardware, engine selection, cache-aware routing, speculative decoding with custom draft models, KV cache offloading, disaggregated prefill and decode, and finding the quantization sweet spot.
+
+In this talk:
+• Why open models are now competitive, and what that means for cost and lock-in
+• Cache-aware routing versus naive load balancing for LLMs
+• Speculative decoding and training draft models on your own traffic
+• KV cache offloading, prefill/decode disaggregation and quantization trade-offs
+
+SPEAKERS
+Sujee Maniyam, AI Developer Advocate, Nebius
+LinkedIn: https://www.linkedin.com/in/sujeemaniyam/
+X: https://x.com/sujee_dev
+Website: https://sujee.dev/
+
+Dylan Bristot, Senior AI Product Marketing Manager, Nebius
+LinkedIn: https://www.linkedin.com/in/dylanbristot/
+
+LINKS
+Nebius Token Factory: https://tokenfactory.nebius.com/
+Token Factory docs: https://docs.tokenfactory.nebius.com/quickstart
+Nebius: https://nebius.com/
+
+CHAPTERS
+0:00 Intro
+0:12 Engineering open LLMs for production
+0:52 Who is Nebius
+2:27 Nebius Token Factory
+2:42 Closed APIs vs self-hosting
+4:06 The full loop: inference, data, post-training, deploy
+6:21 What we handle so you don't have to
+8:06 From running models to improving them
+10:01 Scaling open models to production
+10:26 How good are open models?
+11:26 Teacher and student models
+11:46 Hardware layer: NVFP4
+12:26 Choosing the serving engine
+12:55 Cache-aware routing
+14:24 Speculative decoding
+15:29 Training custom draft models
+15:59 KV cache and offloading
+17:33 Disaggregated prefill and decode
+18:13 Finding the quantization sweet spot
+18:43 Recap
+19:22 Try Token Factory
+
+Recorded at the AI Engineer World's Fair 2026 in San Francisco.
+Subscribe for more talks from the engineers building with AI.
+
+AI Engineer: https://ai.engineer
+YouTube: https://www.youtube.com/@aiDotEngineer
+X: https://x.com/aiDotEngineer
+LinkedIn: https://www.linkedin.com/company/aidotengineer/
+
+#LLMInference #OpenSourceAI #AIEngineer</media:description>
+   <media:community>
+    <media:starRating count="25" average="5.00" min="1" max="5"/>
+    <media:statistics views="6728"/>
+   </media:community>
+  </media:group>
+ </entry>
+</feed>

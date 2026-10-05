@@ -4,8 +4,8 @@ Bu dosya her adımdan sonra güncellenir. Yeni bir oturum önce `PLAN.md` bölü
 
 ## Şu anki durum
 
-- **Son tamamlanan adım:** 0.2 Kütüphane belgelerini doğrula (2026-10-05)
-- **Sıradaki adım:** 0.3 Risk denemeleri
+- **Son tamamlanan adım:** 0.3 Risk denemeleri (2026-10-05)
+- **Sıradaki adım:** 0.4 Planı denemelere göre düzelt
 - **Yarım kalan iş:** yok
 - **Kullanıcıyı bekleyen:** yok
 
@@ -16,7 +16,7 @@ Adımların ayrıntısı `docs/06-adimlar.md` içinde.
 ### Aşama 0 · Hazırlık ve doğrulama
 - [x] 0.1 Depo ve ortam
 - [x] 0.2 Kütüphane belgelerini doğrula
-- [ ] 0.3 Risk denemeleri
+- [x] 0.3 Risk denemeleri
 - [ ] 0.4 Planı denemelere göre düzelt
 
 ### Aşama 1 · İskelet
@@ -124,14 +124,16 @@ Adımların ayrıntısı `docs/06-adimlar.md` içinde.
 
 | No | Deneme | Sonuç | Karar |
 |---|---|---|---|
-| S1 | YouTube altyazısı ev bağlantısından | | |
-| S2 | Reddit 65 saniye aralıkla, bağlantı ve yorum ayrıştırma | | |
-| S3 | 30 RSS akışı ve DeepMind, feedparser ile | | |
-| S4 | The Rundown AI ve TLDR AI sayı sayfası ayıklama | | |
-| S5 | Anthropic site haritası | | |
-| S6 | Hacker News arama ve yorum ağacı | | |
-| S7 | Sekiz yazı sayfasında trafilatura | | |
-| S8 | SDK'ların ve PTB'nin anahtarsız kurulumu | | |
+| S1 | YouTube altyazısı ev bağlantısından | Başarılı. AI Engineer: İngilizce, otomatik, 1.502 satır (55 dk). Murat Karakaya Akademi: Türkçe, otomatik, 1.653 satır (77 dk). İkisi de ilk denemede | Plan değişmedi. Altyazı kipi açık kalıyor |
+| S2 | Reddit 65 saniye aralıkla, bağlantı ve yorum ayrıştırma | Başarılı. 65 sn arayla dört istek de 200. `x-ratelimit-remaining: 0`, `x-ratelimit-reset` 11-23 sn. Madde: 25, 7, 25. Yorum akışı 147 girdi (ilki gönderinin kendisi, `t3_`; yorumlar `t1_`). `[link]` ayrıştı | Plan değişmedi. Not: `i.redd.it` ve `v.redd.it` bağlantıları Reddit içi sayılacak (dış adres değil) |
+| S3 | 30 RSS akışı ve DeepMind, feedparser ile | Başarılı. 31 akışın hepsi 200, `bozo=0`, bütün girdiler tarihli. DeepMind 100 girdiyle ayrıştı. OpenAI akışı 1.247, Hugging Face 874 girdi tutuyor | DeepMind 50. kaynak olarak eklendi (bkz. sapmalar) |
+| S4 | The Rundown AI ve TLDR AI sayı sayfası ayıklama | Başarılı. The Rundown AI: 12.599 karakter, 20 bağlantı, bölüm başlıkları seçiliyor. TLDR AI: 5.022 karakter, 11 bağlantı, bölümler seçiliyor | Plan değişmedi. İki bültende de `digest` açık |
+| S5 | Anthropic site haritası | Başarılı. 544 adres, 287'si desene uyuyor, son 7 günde 3. `lastmod` biçimi `2026-10-02T17:12:50.000Z`. Başlık trafilatura ile doğru geldi; `<title>` sonunda ` \ Anthropic` eki var | Plan değişmedi. Başlık önce trafilatura'dan, yoksa `<title>` etiketinden (site eki atılarak) alınacak |
+| S6 | Hacker News arama ve yorum ağacı | Başarılı. 48 saatte 30 puan üstü 81 hikâye. Alanlar: `objectID`, `title`, `url`, `points`, `num_comments`, `created_at`, `created_at_i`. Yorum ağacı: `children` içinde `id`, `author`, `text` (HTML), `children`. Örnek ağaç 348 KB, 44 üst düzey, 625 yorum | Plan değişmedi |
+| S7 | Sekiz yazı sayfasında trafilatura | 7/8 başarılı, sayfa başına 8-52 ms, metin 1.700-19.000 karakter. Ars Technica yazı sayfası 405 ve "JavaScript is disabled" döndürdü (bot koruması) | Ars Technica akışı tam metin veriyor, sayfa çekimine gerek yok. Sayfası çekilemeyen diğer durumlarda Ö5'teki "tam metni okuyamadım" yolu çalışır |
+| S8 | SDK'ların ve PTB'nin anahtarsız kurulumu | Başarılı. Üç SDK ve PTB anahtarsız içe aktarılıyor, istemci nesneleri kuruluyor | Plan değişmedi |
+
+Ek kayıtlar (`tests/fixtures/`): Hugging Face makaleler yanıtı 50 kayıt döndürüyor; alanlar `paper.id`, `paper.title`, `paper.summary`, `paper.upvotes`, `publishedAt`. Liste oya göre değil tarihe göre sıralı. OpenRouter listesi 464 model; alanlar `id`, `name`, `created` (saniye), `context_length`, `pricing.prompt`, `pricing.completion` (metin olarak, token başına dolar).
 
 ## Kabul listesi (docs/07 bölüm 7)
 
@@ -141,6 +143,7 @@ Adım 14.5'te anahtarsız maddeler, Aşama 15'te canlı maddeler buraya işlenir
 
 En yeni kayıt üstte. Biçim: tarih, adım, ne yapıldı, varsa sorun.
 
+- 2026-10-05 · 0.3 · Sekiz risk denemesi çalıştırıldı, hepsi geçti (S7'de yalnızca Ars Technica yazı sayfası 405 verdi). Sonuçlar tabloda. Kayıtlar tests/fixtures altına alındı.
 - 2026-10-05 · 0.2 · Sekiz kütüphanenin kurulu sürümü incelendi, docs/NOTLAR-kutuphaneler.md yazıldı. Ağsız örnekler çalıştırıldı. Not: openai 3.x ve anthropic 1.x httpx2 kullanıyor; anthropic create imzasında temperature yok.
 - 2026-10-05 · 0.1 · git deposu açıldı, pyproject ve .gitignore yazıldı, paketler kuruldu (uv sync). İçe aktarma denetimi geçti.
 - 2026-10-05 · plan · Plan belgeleri yazıldı. Kod yok.
