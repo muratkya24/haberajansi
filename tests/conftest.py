@@ -9,6 +9,8 @@ import pytest
 
 from haberajansi import config, db, timeutil
 from haberajansi.bot.messenger import FakeMessenger
+from haberajansi.llm import registry as llm_registry
+from haberajansi.llm import usage as llm_usage
 
 REPO = Path(__file__).resolve().parent.parent
 FIXTURES = REPO / "tests" / "fixtures"
@@ -58,9 +60,14 @@ def project(tmp_path, monkeypatch):
     for name in ("TELEGRAM_BOT_TOKEN", "GEMINI_API_KEY", "OPENAI_API_KEY", "ANTHROPIC_API_KEY",
                  "DEEPSEEK_API_KEY", "OPENROUTER_API_KEY", "ARTIFICIAL_ANALYSIS_API_KEY"):
         monkeypatch.delenv(name, raising=False)
+    monkeypatch.delenv("HABERAJANSI_FAKE_LLM", raising=False)
     config.reset_cache()
+    llm_registry.reset()
+    llm_usage.reset()
     yield root
     config.reset_cache()
+    llm_registry.reset()
+    llm_usage.reset()
 
 
 @pytest.fixture
@@ -73,6 +80,13 @@ def conn(project):
     connection = db.open_db()
     yield connection
     connection.close()
+
+
+@pytest.fixture
+def fake_llm(project):
+    """Bütün rolleri sahte sağlayıcıya çevirir; kota ve hız sınırı uygulanmaz."""
+    llm_registry.set_fake_mode(True)
+    return llm_registry.fake_client()
 
 
 @pytest.fixture

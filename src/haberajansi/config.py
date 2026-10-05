@@ -216,6 +216,9 @@ class LimitsSpec(_Strict):
     monthly_budget_tl: float = 300
     usd_try: float = 49.1
     budget_warn_ratio: float = 0.8
+    call_timeout_s: float = 120
+    rate_limit_wait_s: float = 30
+    rate_limit_retries: int = 2
 
 
 class ModelsFile(_Strict):

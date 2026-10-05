@@ -4,8 +4,8 @@ Bu dosya her adımdan sonra güncellenir. Yeni bir oturum önce `PLAN.md` bölü
 
 ## Şu anki durum
 
-- **Son tamamlanan adım:** 3.2 Sahte sağlayıcı (2026-10-05)
-- **Sıradaki adım:** 3.3 Çalıştırıcı, sınırlar ve kullanım kaydı
+- **Son tamamlanan adım:** 3.3 Çalıştırıcı, sınırlar ve kullanım kaydı (2026-10-05)
+- **Sıradaki adım:** 3.4 Gemini adaptörü
 - **Yarım kalan iş:** yok
 - **Kullanıcıyı bekleyen:** yok
 
@@ -40,7 +40,7 @@ Adımların ayrıntısı `docs/06-adimlar.md` içinde.
 ### Aşama 3 · Model katmanı
 - [x] 3.1 Tipler, istemler ve şemalar
 - [x] 3.2 Sahte sağlayıcı
-- [ ] 3.3 Çalıştırıcı, sınırlar ve kullanım kaydı
+- [x] 3.3 Çalıştırıcı, sınırlar ve kullanım kaydı
 - [ ] 3.4 Gemini adaptörü
 - [ ] 3.5 OpenAI uyumlu adaptör
 - [ ] 3.6 Anthropic adaptörü
@@ -143,6 +143,7 @@ Adım 14.5'te anahtarsız maddeler, Aşama 15'te canlı maddeler buraya işlenir
 
 En yeni kayıt üstte. Biçim: tarih, adım, ne yapıldı, varsa sorun.
 
+- 2026-10-05 · 3.3 · run_task(conn, görev, değişkenler): günlük ve rol sınırı, rpm beklemesi, geçersiz çıktıda bir kez yeniden isteme (ikincide uzun alan cümle sonundan kesilir), hız sınırında bekleme, yedek zinciri, her denemenin llm_calls kaydı, abartı freni, aylık maliyet özeti. Rol çözümleme (llm/registry.py) çalıştırıcı için şimdiden yazıldı. 21 test geçiyor.
 - 2026-10-05 · 3.2 · FakeLLM: 14 görevin her biri için şemaya uyan belirlenimli yanıt, script() ile sıralı yanıt ve hata, çağrı kaydı, token tahmini. LLMRequest'e yalnızca sahte sağlayıcının baktığı task ve variables alanları eklendi. 4 test geçiyor.
 - 2026-10-05 · 3.1 · LLMRequest, LLMResult, hata sınıfları; istem yükleyici (tek geçişte yerleştirme, <icerik> etiketlerinin silinmesi); 15 istem dosyası ve abartı listesi docs/04'ten birebir çıkarıldı; 14 görevin pydantic çıktı modeli; metinden JSON çıkarma. 27 test geçiyor.
 - 2026-10-05 · 2.10 · Hacker News ve Reddit dış bağlantıları ile bülten içerik bağlantıları link_mentions tablosuna yazılıyor. 9 test geçiyor. Canlı uçtan uca deneme (geçici veritabanı, Reddit hariç 44 kaynak): 3.770 madde yazıldı, 3.661'i geçmiş, 109'u bültene aday; ikinci çalıştırma hiç madde eklemedi (24 kaynak 304 döndü). Aşama 2 tamam: uv run pytest 158 test yeşil.

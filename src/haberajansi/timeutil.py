@@ -83,6 +83,20 @@ def parse_iso(text: str | None) -> datetime | None:
         return None
 
 
+def day_start(d: date | datetime | None = None) -> datetime:
+    """O yerel günün 00:00'ı, UTC olarak."""
+    if d is None or isinstance(d, datetime):
+        d = local_date(d)
+    return datetime(d.year, d.month, d.day, tzinfo=_tz).astimezone(UTC)
+
+
+def month_start(d: date | datetime | None = None) -> datetime:
+    """O yerel ayın ilk günü 00:00, UTC olarak."""
+    if d is None or isinstance(d, datetime):
+        d = local_date(d)
+    return datetime(d.year, d.month, 1, tzinfo=_tz).astimezone(UTC)
+
+
 def week_key(d: date | datetime | None = None) -> str:
     """ISO hafta anahtarı, örnek 2026-W41. datetime verilirse yerel tarihe çevrilir."""
     if d is None or isinstance(d, datetime):

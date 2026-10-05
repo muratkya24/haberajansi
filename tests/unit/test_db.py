@@ -13,11 +13,12 @@ def _schema(conn):
 
 def test_migrate_is_idempotent(tmp_path):
     conn = db.connect(tmp_path / "t.db")
-    assert db.migrate(conn) == [1]
+    numbers = sorted(int(f.name[:3]) for f in db.MIGRATIONS_DIR.glob('*.sql'))
+    assert db.migrate(conn) == numbers
     before = [tuple(r) for r in _schema(conn)]
     assert db.migrate(conn) == []
     assert [tuple(r) for r in _schema(conn)] == before
-    assert db.schema_version(conn) == 1
+    assert db.schema_version(conn) == numbers[-1]
 
 
 def test_all_tables_exist(tmp_path):
