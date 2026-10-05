@@ -85,3 +85,6 @@ limits:
   monthly_budget_tl: 300
   usd_try: 49.1          # /maliyet hesabı için, elle güncellenir
   budget_warn_ratio: 0.8
+  call_timeout_s: 120      # tek model çağrısının zaman aşımı
+  rate_limit_wait_s: 30    # sağlayıcı süre bildirmezse hız sınırında beklenen süre
+  rate_limit_retries: 2

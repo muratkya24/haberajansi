@@ -98,6 +98,18 @@ async def _step_enrich(ctx: RunContext) -> None:
     await step_enrich(ctx)
 
 
+async def _step_compose(ctx: RunContext) -> None:
+    from haberajansi.pipeline.compose import step_compose
+
+    await step_compose(ctx)
+
+
+async def _step_preview(ctx: RunContext) -> None:
+    from haberajansi.tools.preview import write_preview
+
+    ctx.stat(preview=str(write_preview(ctx.conn, ctx.bulletin)))
+
+
 # Her adım, bülteni adını taşıdığı aşamaya getirir. Gövdeler kendi modüllerinde.
 STEPS: list[tuple[str, Step]] = [
     ("fetched", _step_fetch),
@@ -106,10 +118,10 @@ STEPS: list[tuple[str, Step]] = [
     ("triaged", _step_triage),
     ("ranked", _step_rank),
     ("enriched", _step_enrich),
-    ("composed", _noop),
+    ("composed", _step_compose),
 ]
 # Bülten "composed" olduktan sonra: kuru çalıştırmada önizleme, gerçekte gönderim.
-PREVIEW_STEP: Step = _noop
+PREVIEW_STEP: Step = _step_preview
 SEND_STEPS: list[tuple[str, Step]] = []
 
 

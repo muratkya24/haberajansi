@@ -95,6 +95,43 @@ def _cmd_doctor(args: argparse.Namespace) -> int:
     return 0
 
 
+async def _bulletin(args: argparse.Namespace) -> int:
+    from haberajansi.llm import registry
+    from haberajansi.pipeline.run import run_daily
+
+    if not args.kuru:
+        print("Telegram'a gönderim henüz kurulmadı (Aşama 5). Önizleme için: haberajansi bulten --kuru")
+        return 1
+    cfg, conn = _bootstrap()
+    if args.sahte_model:
+        registry.set_fake_mode(True)
+    print("Kaynaklar çekiliyor ve bülten hazırlanıyor. Reddit yüzünden birkaç dakika sürebilir.")
+    try:
+        bulletin = await run_daily(conn, cfg, dry_run=True)
+    finally:
+        conn.close()
+    stats = bulletin.stats
+    if bulletin.error:
+        print(f"Bülten hazırlanamadı ({bulletin.stage} aşamasında kaldı): {bulletin.error}")
+        return 1
+    print(f"{stats.get('sources_ok', 0)}/{stats.get('sources', 0)} kaynak çekildi, "
+          f"{stats.get('items_scanned', 0)} madde tarandı, {stats.get('stories', 0)} haber.")
+    if stats.get("model_unavailable"):
+        print(f"Dil modeli kullanılamadı ({stats['model_unavailable']}); ham bülten hazırlandı.")
+    else:
+        print(f"Mutlaka oku: {stats.get('n_must', 0)}, göz at: {stats.get('n_skim', 0)}, "
+              f"araçlar: {stats.get('n_tools', 0)}, geri kalan: {stats.get('n_rest', 0)}, "
+              f"bülten sayısı: {stats.get('n_digest', 0)}, konu dışı: {stats.get('n_offtopic', 0)}.")
+    for notice in bulletin.notices:
+        print(f"Not: {notice}")
+    print(f"Önizleme: {stats.get('preview')}")
+    return 0
+
+
+def _cmd_bulletin(args: argparse.Namespace) -> int:
+    return asyncio.run(_bulletin(args))
+
+
 def _not_yet(args: argparse.Namespace) -> int:
     print(f"'{args.command_label}' komutu henüz yok.")
     return 0
@@ -132,6 +169,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     for name, text in (("bulten", "Günlük bülteni şimdi hazırlar."), ("haftalik", "Haftalık raporu şimdi hazırlar.")):
         p = add(sub, name, text)
+        if name == "bulten":
+            p.set_defaults(func=_cmd_bulletin)
         p.add_argument("--kuru", action="store_true", help="Telegram'a gönderme, önizlemeyi out/ altına yaz.")
         p.add_argument("--sahte-model", action="store_true", help="Dil modeli yerine sahte sağlayıcı kullan.")
 

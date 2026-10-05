@@ -4,8 +4,8 @@ Bu dosya her adımdan sonra güncellenir. Yeni bir oturum önce `PLAN.md` bölü
 
 ## Şu anki durum
 
-- **Son tamamlanan adım:** 4.8 Göz at satırlarını iyileştirme (2026-10-05)
-- **Sıradaki adım:** 4.9 Bülten bileşimi ve kuru çalıştırma
+- **Son tamamlanan adım:** 4.9 Bülten bileşimi ve kuru çalıştırma (2026-10-05)
+- **Sıradaki adım:** 5.1 PTB uygulaması, sahiplik ve eşleştirme
 - **Yarım kalan iş:** yok
 - **Kullanıcıyı bekleyen:** yok
 
@@ -55,7 +55,7 @@ Adımların ayrıntısı `docs/06-adimlar.md` içinde.
 - [x] 4.6 Tam metin okuma
 - [x] 4.7 Ana özetler ve abartı freni
 - [x] 4.8 Göz at satırlarını iyileştirme
-- [ ] 4.9 Bülten bileşimi ve kuru çalıştırma
+- [x] 4.9 Bülten bileşimi ve kuru çalıştırma
 
 ### Aşama 5 · Telegram
 - [ ] 5.1 PTB uygulaması, sahiplik ve eşleştirme
@@ -143,6 +143,7 @@ Adım 14.5'te anahtarsız maddeler, Aşama 15'te canlı maddeler buraya işlenir
 
 En yeni kayıt üstte. Biçim: tarih, adım, ne yapıldı, varsa sorun.
 
+- 2026-10-05 · 4.9 · Şablonlar (başlık, mutlaka oku, göz at, odak, araçlar, kapanış, ham bülten), klavyeler, bileşim (mesajlar bulletin_messages kuyruğuna), önizleme dosyası ve bulten --kuru komutu. 24 yeni test; kayıtlı akışlarla uçtan uca kuru çalıştırma testi dahil. Canlı: uv run haberajansi bulten --kuru --sahte-model 2 dk 22 sn sürdü; 47/47 kaynak, 140 madde tarandı, 137 haber; mutlaka oku 3, göz at 7, araçlar 3, geri kalan 97, bülten sayısı 2, konu dışı 25; 14 model çağrısı (triage 7, brief 3, digest_extract 2, cluster 1, skim_refine 1). Önizleme denetlendi: mesaj sırası başlık, 3 mutlaka oku, göz at, araçlar, kapanış; kapanıştaki 80 haber + 17 video + 2 bülten sayısı = Tümünü göster listesindeki 99. Aşama 4 tamam: uv run pytest 345 test yeşil.
 - 2026-10-05 · 4.8 · refine_skim: göz at haberlerinin ilk 1.500 karakteri tek skim_refine çağrısıyla verilir, dönen satırlar yazılır (girdide olmayan kimlik atılır); refine_skim kapalıyken çağrı yapılmaz ve sayfalar çekilmez; hata durumunda eski satırlar kalır; bülten başına bir kez. 4 test geçiyor.
 - 2026-10-05 · 4.7 · write_briefs: her mutlaka oku haberi için brief görevi; isteme metnin durumu girer (tam metin, metnin ilk bölümü, yalnızca başlık ve kısa özet); guven alanı kodun bildiği durumla düşük olana çekilir; abartılı yanıt çalıştırıcıda bir kez yeniden yazdırılır; hata durumunda brief_status failed, kota dolunca kalanlar çağrılmaz; yazılmış özet yeniden istenmez. Zenginleştirme aşaması hatta bağlandı. 7 test geçiyor.
 - 2026-10-05 · 4.6 · deep_read: üst kademe haberlerinin ana maddesinin sayfası çekilir, trafilatura ile ayıklanır; tam sayfa ok, 1.200 karakterden kısa metin partial, çekme ya da ayıklama hatası failed; metni olan ya da denenmiş madde yeniden çekilmez; 24.000 karakterde kesilir; Reddit, Hacker News ve YouTube sayfaları çekilmez. story_text ana maddenin metni yoksa aynı haberin başka maddesine düşer. Üç yazı sayfası kaydedildi (Simon Willison, Hugging Face, Webrazzi). 6 test geçiyor.
@@ -182,6 +183,10 @@ En yeni kayıt üstte. Biçim: tarih, adım, ne yapıldı, varsa sorun.
 
 Plandan her sapma buraya gerekçesiyle yazılır.
 
+- **2026-10-05 · adım 4.9 · Odak ve Araçlar şablonları 5.2 yerine şimdi yazıldı.** Dağıtım bu bölümleri 4.5'te dolduruyor; şablonları olmasaydı o haberler önizlemede görünmezdi (hiçbir şey gizlenmez ilkesi). 5.2'de bu iki şablon için yalnızca beklenen metin dosyalı testler eklenecek. Kalan şablonlar (video, görev, Tümünü göster, Konu dışı) 5.2'de.
+- **2026-10-05 · adım 4.9 · Ham bültenin temel yolu şimdiden çalışıyor.** Ön değerlendirmede model hiç yanıt vermezse (anahtar yok, kota dolu) `stats.model_unavailable` dolar, zenginleştirme atlanır ve ham bülten bileşilir: popülerliğe göre ilk 20 haber `raw` bölümüne yazılır, kalanı `rest` içinde kalır. D3 tablosunun diğer satırları ve testleri 14.1'de.
+- **2026-10-05 · adım 4.9 · 3.800 karakter sınırı görünen metne göre ölçülür.** Telegram mesaj uzunluğunu etiketler ve bağlantı adresleri hariç sayar; uzun adresli bir "göz at" mesajı yoksa gereksiz yere kısalırdı. `bulten` komutu şimdilik yalnızca `--kuru` ile çalışır, gerçek gönderim 5.3'te bağlanacak.
+- **2026-10-05 · Aşama 3-4 · Yeni sabitler ayar dosyalarına eklendi.** `settings.yaml`: `bulletin.max_failures`, `triage_batch`, `release_top_relevance`, `skim_refine_chars`, `raw_count` ve `scoring.feedback.total_clip`. `models.yaml`: `limits.call_timeout_s`, `rate_limit_wait_s`, `rate_limit_retries`. `docs/02` bölüm 6 ve `docs/04` bölüm 3'teki örnekler bu alanları içermiyor.
 - **2026-10-05 · adım 4.5 · Geri bildirim terimi ve yeniden yükselme için teslim anı sinyalleri.** Puandaki geri bildirim, haberin etiket ağırlıklarının toplamı ile ana kaynağın `feedback_adj` değeridir, ±2,0 ile sınırlanır (`scoring.feedback.total_clip`). Yeniden yükselme kuralı için haberin teslim anındaki kaynak sayısı ve Hacker News puanı `score_parts.delivered` içinde saklanır (`repo_stories.mark_delivered`, adım 5.3'te gönderimden sonra çağrılacak). "Geri kalan"da gönderilmiş haber, kural tutmadıkça üst kademeye çıkmaz; pencerede yeni maddesi varsa yine "geri kalan"da görünür. Yeni maddesi olmayan haberlerden yalnızca son 3 günde gönderilmiş ve Hacker News maddesi olanlar yükselme için yeniden puanlanır.
 - **2026-10-05 · adım 4.5 · Araçlar ve odak bölümleri dağıtımda şimdiden dolduruluyor.** Üst kademeye girmeyen sürümlerin ilk 3'ü `tools`, odak etiketi taşıyanların ilk 5'i `focus` bölümüne yazılır; ilgi puanı 8 ve üstü sürüm üst kademeye de adaydır (`bulletin.release_top_relevance`). Videolar şimdilik `rest` içinde, "Günün videosu" Aşama 9'da.
 - **2026-10-05 · adım 4.3 · Sahte modelle üretilen sonuçlar gerçek modelle çalışırken sıfırlanır.** Kuru çalıştırma sahte modelle yapılınca değerlendirme, özet ve bülten ayıklama sonuçları veritabanında kalıyor; kural gereği değerlendirilmiş haber yeniden değerlendirilmediği için gerçek bültene "[sahte]" metinler sızardı. `stories.fake` sütunu (003 numaralı göç) ve maddelerdeki `extra.fake` işareti eklendi; gerçek modelle başlayan hat, gönderilmemiş haberlerdeki bu izleri temizler (`pipeline/fakes.py`).

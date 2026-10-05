@@ -16,6 +16,11 @@ bulletin:
   partial_content_chars: 1200
   refine_skim: true
   rest_page_size: 25
+  max_failures: 3               # bülten bu kadar kez düşerse "failed" olur
+  triage_batch: 20              # ön değerlendirmede grup büyüklüğü
+  release_top_relevance: 8      # bu ilgi puanındaki sürüm üst kademeye de aday
+  skim_refine_chars: 1500       # göz at iyileştirmesinde okunan metin
+  raw_count: 20                 # ham bültende listelenen haber sayısı
 
 weekly:
   day: sunday
@@ -40,6 +45,7 @@ scoring:
     source_step: 0.1
     source_clip: 0.5
     weekly_decay: 0.95
+    total_clip: 2.0
 
 dedup:
   title_ratio: 0.88
