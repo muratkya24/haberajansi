@@ -1,0 +1,23 @@
+tags:
+  - {key: rag,            label: RAG,                  hint: "retrieval, vector search, chunking, reranking"}
+  - {key: ajanlar,        label: Ajanlar,              hint: "agents, tool use, orchestration, multi-agent"}
+  - {key: kodlama-ajani,  label: Kodlama ajanları,     hint: "Claude Code, Cursor, Copilot, coding agents"}
+  - {key: mcp,            label: MCP,                  hint: "Model Context Protocol, connectors"}
+  - {key: prompt,         label: İstem mühendisliği,   hint: "prompting, context engineering"}
+  - {key: ince-ayar,      label: İnce ayar,            hint: "fine-tuning, LoRA, distillation"}
+  - {key: yerel-model,    label: Yerel modeller,       hint: "local LLM, Ollama, llama.cpp, quantization, GGUF"}
+  - {key: acik-model,     label: Açık modeller,        hint: "open-weight model releases"}
+  - {key: kapali-model,   label: Kapalı modeller,      hint: "OpenAI, Anthropic, Google model and API releases"}
+  - {key: degerlendirme,  label: Değerlendirme,        hint: "evals, benchmarks, testing LLM apps"}
+  - {key: dagitim,        label: Dağıtım ve Docker,    hint: "Docker, deployment, serving, MLOps, inference"}
+  - {key: vektor-vt,      label: Vektör veritabanı,    hint: "vector databases, embeddings storage"}
+  - {key: cok-modlu,      label: Çok modlu,            hint: "vision, image, audio, video models"}
+  - {key: ses,            label: Ses,                  hint: "speech-to-text, TTS, voice agents"}
+  - {key: guvenlik,       label: Güvenlik,             hint: "prompt injection, AI safety, security"}
+  - {key: donanim,        label: Donanım,              hint: "GPU, Apple Silicon, chips"}
+  - {key: maliyet,        label: Fiyat ve maliyet,     hint: "API pricing, cost optimization, caching"}
+  - {key: veri,           label: Veri,                 hint: "datasets, data pipelines, synthetic data"}
+  - {key: python,         label: Python,               hint: "Python libraries and tooling for AI"}
+  - {key: arastirma,      label: Araştırma,            hint: "papers, new methods"}
+  - {key: sektor,         label: Sektör,               hint: "companies, funding, policy, regulation"}
+  - {key: kariyer,        label: Kariyer,              hint: "AI engineering career, learning, hiring"}

@@ -1,0 +1,131 @@
+sources:
+  # --- Bültenler (7) ---
+  - {key: therundown, name: The Rundown AI, kind: rss, category: bulten,
+     url: "https://www.therundown.ai/feed", options: {digest: true}}
+  - {key: tldr-ai, name: TLDR AI, kind: rss, category: bulten,
+     url: "https://tldr.tech/api/rss/ai", options: {digest: true}}
+  - {key: bensbites, name: Ben's Bites, kind: rss, category: bulten,
+     url: "https://www.bensbites.com/feed", options: {digest: true}}
+  - {key: lastweekinai, name: Last Week in AI, kind: rss, category: bulten,
+     url: "https://lastweekin.ai/feed", options: {digest: true}}
+  - {key: latentspace, name: Latent Space, kind: rss, category: bulten,
+     url: "https://www.latent.space/feed"}
+  - {key: importai, name: Import AI, kind: rss, category: bulten,
+     url: "https://importai.substack.com/feed"}
+  - {key: aheadofai, name: Ahead of AI, kind: rss, category: bulten,
+     url: "https://magazine.sebastianraschka.com/feed"}
+
+  # --- Geliştirici blogları (9) ---
+  - {key: simonwillison, name: Simon Willison, kind: rss, category: blog, weight: 1.2,
+     url: "https://simonwillison.net/atom/everything/"}
+  - {key: raschka, name: Sebastian Raschka, kind: rss, category: blog, weight: 1.1,
+     url: "https://sebastianraschka.com/rss_feed.xml"}
+  - {key: hamel, name: Hamel Husain, kind: rss, category: blog, weight: 1.1,
+     url: "https://hamel.dev/index.xml"}
+  - {key: seangoedecke, name: Sean Goedecke, kind: rss, category: blog, weight: 1.1,
+     url: "https://www.seangoedecke.com/rss.xml"}
+  - {key: arminronacher, name: Armin Ronacher, kind: rss, category: blog, weight: 1.1,
+     url: "https://lucumr.pocoo.org/feed.atom"}
+  - {key: thorstenball, name: Thorsten Ball, kind: rss, category: blog, weight: 1.1,
+     url: "https://registerspill.thorstenball.com/feed"}
+  - {key: eugeneyan, name: Eugene Yan, kind: rss, category: blog, weight: 1.1,
+     url: "https://eugeneyan.com/rss/", options: {sparse: true}}
+  - {key: lilianweng, name: Lilian Weng, kind: rss, category: blog, weight: 1.1,
+     url: "https://lilianweng.github.io/index.xml", options: {sparse: true}}
+  - {key: karpathy, name: Andrej Karpathy, kind: rss, category: blog, weight: 1.2,
+     url: "https://karpathy.bearblog.dev/feed/", options: {sparse: true}}
+
+  # --- Resmî bloglar (8) ---
+  - {key: openai-news, name: OpenAI, kind: rss, category: resmi, weight: 1.1,
+     url: "https://openai.com/news/rss.xml"}
+  - {key: google-ai, name: Google AI, kind: rss, category: resmi, weight: 1.1,
+     url: "https://blog.google/technology/ai/rss/"}
+  - {key: huggingface-blog, name: Hugging Face, kind: rss, category: resmi, weight: 1.1,
+     url: "https://huggingface.co/blog/feed.xml"}
+  - {key: mistral, name: Mistral, kind: rss, category: resmi, weight: 1.1,
+     url: "https://mistral.ai/rss.xml"}
+  - {key: ollama-blog, name: Ollama, kind: rss, category: resmi, weight: 1.1,
+     url: "https://ollama.com/blog/rss.xml"}
+  - {key: langchain-blog, name: LangChain, kind: rss, category: resmi, weight: 1.0,
+     url: "https://blog.langchain.com/rss.xml"}
+  - {key: deepmind, name: Google DeepMind, kind: rss, category: resmi, weight: 1.1,
+     url: "https://deepmind.google/blog/rss.xml"}
+  - {key: anthropic, name: Anthropic, kind: sitemap, category: resmi, weight: 1.1,
+     url: "https://www.anthropic.com/sitemap.xml",
+     options: {include: ["/news/", "/engineering/"]}}
+
+  # --- Haber siteleri (4) ---
+  - {key: techcrunch-ai, name: TechCrunch AI, kind: rss, category: haber, weight: 0.8,
+     url: "https://techcrunch.com/category/artificial-intelligence/feed/"}
+  - {key: theverge-ai, name: The Verge AI, kind: rss, category: haber, weight: 0.8,
+     url: "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"}
+  - {key: arstechnica-ai, name: Ars Technica AI, kind: rss, category: haber, weight: 0.9,
+     url: "https://arstechnica.com/ai/feed/"}
+  - {key: mittr-ai, name: MIT Technology Review AI, kind: rss, category: haber, weight: 0.9,
+     url: "https://www.technologyreview.com/topic/artificial-intelligence/feed"}
+
+  # --- Türkçe (2) ---
+  - {key: murat-karakaya, name: Murat Karakaya Akademi, kind: youtube, category: turkce, lang: tr,
+     url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCrCxCxTFL2ytaDrDYrN4_eA",
+     options: {channel_id: UCrCxCxTFL2ytaDrDYrN4_eA}}
+  - {key: webrazzi-yz, name: Webrazzi Yapay Zekâ, kind: rss, category: turkce, lang: tr, weight: 0.9,
+     url: "https://webrazzi.com/kategori/yapay-zeka/feed/"}
+
+  # --- Topluluklar (5) ---
+  - {key: reddit-localllama, name: r/LocalLLaMA, kind: reddit, category: topluluk,
+     url: "https://www.reddit.com/r/LocalLLaMA/", options: {subreddit: LocalLLaMA}}
+  - {key: reddit-machinelearning, name: r/MachineLearning, kind: reddit, category: topluluk,
+     url: "https://www.reddit.com/r/MachineLearning/", options: {subreddit: MachineLearning}}
+  - {key: reddit-ai-agents, name: r/AI_Agents, kind: reddit, category: topluluk,
+     url: "https://www.reddit.com/r/AI_Agents/", options: {subreddit: AI_Agents}}
+  - {key: hackernews, name: Hacker News, kind: hackernews, category: topluluk,
+     url: "https://hn.algolia.com/api/v1/search_by_date"}
+  - {key: lobsters-ai, name: Lobsters, kind: rss, category: topluluk,
+     url: "https://lobste.rs/t/ai.rss"}
+
+  # --- YouTube (9) ---
+  - {key: yt-aiengineer, name: AI Engineer, kind: youtube, category: youtube,
+     url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCLKPca3kwwd-B59HNr-_lvA",
+     options: {channel_id: UCLKPca3kwwd-B59HNr-_lvA}}
+  - {key: yt-samwitteveen, name: Sam Witteveen, kind: youtube, category: youtube,
+     url: "https://www.youtube.com/feeds/videos.xml?channel_id=UC55ODQSvARtgSyc8ThfiepQ",
+     options: {channel_id: UC55ODQSvARtgSyc8ThfiepQ}}
+  - {key: yt-mattwilliams, name: Matt Williams, kind: youtube, category: youtube,
+     url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCHaF9kM2wn8C3CLRwLkC2GQ",
+     options: {channel_id: UCHaF9kM2wn8C3CLRwLkC2GQ}}
+  - {key: yt-aiexplained, name: AI Explained, kind: youtube, category: youtube,
+     url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCNJ1Ymd5yFuUPtn21xtRbbw",
+     options: {channel_id: UCNJ1Ymd5yFuUPtn21xtRbbw}}
+  - {key: yt-daveebbelaar, name: Dave Ebbelaar, kind: youtube, category: youtube,
+     url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCn8ujwUInbJkBhffxqAPBVQ",
+     options: {channel_id: UCn8ujwUInbJkBhffxqAPBVQ}}
+  - {key: yt-twominutepapers, name: Two Minute Papers, kind: youtube, category: youtube,
+     url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCbfYPyITQ-7l4upoX8nvctg",
+     options: {channel_id: UCbfYPyITQ-7l4upoX8nvctg}}
+  - {key: yt-ibmtechnology, name: IBM Technology, kind: youtube, category: youtube,
+     url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCKWaEZ-_VweaEx1j62do_vQ",
+     options: {channel_id: UCKWaEZ-_VweaEx1j62do_vQ}}
+  - {key: yt-anthropic, name: Anthropic (YouTube), kind: youtube, category: youtube,
+     url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCrDwWp7EBBv4NwvScIpBDOA",
+     options: {channel_id: UCrDwWp7EBBv4NwvScIpBDOA}}
+  - {key: yt-openai, name: OpenAI (YouTube), kind: youtube, category: youtube,
+     url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCXZCJLdBC09xxGZ6gcdrc6A",
+     options: {channel_id: UCXZCJLdBC09xxGZ6gcdrc6A}}
+
+  # --- Model ve araç (6) ---
+  - {key: hf-papers, name: Hugging Face günlük makaleler, kind: hf_papers, category: model,
+     url: "https://huggingface.co/api/daily_papers"}
+  - {key: claude-code-releases, name: Claude Code sürümleri, kind: rss, category: arac,
+     url: "https://github.com/anthropics/claude-code/releases.atom",
+     options: {release: true, repo: anthropics/claude-code}}
+  - {key: ollama-releases, name: Ollama sürümleri, kind: rss, category: arac,
+     url: "https://github.com/ollama/ollama/releases.atom",
+     options: {release: true, repo: ollama/ollama}}
+  - {key: openrouter-models, name: OpenRouter model listesi, kind: openrouter, category: model,
+     schedule: weekly, url: "https://openrouter.ai/api/v1/models"}
+  - {key: artificial-analysis, name: Artificial Analysis, kind: artificial_analysis, category: model,
+     schedule: weekly, url: "https://artificialanalysis.ai/api/v2/data/llms/models",
+     options: {api_key_env: ARTIFICIAL_ANALYSIS_API_KEY, optional: true}}
+  - {key: github-trending, name: GitHub Trending, kind: github_trending, category: arac,
+     schedule: weekly, url: "https://github.com/trending",
+     options: {since: weekly, languages: ["", "python"]}}

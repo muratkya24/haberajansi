@@ -1,0 +1,108 @@
+timezone: Europe/Istanbul
+
+bulletin:
+  time: "08:00"
+  must_count: 3
+  skim_count: 7
+  must_min_relevance: 6
+  skim_min_relevance: 4
+  category_cap_must: 2
+  category_cap_skim: 3
+  focus_section_max: 5
+  tools_section_max: 3
+  first_run_window_hours: 48
+  max_window_days: 7
+  deep_read_max_chars: 24000
+  partial_content_chars: 1200
+  refine_skim: true
+  rest_page_size: 25
+
+weekly:
+  day: sunday
+  time: "10:00"
+  top_count: 10
+  top_category_cap: 4
+
+reminder:
+  time: null            # örnek "20:30"; null kapalı demek
+
+scoring:
+  w_relevance: 1.0
+  w_popularity: 0.4
+  source_term_scale: 5.0
+  focus_boost: 2.0
+  w_freshness: 0.5
+  freshness_full_hours: 24
+  freshness_zero_hours: 72
+  feedback:
+    tag_step: 0.3
+    tag_clip: 1.5
+    source_step: 0.1
+    source_clip: 0.5
+    weekly_decay: 0.95
+
+dedup:
+  title_ratio: 0.88
+  window_hours: 72
+  cluster_recent_days: 3
+
+fetch:
+  user_agent: "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15"
+  timeout_s: 20
+  retries: 2
+  concurrency: 8
+  per_host: 2
+  reddit_min_interval_s: 65
+  reddit_gap_switch_hours: 36     # bu kadar boşluk varsa haftalık liste
+  hn_min_points: 30
+  hn_lookback_hours: 48
+  hf_papers_min_upvotes: 20
+  digest_max_items: 12
+  digest_max_chars: 40000
+
+enrich:
+  community_max: 3
+  community_reddit_max: 1
+  community_min_comments: 5
+  community_max_chars: 12000
+  try_enabled: true
+  video_enabled: true
+  video_min_relevance: 6
+  video_transcripts_per_day: 2
+  video_max_chars: 40000
+  video_long_minutes: 90
+  video_long_keep_minutes: 60
+
+discovery:
+  window_days: 28
+  min_distinct_days: 3
+  max_suggestions: 3
+  trial_days: 21
+  trial_ask_weeks: 2
+  quiet_days: 45
+  quiet_days_sparse: 365
+  broken_days: 7
+  generic_sites: [github.com, arxiv.org, youtube.com, youtu.be, x.com, twitter.com,
+                  huggingface.co, wikipedia.org, reddit.com, news.ycombinator.com,
+                  medium.com, substack.com, linkedin.com, docs.google.com, google.com,
+                  apple.com, microsoft.com, amazon.com, t.co, bit.ly]
+
+qa:
+  max_per_day: 20
+  retrieve_k: 8
+  answer_max_chars: 1200
+  item_context_chars: 16000
+
+models_status:
+  new_within_days: 14
+  price_change_ratio: 0.10
+  max_new: 8
+  max_price_changes: 5
+  providers: [openai, anthropic, google, meta-llama, mistralai, deepseek, qwen, x-ai, z-ai,
+              moonshotai, minimax, nvidia, microsoft, amazon, cohere]
+
+health:
+  notice_fail_days: 3
+
+backup:
+  keep: 7

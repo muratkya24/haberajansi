@@ -1,0 +1,87 @@
+providers:
+  gemini:     {type: gemini,        api_key_env: GEMINI_API_KEY}
+  openai:     {type: openai_compat, api_key_env: OPENAI_API_KEY,     base_url: "https://api.openai.com/v1"}
+  deepseek:   {type: openai_compat, api_key_env: DEEPSEEK_API_KEY,   base_url: "https://api.deepseek.com"}
+  openrouter: {type: openai_compat, api_key_env: OPENROUTER_API_KEY, base_url: "https://openrouter.ai/api/v1"}
+  ollama:     {type: openai_compat, api_key_env: null,               base_url: "http://localhost:11434/v1"}
+  anthropic:  {type: anthropic,     api_key_env: ANTHROPIC_API_KEY}
+  fake:       {type: fake}
+
+# Rol: bir işin hangi modelle yapılacağını belirleyen ad.
+# price_in ve price_out: milyon token başına dolar (liste fiyatı). free_tier: gerçekte ücret alınmıyor.
+roles:
+  hizli:
+    provider: gemini
+    model: gemini-3.5-flash-lite
+    price_in: 0.30
+    price_out: 2.50
+    free_tier: true
+    rpm: 10
+    rpd: 300
+    reasoning: "off"
+  kaliteli:
+    provider: gemini
+    model: gemini-3.8-flash
+    price_in: 0.75
+    price_out: 3.75
+    free_tier: true
+    rpm: 5
+    rpd: 100
+    reasoning: low
+  # Örnek yedekler. Kullanmak için anahtarı .env dosyasına koy ve fallback listesine ekle.
+  yedek-ucuz:
+    provider: gemini
+    model: gemini-2.5-flash-lite
+    price_in: 0.10
+    price_out: 0.40
+    free_tier: true
+    rpm: 10
+    rpd: 300
+    reasoning: "off"
+  # claude:
+  #   provider: anthropic
+  #   model: claude-haiku-4-5
+  #   price_in: 1.00
+  #   price_out: 5.00
+  #   free_tier: false
+  #   rpm: 20
+  #   rpd: 200
+  #   reasoning: "off"
+  # yerel:
+  #   provider: ollama
+  #   model: <ollama list çıktısındaki ad>
+  #   price_in: 0
+  #   price_out: 0
+  #   free_tier: true
+  #   rpm: 60
+  #   rpd: 100000
+  #   reasoning: "off"
+
+tasks:
+  digest_extract: hizli
+  cluster: hizli
+  triage: hizli
+  skim_refine: hizli
+  candidate_note: hizli
+  trending_pick: hizli
+  brief: kaliteli
+  community: kaliteli
+  try: kaliteli
+  video: kaliteli
+  weekly_summary: kaliteli
+  learning_path: kaliteli
+  qa_item: kaliteli
+  qa_archive: kaliteli
+
+# Bir rol kota ya da hata yüzünden yanıt veremezse sırayla denenecek roller.
+fallback:
+  kaliteli: [hizli, yedek-ucuz]
+  hizli: [yedek-ucuz]
+
+limits:
+  daily_requests: 250
+  daily_input_tokens: 800000
+  daily_output_tokens: 80000
+  monthly_budget_tl: 300
+  usd_try: 49.1          # /maliyet hesabı için, elle güncellenir
+  budget_warn_ratio: 0.8
