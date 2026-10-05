@@ -93,11 +93,9 @@ async def _step_rank(ctx: RunContext) -> None:
 
 
 async def _step_enrich(ctx: RunContext) -> None:
-    from haberajansi.db import repo_bulletins
-    from haberajansi.pipeline import deepread
+    from haberajansi.pipeline.brief import step_enrich
 
-    sections = repo_bulletins.entries(ctx.conn, ctx.bulletin.id)
-    ctx.stat(deep_read=await deepread.deep_read(ctx, [*sections.get("must", []), *sections.get("skim", [])]))
+    await step_enrich(ctx)
 
 
 # Her adım, bülteni adını taşıdığı aşamaya getirir. Gövdeler kendi modüllerinde.
