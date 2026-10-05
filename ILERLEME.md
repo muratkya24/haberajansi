@@ -4,8 +4,8 @@ Bu dosya her adımdan sonra güncellenir. Yeni bir oturum önce `PLAN.md` bölü
 
 ## Şu anki durum
 
-- **Son tamamlanan adım:** 1.2 Ayar dosyaları ve yükleme (2026-10-05)
-- **Sıradaki adım:** 1.3 Veritabanı
+- **Son tamamlanan adım:** 1.3 Veritabanı (2026-10-05)
+- **Sıradaki adım:** 1.4 Test altyapısı
 - **Yarım kalan iş:** yok
 - **Kullanıcıyı bekleyen:** yok
 
@@ -22,7 +22,7 @@ Adımların ayrıntısı `docs/06-adimlar.md` içinde.
 ### Aşama 1 · İskelet
 - [x] 1.1 Paket iskeleti ve komut satırı
 - [x] 1.2 Ayar dosyaları ve yükleme
-- [ ] 1.3 Veritabanı
+- [x] 1.3 Veritabanı
 - [ ] 1.4 Test altyapısı
 
 ### Aşama 2 · Kaynak çekme
@@ -143,6 +143,7 @@ Adım 14.5'te anahtarsız maddeler, Aşama 15'te canlı maddeler buraya işlenir
 
 En yeni kayıt üstte. Biçim: tarih, adım, ne yapıldı, varsa sorun.
 
+- 2026-10-05 · 1.3 · connect, migrate, transaction, ayar okuma ve yazma. 001_init.sql belgedeki şemayla aynı. db goc komutu bağlandı. 6 test geçiyor (FTS 'zekâ' kaydını 'zeka' ile buluyor).
 - 2026-10-05 · 1.2 · Ayar dosyaları belgelerden aynen üretildi (50 kaynak, 47'si günlük). config.py pydantic ile doğruluyor, hataları Türkçe ve dosya/alan adıyla bildiriyor. 8 test geçiyor.
 - 2026-10-05 · 1.1 · paths, log, timeutil ve argparse alt komutları yazıldı. --help alt komutları listeliyor, 8 zaman testi geçiyor.
 - 2026-10-05 · 0.4 · Denemelerin sonuçları plana işlendi: DeepMind 50. kaynak olarak eklendi (docs/03 ve sources.yaml). Başarısız deneme yok; S7'deki Ars Technica notu sapmalara yazıldı.
