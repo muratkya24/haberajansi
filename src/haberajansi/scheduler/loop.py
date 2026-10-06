@@ -5,27 +5,40 @@ Mac uykudayken döngü de durur; uyanınca ilk denetim kaçan işi yakalar (docs
 from __future__ import annotations
 
 import asyncio
+import signal
 import sqlite3
-from collections.abc import Callable
+from collections.abc import Awaitable, Callable
+from contextlib import AbstractContextManager
+from datetime import datetime, timedelta
+from typing import Any
 
-from haberajansi import log
+from haberajansi import log, timeutil
 from haberajansi.bot.messenger import Messenger
 from haberajansi.config import Config
 from haberajansi.pipeline import run as pipeline_run
-from haberajansi.scheduler import jobs
+from haberajansi.scheduler import caffeinate, jobs, net
 
 logger = log.get("scheduler")
 
 
 class Scheduler:
     def __init__(self, conn: sqlite3.Connection, cfg: Config,
-                 messenger_provider: Callable[[], Messenger | None]) -> None:
+                 messenger_provider: Callable[[], Messenger | None], *,
+                 net_check: Callable[[], Awaitable[bool]] | None = None,
+                 keep_awake: Callable[[], AbstractContextManager[Any]] = caffeinate.keep_awake) -> None:
         self.conn = conn
         self.cfg = cfg
         # Sahip sonradan eşleşebilir; Messenger her işte yeniden istenir.
         self.messenger_provider = messenger_provider
+        self.net_check = net_check or self._default_net_check
+        self.keep_awake = keep_awake
         self._task: asyncio.Task[None] | None = None
+        self._offline_until: datetime | None = None
         self.ticks = 0
+
+    async def _default_net_check(self) -> bool:
+        settings = self.cfg.settings.scheduler
+        return await net.online(settings.net_check_hosts, settings.net_timeout_s)
 
     # --- durum ---
 
@@ -36,8 +49,10 @@ class Scheduler:
 
     async def _run_bulletin(self, retry_failed: bool) -> None:
         try:
-            bulletin = await pipeline_run.run_daily(self.conn, self.cfg, messenger=self.messenger_provider(),
-                                                    retry_failed=retry_failed)
+            # Hat süresince boşta uyku engellenir; hata ya da iptal durumunda da bırakılır.
+            with self.keep_awake():
+                bulletin = await pipeline_run.run_daily(self.conn, self.cfg, messenger=self.messenger_provider(),
+                                                        retry_failed=retry_failed)
             logger.info("günlük hat bitti: bülten %s, aşama %s", bulletin.id, bulletin.stage)
         except pipeline_run.PipelineBusy:
             logger.info("hat zaten çalışıyor, yeni çalıştırma atlandı")
@@ -59,7 +74,16 @@ class Scheduler:
         self.ticks += 1
         if self.busy():
             return False
+        if self._offline_until is not None and timeutil.now() < self._offline_until:
+            return False
         if jobs.daily_due(self.conn, self.cfg):
+            if not await self.net_check():
+                # İnternet yok: hat başlatılmaz, net_retry_s sonra yeniden bakılır.
+                wait = self.cfg.settings.scheduler.net_retry_s
+                self._offline_until = timeutil.now() + timedelta(seconds=wait)
+                logger.info("internet yok, bülten %.0f saniye sonra yeniden denenecek", wait)
+                return False
+            self._offline_until = None
             return self.start_bulletin(retry_failed=False)
         return False
 
@@ -87,3 +111,25 @@ class Scheduler:
             self._task.cancel()
             await asyncio.gather(self._task, return_exceptions=True)
         self._task = None
+
+
+def install_signal_handlers(stop: asyncio.Event) -> Callable[[], None]:
+    """SIGTERM ve SIGINT gelince stop işaretlenir; süreç yoklamayı durdurup düzgün kapanır.
+
+    Kaldırma işlevini döndürür.
+    """
+    loop = asyncio.get_running_loop()
+    signals = (signal.SIGTERM, signal.SIGINT)
+
+    def request_stop(name: str) -> None:
+        logger.info("%s alındı, kapanıyor", name)
+        stop.set()
+
+    for sig in signals:
+        loop.add_signal_handler(sig, request_stop, sig.name)
+
+    def remove() -> None:
+        for sig in signals:
+            loop.remove_signal_handler(sig)
+
+    return remove

@@ -1,4 +1,5 @@
 """Zamanlayıcı ve tek örnek kilidi: sahte saatle (adım 6.1)."""
+from contextlib import contextmanager
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
@@ -37,9 +38,23 @@ def runs(monkeypatch, conn):
     return calls
 
 
+async def _online():
+    return True
+
+
+@contextmanager
+def _awake():
+    yield
+
+
+def make(conn, cfg, messenger):
+    """Ağa çıkmayan ve caffeinate çalıştırmayan zamanlayıcı."""
+    return Scheduler(conn, cfg, lambda: messenger, net_check=_online, keep_awake=_awake)
+
+
 @pytest.fixture
 def scheduler(conn, cfg, messenger, owner, runs):
-    return Scheduler(conn, cfg, lambda: messenger)
+    return make(conn, cfg, messenger)
 
 
 async def _tick(scheduler):
@@ -88,7 +103,7 @@ async def test_three_days_off_gives_single_bulletin_with_wide_window(scheduler, 
 
 
 async def test_paused_or_unpaired_does_not_run(conn, cfg, messenger, clock, runs):
-    scheduler = Scheduler(conn, cfg, lambda: messenger)
+    scheduler = make(conn, cfg, messenger)
     at(clock, 5, 9)
     assert not await _tick(scheduler) and not jobs.daily_due(conn, cfg)     # sahip yok
     pairing.open_window(conn, 10)
@@ -119,7 +134,7 @@ async def test_unfinished_bulletin_is_retried_but_failed_is_not(conn, cfg, messe
         raise RuntimeError("bozuk")
 
     monkeypatch.setattr(run_mod, "STEPS", [("fetched", broken)])
-    scheduler = Scheduler(conn, cfg, lambda: messenger)
+    scheduler = make(conn, cfg, messenger)
     at(clock, 5, 9)
     for minute in range(5):                                                 # her dakika yeniden denenir
         at(clock, 5, 9, minute)
