@@ -8,6 +8,7 @@ from haberajansi import prefs, timeutil
 from haberajansi.bot import guard
 from haberajansi.config import Config
 from haberajansi.db import repo_bulletins
+from haberajansi.personalization import feedback
 
 
 def time_passed(hhmm: str, now: datetime | None = None) -> bool:
@@ -36,3 +37,11 @@ def daily_due(conn: sqlite3.Connection, cfg: Config, *, dry_run: bool = False) -
     if guard.owner_chat_id(conn) is None:
         return False
     return today is None or today.stage not in ("sent", repo_bulletins.FAILED)
+
+
+def run_maintenance(conn: sqlite3.Connection, cfg: Config) -> list[str]:
+    """Kısa süren bakım işleri; her turda çağrılır, vadesi gelen çalışır. Çalışan işlerin adlarını döndürür."""
+    done = []
+    if feedback.decay_if_due(conn, cfg):
+        done.append("decay")
+    return done

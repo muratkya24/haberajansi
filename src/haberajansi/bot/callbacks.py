@@ -9,7 +9,7 @@ from haberajansi.bot import keyboards, outbox, render
 from haberajansi.bot.context import BotContext
 from haberajansi.bot.messenger import Keyboard, keyboard_from_json
 from haberajansi.db import repo_bulletins, repo_state
-from haberajansi.personalization import tags
+from haberajansi.personalization import feedback, tags
 
 logger = log.get("bot")
 
@@ -111,7 +111,9 @@ async def _read(press: Press, args: list[str]) -> str:
 
 @callback("v")
 async def _vote(press: Press, args: list[str]) -> str:
-    _, new = repo_state.set_vote(press.ctx.conn, int(args[0]), int(args[1]))
+    story_id = int(args[0])
+    previous, new = repo_state.set_vote(press.ctx.conn, story_id, int(args[1]))
+    feedback.apply_vote(press.ctx.conn, press.ctx.cfg, story_id, previous, new)
     await redraw(press)
     return render.notice_vote(new)
 

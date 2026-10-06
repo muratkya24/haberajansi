@@ -77,6 +77,7 @@ class Scheduler:
         self.ticks += 1
         if self.busy():
             return False
+        jobs.run_maintenance(self.conn, self.cfg)
         if self._offline_until is not None and timeutil.now() < self._offline_until:
             return False
         if jobs.daily_due(self.conn, self.cfg, dry_run=self.dry_run):
