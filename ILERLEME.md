@@ -6,8 +6,8 @@ Bu dosya her adımdan sonra güncellenir. Yeni bir oturum önce `PLAN.md` bölü
 
 - **Son tamamlanan adım:** 6.3 `calistir` komutu ve launchd betikleri (2026-10-06)
 - **Sıradaki adım:** 7.1 Etiket sözlüğü ve odak
-- **Yarım kalan iş:** yok. Kullanıcı bu oturumda Aşama 6'nın sonunda durulmasını istedi. `data/haberajansi.db` içinde 5 Ekim'in sahte modelle yapılmış kuru çalıştırması duruyor; gerçek modelle ilk çalıştırmada sahte sonuçlar kendiliğinden temizlenir
-- **Kullanıcıyı bekleyen:** yok. Telegram belirteci ve Gemini anahtarı `.env` dosyasında dolu; yedek model kararı verildi (modelleri uygulayan oturum seçer)
+- **Yarım kalan iş:** yok. Kullanıcı bu oturumda Aşama 6'nın sonunda durulmasını istedi; Aşama 7 sıradaki oturumda başlar. `data/haberajansi.db` içinde sahte modelle yapılmış kuru çalıştırma kayıtları duruyor (5 Ekim tamamlanmış, 6 Ekim `calistir` denemesinde iptal edilmiş); gerçek modelle ilk çalıştırmada sahte sonuçlar kendiliğinden temizlenir. launchd görevi kurulmadı
+- **Kullanıcıyı bekleyen:** yok. İstersen şimdiden `uv run haberajansi eslestir` ile botu eşleştirip `uv run haberajansi calistir` ile gerçek bülteni deneyebilirsin; plan bunu Aşama 15'e bırakıyor (adım 15.3)
 
 ## Adımlar
 
