@@ -167,3 +167,33 @@ def test_cli_dry_weekly(project, capsys, clock):
     assert cli.main(["haftalik", "--kuru", "--sahte-model"]) == 0
     out = capsys.readouterr().out
     assert "Dönem: 2026-W41" in out and "haftalik-2026-W41.html" in out
+
+
+async def test_weekly_day_and_time_change_from_telegram(scheduler, conn, cfg, clock, messenger):
+    ctx = BotContext(conn=conn, cfg=cfg, messenger=messenger)
+    await commands.dispatch(ctx, "saat")
+    assert messenger.sent[-1].text == ("Bülten saati: 08:00. Değiştirmek için: <code>/saat 08:30</code>\n"
+                                       "Haftalık rapor: Pazar 10:00. Değiştirmek için: <code>/saat hafta pazar 10:00</code>")
+    for bad in ("hafta", "hafta pazar", "hafta funday 10:00", "hafta cuma 25:00", "hafta cuma 10:00 fazla"):
+        await commands.dispatch(ctx, "saat", bad)
+        assert messenger.sent[-1].text == render.weekly_time_invalid()
+    assert (prefs.weekly_day(conn, cfg), prefs.weekly_time(conn, cfg)) == ("sunday", "10:00")
+    await commands.dispatch(ctx, "saat", "hafta Çarşamba 9:5")
+    assert messenger.sent[-1].text == "Haftalık rapor artık Çarşamba günü saat 09:05 için planlı."
+    assert (prefs.weekly_day(conn, cfg), prefs.weekly_time(conn, cfg)) == ("wednesday", "09:05")
+    assert prefs.bulletin_time(conn, cfg) == "08:00"                # bülten saati değişmedi
+    assert [timeutil.parse_weekday_tr(d) for d in ("sali", "SALI", "Perşembe", "cumartesi", "pazartesi", "gün")] == [
+        "tuesday", "tuesday", "thursday", "saturday", "monday", None]
+    # Zamanlayıcı yeni günü ve saati kullanır: çarşamba 09:04'te çalışmaz, 09:06'da çalışır, pazar yeniden çalışmaz.
+    at(clock, 5, 9)
+    sent_daily(conn)
+    conn.execute("UPDATE bulletins SET period_key='2026-10-07' WHERE kind='daily'")
+    at(clock, 7, 9, 4)
+    assert not jobs.weekly_due(conn, cfg)
+    at(clock, 7, 9, 6)
+    assert jobs.weekly_due(conn, cfg) and await _tick(scheduler)
+    assert [b.period_key for b in weeklies(conn)] == ["2026-W41"]
+    assert not jobs.weekly_due(conn, cfg)
+    conn.execute("UPDATE bulletins SET period_key='2026-10-11' WHERE kind='daily'")
+    at(clock, 11, 10, 5)
+    assert not jobs.weekly_due(conn, cfg) and len(weeklies(conn)) == 1

@@ -11,6 +11,19 @@ MONTHS_TR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
 WEEKDAYS_TR = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
 WEEKDAY_KEYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
 
+
+def parse_weekday_tr(text: str) -> str | None:
+    """"salı", "Sali", "PAZAR" → tuesday, tuesday, sunday. Tanınmayan ad None."""
+    wanted = text.strip().replace("İ", "i").replace("I", "ı").lower().translate(str.maketrans("çşı", "csi"))
+    for key, name in zip(WEEKDAY_KEYS, WEEKDAYS_TR):
+        if wanted == name.lower().translate(str.maketrans("çşı", "csi")):
+            return key
+    return None
+
+
+def weekday_tr(key: str) -> str:
+    return WEEKDAYS_TR[WEEKDAY_KEYS.index(key)]
+
 _tz = ZoneInfo("Europe/Istanbul")
 
 

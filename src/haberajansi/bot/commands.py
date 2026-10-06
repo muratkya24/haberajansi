@@ -147,10 +147,24 @@ async def _models(ctx: BotContext, args: str) -> None:
     await ctx.messenger.send(text or render.models_unavailable())
 
 
-@command("saat", "Bülten saatini değiştir, örnek: /saat 08:30")
+@command("saat", "Bülten saati: /saat 08:30 · haftalık rapor: /saat hafta pazar 10:00")
 async def _time(ctx: BotContext, args: str) -> None:
     if not args:
-        await ctx.messenger.send(render.time_usage(prefs.bulletin_time(ctx.conn, ctx.cfg)))
+        await ctx.messenger.send(render.time_usage(prefs.bulletin_time(ctx.conn, ctx.cfg),
+                                                   prefs.weekly_day(ctx.conn, ctx.cfg),
+                                                   prefs.weekly_time(ctx.conn, ctx.cfg)))
+        return
+    words = args.split()
+    if words[0].lower() in ("hafta", "haftalik", "haftalık"):
+        # /saat hafta pazar 10:00: haftalık raporun günü ve saati.
+        day = timeutil.parse_weekday_tr(words[1]) if len(words) == 3 else None
+        when = timeutil.parse_hhmm(words[2]) if len(words) == 3 else None
+        if day is None or when is None:
+            await ctx.messenger.send(render.weekly_time_invalid())
+            return
+        value = f"{when[0]:02d}:{when[1]:02d}"
+        prefs.set_weekly_schedule(ctx.conn, day, value)
+        await ctx.messenger.send(render.weekly_time_changed(day, value))
         return
     parsed = timeutil.parse_hhmm(args)
     if parsed is None:

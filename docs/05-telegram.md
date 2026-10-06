@@ -350,7 +350,7 @@ Komut adları yalnızca küçük harf, rakam ve alt çizgi içerir (Telegram kur
 | `/ara <kelime>` | Arşivde arama, model kullanmaz |
 | `/sor <soru>` | Arşivden yanıt, kaynak numaralarıyla |
 | `/profil` | Profili göster. `/profil <metin>` değiştir |
-| `/saat <SS:DD>` | Bülten saatini değiştir |
+| `/saat <SS:DD>` | Bülten saatini değiştir. `/saat hafta <gün> <SS:DD>` haftalık raporun gününü ve saatini değiştirir (örnek: `/saat hafta pazar 10:00`). Değişkensiz `/saat` ikisini de gösterir |
 | `/hatirlatma <SS:DD>` ya da `/hatirlatma kapat` | Akşam hatırlatması |
 | `/dur`, `/devam` | Otomatik bültenleri duraklat, sürdür |
 | `/durum` | Son çalıştırma, modeller ve son 7 günün model sağlığı (yedeğe düşme, kota dolan gün, yanıtsız görev), bozuk kaynaklar, sürüm |

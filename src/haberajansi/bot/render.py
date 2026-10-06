@@ -142,12 +142,25 @@ def bulletin_already_sent(sent_at: datetime | None) -> str:
     return f"Bugünün bülteni gönderildi{when}. Yeniden göndereyim mi?"
 
 
-def time_usage(current: str) -> str:
-    return f"Bülten saati: {esc(current)}. Değiştirmek için: <code>/saat 08:30</code>"
+def time_usage(current: str, weekly_day: str | None = None, weekly_time: str | None = None) -> str:
+    lines = [f"Bülten saati: {esc(current)}. Değiştirmek için: <code>/saat 08:30</code>"]
+    if weekly_day and weekly_time:
+        lines.append(f"Haftalık rapor: {timeutil.weekday_tr(weekly_day)} {esc(weekly_time)}. "
+                     "Değiştirmek için: <code>/saat hafta pazar 10:00</code>")
+    return "\n".join(lines)
 
 
 def time_invalid() -> str:
     return "Saati SS:DD biçiminde yaz, örnek: <code>/saat 08:30</code> (00:00 ile 23:59 arası)."
+
+
+def weekly_time_invalid() -> str:
+    return ("Günü ve saati şöyle yaz: <code>/saat hafta pazar 10:00</code>. Gün: pazartesi, salı, çarşamba, "
+            "perşembe, cuma, cumartesi ya da pazar; saat 00:00 ile 23:59 arası.")
+
+
+def weekly_time_changed(day: str, value: str) -> str:
+    return f"Haftalık rapor artık {timeutil.weekday_tr(day)} günü saat {esc(value)} için planlı."
 
 
 def time_changed(value: str) -> str:

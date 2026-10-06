@@ -45,3 +45,9 @@ def weekly_day(conn: sqlite3.Connection, cfg: Config) -> str:
 
 def weekly_time(conn: sqlite3.Connection, cfg: Config) -> str:
     return repo_misc.get_setting(conn, "weekly_time") or cfg.settings.weekly.time
+
+
+def set_weekly_schedule(conn: sqlite3.Connection, day: str, time: str) -> None:
+    """Haftalık raporun günü (monday..sunday) ve saati (SS:DD)."""
+    repo_misc.set_setting(conn, "weekly_day", day)
+    repo_misc.set_setting(conn, "weekly_time", time)
