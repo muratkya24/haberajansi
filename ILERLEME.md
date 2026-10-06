@@ -4,8 +4,8 @@ Bu dosya her adımdan sonra güncellenir. Yeni bir oturum önce `PLAN.md` bölü
 
 ## Şu anki durum
 
-- **Son tamamlanan adım:** 8.3 Araçlar köşesi (2026-10-06)
-- **Sıradaki adım:** 9.1 Altyazı çekme
+- **Son tamamlanan adım:** 9.1 Altyazı çekme (2026-10-06)
+- **Sıradaki adım:** 9.2 Video özeti ve günün videosu
 - **Yarım kalan iş:** yok. Kullanıcı bu oturumda Aşama 6'nın sonunda durulmasını istedi; Aşama 7 sıradaki oturumda başlar. `data/haberajansi.db` içinde sahte modelle yapılmış kuru çalıştırma kayıtları duruyor (5 Ekim tamamlanmış, 6 Ekim `calistir` denemesinde iptal edilmiş); gerçek modelle ilk çalıştırmada sahte sonuçlar kendiliğinden temizlenir. launchd görevi kurulmadı
 - **Kullanıcıyı bekleyen:** yok. İstersen şimdiden `uv run haberajansi eslestir` ile botu eşleştirip `uv run haberajansi calistir` ile gerçek bülteni deneyebilirsin; plan bunu Aşama 15'e bırakıyor (adım 15.3)
 
@@ -83,7 +83,7 @@ Adımların ayrıntısı `docs/06-adimlar.md` içinde.
 - [x] 8.3 Araçlar köşesi
 
 ### Aşama 9 · Video
-- [ ] 9.1 Altyazı çekme
+- [x] 9.1 Altyazı çekme
 - [ ] 9.2 Video özeti ve günün videosu
 
 ### Aşama 10 · Haftalık rapor
@@ -148,6 +148,7 @@ Adım 14.5'te anahtarsız maddeler, Aşama 15'te canlı maddeler buraya işlenir
 
 En yeni kayıt üstte. Biçim: tarih, adım, ne yapıldı, varsa sorun.
 
+- 2026-10-06 · 9.1 · `pipeline/video.py`: altyazı çekici (`youtube-transcript-api`, önce Türkçe sonra İngilizce; `set_fetcher` ile değiştirilebilir), yaklaşık 30 saniyelik `[sn=...]` satırlarına bölme, 90 dakikadan uzun videoda yalnızca ilk 60 dakika, 40.000 karakter sınırı (satır ortasından kesilmez), `video_notes` kaydı (`ok`, `none`, `blocked`, `error`). Günlük sınır (2 istek) `transcript_request` olaylarından sayılır; denenmiş video yeniden istenmez. Süre son zaman damgasından `items.extra.duration_s` içine yazılır. Kayıtlı altyazı 0.3'te alınmıştı (400 parça, 15 dakika). 6 yeni test: satırlar artan damgalı ve 30-45 sn aralıklı; kayıt bir kez çekilir; 95 dakikalık videoda son damga 60. dakikanın altında, 89 dakikalıkta tamamı kalır; engellenme `blocked`, altyazısızlık `none`, beklenmeyen hata `error` yazar ve hata yükselmez; günde üçüncü istek yapılmaz, ertesi gün yapılır. Toplam 466 yeşil.
 - 2026-10-06 · 8.3 · `pipeline/tools.py`: araç kategorisindeki kaynaklardan gelen sürüm notlarının seçimi (`tiers` artık bunu kullanır) ve bölümde sürümün kendi adının gösterilmesi ("Claude Code 2.1.290": tek cümle). Dağıtım 4.5'te yazılmıştı. 3 yeni test: aynı gün 5 sürümden 3'ü "Araçlar" bölümünde, 2'si "Tümünü göster" listesinde "Araç" grubunda ve kapanış sayısı 2; ilgi puanı 8 olan sürüm "mutlaka oku"ya girer, 7 olan bölümde kalır; araç kaynağından gelmeyen sürüm bölüme girmez. Aşama 8 tamam: `uv run pytest` 460 test yeşil.
 - 2026-10-06 · 8.2 · `pipeline/tryit.py`: aday, üst kademedeki (mutlaka oku ve göz at) "denenebilir" işaretli, kategorisi `model`, `arac` ya da `uygulama` olan en yüksek puanlı haber; metni okunur, `try` görevine verilir, `uygun=true` ise `try_tasks` kaydı açılır. Bülten başına tek deneme (`stats.try_checked`). Bileşimde "Bunu dene" mesajı araçlardan önce gelir. `t:<id>:d|s` düğmeleri durumu ve olayı (`try_done`, `try_skipped`) yazar, klavyeyi kaldırır, sonucu mesajın altına ekler; kuyruktaki kayıt da güncellenir, yeniden gönderimde düğmesiz gelir. Sahte modelle üretilen bekleyen görevler gerçek modelle çalışırken silinir. 5 yeni test: aday kuralı; aday yokken çağrı yok; model hatasında ve `uygun=false` yanıtında mesaj yok, "uygun değil" o gün yeniden sorulmaz; mesaj içeriği, "Yaptım" ve "Geç". Toplam 457 yeşil.
 - 2026-10-06 · 8.1 · `pipeline/community.py`: haberin tartışması bulunur (ikisi de varsa Hacker News), yorumlar çekilir (Hacker News: Algolia `items`, ilk 30 üst düzey yorum; Reddit: gönderinin `.rss` akışı, aynı 65 sn sırasından), `discussions` tablosuna yazılır ve `community` görevine verilir. 5'ten az yorumda model çağrılmaz; `ton` "yetersiz" ise satır yazılmaz; sonuç `stories.community` içinde saklanır ve yeniden istenmez. Zenginleştirme aşamasına bağlandı; [Tartışma ↗] düğmesi özetlenen tartışmaya gider. `settings.yaml` içine `enrich.community_hn_top: 30`. Kayıtlar 0.3'te alınmıştı (`hn_item.json` 78 yorum, `reddit_comments.xml` 146 yorum). 7 yeni test: kayıtlı yanıtların ayrıştırılması; tartışması olan haberde satır ve yorum sayısı, olmayanda yok, ikinci çalıştırmada istek ve çağrı yok; 4 yorumda model çağrılmaz; iki Reddit tartışmasından yalnızca biri çekilir; ikisi de varsa Hacker News; "yetersiz" tonda satır yok; model ya da çekme hatası yalnızca o satırı düşürür. Toplam 452 yeşil.
@@ -208,6 +209,7 @@ En yeni kayıt üstte. Biçim: tarih, adım, ne yapıldı, varsa sorun.
 
 Plandan her sapma buraya gerekçesiyle yazılır.
 
+- **2026-10-06 · adım 9.1 · Döküm `[sn=1100] metin` biçiminde saklanır; günlük sınır olaylardan sayılır.** `docs/02` şemasındaki yorum `video_notes.transcript` için "[mm:ss] metin" diyor, `docs/04` bölüm 8.8 ise modele `[sn=...]` satırları veriyor; tek biçim tutmak için saniyeli biçim saklanır, mesajdaki `dd:ss` gösterimi şablonda üretilir. Altyazı isteği `events` tablosuna `transcript_request` olarak yazılır (başarısız istek de sayılır); sınır dolunca kayıt açılmaz, video ertesi gün yeniden denenebilir. Uzun videoda okunan dakika `items.extra.transcript_minutes` içinde durur.
 - **2026-10-06 · adım 8.3 · "Araçlar" satırında başlık sürümün özgün adıdır.** `docs/05` bölüm 3.7 "Claude Code 2.1.290: ..." gösteriyor; ön değerlendirmenin Türkçeleştirdiği başlık yerine kaynağın verdiği "depo adı + sürüm" kullanılır, tek cümle yine değerlendirmeden gelir. "Tümünü göster" listesinde ve üst kademede Türkçe başlık kalır.
 - **2026-10-06 · adım 8.2 · Karar verilmiş görevin düğmesi "artık geçerli değil" yanıtı alır.** Yaptım ya da Geç'e basıldıktan sonra klavye kalkar; eski bir mesajdan yeniden basılırsa durum değişmez (aç-kapa değildir, `docs/05` bölüm 5 karar düğmeleri). Model hata verirse görev o bülten için bir sonraki çalıştırmada yeniden denenir; "uygun değil" yanıtı yeniden sorulmaz. Aday "göz at" haberiyse metni görev için ayrıca okunur.
 - **2026-10-06 · adım 8.1 · Yorum sayısı ağacın tamamından, metin üst düzey yorumlardan.** "5'ten az yorum" eşiği ve mesajdaki "(Hacker News, 212 yorum)" sayısı yanıt ağacındaki bütün yorumları sayar; modele yalnızca ilk 30 üst düzey yorum gider, 12.000 karakter sınırında yorum ortasından kesilmez. Reddit sınırı (bülten başına 1) `bulletins.stats.community_reddit` ile tutulur, hat yeniden başlasa da aşılmaz. Yorumlar çekilemezse ya da model yanıt vermezse sonuç yazılmaz, hat aynı bülten için yeniden çalışırsa bir kez daha denenir.
