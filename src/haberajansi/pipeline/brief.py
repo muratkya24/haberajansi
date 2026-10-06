@@ -156,3 +156,9 @@ async def step_enrich(ctx: RunContext) -> None:
         ctx.stat(try_task=await tryit.make_task(ctx))
     except Exception:
         logger.exception("bunu dene görevi başarısız")
+    try:
+        from haberajansi.pipeline import video
+
+        ctx.stat(video=await video.pick_daily(ctx))
+    except Exception:
+        logger.exception("video özeti başarısız")

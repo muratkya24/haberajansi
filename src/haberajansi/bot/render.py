@@ -761,6 +761,10 @@ def try_result(done: bool) -> str:
     return "<i>Yapıldı olarak işaretlendi.</i>" if done else "<i>Geçildi.</i>"
 
 
+def notice_watched(watched: bool) -> str:
+    return "İzlendi" if watched else "Geri alındı"
+
+
 def notice_try(done: bool) -> str:
     return "Yapıldı olarak işaretlendi" if done else "Geçildi"
 

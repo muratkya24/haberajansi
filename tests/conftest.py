@@ -100,3 +100,16 @@ def fixture_bytes(name: str) -> bytes:
 
 def fixture_text(name: str) -> str:
     return (FIXTURES / name).read_text(encoding="utf-8")
+
+
+@pytest.fixture(autouse=True)
+def no_transcript_network():
+    """Testler YouTube'a çıkmaz: altyazı çekicisi varsayılan olarak "altyazı yok" der."""
+    from haberajansi.pipeline import video
+
+    def missing(video_id, languages):
+        raise video.TranscriptMissing("test")
+
+    video.set_fetcher(missing)
+    yield
+    video.set_fetcher(None)

@@ -118,6 +118,15 @@ async def _vote(press: Press, args: list[str]) -> str:
     return render.notice_vote(new)
 
 
+@callback("w")
+async def _watched(press: Press, args: list[str]) -> str:
+    from haberajansi.pipeline import video
+
+    watched = video.toggle_watched(press.ctx.conn, int(args[0]))
+    await redraw(press)
+    return render.notice_watched(watched)
+
+
 async def _show_list(press: Press, kind: str, args: list[str]) -> str:
     from haberajansi.pipeline import compose
 
