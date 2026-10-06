@@ -110,6 +110,10 @@ def merge(conn: sqlite3.Connection, keep_id: int, drop_id: int) -> None:
     conn.execute("DELETE FROM stories_fts WHERE rowid=?", (drop_id,))
     conn.execute("DELETE FROM stories WHERE id=?", (drop_id,))
     refresh(conn, keep_id)
+    from haberajansi.qa import index
+
+    if index.indexed(conn, keep_id):
+        index.update(conn, keep_id)                       # arşivdeki haberin başlığı ya da metni değişmiş olabilir
 
 
 def delete_empty(conn: sqlite3.Connection, story_id: int) -> bool:

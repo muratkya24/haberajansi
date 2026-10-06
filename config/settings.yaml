@@ -102,6 +102,8 @@ discovery:
 qa:
   max_per_day: 20
   retrieve_k: 8
+  search_results: 10            # /ara çıktısındaki en çok sonuç
+  chunk_chars: 1200             # arşiv sorusunda haber başına modele verilen metin
   answer_max_chars: 1200
   item_context_chars: 16000
 

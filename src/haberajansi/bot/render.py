@@ -1202,3 +1202,64 @@ def learning_none() -> str:
 
 def notice_step(done: bool) -> str:
     return "Tamamlandı" if done else "Geri alındı"
+
+
+# --- Arşiv araması ve sorular (docs/01 Ö15, docs/05 bölüm 7) ---
+
+def search_usage() -> str:
+    return "Kullanım: /ara &lt;kelime&gt;\nArşivdeki haberlerde arar, model kullanmaz. Örnek: /ara yerel model"
+
+
+def search_empty(query: str) -> str:
+    return f"Arşivde \"{esc(query)}\" için sonuç bulamadım."
+
+
+def _hit_meta(hit: Any) -> str:
+    return " · ".join([esc(hit.source), *([timeutil.format_date_tr(hit.date, weekday=False)] if hit.date else [])])
+
+
+def search_results(query: str, hits: Sequence[Any], *, intro: str | None = None) -> str:
+    """Arama sonuçları. hits: qa.search.Hit listesi."""
+    lines = [intro or f"<b>Arşivde \"{esc(query)}\"</b> ({len(hits)} sonuç)"]
+    for number, hit in enumerate(hits, start=1):
+        lines.append(f"{number}. {link(hit.url, hit.title)} <i>{_hit_meta(hit)}</i>")
+        if hit.one_liner:
+            lines.append(f"   {esc(hit.one_liner)}")
+    return "\n".join(lines)
+
+
+def qa_usage() -> str:
+    return ("Kullanım: /sor &lt;soru&gt;\nArşivdeki haberlere dayanarak yanıtlar. Bir haber mesajına yanıt yazarak "
+            "o haber hakkında da soru sorabilirsin.")
+
+
+def qa_working() -> str:
+    return "Bakıyorum..."
+
+
+def qa_limit(limit: int) -> str:
+    return f"Bugünlük soru sınırına ulaştım ({limit}). /ara ile arşivde arama yapabilirsin."
+
+
+def qa_unavailable() -> str:
+    return "Şu an yanıtlayamıyorum; dil modeline ulaşamadım. Biraz sonra yeniden dener misin?"
+
+
+def qa_not_found() -> str:
+    return "Arşivde bu konuda bir şey bulamadım. Farklı sözcüklerle /ara deneyebilirsin."
+
+
+def qa_item_answer(answer: str, title: str, url: str, limit: int) -> str:
+    return f"{esc(cut_sentence(answer.strip(), limit))}\n\n<i>Haber: {link(url, title)}</i>"
+
+
+def qa_archive_answer(answer: str, sources: Sequence[tuple[int, str, str]], limit: int) -> str:
+    """Arşiv yanıtı. sources: (numara, başlık, adres); bağlantılar modelden değil arşivden gelir."""
+    text = esc(cut_sentence(answer.strip(), limit))
+    if not sources:
+        return text
+    return text + "\n\n<b>Kaynaklar</b>\n" + "\n".join(f"[{number}] {link(url, title)}" for number, title, url in sources)
+
+
+def qa_fallback_intro() -> str:
+    return "Şu an yanıt yazamıyorum (dil modeline ulaşamadım). Arşivde bulduklarım:"

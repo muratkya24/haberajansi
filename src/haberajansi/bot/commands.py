@@ -251,6 +251,17 @@ async def _resume(ctx: BotContext, args: str) -> None:
     await ctx.messenger.send(render.resumed(prefs.bulletin_time(ctx.conn, ctx.cfg)))
 
 
+@command("ara", "Arşivde arama: /ara <kelime> (model kullanmaz)")
+async def _search(ctx: BotContext, args: str) -> None:
+    from haberajansi.qa import search
+
+    if not args:
+        await ctx.messenger.send(render.search_usage())
+        return
+    hits = search.search(ctx.conn, args, ctx.cfg.settings.qa.search_results)
+    await ctx.messenger.send(render.search_results(args, hits) if hits else render.search_empty(args))
+
+
 @command("profil", "Profili göster ya da değiştir: /profil <metin>")
 async def _profile(ctx: BotContext, args: str) -> None:
     if not args:

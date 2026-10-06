@@ -361,6 +361,20 @@ def _cmd_db_migrate(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_db_fts(args: argparse.Namespace) -> int:
+    from haberajansi import db
+    from haberajansi.qa import index
+
+    _, conn = _bootstrap()
+    try:
+        with db.transaction(conn):
+            count = index.rebuild(conn)
+    finally:
+        conn.close()
+    print(f"Arama dizini yeniden kuruldu: {count} haber.")
+    return 0
+
+
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="haberajansi", description="Kişisel yapay zekâ haber bülteni (Telegram botu)."
@@ -411,7 +425,7 @@ def build_parser() -> argparse.ArgumentParser:
     db.set_defaults(func=lambda a: (db.print_help(), 0)[1])
     dsub = db.add_subparsers(dest="subcommand", metavar="işlem")
     add(dsub, "goc", "Veritabanı şemasını günceller.", "db goc").set_defaults(func=_cmd_db_migrate)
-    add(dsub, "fts-yenile", "Arama dizinini baştan kurar.", "db fts-yenile")
+    add(dsub, "fts-yenile", "Arama dizinini baştan kurar.", "db fts-yenile").set_defaults(func=_cmd_db_fts)
     return parser
 
 

@@ -139,6 +139,8 @@ class DiscoverySettings(_Strict):
 class QASettings(_Strict):
     max_per_day: int = 20
     retrieve_k: int = 8
+    search_results: int = 10
+    chunk_chars: int = 1200
     answer_max_chars: int = 1200
     item_context_chars: int = 16000
 

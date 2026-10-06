@@ -33,6 +33,10 @@ def finish(conn: sqlite3.Connection, bulletin: Bulletin) -> None:
     with db.transaction(conn):
         # Haftalık rapor haber teslim etmez; haberler günlük bültenlerde teslim edilmiştir.
         delivered = repo_stories.mark_delivered(conn, bulletin.id) if bulletin.kind == "daily" else 0
+        if bulletin.kind == "daily":
+            from haberajansi.qa import index
+
+            index.update_bulletin(conn, bulletin.id)      # gönderilen haberler arşiv aramasına girer
         repo_bulletins.set_sent(conn, bulletin)
         repo_misc.add_event(conn, "bulletin_sent", ref_type="bulletin", ref_id=bulletin.id,
                             data={"kind": bulletin.kind, "period_key": bulletin.period_key, "stories": delivered})
