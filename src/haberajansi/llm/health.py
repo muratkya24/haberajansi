@@ -31,6 +31,7 @@ class BulletinHealth:
     fallbacks: dict[str, int] = field(default_factory=dict)       # yedek model → o modelle yapılan iş sayısı
     quota_models: list[str] = field(default_factory=list)
     unanswered: list[Unanswered] = field(default_factory=list)
+    budget: bool = False                                          # uygulamanın kendi günlük ya da aylık sınırı doldu
 
 
 @dataclass(frozen=True)
@@ -69,6 +70,8 @@ def _summarize(rows: list[sqlite3.Row]) -> BulletinHealth:
             health.quota_models.append(row["model"])
         elif status == repo_llm.FAILED:
             health.unanswered.append(_unanswered(row))
+        elif status == "budget":
+            health.budget = True
     return health
 
 

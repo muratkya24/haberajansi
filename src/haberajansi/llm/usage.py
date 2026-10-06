@@ -51,6 +51,14 @@ def check_daily(conn: sqlite3.Connection, limits: LimitsSpec) -> None:
         raise BudgetExceeded(f"günlük çıktı token sınırı doldu ({used.output_tokens}/{limits.daily_output_tokens})")
 
 
+def near_daily_limit(conn: sqlite3.Connection, limits: LimitsSpec) -> bool:
+    """Günlük sınırlardan birine yaklaşıldı mı (docs/01 D2): isteğe bağlı işler atlanır, özetlere yer kalır."""
+    used = today_usage(conn)
+    ratio = limits.optional_stop_ratio
+    return (used.requests >= ratio * limits.daily_requests or used.input_tokens >= ratio * limits.daily_input_tokens
+            or used.output_tokens >= ratio * limits.daily_output_tokens)
+
+
 def cost_usd(spec: RoleSpec, input_tokens: int, output_tokens: int) -> float:
     """Liste fiyatıyla karşılık: fiyatlar milyon token başına dolar."""
     return (input_tokens * spec.price_in + output_tokens * spec.price_out) / 1_000_000

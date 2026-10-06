@@ -7,7 +7,7 @@ from collections.abc import Sequence
 
 from haberajansi import log
 from haberajansi.db import repo_bulletins, repo_stories
-from haberajansi.llm import registry
+from haberajansi.llm import registry, usage
 from haberajansi.llm.base import AuthError, BudgetExceeded, LLMError
 from haberajansi.llm.runner import run_task
 from haberajansi.personalization import profile
@@ -140,25 +140,39 @@ async def step_enrich(ctx: RunContext) -> None:
         ctx.stat(briefs=ok, briefs_failed=failed)
     except Exception:
         logger.exception("özet aşaması başarısız")
+    # İsteğe bağlı işler: günlük sınıra yaklaşıldıysa sırayla atlanır, özetlere yer kalır (docs/01 D2).
+    skipped: list[str] = []
+
+    def allowed(name: str) -> bool:
+        if registry.fake_mode() or not usage.near_daily_limit(ctx.conn, ctx.cfg.models.limits):
+            return True
+        skipped.append(name)
+        return False
+
     try:
-        ctx.stat(skim_changed=await refine_skim(ctx, skim))
+        if allowed("skim_refine"):
+            ctx.stat(skim_changed=await refine_skim(ctx, skim))
     except Exception:
         logger.exception("göz at iyileştirmesi başarısız")
     try:
         from haberajansi.pipeline import community
 
-        ctx.stat(community=await community.summarize(ctx, must))
+        if allowed("community"):
+            ctx.stat(community=await community.summarize(ctx, must))
     except Exception:
         logger.exception("topluluk özeti başarısız")
     try:
         from haberajansi.pipeline import tryit
 
-        ctx.stat(try_task=await tryit.make_task(ctx))
+        if allowed("try"):
+            ctx.stat(try_task=await tryit.make_task(ctx))
     except Exception:
         logger.exception("bunu dene görevi başarısız")
     try:
         from haberajansi.pipeline import video
 
-        ctx.stat(video=await video.pick_daily(ctx))
+        if allowed("video"):
+            ctx.stat(video=await video.pick_daily(ctx))
     except Exception:
         logger.exception("video özeti başarısız")
+    ctx.stat(optional_skipped=skipped)

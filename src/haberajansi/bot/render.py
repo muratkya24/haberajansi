@@ -353,8 +353,9 @@ def at_time(moment: datetime) -> str:
     return f"{moment:%H:%M}'{_locative(spoken)}"
 
 
-def model_notes(fallbacks: dict[str, int], quota_models: Sequence[str], unanswered_tasks: Sequence[str]) -> list[str]:
-    """Bülten başlığına girecek model notları."""
+def model_notes(fallbacks: dict[str, int], quota_models: Sequence[str], unanswered_tasks: Sequence[str],
+                *, budget: bool = False, skipped: Sequence[str] = ()) -> list[str]:
+    """Bülten başlığına girecek model notları (docs/01 D3)."""
     notes = []
     if fallbacks:
         total = sum(fallbacks.values())
@@ -363,7 +364,15 @@ def model_notes(fallbacks: dict[str, int], quota_models: Sequence[str], unanswer
         notes.append(f"{TASK_LABELS.get(task, task)} yazılamadı: modeller yanıt vermedi.")
     for model in quota_models:
         notes.append(f"{model} günlük kotası doldu, bugün kısa.")
+    if budget:
+        notes.append("Günlük model sınırı doldu, bugün kısa.")
+    if skipped:
+        notes.append(f"Günlük model sınırına yaklaşıldı; şunlar atlandı: {', '.join(skipped)}.")
     return notes
+
+
+OPTIONAL_LABELS = {"skim_refine": "göz at iyileştirmesi", "community": "topluluk özeti", "try": "bunu dene",
+                   "video": "günün videosu"}
 
 
 def alert_quota(model: str, at: datetime, calls: int, fallback_model: str | None) -> str:

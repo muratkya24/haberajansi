@@ -92,7 +92,9 @@ def notices(conn: sqlite3.Connection, bulletin: Bulletin) -> list[str]:
     state = health.bulletin_health(conn, bulletin.id)
     # Ham bültende ön değerlendirmenin yanıtsız kaldığı zaten en üstte yazar.
     tasks = [] if bulletin.stats.get("model_unavailable") else [u.task for u in state.unanswered]
-    return [*bulletin.notices, *render.model_notes(state.fallbacks, state.quota_models, tasks)]
+    skipped = [render.OPTIONAL_LABELS.get(name, name) for name in bulletin.stats.get("optional_skipped", [])]
+    return [*bulletin.notices, *render.model_notes(state.fallbacks, state.quota_models, tasks, budget=state.budget,
+                                                   skipped=skipped)]
 
 
 def _closing(conn: sqlite3.Connection, bulletin: Bulletin, sections: dict[str, list[int]]) -> dict[str, Any] | None:
