@@ -4,8 +4,8 @@ Bu dosya her adımdan sonra güncellenir. Yeni bir oturum önce `PLAN.md` bölü
 
 ## Şu anki durum
 
-- **Son tamamlanan adım:** 13.1 Arama dizini ve `/ara` (2026-10-06)
-- **Sıradaki adım:** 13.2 Habere yanıtla soru
+- **Son tamamlanan adım:** 13.2 Habere yanıtla soru (2026-10-06)
+- **Sıradaki adım:** 13.3 `/sor` ve serbest metin
 - **Yarım kalan iş:** yok. Kullanıcı bu oturumda Aşama 10'un sonunda durulmasını istedi; Aşama 11 sıradaki oturumda başlar. Haftalık raporda "Öğrenme yolu" (Aşama 12) ve "Kaynak raporu" (Aşama 11) bölümleri henüz yok; `weekly/run.py` içindeki `SECTION_ORDER` yerlerini ayırdı. Proje klasörü 6 Ekim'de `Desktop/projeler/haberajansi` → `Desktop/yapılan projeler/haberajansi` oldu (kullanıcı taşıdı); sanal ortam `uv sync --reinstall` ile yeniden kuruldu. `data/haberajansi.db` içinde yalnızca kuru çalıştırma kayıtları ve iki OpenRouter kopyası var; launchd görevi kurulmadı
 - **Kullanıcıyı bekleyen:** Artificial Analysis bölümü için anahtarı kullanıcı kendisi alıp `.env` içine `ARTIFICIAL_ANALYSIS_API_KEY` olarak yazacak (ücretsiz katman, 0 TL; günde 100 istek). Anahtar gelince ilk haftalık raporda yanıtın alan adları doğrulanmalı. İstersen şimdiden `uv run haberajansi eslestir` ve `uv run haberajansi calistir` ile gerçek bülteni deneyebilirsin; plan bunu Aşama 15'e bırakıyor
 
@@ -105,7 +105,7 @@ Adımların ayrıntısı `docs/06-adimlar.md` içinde.
 
 ### Aşama 13 · Arşiv ve soru sorma
 - [x] 13.1 Arama dizini ve `/ara`
-- [ ] 13.2 Habere yanıtla soru
+- [x] 13.2 Habere yanıtla soru
 - [ ] 13.3 `/sor` ve serbest metin
 
 ### Aşama 14 · Sağlamlaştırma
@@ -152,6 +152,7 @@ Adım 14.5'te anahtarsız maddeler, Aşama 15'te canlı maddeler buraya işlenir
 
 En yeni kayıt üstte. Biçim: tarih, adım, ne yapıldı, varsa sorun.
 
+- 2026-10-06 · 13.2 · `qa/answer.py`: bülten mesajına yanıt olarak yazılan metin, mesaj tek bir habere bağlıysa (mutlaka oku, günün videosu, görev) `qa_item` göreviyle o haberin özeti, topluluk özeti ve okunmuş metniyle (videoda altyazı dökümü) yanıtlanır; bağlı değilse arşiv yoluna gider. Yanıt en çok 1.200 karakter, HTML kaçırılmış, altında haberin bağlantısı; kullanıcının mesajına yanıt olarak gönderilir. Günlük 20 soru sınırı `qa_log` tablosundan sayılır; dolunca model çağrılmaz. `bot/app.py` metin işleyicisi buna bağlandı. 4 yeni test: `must` mesajına yanıt o haberin bağlamıyla `qa_item` çağırır ve yanıt soruya yanıt olarak gider, görev mesajı görevin haberine bağlanır; göz at mesajına, başlığa ve bilinmeyen mesaja yanıt arşiv yoluna gider; 20 sorudan sonra model çağrılmaz, açıklama gider, ertesi gün yeniden yanıtlar; model hatasında "şu an yanıtlayamıyorum", metni okunmamış haberde bağlam notu, uzun yanıt cümle sonundan kesilir. Toplam 545 yeşil.
 - 2026-10-06 · 13.1 · `qa/index.py`: haber gerçek bir bültende gönderildiğinde (bütün bölümler, geri kalan ve konu dışı dahil) başlığı, Türkçe başlığı, tek satırı, özet metni ve okunmuş metni `stories_fts` tablosuna yazılır; birleşen haberin satırı kalan habere geçer; `db fts-yenile` dizini gönderilmiş haberlerden baştan kurar. `qa/search.py`: sorgu harf ve rakam dışındaki her şeyden arındırılıp sözcüklere bölünür, her sözcük tırnak içinde aranır (3 harf ve üstü ek almış halleriyle), önce bütün sözcükleri içerenler sonra herhangi birini içerenler; sıralama `bm25` ile, başlık ağırlığı metnin 10 katı. `/ara <kelime>` model kullanmadan en çok 10 sonucu listeler. 5 yeni test: "zeka" sorgusu "zekâ" içeren haberi bulur; başlıkta geçen haber metinde geçenin üstünde, gönderilmemiş haber sonuçta yok; tırnak, yıldız, tire, sütun süzgeci ve SQL parçası içeren 21 sorgu çökertmez; özet değişince ve haber birleşince dizin güncellenir, `fts-yenile` yeniden kurar; `/ara` çıktısı, sonuçsuz ve değişkensiz kullanım. Canlı: `uv run haberajansi db fts-yenile` 0 haber yazdı (henüz gerçek bülten gönderilmedi). Toplam 541 yeşil.
 - 2026-10-06 · 12.2 · `render.learning_message` (`docs/05` bölüm 4.4), `[1 tamam] [2 tamam] [3 tamam]` klavyesi, `lp:<yol>:<adım>` düğmesi (aç-kapa, `path_step_done` olayı, klavye güncel durumla yeniden çizilir; yeniden gönderimde de güncel durum) ve `/ogren` (güncel yol ve adım durumu; yol yokken açıklama). 2 test: adım düğmesi aç-kapa, olaylar, geçersiz adım, `/ogren` aynı yolu işaretli gösterir, sonraki hafta bitmemiş adımlar isteme girer, yeni yol gelince eskisi kapanır ve eski mesajın düğmesi geçersiz olur; kuru çalıştırma yolu kaydetmez. Canlı: `uv run haberajansi haftalik --kuru --sahte-model` 6 mesaj üretti (bu hafta gerçek bülten olmadığı için öğrenme yolu açıklama satırıyla çıktı). Aşama 12 tamam: `uv run pytest` 536 test yeşil.
 - 2026-10-06 · 12.1 · `weekly/learning_path.py`: adaylar haftanın bültenlerinde yer almış haberlerden (en yüksek puanlı 15 yazı: kimlik, Türkçe başlık, etiketler, dakika; en çok 8 video), son 28 günün okuma ve olumlu oylarından etiket dağılımı, güncel yoldan bitmemiş adımlar; `learning_path` görevi çağrılır, dönen kimlikler aday listesiyle karşılaştırılır, geçersizse ya da model yanıt vermezse bölüm atlanır ve başlığa not düşer. Yol `learning_paths` tablosuna yazılır, önceki yol kapanır; kuru çalıştırma kayıtlı yola dokunmaz. 4 test (12.2 ile aynı commit): adaylar ve istem değişkenleri (sürüm notu aday olmaz, olumsuz oy dağılıma girmez), bağlantılar arşivden; aday listesinde olmayan kimlik, yanlış türde kimlik ve model hatasında bölüm yok, not var; video yokken ikinci yazı kabul edilir, aynı yazı iki kez kabul edilmez; malzemesiz haftada açıklama. Toplam 536 yeşil (12.2 testleri dahil).

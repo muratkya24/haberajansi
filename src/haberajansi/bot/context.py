@@ -21,3 +21,5 @@ class BotContext:
     start_weekly: Callable[[], bool] | None = None
     # Komutların kullanacağı HTTP istemcisi (testlerde taklit); verilmezse komut kendi istemcisini açıp kapatır.
     http: HttpClient | None = None
+    # İşlenen Telegram mesajının kimliği; soru yanıtları bu mesaja yanıt olarak gider.
+    incoming_id: int | None = None

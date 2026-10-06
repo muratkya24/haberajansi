@@ -82,9 +82,9 @@ class TelegramBot:
             raise BotSetupError("Sahip eşleştirilmemiş: önce uv run haberajansi eslestir çalıştır.")
         return PTBMessenger(self.app.bot, target, retry_after_max=self.cfg.settings.telegram.retry_after_max)
 
-    def context(self, chat_id: int) -> BotContext:
+    def context(self, chat_id: int, incoming_id: int | None = None) -> BotContext:
         return BotContext(conn=self.conn, cfg=self.cfg, messenger=self.messenger(chat_id),
-                          start_bulletin=self.start_bulletin, start_weekly=self.start_weekly)
+                          start_bulletin=self.start_bulletin, start_weekly=self.start_weekly, incoming_id=incoming_id)
 
     # --- yaşam döngüsü ---
 
@@ -120,7 +120,7 @@ class TelegramBot:
         if message is None or chat is None or not message.text:
             return
         name, args = split_command(message.text)
-        ctx = self.context(chat.id)
+        ctx = self.context(chat.id, message.message_id)
         if name == "start":
             user = update.effective_user
             await commands.handle_start(ctx, chat.id, (user.full_name if user else None) or "sen")
@@ -142,8 +142,15 @@ class TelegramBot:
         message, chat = update.effective_message, update.effective_chat
         if message is None or chat is None or not guard.check(self.conn, chat.id, "mesaj"):
             return
-        ctx = self.context(chat.id)
-        await ctx.messenger.send(render.free_text_hint() if message.text else render.text_only())
+        ctx = self.context(chat.id, message.message_id)
+        if not message.text:
+            await ctx.messenger.send(render.text_only())      # fotoğraf, ses, dosya, çıkartma
+            return
+        from haberajansi.qa import answer
+
+        # Bülten mesajına yanıt o haberin sorusudur; diğer düz metin arşiv sorusudur (docs/05 bölüm 7).
+        replied = message.reply_to_message.message_id if message.reply_to_message is not None else None
+        await answer.handle_text(ctx, message.text, replied_to=replied, message_id=message.message_id)
 
     async def _on_error(self, update: Any, context: Any) -> None:
         # Hata metninde istek adresi (belirteç) geçebilir; yalnızca türü yazılır.

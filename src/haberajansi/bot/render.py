@@ -62,10 +62,6 @@ def text_only() -> str:
     return "Şimdilik yalnızca yazı okuyabiliyorum."
 
 
-def free_text_hint() -> str:
-    return "Şimdilik yalnızca komutları anlıyorum. Komutların listesi: /yardim"
-
-
 def internal_error() -> str:
     return "Bir şey ters gitti, isteğini tamamlayamadım. Ayrıntı günlük dosyasında."
 
