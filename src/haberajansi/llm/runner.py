@@ -50,16 +50,48 @@ def _truncate_long(data: Any, exc: ValidationError) -> bool:
     return changed
 
 
+# Türkçe metin üretmeyen görevler (kimlik listesi, İngilizce başlık ayıklama).
+NOT_TURKISH_TASKS = frozenset({"cluster", "digest_extract"})
+_TURKISH_LETTERS = frozenset("çğıöşüÇĞİÖŞÜ")
+ASCII_TURKISH_MIN_WORDS = 10
+
+
+def _strings(node: Any):
+    if isinstance(node, str):
+        yield node
+    elif isinstance(node, dict):
+        for value in node.values():
+            yield from _strings(value)
+    elif isinstance(node, list):
+        for value in node:
+            yield from _strings(value)
+
+
+def missing_turkish_letters(data: Any) -> str | None:
+    """Türkçe harfleri sadeleştirilmiş ("guvenlik") uzun bir alan varsa onu döndürür.
+    On kelimeyi aşan bir Türkçe cümlede ç, ğ, ı, ö, ş, ü harflerinden hiçbirinin geçmemesi beklenmez."""
+    for text in _strings(data):
+        if len(text.split()) >= ASCII_TURKISH_MIN_WORDS and not _TURKISH_LETTERS & set(text):
+            return text
+    return None
+
+
 def parse_output(task: str, text: str, *, lenient: bool = False) -> BaseModel:
-    """Yanıt metnini görevin modeliyle doğrular. lenient: fazla uzun alanlar reddedilmez, kesilir."""
+    """Yanıt metnini görevin modeliyle doğrular. lenient: fazla uzun alanlar reddedilmez, kesilir;
+    Türkçe harf denetimi de yapılmaz (ikinci denemede eksik yazım, özetin hiç olmamasından iyidir)."""
     data = extract_json(text)
     model = schemas.SCHEMAS[task]
     try:
-        return model.model_validate(data)
+        parsed = model.model_validate(data)
     except ValidationError as exc:
         if lenient and _truncate_long(data, exc):
             return model.model_validate(data)
         raise
+    if not lenient and task not in NOT_TURKISH_TASKS:
+        plain = missing_turkish_letters(parsed.model_dump())
+        if plain is not None:
+            raise ValueError(f"Türkçe harfler (ç, ğ, ı, ö, ş, ü) kullanılmamış: \"{plain[:60]}\"")
+    return parsed
 
 
 async def _call_role(conn: sqlite3.Connection, cfg: Config, role: registry.ResolvedRole, task: str,

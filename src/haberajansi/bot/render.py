@@ -375,8 +375,10 @@ OPTIONAL_LABELS = {"skim_refine": "göz at iyileştirmesi", "community": "toplul
                    "video": "günün videosu"}
 
 
-def alert_quota(model: str, at: datetime, calls: int, fallback_model: str | None) -> str:
-    rest = (f"Kalan işler {esc(fallback_model)} ile sürüyor." if fallback_model
+def alert_quota(model: str, at: datetime, calls: int, fallback_model: str | None, *,
+                backup_only: bool = False) -> str:
+    rest = ("Bu model yalnızca yedek; işler asıl modellerle sürüyor." if backup_only
+            else f"Kalan işler {esc(fallback_model)} ile sürüyor." if fallback_model
             else "Bugün kalan özetler yazılamayacak.")
     return f"{esc(model)} günlük kotası {at_time(at)} doldu (bugün {num(calls)} çağrı). {rest}"
 

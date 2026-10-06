@@ -138,7 +138,7 @@ def window_story_ids(conn: sqlite3.Connection, window_start: str) -> list[int]:
 
 def recent_attached_items(conn: sqlite3.Connection, since: str) -> list[sqlite3.Row]:
     """Bir habere bağlı son maddeler: adres ve başlık eşleştirmesinin karşı tarafı."""
-    return conn.execute("SELECT id, story_id, kind, title, url_canonical, fetched_at FROM items "
+    return conn.execute("SELECT id, story_id, source_id, kind, title, url_canonical, fetched_at FROM items "
                         "WHERE story_id IS NOT NULL AND fetched_at > ? ORDER BY id", (since,)).fetchall()
 
 

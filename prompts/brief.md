@@ -7,9 +7,9 @@ Okur profili:
 
 Alanlar:
 - ne_cikti: Ne oldu? En çok 2 cümle, en çok 280 karakter. Somut ol: ad, sürüm, rakam. Bunları yalnızca metinde varsa yaz.
-- neden_onemli: Bu okur için neden önemli? En çok 2 cümle, en çok 280 karakter. Genel laf etme. Okurun ne yapabileceğini ya da onun için neyin değiştiğini söyle.
+- neden_onemli: Bu okur için neden önemli? En çok 2 cümle, en çok 280 karakter. Genel laf etme. Okurun ne yapabileceğini ya da onun için neyin değiştiğini söyle. Okurun donanımını yalnızca haber yerel çalıştırmayla doğrudan ilgiliyse an; ilgisiz haberde profil ayrıntısı sıkıştırma.
 - dikkat: Sınır, eksik, belirsizlik ya da çıkar çatışması. Tek cümle, en çok 200 karakter. Gerçekten yoksa null.
-- terimler: Okurun bilmeyebileceği en çok 2 terim. Her biri {"terim": "...", "aciklama": "..."}, açıklama en çok 15 kelime. Gerek yoksa boş liste.
+- terimler: Okurun bilmeyebileceği en çok 2 terim. Her biri {"terim": "...", "aciklama": "..."}, açıklama en çok 15 kelime. Gerek yoksa boş liste. Okur yapay zekâ mühendisi: RAG, agent, coding agent, open-weight, VRAM, MCP gibi yaygın terimleri açıklama; yalnızca bu haberde geçen ve gerçekten az bilinen terimleri yaz.
 - guven: "tam" metnin tamamını okuduysan, "kismi" yalnızca bir kısmı verildiyse, "baslik" yalnızca başlık ve kısa özet verildiyse.
 
 Metnin durumu: {{metin_durumu}}

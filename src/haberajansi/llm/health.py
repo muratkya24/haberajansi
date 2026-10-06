@@ -41,6 +41,7 @@ class QuotaHit:
     at: datetime                  # kotanın dolduğu an
     calls: int                    # o modelin bugünkü çağrı sayısı
     fallback_model: str | None    # işlerin sürdüğü yedek model; yoksa None
+    backup_only: bool = False     # model hiçbir görevin asıl rolü değil, yalnızca yedek
 
 
 @dataclass
@@ -116,7 +117,9 @@ def quota_today(conn: sqlite3.Connection, cfg: Config) -> list[QuotaHit]:
     hits = []
     for model, at in hit_at.items():
         role = next((name for name, spec in cfg.models.roles.items() if spec.model == model), "")
-        hits.append(QuotaHit(model, role, at, len(calls.get(model, [])), _fallback_model(cfg, role, exhausted)))
+        primary_models = {cfg.models.roles[name].model for name in cfg.models.tasks.values()}
+        hits.append(QuotaHit(model, role, at, len(calls.get(model, [])), _fallback_model(cfg, role, exhausted),
+                             backup_only=model not in primary_models))
     return sorted(hits, key=lambda h: h.at)
 
 

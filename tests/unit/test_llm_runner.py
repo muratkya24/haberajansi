@@ -257,3 +257,14 @@ def test_find_hype(project):
     assert hype.find_hype({"a": ["Sıradan bir güncelleme.", {"b": "Paşok değil."}]}) == []
     assert hype.find_hype("Yazar “mucize” diyor, «efsane» de diyor.") == []
     assert runner.parse_output("cluster", '```json\n{"groups": [[1, 2]]}\n```').groups == [[1, 2]]
+
+
+def test_ascii_turkish_is_rejected_once():
+    plain = ('{"ne_cikti": "Strata adli acik kaynak arac modeli tuketici donanimlarinda yerel olarak calistirmayi '
+             'sagliyor.", "neden_onemli": "Kısa.", "dikkat": null, "terimler": [], "guven": "tam"}')
+    with pytest.raises(ValueError, match="Türkçe harfler"):
+        runner.parse_output("brief", plain)
+    assert runner.parse_output("brief", plain, lenient=True).ne_cikti.startswith("Strata")   # ikinci denemede kabul
+    proper = plain.replace("adli acik kaynak arac", "adlı açık kaynak araç")
+    assert runner.parse_output("brief", proper).guven == "tam"
+    assert runner.missing_turkish_letters({"a": ["pip install mlx-lm", "OpenAI launches GPT-6"]}) is None

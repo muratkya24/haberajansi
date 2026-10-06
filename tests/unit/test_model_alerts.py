@@ -258,3 +258,13 @@ async def test_budget_warning_once_a_month(limited, cfg, conn, messenger, clock)
     assert messenger.sent[-1].text == f"Bu ay model kullanımı {render.num(paid)} TL'ye ulaştı (bütçe 300 TL)."
     clock.advance(days=3)
     assert await alerts.send_due(conn, cfg, messenger) == []            # aynı ay içinde yinelenmez
+
+
+def test_backup_only_model_quota_says_work_continues(cfg, conn, clock):
+    # Hiçbir görevin asıl rolü olmayan yedek modelin kotası dolunca "özetler yazılamayacak" denmez.
+    repo_llm.insert_call(conn, task="brief", role="yedek", provider="gemini", model="gemini-3.5-flash",
+                         status="quota_day", attempt=1, error="kota")
+    hit = health.quota_today(conn, cfg)[0]
+    assert hit.model == "gemini-3.5-flash" and hit.backup_only
+    text = alerts.candidates(conn, cfg)[0].text
+    assert text.endswith("Bu model yalnızca yedek; işler asıl modellerle sürüyor.")

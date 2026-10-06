@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 import sqlite3
 from collections import Counter
 from datetime import timedelta
@@ -17,6 +18,15 @@ logger = log.get("cluster")
 
 # Modele verilen "eski" (gönderilmiş) başlıkların üst sınırı.
 MAX_OLD_TITLES = 300
+_BASE_VERSION = re.compile(r"\d+(?:\.\d+)+")
+
+
+def release_key(item: sqlite3.Row) -> tuple[int, str] | None:
+    """Aynı kaynağın aynı sürümü (ön sürümleriyle: 0.40.0-rc3, 0.40.0) tek haberde toplanır."""
+    if item["kind"] != "release":
+        return None
+    match = _BASE_VERSION.search(item["title"])
+    return (item["source_id"], match.group(0)) if match else None
 
 
 def attach_items(ctx: RunContext) -> tuple[int, int]:
@@ -27,11 +37,14 @@ def attach_items(ctx: RunContext) -> tuple[int, int]:
     title_since = timeutil.iso(now - timedelta(hours=dedup.window_hours))
     by_url: dict[str, int] = {}
     titles: list[tuple[str, int]] = []          # (normalize başlık, haber kimliği)
+    by_release: dict[tuple[int, str], int] = {}
     for row in repo_stories.recent_attached_items(conn, min(url_since, title_since)):
         if row["kind"] == "digest":
             continue
         if row["fetched_at"] > url_since:
             by_url.setdefault(row["url_canonical"], row["story_id"])
+            if (key := release_key(row)) is not None:
+                by_release.setdefault(key, row["story_id"])
         if row["fetched_at"] > title_since and row["kind"] not in repo_stories.STANDALONE_KINDS:
             titles.append((normalize_title(row["title"]), row["story_id"]))
 
@@ -44,6 +57,9 @@ def attach_items(ctx: RunContext) -> tuple[int, int]:
         if item["kind"] != "digest":
             # 1. kademe: aynı kanonik adres. Reddit ve Hacker News gönderisi bağladığı yazıyla birleşir.
             story_id = by_url.get(item["url_canonical"])
+        release = release_key(item)
+        if story_id is None and release is not None:
+            story_id = by_release.get(release)
         normalized = normalize_title(item["title"])
         if story_id is None and mergeable:
             # 2. kademe: çok benzer başlık.
@@ -57,6 +73,8 @@ def attach_items(ctx: RunContext) -> tuple[int, int]:
         touched.add(story_id)
         if item["kind"] != "digest":
             by_url.setdefault(item["url_canonical"], story_id)
+            if release is not None:
+                by_release.setdefault(release, story_id)
             if mergeable:
                 titles.append((normalized, story_id))
     for story_id in touched:

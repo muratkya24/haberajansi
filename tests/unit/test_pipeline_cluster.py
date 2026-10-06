@@ -185,3 +185,15 @@ async def test_purge_fake_resets_fake_results(ctx, conn):
     assert story["triage_status"] == "pending" and story["title_tr"] is None and story["fake"] == 0
     assert "digested" not in conn.execute("SELECT extra FROM items WHERE id=?", (issue,)).fetchone()[0]
     assert fakes.purge_fake(conn) == {"items": 0, "issues": 0, "stories": 0}
+
+
+async def test_prereleases_of_one_version_share_a_story(ctx, conn):
+    base = "https://github.com/anthropics/claude-code/releases/tag/"
+    rc = add_item(conn, "claude-code-releases", "Claude Code 3.0.0-rc3", base + "v3.0.0-rc3", kind="release")
+    final = add_item(conn, "claude-code-releases", "Claude Code 3.0.0", base + "v3.0.0", kind="release")
+    other = add_item(conn, "claude-code-releases", "Claude Code 3.0.1", base + "v3.0.1", kind="release")
+    await cluster.step_cluster(ctx)
+    assert story_of(conn, rc) == story_of(conn, final) != story_of(conn, other)
+    late = add_item(conn, "claude-code-releases", "Claude Code 3.0.0-rc9", base + "v3.0.0-rc9", kind="release")
+    await cluster.step_cluster(ctx)                   # sonraki çalıştırmada da aynı habere bağlanır
+    assert story_of(conn, late) == story_of(conn, rc)

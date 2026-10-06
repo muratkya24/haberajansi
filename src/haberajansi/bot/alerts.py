@@ -47,7 +47,7 @@ def candidates(conn: sqlite3.Connection, cfg: Config, bulletin: Bulletin | None 
     alerts: list[Alert] = []
     for hit in health.quota_today(conn, cfg):
         alerts.append(Alert("quota", hit.model, render.alert_quota(
-            hit.model, timeutil.to_local(hit.at), hit.calls, hit.fallback_model)))
+            hit.model, timeutil.to_local(hit.at), hit.calls, hit.fallback_model, backup_only=hit.backup_only)))
     unanswered = health.unanswered_today(conn)
     raw_reason = bulletin.stats.get("model_unavailable") if bulletin is not None else None
     if raw_reason:

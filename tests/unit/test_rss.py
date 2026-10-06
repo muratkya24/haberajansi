@@ -118,3 +118,16 @@ async def test_fetcher_conditional_request(sources, cfg, conn, clock):
         source.etag = '"e2"'
         again = await RssFetcher().fetch(source, ctx)
     assert again.not_modified and again.items == [] and seen == ['"e1"', '"e2"']
+
+
+def test_release_title_uses_prerelease_tag(conn, cfg):
+    from haberajansi.sources.rss import release_title
+    sync_sources(conn, cfg.sources)
+    source = repo_sources.get_by_key(conn, "claude-code-releases")
+    base = "https://github.com/anthropics/claude-code/releases/tag/"
+    # GitHub ön sürümün başlığına asıl sürümün adını yazabiliyor.
+    assert release_title(source, "v0.40.0", base + "v0.40.0-rc3") == "Claude Code 0.40.0-rc3"
+    assert release_title(source, "v0.40.0", base + "v0.40.0") == "Claude Code 0.40.0"
+    assert release_title(source, "v0.40.0-rc4: MLX: version bump", base + "v0.40.0-rc4") == \
+        "Claude Code 0.40.0-rc4: MLX: version bump"
+    assert release_title(source, "v2.1.289") == "Claude Code 2.1.289"

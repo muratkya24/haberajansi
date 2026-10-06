@@ -18,6 +18,8 @@ SNIPPET_CHARS = 600
 MAX_LINKS = 150
 _VERSION = re.compile(r"^v(?=\d)")
 _RELEASE_SUFFIX = " sürümleri"
+_RELEASE_TAG = re.compile(r"/releases/tag/([^/?#]+)$")
+_PRERELEASE = re.compile(r"\d[-.]?(rc|alpha|beta|preview|pre|dev)[-.]?\d*$", re.I)
 
 
 def entry_datetime(entry: Any) -> datetime | None:
@@ -47,8 +49,12 @@ def parse_feed_bytes(data: bytes) -> Any:
     return parsed
 
 
-def release_title(source: Source, entry_title: str) -> str:
+def release_title(source: Source, entry_title: str, link: str = "") -> str:
     """"v2.1.289" → "Claude Code 2.1.289": depo adı ve sürüm."""
+    # GitHub ön sürümlerin başlığına asıl sürümün adını yazabiliyor ("v0.40.0-rc3" etiketi, "v0.40.0" başlığı).
+    tag = _RELEASE_TAG.search(link)
+    if tag and _PRERELEASE.search(tag.group(1)) and tag.group(1).lstrip("v") not in entry_title:
+        entry_title = tag.group(1)
     label = source.name.removesuffix(_RELEASE_SUFFIX).strip()
     if not label or label == source.name and source.options.get("repo"):
         label = str(source.options.get("repo", source.name)).split("/")[-1]
@@ -82,7 +88,7 @@ def parse_feed(data: bytes, source: Source, settings: Settings) -> list[RawItem]
             external_id=(entry.get("id") or link).strip(),
             kind=kind,
             url=link,
-            title=release_title(source, title) if is_release else title,
+            title=release_title(source, title, link) if is_release else title,
             author=htmlutil.clean_title(entry.get("author")) or None,
             published_at=entry_datetime(entry),
             snippet=htmlutil.truncate(htmlutil.one_line(summary_text), SNIPPET_CHARS) or None,
