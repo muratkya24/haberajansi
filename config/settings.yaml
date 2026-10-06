@@ -125,3 +125,6 @@ scheduler:
   startup_retry_s: 30           # açılışta Telegram'a ulaşılamazsa yeniden deneme aralığı
   net_timeout_s: 5
   net_check_hosts: ["api.telegram.org:443", "1.1.1.1:443"]   # biri bağlanırsa internet var sayılır
+
+personalization:
+  tag_suggestion_min: 5         # model aynı yeni konuyu bu kadar kez önerirse /etiket ekranında çıkar

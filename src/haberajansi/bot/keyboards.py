@@ -68,6 +68,17 @@ def resend_keyboard(bulletin_id: int) -> Keyboard:
     return [[Button("Yeniden gönder", callback_data=f"resend:{bulletin_id}")]]
 
 
+TAG_ROW = 2
+
+
+def tags_keyboard(tags: Sequence[tuple[str, str, bool]], suggestions: Sequence[tuple[str, str]] = ()) -> Keyboard:
+    """Etiket sözlüğü: her etiket bir aç-kapa düğmesi (anahtar, ad, açık mı). Öneriler en altta."""
+    buttons = [Button(f"{label} ✓" if on else label, callback_data=f"tag:{key}") for key, label, on in tags]
+    rows = [buttons[i:i + TAG_ROW] for i in range(0, len(buttons), TAG_ROW)]
+    rows += [[Button(f"Ekle: {name}", callback_data=f"tagadd:{key}")] for key, name in suggestions]
+    return rows
+
+
 def _plain(text: str) -> str:
     return text.removesuffix(" ✓")
 

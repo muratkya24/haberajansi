@@ -171,6 +171,40 @@ def profile_too_long(limit: int) -> str:
     return f"Profil en çok {num(limit)} karakter olabilir."
 
 
+def tags_screen(tags: Sequence[tuple[str, str, bool]], suggestions: Sequence[tuple[str, str, int]] = ()) -> str:
+    """/etiket ekranı. tags: (anahtar, ad, açık mı). suggestions: (anahtar, ad, kaç kez önerildi)."""
+    focus = [f"#{esc(key)}" for key, _, on in tags if on]
+    lines = ["<b>Odak etiketleri</b>",
+             "Odak: " + (" ".join(focus) if focus else "seçili etiket yok"),
+             "Açtığın etiketi taşıyan haberler öne çıkar; hiçbir haber gizlenmez. "
+             "Düğmeye basarak ya da <code>/etiket rag</code> yazarak aç-kapa yapabilirsin."]
+    if suggestions:
+        lines += ["", "Önerilen yeni etiketler:"]
+        lines += [f"• {esc(name)} ({count} haberde geçti)" for _, name, count in suggestions]
+    return "\n".join(lines)
+
+
+def tag_toggled(key: str, label: str, on: bool) -> str:
+    state = "odağa alındı" if on else "odaktan çıkarıldı"
+    return f"#{esc(key)} ({esc(label)}) {state}. Sonraki bültenden itibaren geçerli."
+
+
+def tag_unknown(query: str) -> str:
+    return f"\"{esc(query)}\" diye bir etiket bulamadım. Sözlük için /etiket yaz."
+
+
+def tag_ambiguous(query: str, keys: Sequence[str]) -> str:
+    return f"\"{esc(query)}\" birden çok etikete uyuyor: {', '.join('#' + esc(k) for k in keys)}. Anahtarını yaz."
+
+
+def notice_tag(on: bool) -> str:
+    return "Odağa alındı" if on else "Odaktan çıkarıldı"
+
+
+def notice_tag_added(label: str) -> str:
+    return f"Sözlüğe eklendi: {label}"
+
+
 def today_status(now: datetime, *, bulletin_time: str, is_paused: bool, state: str, sent_at: datetime | None = None,
                  must: tuple[int, int] | None = None, skim: tuple[int, int] | None = None,
                  video: bool | None = None, task: str | None = None, streak: int = 0) -> str:

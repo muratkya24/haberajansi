@@ -9,6 +9,7 @@ from haberajansi.bot import keyboards, outbox, render
 from haberajansi.bot.context import BotContext
 from haberajansi.bot.messenger import Keyboard, keyboard_from_json
 from haberajansi.db import repo_bulletins, repo_state
+from haberajansi.personalization import tags
 
 logger = log.get("bot")
 
@@ -148,6 +149,31 @@ async def _all(press: Press, args: list[str]) -> str:
 @callback("off")
 async def _offtopic(press: Press, args: list[str]) -> str:
     return await _show_list(press, "off", args)
+
+
+async def _redraw_tags(press: Press) -> None:
+    from haberajansi.bot import commands
+
+    if press.message_id is None:
+        return
+    try:
+        await press.ctx.messenger.edit_text(press.message_id, *commands.tags_view(press.ctx))
+    except Exception as exc:
+        logger.info("etiket ekranı yeniden çizilemedi: %s", type(exc).__name__)
+
+
+@callback("tag")
+async def _tag(press: Press, args: list[str]) -> str:
+    on = tags.toggle_focus(press.ctx.conn, press.ctx.cfg, args[0])
+    await _redraw_tags(press)
+    return render.notice_tag(on)
+
+
+@callback("tagadd")
+async def _tag_add(press: Press, args: list[str]) -> str:
+    added = tags.add_suggested(press.ctx.conn, press.ctx.cfg, args[0])
+    await _redraw_tags(press)
+    return render.notice_tag_added(added.label)
 
 
 @callback("resend")

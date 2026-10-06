@@ -9,7 +9,7 @@ from haberajansi.bot import guard, keyboards, pairing, render
 from haberajansi.bot.context import BotContext
 from haberajansi.db import repo_bulletins, repo_misc, repo_state
 from haberajansi.llm import health, usage
-from haberajansi.personalization import profile
+from haberajansi.personalization import profile, tags
 from haberajansi.pipeline import run as pipeline_run
 from haberajansi.sources import health as source_health
 
@@ -160,6 +160,30 @@ async def _profile(ctx: BotContext, args: str) -> None:
         return
     profile.set_profile_text(ctx.conn, args)
     await ctx.messenger.send(render.profile_changed())
+
+
+def tags_view(ctx: BotContext) -> tuple[str, keyboards.Keyboard]:
+    """/etiket ekranının metni ve klavyesi; düğme basışından sonra aynı mesaj bununla yeniden çizilir."""
+    focus = set(tags.focus_tags(ctx.conn))
+    rows = [(t.key, t.label, t.key in focus) for t in tags.dictionary(ctx.conn, ctx.cfg)]
+    suggested = tags.suggestions(ctx.conn, ctx.cfg)
+    return (render.tags_screen(rows, suggested),
+            keyboards.tags_keyboard(rows, [(key, name) for key, name, _ in suggested]))
+
+
+@command("etiket", "Odak etiketleri: /etiket ya da /etiket rag")
+async def _tags(ctx: BotContext, args: str) -> None:
+    if not args:
+        await ctx.messenger.send(*tags_view(ctx))
+        return
+    matches = tags.find(ctx.conn, ctx.cfg, args)
+    if not matches:
+        await ctx.messenger.send(render.tag_unknown(args))
+    elif len(matches) > 1:
+        await ctx.messenger.send(render.tag_ambiguous(args, [t.key for t in matches]))
+    else:
+        on = tags.toggle_focus(ctx.conn, ctx.cfg, matches[0].key)
+        await ctx.messenger.send(render.tag_toggled(matches[0].key, matches[0].label, on))
 
 
 def model_health_lines(ctx: BotContext) -> list[str]:

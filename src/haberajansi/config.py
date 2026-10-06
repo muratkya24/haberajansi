@@ -164,6 +164,10 @@ class SchedulerSettings(_Strict):
     net_check_hosts: list[str] = Field(default_factory=lambda: ["api.telegram.org:443", "1.1.1.1:443"])
 
 
+class PersonalizationSettings(_Strict):
+    tag_suggestion_min: int = 5
+
+
 class BackupSettings(_Strict):
     keep: int = 7
 
@@ -184,6 +188,7 @@ class Settings(_Strict):
     backup: BackupSettings = BackupSettings()
     telegram: TelegramSettings = TelegramSettings()
     scheduler: SchedulerSettings = SchedulerSettings()
+    personalization: PersonalizationSettings = PersonalizationSettings()
 
 
 # --- sources.yaml ---
