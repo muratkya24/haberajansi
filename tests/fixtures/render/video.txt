@@ -1,0 +1,13 @@
+<b>Günün videosu</b>
+<b>Üretimde RAG: neler yanlış gidiyor</b>
+AI Engineer · 38 dk · Seviye: orta
+
+Bir destek ekibinin RAG sistemini nasıl ölçtüğünü anlatıyor.
+
+Şunları öğrenirsin:
+• Ölçüm kümesi nasıl kurulur
+• Parçalama hataları nasıl bulunur
+• Yeniden sıralama ne zaman işe yarar
+
+<b>Şuradan izle:</b> <a href="https://youtu.be/abc123?t=1100">18:20</a> · Ölçüm bölümü burada başlıyor.
+Bölümler: 00:00 Giriş · 04:10 Veri hazırlığı · 18:20 Ölçüm

@@ -1,7 +1,7 @@
 """Klavyeler: düğme metinleri ve callback_data biçimleri (docs/05 bölüm 5)."""
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Collection, Mapping, Sequence
 
 from haberajansi.bot.messenger import Button, Keyboard
 
@@ -36,3 +36,63 @@ def closing_keyboard(bulletin_id: int, *, rest: int, offtopic: int) -> Keyboard 
     if offtopic:
         row.append(Button(f"Konu dışı ({offtopic})", callback_data=f"off:{bulletin_id}:1"))
     return [row] if row else None
+
+
+def video_keyboard(item_id: int, story_id: int, url: str, *, watched: bool = False, vote: int = 0) -> Keyboard:
+    """[Aç ↗] [İzledim] [👍] [👎]."""
+    return [[Button("Aç ↗", url=url),
+             Button("İzlendi ✓" if watched else "İzledim", callback_data=f"w:{item_id}"),
+             Button("👍 ✓" if vote > 0 else "👍", callback_data=f"v:{story_id}:1"),
+             Button("👎 ✓" if vote < 0 else "👎", callback_data=f"v:{story_id}:-1")]]
+
+
+def try_keyboard(task_id: int) -> Keyboard:
+    """[Yaptım] [Geç]. Karardan sonra klavye kaldırılır."""
+    return [[Button("Yaptım", callback_data=f"t:{task_id}:d"), Button("Geç", callback_data=f"t:{task_id}:s")]]
+
+
+def pager_keyboard(kind: str, bulletin_id: int, page: int, pages: int) -> Keyboard | None:
+    """[◀ Önceki] [2/3] [Sonraki ▶]. Tek sayfalık listede klavye yoktur. kind: all ya da off."""
+    if pages <= 1:
+        return None
+    row = []
+    if page > 1:
+        row.append(Button("◀ Önceki", callback_data=f"{kind}:{bulletin_id}:{page - 1}"))
+    row.append(Button(f"{page}/{pages}", callback_data=f"{kind}:{bulletin_id}:{page}"))
+    if page < pages:
+        row.append(Button("Sonraki ▶", callback_data=f"{kind}:{bulletin_id}:{page + 1}"))
+    return [row]
+
+
+def resend_keyboard(bulletin_id: int) -> Keyboard:
+    return [[Button("Yeniden gönder", callback_data=f"resend:{bulletin_id}")]]
+
+
+def _plain(text: str) -> str:
+    return text.removesuffix(" ✓")
+
+
+def restate(keyboard: Keyboard | None, *, read: Collection[int] = (), votes: Mapping[int, int] | None = None,
+            watched: Collection[int] = ()) -> Keyboard | None:
+    """Kayıtlı klavyeyi güncel durumla yeniden çizer: okundu, oy ve izlendi düğmelerinin metni değişir."""
+    if not keyboard:
+        return keyboard
+    votes = votes or {}
+    rows = []
+    for row in keyboard:
+        buttons = []
+        for button in row:
+            prefix, *args = (button.callback_data or "").split(":")
+            text = button.text
+            if prefix == "r" and args:
+                on = int(args[0]) in read
+                base = _plain(text)
+                text = (f"{base} ✓" if on else base) if base.isdigit() else ("Okundu ✓" if on else "Okudum")
+            elif prefix == "v" and len(args) == 2:
+                on = votes.get(int(args[0]), 0) == int(args[1])
+                text = f"{_plain(text)} ✓" if on else _plain(text)
+            elif prefix == "w" and args:
+                text = "İzlendi ✓" if int(args[0]) in watched else "İzledim"
+            buttons.append(Button(text, callback_data=button.callback_data, url=button.url))
+        rows.append(buttons)
+    return rows

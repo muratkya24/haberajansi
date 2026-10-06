@@ -1,0 +1,3 @@
+<b>Araçlar</b>
+• <a href="https://ornek.dev/1">Claude Code 2.1.290</a>: Yeni kanca türleri geldi.
+• <a href="https://ornek.dev/2">Ollama 0.14.2</a>

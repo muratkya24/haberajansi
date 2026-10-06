@@ -305,3 +305,159 @@ def raw_bulletin(now: datetime, reason: str, views: Sequence[StoryView], notices
     while rows and visible_len("\n".join([*lines, *rows])) > MAX_MESSAGE_CHARS:
         rows.pop()
     return "\n".join([*lines, *rows])
+
+
+# --- Günün videosu ve Bunu dene (docs/05 bölüm 3.5 ve 3.6) ---
+
+LEVEL_LABELS = {"baslangic": "başlangıç", "orta": "orta", "ileri": "ileri"}
+NO_TRANSCRIPT_NOTE = "Altyazı alınamadı, özet video açıklamasına dayanıyor."
+TRY_WARNING = "Komutları çalıştırmadan önce oku. Bot hiçbir şeyi senin yerine çalıştırmaz."
+
+
+@dataclass
+class VideoView:
+    item_id: int
+    story_id: int
+    title: str
+    url: str
+    channel: str
+    summary: str
+    video_id: str | None = None
+    minutes: int | None = None
+    level: str | None = None
+    learn: list[str] = field(default_factory=list)
+    best: dict[str, Any] | None = None             # {"saniye": 1100, "neden": "..."}
+    chapters: list[dict[str, Any]] = field(default_factory=list)   # {"saniye": 0, "baslik": "Giriş"}
+    has_transcript: bool = True
+    read_minutes: int | None = None                # uzun videoda altyazının okunan bölümü
+
+
+@dataclass
+class TryView:
+    task_id: int
+    title: str
+    minutes: int
+    story_title: str
+    requirements: list[str] = field(default_factory=list)
+    steps: list[dict[str, Any]] = field(default_factory=list)       # {"metin": "...", "kod": "..." | None}
+    expected: str = ""
+    learned: str = ""
+
+
+def video_link(view: VideoView, seconds: int) -> str:
+    """Videoyu verilen saniyeden açan adres."""
+    if view.video_id:
+        return f"https://youtu.be/{view.video_id}?t={int(seconds)}"
+    return f"{view.url}{'&' if '?' in view.url else '?'}t={int(seconds)}"
+
+
+def video_message(view: VideoView) -> str:
+    """"Günün videosu". Sığmazsa önce bölümler satırı atılır, sonra özet kısalır."""
+    meta = [esc(view.channel)]
+    if view.minutes:
+        meta.append(f"{view.minutes} dk")
+    if view.level:
+        meta.append(f"Seviye: {LEVEL_LABELS.get(view.level, esc(view.level))}")
+
+    def build(*, chapters: bool, limit: int | None) -> str:
+        lines = ["<b>Günün videosu</b>", f"<b>{esc(view.title)}</b>", " · ".join(meta), "",
+                 esc(cut_sentence(view.summary, limit) if limit else view.summary)]
+        if view.learn:
+            lines += ["", "Şunları öğrenirsin:", *(f"• {esc(point)}" for point in view.learn)]
+        lines.append("")
+        if not view.has_transcript:
+            lines.append(f"<i>{NO_TRANSCRIPT_NOTE}</i>")
+        else:
+            if view.best:
+                stamp = link(video_link(view, view.best["saniye"]), timeutil.format_duration(view.best["saniye"]))
+                lines.append(f"<b>Şuradan izle:</b> {stamp} · {esc(view.best.get('neden', ''))}")
+            if chapters and view.chapters:
+                lines.append("Bölümler: " + " · ".join(
+                    f"{timeutil.format_duration(c['saniye'])} {esc(c['baslik'])}" for c in view.chapters))
+            if view.read_minutes:
+                lines.append(f"<i>Uzun video, yalnızca ilk {view.read_minutes} dakikasına baktım.</i>")
+        return "\n".join(lines).rstrip("\n")
+
+    for options in ({"chapters": True, "limit": None}, {"chapters": False, "limit": None},
+                    {"chapters": False, "limit": 400}):
+        text = build(**options)
+        if visible_len(text) <= MAX_MESSAGE_CHARS:
+            return text
+    return text
+
+
+def try_message(view: TryView) -> str:
+    """"Bunu dene" görevi. Kod satırları <code> içinde, olduğu gibi gösterilir."""
+    lines = [f"<b>Bunu dene · {view.minutes} dk</b>", f"<b>{esc(view.title)}</b>",
+             f"İlgili haber: {esc(view.story_title)}", ""]
+    if view.requirements:
+        lines += [f"Gerekenler: {esc(', '.join(view.requirements))}", ""]
+    for number, step in enumerate(view.steps, start=1):
+        lines.append(f"{number}. {esc(step['metin'])}")
+        if step.get("kod"):
+            lines.append(f"   <code>{esc(step['kod'])}</code>")
+    lines.append("")
+    if view.expected:
+        lines.append(f"Beklenen sonuç: {esc(view.expected)}")
+    if view.learned:
+        lines.append(f"Ne öğrenirsin: {esc(view.learned)}")
+    lines.append(f"<i>{TRY_WARNING}</i>")
+    return "\n".join(lines)
+
+
+def try_result(done: bool) -> str:
+    """Karar düğmesinden sonra görev mesajının altına eklenen satır."""
+    return "<i>Yapıldı olarak işaretlendi.</i>" if done else "<i>Geçildi.</i>"
+
+
+# --- "Tümünü göster" ve "Konu dışı" listeleri (docs/05 bölüm 3.8) ---
+
+LIST_TITLES = {"all": "Geri kalanlar", "off": "Konu dışı sayılanlar"}
+_LIST_TITLE_LIMITS = (120, 90, 60, 40)
+
+Groups = Sequence[tuple[str, Sequence[StoryView]]]
+
+
+def list_pages(groups: Groups, page_size: int) -> list[list[tuple[str, list[StoryView]]]]:
+    """Gruplu listeyi sayfalara böler: sayfa başına page_size haber, her haber tam bir sayfada.
+
+    Bir grup sayfa sınırında bölünürse grup başlığı sonraki sayfada yinelenir.
+    """
+    pages: list[list[tuple[str, list[StoryView]]]] = []
+    current: list[tuple[str, list[StoryView]]] = []
+    count = 0
+    for label, views in groups:
+        for view in views:
+            if count == page_size:
+                pages.append(current)
+                current, count = [], 0
+            if not current or current[-1][0] != label:
+                current.append((label, []))
+            current[-1][1].append(view)
+            count += 1
+    if current:
+        pages.append(current)
+    return pages
+
+
+def list_message(kind: str, total: int, page_groups: Groups, page: int, pages: int) -> str:
+    """Listenin bir sayfası: grup başlığı ve "• başlık kaynak" satırları. Sığmazsa başlıklar kısalır."""
+    head = f"<b>{LIST_TITLES[kind]}</b> ({total})" + (f" · sayfa {page}/{pages}" if pages > 1 else "")
+
+    def build(limit: int) -> str:
+        blocks = []
+        for label, views in page_groups:
+            rows = [f"• {link(v.url, v.title if len(v.title) <= limit else v.title[:limit - 1].rstrip() + '…')} "
+                    f"<i>{esc(v.source)}</i>" for v in views]
+            blocks.append("\n".join([f"<b>{esc(label)}</b>", *rows]))
+        return head + "\n\n" + "\n\n".join(blocks)
+
+    for limit in _LIST_TITLE_LIMITS:
+        text = build(limit)
+        if visible_len(text) <= MAX_MESSAGE_CHARS:
+            return text
+    return text
+
+
+def list_empty(kind: str) -> str:
+    return "Bu listede gösterilecek haber kalmadı." if kind == "all" else "Konu dışı sayılan haber yok."

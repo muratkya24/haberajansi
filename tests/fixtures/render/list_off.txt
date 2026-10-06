@@ -1,0 +1,5 @@
+<b>Konu dışı sayılanlar</b> (2)
+
+<b>Diğer</b>
+• <a href="https://ornek.dev/8">Haber 8</a> <i>Kaynak</i>
+• <a href="https://ornek.dev/9">Haber 9</a> <i>Kaynak</i>

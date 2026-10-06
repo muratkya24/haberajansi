@@ -1,0 +1,7 @@
+<b>Günün videosu</b>
+<b>Kısa &lt;video&gt;</b>
+Kanal
+
+Açıklamadan özet.
+
+<i>Altyazı alınamadı, özet video açıklamasına dayanıyor.</i>

@@ -1,0 +1,13 @@
+<b>Bunu dene · 15 dk</b>
+<b>Yeni modeli kendi Mac'inde çalıştır</b>
+İlgili haber: Yeni açık model X yayınlandı
+
+Gerekenler: Ollama, 8 GB boş bellek
+
+1. Modeli indir.
+   <code>ollama pull x &amp;&amp; echo &lt;tamam&gt;</code>
+2. Kısa bir soru sor.
+
+Beklenen sonuç: Model yanıt verir.
+Ne öğrenirsin: Yerel modelin hızını görürsün.
+<i>Komutları çalıştırmadan önce oku. Bot hiçbir şeyi senin yerine çalıştırmaz.</i>
