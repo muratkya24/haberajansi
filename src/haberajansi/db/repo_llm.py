@@ -8,6 +8,9 @@ from haberajansi import timeutil
 
 # Sahte sağlayıcının çağrıları kota ve maliyet hesabına girmez.
 FAKE_PROVIDER = "fake"
+# Çağrı olmayan satırlar: kendi sınırımıza takılan ('budget') ve yanıtsız kalan görev ('failed') kayıtları.
+FAILED = "failed"
+NOT_CALLS = ("budget", FAILED)
 
 
 @dataclass
@@ -35,9 +38,9 @@ def insert_call(conn: sqlite3.Connection, *, task: str, role: str, provider: str
 
 
 def usage_between(conn: sqlite3.Connection, start: str, end: str, *, role: str | None = None) -> UsageRow:
-    """Aralıktaki gerçek çağrıların toplamı. 'budget' satırları çağrı değildir, sayılmaz."""
+    """Aralıktaki gerçek çağrıların toplamı. 'budget' ve 'failed' satırları çağrı değildir, sayılmaz."""
     sql = ("SELECT COUNT(*) AS n, COALESCE(SUM(input_tokens), 0) AS i, COALESCE(SUM(output_tokens), 0) AS o "
-           "FROM llm_calls WHERE at >= ? AND at < ? AND status != 'budget' AND provider != ?")
+           "FROM llm_calls WHERE at >= ? AND at < ? AND status NOT IN ('budget', 'failed') AND provider != ?")
     params: list[object] = [start, end, FAKE_PROVIDER]
     if role is not None:
         sql += " AND role = ?"
@@ -50,7 +53,7 @@ def usage_by_role(conn: sqlite3.Connection, start: str, end: str) -> list[UsageR
     rows = conn.execute(
         "SELECT role, provider, model, COUNT(*) AS n, COALESCE(SUM(input_tokens), 0) AS i, "
         "COALESCE(SUM(output_tokens), 0) AS o FROM llm_calls "
-        "WHERE at >= ? AND at < ? AND status != 'budget' AND provider != ? "
+        "WHERE at >= ? AND at < ? AND status NOT IN ('budget', 'failed') AND provider != ? "
         "GROUP BY role, provider, model ORDER BY role, model",
         (start, end, FAKE_PROVIDER),
     ).fetchall()
@@ -63,3 +66,14 @@ def quota_hit(conn: sqlite3.Connection, provider: str, model: str, start: str, e
         "SELECT 1 FROM llm_calls WHERE at >= ? AND at < ? AND status = 'quota_day' AND provider = ? AND model = ? "
         "LIMIT 1", (start, end, provider, model)).fetchone()
     return row is not None
+
+
+def rows_between(conn: sqlite3.Connection, start: str, end: str) -> list[sqlite3.Row]:
+    """Aralıktaki bütün kayıtlar, sahte sağlayıcınınkiler hariç (model sağlığı için)."""
+    return conn.execute("SELECT * FROM llm_calls WHERE at >= ? AND at < ? AND provider != ? ORDER BY id",
+                        (start, end, FAKE_PROVIDER)).fetchall()
+
+
+def rows_of_bulletin(conn: sqlite3.Connection, bulletin_id: int) -> list[sqlite3.Row]:
+    return conn.execute("SELECT * FROM llm_calls WHERE bulletin_id = ? AND provider != ? ORDER BY id",
+                        (bulletin_id, FAKE_PROVIDER)).fetchall()

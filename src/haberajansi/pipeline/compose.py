@@ -13,6 +13,7 @@ from haberajansi.bot.render import StoryView
 from haberajansi.config import Config
 from haberajansi.db import repo_bulletins, repo_stories
 from haberajansi.db.repo_bulletins import Bulletin
+from haberajansi.llm import health
 from haberajansi.personalization import tags
 from haberajansi.pipeline.run import RunContext
 
@@ -82,6 +83,14 @@ def _span_note(bulletin: Bulletin) -> str | None:
     return render.window_note(timeutil.to_local(start), timeutil.to_local(end))
 
 
+def notices(conn: sqlite3.Connection, bulletin: Bulletin) -> list[str]:
+    """Başlık notları: hattın notları ve bu bültenin model notları (yedek model, eksik bölüm, kota)."""
+    state = health.bulletin_health(conn, bulletin.id)
+    # Ham bültende ön değerlendirmenin yanıtsız kaldığı zaten en üstte yazar.
+    tasks = [] if bulletin.stats.get("model_unavailable") else [u.task for u in state.unanswered]
+    return [*bulletin.notices, *render.model_notes(state.fallbacks, state.quota_models, tasks)]
+
+
 def _closing(conn: sqlite3.Connection, bulletin: Bulletin, sections: dict[str, list[int]]) -> dict[str, Any] | None:
     rest = story_views(conn, sections.get("rest", []))
     videos = sum(1 for v in rest if v.kind == "video")
@@ -108,7 +117,7 @@ def build_raw(conn: sqlite3.Connection, cfg: Config, bulletin: Bulletin) -> list
     for view in views:
         view.title = stories[view.id]["title"]           # değerlendirme yok: özgün başlık
     body = render.raw_bulletin(timeutil.local_now(), str(bulletin.stats.get("model_unavailable")), views,
-                               bulletin.notices)
+                               notices(conn, bulletin))
     messages = [_message("raw", body)]
     closing = _closing(conn, bulletin, sections)
     if closing:
@@ -144,7 +153,7 @@ def build_messages(conn: sqlite3.Connection, cfg: Config, bulletin: Bulletin) ->
     header = render.header(
         timeutil.local_now(), minutes=_reading_minutes([m["body"] for m in messages if m["section"] != "closing"]),
         items=int(bulletin.stats.get("items_scanned", 0)), stories=int(bulletin.stats.get("stories", 0)),
-        focus=focus, notices=bulletin.notices, calm=not must, span_note=_span_note(bulletin))
+        focus=focus, notices=notices(conn, bulletin), calm=not must, span_note=_span_note(bulletin))
     return [_message("header", header), *messages]
 
 

@@ -178,7 +178,16 @@ async def run_task(conn: sqlite3.Connection, task: str, variables: dict[str, Any
         system, user = prompts.render(task, variables)
     except prompts.PromptError as exc:
         raise LLMError(str(exc)) from exc
-    result = await _run_chain(conn, cfg, task, system, user, variables, bulletin_id)
+    try:
+        result = await _run_chain(conn, cfg, task, system, user, variables, bulletin_id)
+    except BudgetExceeded:
+        raise                      # kendi sınırımız: 'budget' satırı zaten yazıldı
+    except LLMError as exc:
+        # Görev yanıtsız kaldı: model sağlığı ve uyarılar bu satırdan okunur (docs/04 bölüm 5.1).
+        primary = registry.resolve_role(cfg, registry.role_chain(cfg, task)[0])
+        repo_llm.insert_call(conn, task=task, role=primary.name, provider=primary.spec.provider, model="-",
+                             status=repo_llm.FAILED, error=f"{type(exc).__name__}: {exc}", bulletin_id=bulletin_id)
+        raise
     if task not in hype.HYPE_TASKS:
         return result
     found = hype.find_hype(result)

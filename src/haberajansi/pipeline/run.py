@@ -179,6 +179,19 @@ async def _advance(ctx: RunContext, steps: list[tuple[str, Step]]) -> bool:
     return True
 
 
+async def _send_alerts(ctx: RunContext) -> None:
+    """Hat bittikten sonra model uyarıları. Ham bülten uyarısı yalnızca bülten gittiyse gönderilir."""
+    from haberajansi.bot import alerts
+
+    if ctx.dry_run or ctx.messenger is None:
+        return
+    try:
+        bulletin = ctx.bulletin if ctx.bulletin.stage == "sent" else None
+        await alerts.send_due(ctx.conn, ctx.cfg, ctx.messenger, bulletin)
+    except Exception:
+        logger.exception("model uyarıları gönderilemedi")
+
+
 async def run_daily(conn: sqlite3.Connection, cfg: Config | None = None, *, dry_run: bool = False,
                     messenger: Messenger | None = None, http: HttpClient | None = None,
                     retry_failed: bool = False) -> Bulletin:
@@ -211,14 +224,17 @@ async def run_daily(conn: sqlite3.Connection, cfg: Config | None = None, *, dry_
             repo_bulletins.set_stage(conn, bulletin, previous)
             repo_bulletins.update_stats(conn, bulletin, failures=0)
         ctx = RunContext(conn=conn, cfg=cfg, bulletin=bulletin, dry_run=dry_run, messenger=messenger, http=http)
-        if not await _advance(ctx, STEPS):
+        try:
+            if not await _advance(ctx, STEPS):
+                return bulletin
+            if dry_run:
+                await PREVIEW_STEP(ctx)
+                repo_bulletins.set_finished(conn, bulletin)
+            elif await _advance(ctx, SEND_STEPS) and bulletin.stage == "sent":
+                repo_bulletins.set_finished(conn, bulletin)
             return bulletin
-        if dry_run:
-            await PREVIEW_STEP(ctx)
-            repo_bulletins.set_finished(conn, bulletin)
-        elif await _advance(ctx, SEND_STEPS) and bulletin.stage == "sent":
-            repo_bulletins.set_finished(conn, bulletin)
-        return bulletin
+        finally:
+            await _send_alerts(ctx)
     finally:
         _running = False
         if own_http:

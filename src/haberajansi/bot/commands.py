@@ -8,7 +8,7 @@ from haberajansi import __version__, log, prefs, timeutil
 from haberajansi.bot import guard, keyboards, pairing, render
 from haberajansi.bot.context import BotContext
 from haberajansi.db import repo_bulletins, repo_misc, repo_state
-from haberajansi.llm import usage
+from haberajansi.llm import health, usage
 from haberajansi.personalization import profile
 from haberajansi.pipeline import run as pipeline_run
 from haberajansi.sources import health as source_health
@@ -163,8 +163,9 @@ async def _profile(ctx: BotContext, args: str) -> None:
 
 
 def model_health_lines(ctx: BotContext) -> list[str]:
-    """Son 7 günün model sağlığı; adım 5.7'de gerçek sayılarla dolar."""
-    return []
+    """Son günlerin rol başına model sağlığı (llm_calls tablosundan)."""
+    days = ctx.cfg.models.limits.upgrade_hint_window_days
+    return render.model_health([vars(row) for row in health.week_summary(ctx.conn, ctx.cfg, days)], days=days)
 
 
 @command("durum", "Son çalıştırma, modeller, bozuk kaynaklar")
@@ -201,4 +202,5 @@ async def _cost(ctx: BotContext, args: str) -> None:
         today={"requests": (today.requests, limits.daily_requests),
                "input": (today.input_tokens, limits.daily_input_tokens),
                "output": (today.output_tokens, limits.daily_output_tokens)},
-        health_lines=model_health_lines(ctx)))
+        health_lines=[*model_health_lines(ctx), render.upgrade_estimate_line(
+            health.upgrade_estimate_tl(conn, cfg), limits.monthly_budget_tl)]))

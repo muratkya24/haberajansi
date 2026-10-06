@@ -5,7 +5,9 @@ import html
 import sqlite3
 from pathlib import Path
 
+from haberajansi import config as config_mod
 from haberajansi import paths
+from haberajansi.bot import alerts
 from haberajansi.bot.messenger import keyboard_from_json
 from haberajansi.bot.render import StoryView, link
 from haberajansi.db import repo_bulletins
@@ -64,6 +66,12 @@ def render_preview(conn: sqlite3.Connection, bulletin: Bulletin) -> str:
     stats = bulletin.stats
     meta = (f"Kuru çalıştırma, Telegram'a gönderilmedi · pencere {bulletin.window_start} – {bulletin.window_end} · "
             f"{stats.get('items_scanned', 0)} madde, {stats.get('stories', 0)} haber, {len(boxes)} mesaj")
+    # Kuru çalıştırmada uyarılar gönderilmez; gerçek çalıştırmada gidecek olanlar sonda listelenir.
+    pending = alerts.due(conn, config_mod.get(), bulletin)
+    alert_html = ""
+    if pending:
+        rows = "".join(f"<li>{a.text}</li>" for a in pending)
+        alert_html = f"<h2>Gönderilecek model uyarıları ({len(pending)})</h2><ul>{rows}</ul>"
     remaining = compose.story_views(conn, compose.remaining_ids(sections))
     offtopic = compose.story_views(conn, sections.get("offtopic", []))
     return "\n".join([
@@ -71,7 +79,7 @@ def render_preview(conn: sqlite3.Connection, bulletin: Bulletin) -> str:
         f"<title>Bülten önizlemesi {html.escape(bulletin.period_key)}</title><style>{_STYLE}</style></head>",
         f"<body><main><h1>Bülten önizlemesi · {html.escape(bulletin.period_key)}</h1>",
         f'<p class="meta">{html.escape(meta)}</p>', *boxes,
-        _list_html("Tümünü göster", remaining), _list_html("Konu dışı", offtopic),
+        _list_html("Tümünü göster", remaining), _list_html("Konu dışı", offtopic), alert_html,
         "</main></body></html>"])
 
 

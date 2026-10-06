@@ -50,8 +50,8 @@ async def test_twice_invalid_raises(limited, cfg, conn):
     limited.script("community", "yine bozuk")
     with pytest.raises(InvalidOutput):
         await run_task(conn, "community", COMMUNITY, cfg=cfg)
-    assert [r["status"] for r in _rows(conn)] == ["invalid_output", "invalid_output"]
-    assert len(limited.calls) == 2
+    assert [r["status"] for r in _rows(conn)] == ["invalid_output", "invalid_output", "failed"]
+    assert len(limited.calls) == 2 and usage.today_usage(conn).requests == 2      # 'failed' satırı çağrı sayılmaz
 
 
 async def test_too_long_field_is_cut_on_second_attempt(limited, cfg, conn):
@@ -89,7 +89,11 @@ async def test_provider_error_falls_back_and_all_failing_raises(limited, cfg, co
         limited.script("community", LLMError("sunucu hatası"))
     with pytest.raises(LLMError):
         await run_task(conn, "community", COMMUNITY, cfg=cfg)
-    assert [r["role"] for r in _rows(conn)][2:] == ["kaliteli", "yedek", "hizli"]
+    assert [(r["role"], r["status"]) for r in _rows(conn)][2:] == [
+        ("kaliteli", "error"), ("yedek", "error"), ("hizli", "error"), ("kaliteli", "failed")]
+    last = _rows(conn)[-1]
+    assert (last["task"], last["provider"], last["model"], last["error"]) == \
+        ("community", "deneme", "-", "LLMError: sunucu hatası")
 
 
 async def test_transient_then_ok_waits_once_without_fallback(limited, cfg, conn, clock):

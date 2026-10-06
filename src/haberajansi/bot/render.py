@@ -106,7 +106,6 @@ STAGE_LABELS = {"created": "başladı", "fetched": "kaynaklar çekildi", "digest
                 "clustered": "haberler birleştirildi", "triaged": "değerlendirildi", "ranked": "sıralandı",
                 "enriched": "özetler yazıldı", "composed": "mesajlar hazır", "sending": "gönderiliyor",
                 "sent": "gönderildi", "failed": "hazırlanamadı"}
-MODEL_HEALTH_PLACEHOLDER = "Model sağlığı (son 7 gün): henüz veri yok."
 
 
 def num(value: float, digits: int = 0) -> str:
@@ -214,8 +213,7 @@ def status_report(*, version: str, bulletin_time: str, is_paused: bool, running:
         lines.append("Şu an bir bülten hazırlanıyor.")
     lines.append("Otomatik bülten: " + ("duraklatılmış" if is_paused else f"açık, saat {esc(bulletin_time)}"))
     lines += ["", "<b>Modeller</b>", *(f"• {esc(role)}: {esc(model)}" for role, model in roles)]
-    lines += health_lines or [MODEL_HEALTH_PLACEHOLDER]
-    lines.append("")
+    lines += ["", *health_lines, ""] if health_lines else [""]
     if broken:
         lines.append("Bozuk kaynaklar: " + ", ".join(f"{esc(name)} ({days} gün)" for name, days in broken))
     else:
@@ -241,8 +239,95 @@ def cost_report(month: datetime, *, roles: Sequence[dict[str, Any]], list_usd: f
               f"İstek: {num(today['requests'][0])} / {num(today['requests'][1])}",
               f"Girdi token'ı: {num(today['input'][0])} / {num(today['input'][1])}",
               f"Çıktı token'ı: {num(today['output'][0])} / {num(today['output'][1])}", ""]
-    lines += health_lines or [MODEL_HEALTH_PLACEHOLDER]
+    lines += health_lines
     return "\n".join(lines)
+
+
+# --- Model notları ve uyarıları (docs/04 bölüm 5.1, docs/05 bölüm 3.1 ve 8) ---
+
+TASK_LABELS = {"digest_extract": "Bülten ayıklama", "cluster": "Haber birleştirme", "triage": "Ön değerlendirme",
+               "skim_refine": "Göz at satırlarının iyileştirmesi", "brief": "Ayrıntılı özet",
+               "community": "Topluluk özeti", "try": "Bunu dene görevi", "video": "Video özeti",
+               "weekly_summary": "Haftanın özeti", "learning_path": "Öğrenme yolu",
+               "candidate_note": "Kaynak önerisi açıklaması", "trending_pick": "Yükselen depolar",
+               "qa_item": "Soru yanıtı", "qa_archive": "Arşiv yanıtı"}
+_UNIT_SUFFIX = {1: "de", 2: "de", 3: "te", 4: "te", 5: "te", 6: "da", 7: "de", 8: "de", 9: "da"}
+_TEN_SUFFIX = {1: "da", 2: "de", 3: "da", 4: "ta", 5: "de", 6: "ta", 7: "te", 8: "de", 9: "da"}
+_OF_SUFFIX = {1: "inde", 2: "sinde", 3: "ünde", 4: "ünde", 5: "inde", 6: "sında", 7: "sinde", 8: "inde", 9: "unda"}
+
+
+def _locative(number: int) -> str:
+    """Sayının bulunma eki: 14 → te (on dörtte), 30 → da (otuzda)."""
+    if number % 10:
+        return _UNIT_SUFFIX[number % 10]
+    return _TEN_SUFFIX.get(number // 10 % 10, "da")
+
+
+def at_time(moment: datetime) -> str:
+    """"08:14'te", "08:00'de": ek, saatin okunuşuna göre seçilir."""
+    spoken = moment.minute or moment.hour
+    return f"{moment:%H:%M}'{_locative(spoken)}"
+
+
+def model_notes(fallbacks: dict[str, int], quota_models: Sequence[str], unanswered_tasks: Sequence[str]) -> list[str]:
+    """Bülten başlığına girecek model notları."""
+    notes = []
+    if fallbacks:
+        total = sum(fallbacks.values())
+        notes.append(f"Bugün {total} iş yedek modelle yapıldı ({', '.join(fallbacks)}).")
+    for task in dict.fromkeys(unanswered_tasks):
+        notes.append(f"{TASK_LABELS.get(task, task)} yazılamadı: modeller yanıt vermedi.")
+    for model in quota_models:
+        notes.append(f"{model} günlük kotası doldu, bugün kısa.")
+    return notes
+
+
+def alert_quota(model: str, at: datetime, calls: int, fallback_model: str | None) -> str:
+    rest = (f"Kalan işler {esc(fallback_model)} ile sürüyor." if fallback_model
+            else "Bugün kalan özetler yazılamayacak.")
+    return f"{esc(model)} günlük kotası {at_time(at)} doldu (bugün {num(calls)} çağrı). {rest}"
+
+
+def alert_chain(task: str, role: str, reason: str) -> str:
+    short = cut_sentence(reason, 120) if reason else "neden bilinmiyor"
+    return (f"{TASK_LABELS.get(task, esc(task))} hazırlanamadı: {esc(role)} ve yedekleri yanıt vermedi "
+            f"({esc(short)}). Ayrıntı için /durum.")
+
+
+def alert_raw(reason: str) -> str:
+    return (f"Bugün dil modeline ulaşamadım ({esc(cut_sentence(reason, 160))}), bülten özetsiz gitti. "
+            "Ayrıntı için /durum.")
+
+
+def alert_auth(provider: str, env_name: str, *, missing: bool = False) -> str:
+    """Anahtarın değeri hiçbir zaman yazılmaz, yalnızca değişkenin adı."""
+    if missing:
+        return f"{esc(provider)} anahtarı yok. .env dosyasına {esc(env_name)} değerini kendin yaz."
+    return f"{esc(provider)} anahtarı kabul edilmedi. .env dosyasındaki {esc(env_name)} değerini denetle."
+
+
+def alert_upgrade(days: int, window: int, models: Sequence[str], monthly_tl: float, budget_tl: float) -> str:
+    return (f"Son {window} günün {days}'{_OF_SUFFIX.get(days % 10, 'inde')} ücretsiz kota doldu "
+            f"({esc(', '.join(models))}). Ücretli plana geçersen bu kullanım liste fiyatıyla ayda yaklaşık "
+            f"{num(monthly_tl)} TL eder (bütçe {num(budget_tl)} TL). Ayrıntı için /maliyet.")
+
+
+def model_health(rows: Sequence[dict[str, Any]], *, days: int = 7) -> list[str]:
+    """/durum ve /maliyet içindeki bölüm. rows: {role, model, calls, fallbacks, transient, quota_days, unanswered}."""
+    lines = [f"<b>Model sağlığı (son {days} gün)</b>"]
+    active = [r for r in rows if r["calls"] or r["unanswered"] or r["fallbacks"]]
+    if not active:
+        return [*lines, "Bu sürede gerçek model çağrısı yok."]
+    for r in active:
+        parts = [f"{num(r['calls'])} çağrı", f"{r['fallbacks']} iş yedek modele düştü", f"{r['transient']} geçici hata",
+                 f"kota {r['quota_days']} gün doldu", f"{r['unanswered']} görev yanıtsız kaldı"]
+        lines.append(f"• {esc(r['role'])} ({esc(r['model'])}): " + ", ".join(parts))
+    return lines
+
+
+def upgrade_estimate_line(monthly_tl: float, budget_tl: float) -> str:
+    return (f"Ücretli plana geçersen bu ayın kullanımı liste fiyatıyla ayda yaklaşık {num(monthly_tl)} TL eder "
+            f"(bütçe {num(budget_tl)} TL).")
 
 
 # --- Komut satırı: eşleştirme ---

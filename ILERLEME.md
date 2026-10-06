@@ -4,8 +4,8 @@ Bu dosya her adımdan sonra güncellenir. Yeni bir oturum önce `PLAN.md` bölü
 
 ## Şu anki durum
 
-- **Son tamamlanan adım:** 5.6 Sahte Bot API sunucusuyla uçtan uca deneme (2026-10-06)
-- **Sıradaki adım:** 5.7 Model uyarıları
+- **Son tamamlanan adım:** 5.7 Model uyarıları (2026-10-06)
+- **Sıradaki adım:** 6.1 Zamanlayıcı ve tek örnek kilidi
 - **Yarım kalan iş:** yok. Kullanıcı bu oturumda Aşama 6'nın sonunda durulmasını istedi. `data/haberajansi.db` içinde 5 Ekim'in sahte modelle yapılmış kuru çalıştırması duruyor; gerçek modelle ilk çalıştırmada sahte sonuçlar kendiliğinden temizlenir
 - **Kullanıcıyı bekleyen:** yok. Telegram belirteci ve Gemini anahtarı `.env` dosyasında dolu; yedek model kararı verildi (modelleri uygulayan oturum seçer)
 
@@ -65,7 +65,7 @@ Adımların ayrıntısı `docs/06-adimlar.md` içinde.
 - [x] 5.4 Düğmeler
 - [x] 5.5 Temel komutlar
 - [x] 5.6 Sahte Bot API sunucusuyla uçtan uca deneme
-- [ ] 5.7 Model uyarıları
+- [x] 5.7 Model uyarıları
 
 ### Aşama 6 · Zamanlama ve arka plan
 - [ ] 6.1 Zamanlayıcı ve tek örnek kilidi
@@ -147,6 +147,7 @@ Adım 14.5'te anahtarsız maddeler, Aşama 15'te canlı maddeler buraya işlenir
 
 En yeni kayıt üstte. Biçim: tarih, adım, ne yapıldı, varsa sorun.
 
+- 2026-10-06 · 5.7 · `llm/health.py` (bülten başına yedeğe düşme, kotası dolan modeller, yanıtsız görevler; bugünün kota durumu; son 7 günün rol başına özeti; ücretli plan tahmini) ve `bot/alerts.py` (kota, zincir, ham bülten, anahtar ve öneri uyarıları; `events` tablosunda `model_alert` kaydıyla tür ve anahtar başına günde bir, öneri için haftada bir). Bülten başlığına model notları `compose.notices` ile giriyor. Hat bittikten sonra uyarılar gönderiliyor; kuru çalıştırmada gönderilmiyor, önizlemenin sonunda listeleniyor. `/durum` ve `/maliyet` gerçek model sağlığı bölümünü, `/maliyet` ayrıca ücretli plan tahminini gösteriyor. 13 yeni test (yedeğe düşmede yalnızca başlık notu; kota mesajı günde bir ve ertesi gün yeniden; zincir; ham bülten; anahtar mesajında anahtar değeri yok; 7 günün 3'ünde öneri ve tutarın `llm_calls` ile tutarlılığı; kuru çalıştırma; sahte sağlayıcı satırları). Aşama 5 tamam: `uv run pytest` 411 test yeşil.
 - 2026-10-06 · 5.6 · `tests/fake_botapi.py`: standart kütüphaneyle sahte Bot API sunucusu (`getMe`, `getUpdates`, `sendMessage`, `editMessageText`, `editMessageReplyMarkup`, `answerCallbackQuery`, `setMyCommands`, `deleteWebhook`). `tests/e2e/test_ptb_glue.py`: PTB uygulaması bu adrese bağlanıyor; sıradaki `/start` eşleştiriyor, `/yardim` yanıtlanıyor, okundu düğmesi basışı `answerCallbackQuery` ve yeniden çizilmiş klavyeyle `editMessageReplyMarkup` üretiyor, sahip olmayan sohbete yanıt gitmiyor; mesajlar `parse_mode=HTML` ve kapalı bağlantı önizlemesiyle gidiyor. PTB yerel adrese sorunsuz bağlandı, httpx ile yedek istemciye gerek kalmadı. `uv run pytest -m e2e tests/e2e/test_ptb_glue.py`: 2 test 1,9 sn. Sorun: `http.server` açılışta makine adını DNS'ten çözdüğü için ilk test 35 sn bekliyordu; `server_bind` ezilerek giderildi. Toplam 398 yeşil.
 - 2026-10-06 · 5.5 · `/yardim`, `/bugun`, `/bulten`, `/durum`, `/maliyet`, `/saat`, `/dur`, `/devam`, `/profil`. Telegram'dan değişen ayarlar (`bulletin_time`, `paused`, `profile_text`) `settings` tablosuna yazılır ve dosyadaki varsayılanın önüne geçer. `/bulten` hattı `BotContext.start_bulletin` üzerinden arka planda başlatır (süreç 6.3'te bağlanacak); hat çalışırken "Zaten hazırlanıyor", bugün gönderildiyse [Yeniden gönder] düğmesi. Seri: en az bir "mutlaka oku" okunan ardışık gün (bugün okunmadıysa dünden sayılır). `/maliyet` sayıları `llm_calls` ile birebir; sayılar Türkçe biçimde (1.234,50). `/durum` ve `/maliyet` içindeki model sağlığı satırı yer tutucu, 5.7'de dolacak. 10 yeni test, toplam 396 yeşil.
 - 2026-10-06 · 5.4 · `db/repo_state.py` (okundu aç-kapa, oy, izlendi sorguları; her değişiklik `events` tablosuna yazılır) ve `bot/callbacks.py`: okundu (`r`), oy (`v`), "Tümünü göster" (`all`) ve "Konu dışı" (`off`) sayfaları, yeniden gönderme (`resend`). Basıştan sonra mesajın klavyesi güncel durumla yeniden çizilir. Bilinmeyen ya da bozuk veri "Bu düğme artık geçerli değil" yanıtı alır; yanıt verilemeyen çok eski basış yine işlenir. 7 yeni test: okundu iki basışta eski haline döner; oy 1, −1, 0; 60 haberlik liste 25+25+10 ve hiçbir haber iki sayfada değil; 12 bozuk veri çökertmiyor. Toplam 386 yeşil. Oyların ağırlıklara yansıması 7.2'de.
@@ -197,6 +198,9 @@ En yeni kayıt üstte. Biçim: tarih, adım, ne yapıldı, varsa sorun.
 
 Plandan her sapma buraya gerekçesiyle yazılır.
 
+- **2026-10-06 · adım 5.7 · Yanıtsız kalan görev `llm_calls` tablosuna `failed` durumuyla yazılır.** `docs/04` bölüm 5'teki durum listesinde yoktu; "bütün roller denendi ve `run_task` hata fırlattı" bilgisini ayrı sayaç tutmadan aynı tablodan okuyabilmek için eklendi (rol: görevin asıl rolü, model: `-`, `error`: hata sınıfı ve iletisi). `budget` gibi çağrı sayılmaz, kota ve maliyet sayaçlarına girmez. Anahtar sorunu bu satırın `AuthError:` önekinden anlaşılır; anahtar hiç yoksa mesaj "anahtarı yok", reddedildiyse "kabul edilmedi" der.
+- **2026-10-06 · adım 5.7 · Ham bülten uyarısının sonu değişti.** `docs/05` bölüm 8'deki metin "/bulten ile yeniden deneyebilirsin" diye bitiyordu; bülten o gün zaten gönderilmiş olduğu için `/bulten` yalnızca aynı mesajları yeniden gönderir. Mesaj "Ayrıntı için /durum." diye bitiyor. Ham bülten gittiğinde ayrıca zincir uyarısı gönderilmez (aynı olay için iki mesaj olmasın); anahtar uyarısı yine gider. Kullanıcıya oturum sonunda bildirildi.
+- **2026-10-06 · adım 5.7 · Kota mesajındaki saat eki okunuşa göre seçilir.** "09:14'te", "08:00'de", "09:30'da" (`render.at_time`). Rolün kendi `rpd` sınırına ulaşması da kota dolması sayılır ve aynı mesajı tetikler; haftalık özet ve öneri yalnızca sağlayıcının verdiği kota hatalarını (`quota_day`) sayar.
 - **2026-10-06 · adım 5.5 · `/yardim` ve bot menüsü yalnızca yazılmış komutları listeler.** `docs/05` bölüm 6'daki listenin kalanı (`/hafta`, `/etiket`, `/kaynaklar`, `/kaynak_ekle`, `/ogren`, `/modeller`, `/ara`, `/sor`, `/hatirlatma`) kendi aşamalarında kayıt defterine eklenince kendiliğinden görünür. Yanıt olmayan düz metin şimdilik `/yardim` yönlendirmesi alır, arşiv sorusu 13.3'te. `/profil` metni en çok 1.500 karakterdir (`telegram.profile_max_chars`).
 - **2026-10-06 · adım 5.4 · Klavye önce Telegram'ın bildirdiği güncel halinden çizilir.** `docs/05` bölüm 5 "hangi mesajın hangi habere ait olduğu `bulletin_messages` tablosundan bulunur" diyor. Basış güncellemesi mesajın o anki klavyesini taşıdığı için önce o kullanılır, yoksa tabloya bakılır; böylece yeniden gönderimden önceki eski mesajlardaki düğmeler de doğru çizilir. Kapanıştaki "Tümünü göster" yeni bir liste mesajı açar, listenin kendi sayfa düğmeleri o mesajı düzenler. Yeniden gönderim `bulletin_resent` olayı yazar, teslim bilgisini değiştirmez.
 - **2026-10-06 · adım 5.3 · Gönderim hatası da bültenin düşme sayacına yazılır.** Gönderim yarıda kesilirse bülten `sending` aşamasında kalır ve sonraki denemede yalnızca kalan mesajlar gider; üç kez üst üste düşerse diğer aşamalardaki gibi `failed` olur ve `/bulten` kaldığı yerden sürdürür. Mesaj Telegram'a ulaşıp kimliği yazılamadan süreç ölürse o tek mesaj yeniden gidebilir; bu aralık tek bir veritabanı yazımı kadardır.
