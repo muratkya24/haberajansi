@@ -4,8 +4,8 @@ Bu dosya her adımdan sonra güncellenir. Yeni bir oturum önce `PLAN.md` bölü
 
 ## Şu anki durum
 
-- **Son tamamlanan adım:** 3.8 Model listesi, geçici hata ve kota ayrımı (2026-10-06)
-- **Sıradaki adım:** 5.1 PTB uygulaması, sahiplik ve eşleştirme
+- **Son tamamlanan adım:** 5.1 PTB uygulaması, sahiplik ve eşleştirme (2026-10-06)
+- **Sıradaki adım:** 5.2 Kalan şablonlar ve klavyeler
 - **Yarım kalan iş:** yok. Kullanıcı bu oturumda Aşama 6'nın sonunda durulmasını istedi. `data/haberajansi.db` içinde 5 Ekim'in sahte modelle yapılmış kuru çalıştırması duruyor; gerçek modelle ilk çalıştırmada sahte sonuçlar kendiliğinden temizlenir
 - **Kullanıcıyı bekleyen:** yok. Telegram belirteci ve Gemini anahtarı `.env` dosyasında dolu; yedek model kararı verildi (modelleri uygulayan oturum seçer)
 
@@ -59,7 +59,7 @@ Adımların ayrıntısı `docs/06-adimlar.md` içinde.
 - [x] 4.9 Bülten bileşimi ve kuru çalıştırma
 
 ### Aşama 5 · Telegram
-- [ ] 5.1 PTB uygulaması, sahiplik ve eşleştirme
+- [x] 5.1 PTB uygulaması, sahiplik ve eşleştirme
 - [ ] 5.2 Kalan şablonlar ve klavyeler
 - [ ] 5.3 Gönderim kuyruğu
 - [ ] 5.4 Düğmeler
@@ -145,6 +145,7 @@ Adım 14.5'te anahtarsız maddeler, Aşama 15'te canlı maddeler buraya işlenir
 
 En yeni kayıt üstte. Biçim: tarih, adım, ne yapıldı, varsa sorun.
 
+- 2026-10-06 · 5.1 · `PTBMessenger` (429'da bildirilen süre kadar bekleme, "değişmedi" ve "çok eski basış" hatalarının yok sayılması), `bot/app.py` (PTB kurulumu, komut, düğme ve mesaj işleyicileri, hata işleyici), `bot/guard.py`, `bot/pairing.py`, `bot/context.py`, komut kayıt defteri ve `/start`, `eslestir` komutu (`--sifirla` dahil). İşleyiciler PTB'yi tanımıyor, testler `BotContext` ve sahte Messenger ile çağırıyor. `settings.yaml` içine `telegram` bölümü. 10 yeni test, toplam 364 yeşil.
 - 2026-10-06 · 3.8 · `models.yaml`: `yedek` (gemini-3.5-flash) ve `yedek-ucuz` (gemini-3.1-flash-lite), zincir `kaliteli → yedek → hizli` ve `hizli → yedek-ucuz → yedek`, `limits` altına üç yeni alan. `Transient` sınıfı ve `RateLimited.daily`; üç adaptörde 500/502/503/504 (Anthropic'te 529 da) ve zaman aşımı `Transient`, günlük kota 429'u `daily`. Çalıştırıcı: geçici hatada 5 sn bekleyip bir kez yeniden dener, günlük kotada beklemeden yedeğe geçer ve o model o yerel gün boyunca denenmez. 004 numaralı göç: `llm_calls.primary_role`. 9 yeni test, toplam 354 yeşil. Canlı: `uv run haberajansi doktor` dört rolü de denedi, dördü de ilk seferde yanıt verdi (hizli, kaliteli, yedek, yedek-ucuz).
 - 2026-10-05 · plan · Kullanıcının onayıyla plana model uyarıları eklendi: yeni adımlar 3.8 ve 5.7, 5.5 ile 10.1'e ek; `PLAN.md` (kararlar, bütçe, riskler), `docs/01` D2a ve D3, `docs/04` bölüm 3, 4, 5 ve yeni 5.1, `docs/05` bölüm 3.1, 4.1, 6 ve 8, `docs/06`, `docs/07` kabul listesi güncellendi. Adım sayısı 77 oldu. Aday modeller kullanıcının anahtarıyla birer küçük çağrıyla denendi: `gemini-3.5-flash` ve `gemini-flash-lite-latest` yanıt verdi; `gemini-3.1-flash-lite` ve `gemini-3.7-flash` 503 (yoğunluk); `gemini-2.5-flash` 404 (kapalı). Fiyatlar resmî sayfadan alındı. Kod ve `config/models.yaml` henüz değişmedi, 3.8'de değişecek.
 - 2026-10-05 · 15.1-15.2 hazırlığı · Kullanıcı `.env` dosyasına Telegram belirtecini ve Gemini anahtarını yazdı; ikisinin de dolu olduğu değerleri basılmadan denetlendi. `uv run haberajansi doktor` gerçek anahtarla çalıştırıldı: `hizli` (gemini-3.5-flash-lite) tamam; `kaliteli` (gemini-3.8-flash) ilk denemede 503 (yoğunluk), ikinci denemede tamam; `yedek-ucuz` (gemini-2.5-flash-lite) 404, model yeni kullanıcılara kapalı. Sorun: yedek rolün modeli değişmeli; sağlayıcının listesinde `gemini-3.1-flash-lite` var, fiyatı doğrulanmadı. `models.yaml` değiştirilmedi. Not: `doktor` listede adı geçen ama kapalı olan modeli yalnızca deneme çağrısıyla yakalıyor. 15.1 ve 15.2 kutuları işaretlenmedi.
@@ -189,6 +190,7 @@ En yeni kayıt üstte. Biçim: tarih, adım, ne yapıldı, varsa sorun.
 
 Plandan her sapma buraya gerekçesiyle yazılır.
 
+- **2026-10-06 · adım 5.1 · Karşılama metni bülten saatini ek almadan yazar.** `docs/05` bölüm 8 "ilk bültenin ne zaman geleceği" diyor; mesaj "Bülten her gün saat 08:00 için planlı; bot bilgisayarında çalışırken gelir" der, çünkü eşleştirme anında `calistir` süreci çalışmıyor olabilir. Telegram'dan değişen ayarlar `prefs.py` içinden okunur (`bulletin_time`, `paused`).
 - **2026-10-06 · adım 3.8 · Günlük kota model başına hatırlanır; ayırt etme kuralı.** "O rolü günün geri kalanında dolu sayma" `llm_calls` içindeki `quota_day` satırına bakılarak yapılır ve sağlayıcı ile model adına göre eşleşir (rol adına göre değil), çünkü kota modele aittir. Gün yerel gündür (İstanbul); sağlayıcının kotası başka bir saatte sıfırlanıyorsa ertesi günün ilk çağrısı yeniden `quota_day` alır ve yedeğe geçilir. Bir 429'un günlük sayılması için iletide ya da hata ayrıntısında "per day", "daily" ya da "insufficient_quota" geçmesi ya da bildirilen beklemenin 10 dakikadan uzun olması gerekir; aksi halde dakikalık sayılır. Çalıştırıcıdaki 120 saniyelik zaman aşımı da geçici hata sayılır.
 - **2026-10-05 · plan · Model uyarıları ve yeni yedek modeller (kullanıcı kararı).** Kullanıcı modelleri uygulayan oturumun seçmesini ve modelden yanıt alınamadığında haberdar edilmeyi istedi, çünkü ücretli plana geçme kararını buna göre verecek. Onaylanan kurallar: kota dolması, zincirin düşmesi, ham bülten ve anahtar sorunu için anında mesaj (tür başına günde en çok 1); tek seferlik yedeğe düşme yalnızca bülten başlığında not; 7 günün 3'ünde kota dolarsa haftada bir ücretli plan önerisi. Yedekler: `gemini-3.5-flash` (yeni `yedek` rolü) ve `gemini-3.1-flash-lite` (`yedek-ucuz`); zincir `kaliteli → yedek → hizli` ve `hizli → yedek-ucuz → yedek`. Bu, `docs/05` bölüm 8'deki "bot yalnızca şu durumlarda kendiliğinden yazar" listesini genişletir. Doğrulanacak varsayım: ücretsiz katmanda günlük kota model başına sayılıyor (AI Studio'daki sınır sayfasından, 15.2).
 - **2026-10-05 · adım 4.9 · Odak ve Araçlar şablonları 5.2 yerine şimdi yazıldı.** Dağıtım bu bölümleri 4.5'te dolduruyor; şablonları olmasaydı o haberler önizlemede görünmezdi (hiçbir şey gizlenmez ilkesi). 5.2'de bu iki şablon için yalnızca beklenen metin dosyalı testler eklenecek. Kalan şablonlar (video, görev, Tümünü göster, Konu dışı) 5.2'de.

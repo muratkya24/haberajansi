@@ -1,0 +1,26 @@
+"""Telegram'dan değişen ayarlar: settings tablosundaki değer dosyadaki varsayılanın önüne geçer."""
+from __future__ import annotations
+
+import sqlite3
+
+from haberajansi.config import Config
+from haberajansi.db import repo_misc
+
+BULLETIN_TIME_KEY = "bulletin_time"
+PAUSED_KEY = "paused"
+
+
+def bulletin_time(conn: sqlite3.Connection, cfg: Config) -> str:
+    return repo_misc.get_setting(conn, BULLETIN_TIME_KEY) or cfg.settings.bulletin.time
+
+
+def set_bulletin_time(conn: sqlite3.Connection, value: str) -> None:
+    repo_misc.set_setting(conn, BULLETIN_TIME_KEY, value)
+
+
+def is_paused(conn: sqlite3.Connection) -> bool:
+    return bool(repo_misc.get_setting(conn, PAUSED_KEY, False))
+
+
+def set_paused(conn: sqlite3.Connection, paused: bool) -> None:
+    repo_misc.set_setting(conn, PAUSED_KEY, paused)

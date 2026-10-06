@@ -149,6 +149,12 @@ class HealthSettings(_Strict):
     notice_fail_days: int = 3
 
 
+class TelegramSettings(_Strict):
+    pairing_minutes: int = 10
+    send_interval_s: float = 1.0
+    retry_after_max: int = 3
+
+
 class BackupSettings(_Strict):
     keep: int = 7
 
@@ -167,6 +173,7 @@ class Settings(_Strict):
     models_status: ModelsStatusSettings = ModelsStatusSettings()
     health: HealthSettings = HealthSettings()
     backup: BackupSettings = BackupSettings()
+    telegram: TelegramSettings = TelegramSettings()
 
 
 # --- sources.yaml ---

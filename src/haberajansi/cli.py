@@ -132,6 +132,53 @@ def _cmd_bulletin(args: argparse.Namespace) -> int:
     return asyncio.run(_bulletin(args))
 
 
+async def _pair(args: argparse.Namespace) -> int:
+    from haberajansi import timeutil
+    from haberajansi.bot import guard, pairing, render
+    from haberajansi.bot.app import BotSetupError, TelegramBot, require_token
+
+    cfg, conn = _bootstrap()
+    try:
+        try:
+            token = require_token()
+        except BotSetupError as exc:
+            print(exc)
+            return 1
+        if args.sifirla:
+            pairing.reset(conn)
+        elif guard.owner_chat_id(conn) is not None:
+            print(render.cli_already_paired(guard.owner_name(conn) or "?"))
+            return 0
+        minutes = cfg.settings.telegram.pairing_minutes
+        until = pairing.open_window(conn, minutes)
+        try:
+            bot = TelegramBot(conn, cfg, token)
+            await bot.start()
+        except BotSetupError as exc:
+            print(exc)
+            return 1
+        print(render.cli_pairing_started(minutes))
+        try:
+            while guard.owner_chat_id(conn) is None and timeutil.now() < until:
+                await timeutil.sleep(1)
+        finally:
+            await bot.stop()
+        if guard.owner_chat_id(conn) is None:
+            print(render.cli_pairing_timeout())
+            return 1
+        print(render.cli_paired(guard.owner_name(conn) or "?"))
+        return 0
+    finally:
+        conn.close()
+
+
+def _cmd_pair(args: argparse.Namespace) -> int:
+    try:
+        return asyncio.run(_pair(args))
+    except KeyboardInterrupt:
+        return 130
+
+
 def _not_yet(args: argparse.Namespace) -> int:
     print(f"'{args.command_label}' komutu henüz yok.")
     return 0
@@ -188,6 +235,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.set_defaults(func=_cmd_doctor)
     p.add_argument("--sahte-model", action="store_true", help="Dil modeli yerine sahte sağlayıcı kullan.")
     p = add(sub, "eslestir", "Telegram sohbetini sahibi olarak eşleştirir.")
+    p.set_defaults(func=_cmd_pair)
     p.add_argument("--sifirla", action="store_true", help="Kayıtlı sahibi sil ve yeniden eşleştir.")
     p = add(sub, "model-karsilastir", "Aynı haberleri farklı rollerin modellerine özetletir.")
     p.add_argument("--roller", default="kaliteli,hizli", help="Virgülle ayrılmış rol adları.")

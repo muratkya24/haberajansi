@@ -1,9 +1,14 @@
-"""Messenger arayüzü ve sahte uygulaması. Bütün Telegram işlemleri bu arayüzden geçer."""
+"""Messenger arayüzü, PTB ve sahte uygulamaları. Bütün Telegram işlemleri bu arayüzden geçer."""
 from __future__ import annotations
 
 import json
 from dataclasses import asdict, dataclass, field
-from typing import Protocol
+from datetime import timedelta
+from typing import Any, Protocol
+
+from haberajansi import log, timeutil
+
+logger = log.get("bot")
 
 
 @dataclass(frozen=True)
@@ -90,3 +95,63 @@ class FakeMessenger:
 
     async def answer_callback(self, callback_id: str, text: str | None = None) -> None:
         self.answers.append((callback_id, text))
+
+
+class PTBMessenger:
+    """Gerçek Telegram: python-telegram-bot ile tek bir sohbete gönderir.
+
+    Biçim (HTML) ve bağlantı önizlemesinin kapalı olması uygulamanın Defaults ayarından gelir.
+    """
+
+    def __init__(self, bot: Any, chat_id: int, *, retry_after_max: int = 3) -> None:
+        self.bot = bot
+        self.chat_id = chat_id
+        self.retry_after_max = retry_after_max
+
+    @staticmethod
+    def markup(keyboard: Keyboard | None) -> Any:
+        if not keyboard:
+            return None
+        from telegram import InlineKeyboardButton, InlineKeyboardMarkup
+        return InlineKeyboardMarkup([[InlineKeyboardButton(b.text, callback_data=b.callback_data, url=b.url)
+                                      for b in row] for row in keyboard])
+
+    async def _call(self, make: Any, *, ignore: tuple[str, ...] = ()) -> Any:
+        """Telegram 429 dönerse bildirdiği süre kadar bekler. ignore: yok sayılacak BadRequest metinleri."""
+        from telegram.error import BadRequest, RetryAfter
+        attempts = 0
+        while True:
+            try:
+                return await make()
+            except RetryAfter as exc:
+                attempts += 1
+                if attempts > self.retry_after_max:
+                    raise
+                wait = exc.retry_after
+                await timeutil.sleep(wait.total_seconds() if isinstance(wait, timedelta) else float(wait))
+            except BadRequest as exc:
+                if any(text in str(exc).lower() for text in ignore):
+                    return None
+                raise
+
+    async def send(self, text: str, keyboard: Keyboard | None = None, reply_to: int | None = None) -> int:
+        from telegram import ReplyParameters
+        reply = ReplyParameters(message_id=reply_to, allow_sending_without_reply=True) if reply_to else None
+        message = await self._call(lambda: self.bot.send_message(
+            self.chat_id, text, reply_markup=self.markup(keyboard), reply_parameters=reply))
+        return int(message.message_id)
+
+    async def edit_text(self, message_id: int, text: str, keyboard: Keyboard | None = None) -> None:
+        await self._call(lambda: self.bot.edit_message_text(
+            text, chat_id=self.chat_id, message_id=message_id, reply_markup=self.markup(keyboard)),
+            ignore=("message is not modified",))
+
+    async def edit_keyboard(self, message_id: int, keyboard: Keyboard | None) -> None:
+        await self._call(lambda: self.bot.edit_message_reply_markup(
+            chat_id=self.chat_id, message_id=message_id, reply_markup=self.markup(keyboard)),
+            ignore=("message is not modified",))
+
+    async def answer_callback(self, callback_id: str, text: str | None = None) -> None:
+        # Çok eski basışa yanıt verilemez; basış yine işlenmiştir, yalnızca yanıt atlanır.
+        await self._call(lambda: self.bot.answer_callback_query(callback_id, text=text),
+                         ignore=("query is too old", "query id is invalid"))

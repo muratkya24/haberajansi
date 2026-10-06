@@ -1,0 +1,18 @@
+"""İşleyicilerin çalışma bağlamı. İşleyiciler PTB'yi tanımaz; testler bunları doğrudan çağırır."""
+from __future__ import annotations
+
+import sqlite3
+from collections.abc import Callable
+from dataclasses import dataclass
+
+from haberajansi.bot.messenger import Messenger
+from haberajansi.config import Config
+
+
+@dataclass
+class BotContext:
+    conn: sqlite3.Connection
+    cfg: Config
+    messenger: Messenger
+    # Günlük hattı arka planda başlatır; başka hat çalışıyorsa False döner. Süreç dışında None.
+    start_bulletin: Callable[[], bool] | None = None

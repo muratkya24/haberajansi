@@ -32,6 +32,76 @@ def bulletin_failed(reason: str) -> str:
     return f"Bugünkü bülteni hazırlayamadım: {esc(reason)}. /bulten ile yeniden deneyebilirsin."
 
 
+# --- Eşleştirme ve genel yanıtlar (docs/05 bölüm 2 ve 6) ---
+
+def pair_first() -> str:
+    return "Önce bilgisayarında eslestir komutunu çalıştır: <code>uv run haberajansi eslestir</code>"
+
+
+def welcome_paired(name: str, bulletin_time: str) -> str:
+    return (f"Merhaba {esc(name)}, eşleştik. Bundan sonra yalnızca sana yanıt veririm.\n"
+            f"Bülten her gün saat {esc(bulletin_time)} için planlı; bot bilgisayarında çalışırken gelir. "
+            "Hemen görmek için /bulten yaz.\nKomutların listesi: /yardim")
+
+
+def welcome_back(bulletin_time: str, *, paused: bool = False) -> str:
+    state = ("Otomatik bültenler duraklatılmış, sürdürmek için /devam." if paused
+             else f"Bülten her gün saat {esc(bulletin_time)} için planlı.")
+    return f"<b>haberajansi</b> çalışıyor. {state}\nKomutların listesi: /yardim"
+
+
+def unknown_command() -> str:
+    return "Bu komutu tanımıyorum. Komutların listesi: /yardim"
+
+
+def text_only() -> str:
+    return "Şimdilik yalnızca yazı okuyabiliyorum."
+
+
+def free_text_hint() -> str:
+    return "Şimdilik yalnızca komutları anlıyorum. Komutların listesi: /yardim"
+
+
+def internal_error() -> str:
+    return "Bir şey ters gitti, isteğini tamamlayamadım. Ayrıntı günlük dosyasında."
+
+
+def button_expired() -> str:
+    return "Bu düğme artık geçerli değil."
+
+
+def button_failed() -> str:
+    return "İşlem yapılamadı."
+
+
+def token_missing() -> str:
+    """Komut satırı iletisi: belirteç yokken."""
+    return ("Telegram belirteci yok. BotFather'dan aldığın belirteci .env dosyasına kendin yaz: "
+            "TELEGRAM_BOT_TOKEN=... (belirteci sohbete ya da başka bir yere yapıştırma).")
+
+
+def token_invalid() -> str:
+    return "Telegram belirteci kabul edilmedi. .env dosyasındaki TELEGRAM_BOT_TOKEN değerini denetle."
+
+
+# --- Komut satırı: eşleştirme ---
+
+def cli_pairing_started(minutes: int) -> str:
+    return f"Telegram'da botuna /start yaz. {minutes} dakika bekliyorum (vazgeçmek için Ctrl-C)."
+
+
+def cli_paired(name: str) -> str:
+    return f"Eşleşti: {name}"
+
+
+def cli_pairing_timeout() -> str:
+    return "Süre doldu, kimse /start yazmadı. Yeniden denemek için: uv run haberajansi eslestir"
+
+
+def cli_already_paired(name: str) -> str:
+    return f"Zaten eşleşmiş: {name}. Sahibi değiştirmek için: uv run haberajansi eslestir --sifirla"
+
+
 # --- Günlük bülten şablonları (docs/05 bölüm 3) ---
 
 MAX_MESSAGE_CHARS = 3800
