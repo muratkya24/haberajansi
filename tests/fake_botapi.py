@@ -87,13 +87,23 @@ class FakeBotAPI:
         self._message_id += 1
         return self._message_id
 
-    def push_message(self, chat_id: int, text: str, *, name: str = "Deneme Kullanıcı") -> None:
+    def push_message(self, chat_id: int, text: str | None, *, name: str = "Deneme Kullanıcı",
+                     reply_to: int | None = None, photo: bool = False) -> int:
+        """Kullanıcı mesajı ekler, mesaj kimliğini döndürür. reply_to: botun yanıtlanan mesajı; photo: metinsiz fotoğraf."""
         user = {"id": chat_id, "is_bot": False, "first_name": name}
-        message = {"message_id": self._next_message_id(), "date": int(time.time()),
-                   "chat": {"id": chat_id, "type": "private", "first_name": name}, "from": user, "text": text}
-        if text.startswith("/"):
-            message["entities"] = [{"type": "bot_command", "offset": 0, "length": len(text.split()[0])}]
+        message: dict[str, Any] = {"message_id": self._next_message_id(), "date": int(time.time()),
+                                   "chat": {"id": chat_id, "type": "private", "first_name": name}, "from": user}
+        if photo:
+            message["photo"] = [{"file_id": "f1", "file_unique_id": "u1", "width": 90, "height": 90}]
+        else:
+            message["text"] = text
+            if text and text.startswith("/"):
+                message["entities"] = [{"type": "bot_command", "offset": 0, "length": len(text.split()[0])}]
+        if reply_to is not None:
+            message["reply_to_message"] = {"message_id": reply_to, "date": int(time.time()), "from": BOT,
+                                           "chat": {"id": chat_id, "type": "private"}, "text": "bülten mesajı"}
         self._push({"message": message})
+        return int(message["message_id"])
 
     def push_callback(self, chat_id: int, data: str, *, message_id: int, keyboard: list[list[dict[str, str]]]) -> None:
         user = {"id": chat_id, "is_bot": False, "first_name": "Deneme"}

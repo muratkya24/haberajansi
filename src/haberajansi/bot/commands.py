@@ -262,6 +262,16 @@ async def _search(ctx: BotContext, args: str) -> None:
     await ctx.messenger.send(render.search_results(args, hits) if hits else render.search_empty(args))
 
 
+@command("sor", "Arşivden yanıt: /sor <soru> (kaynak numaralarıyla)")
+async def _ask(ctx: BotContext, args: str) -> None:
+    from haberajansi.qa import answer
+
+    if not args:
+        await ctx.messenger.send(render.qa_usage())
+        return
+    await answer.answer_archive(ctx, args, ctx.incoming_id)
+
+
 @command("profil", "Profili göster ya da değiştir: /profil <metin>")
 async def _profile(ctx: BotContext, args: str) -> None:
     if not args:

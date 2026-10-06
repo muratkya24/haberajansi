@@ -1229,10 +1229,6 @@ def qa_usage() -> str:
             "o haber hakkında da soru sorabilirsin.")
 
 
-def qa_working() -> str:
-    return "Bakıyorum..."
-
-
 def qa_limit(limit: int) -> str:
     return f"Bugünlük soru sınırına ulaştım ({limit}). /ara ile arşivde arama yapabilirsin."
 

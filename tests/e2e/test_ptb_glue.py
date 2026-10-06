@@ -93,3 +93,44 @@ async def test_send_and_edit_through_messenger(api, conn, cfg):
     assert sends[1]["reply_parameters"]["message_id"] == first
     assert api.calls_of("editMessageText")[0]["text"] == "bir (düzenlendi)"
     assert api.calls_of("editMessageReplyMarkup")[0]["reply_markup"]["inline_keyboard"][0][1]["callback_data"] == "t:9:s"
+
+
+async def test_free_text_reply_and_photo(api, conn, cfg, fake_llm, clock):
+    """Düz metin arşiv sorusudur, bülten mesajına yanıt o haberin sorusudur, fotoğrafa açıklama gider (docs/05 bölüm 7)."""
+    from haberajansi.bot import outbox
+    from haberajansi.db import repo_bulletins
+    from tests.helpers import make_ctx
+    from tests.unit.test_qa_search import story as archived
+
+    sync_sources(conn, cfg.sources)
+    pairing.open_window(conn, 10)
+    pairing.try_pair(conn, CHAT, "Murat")
+    run_ctx = make_ctx(conn, cfg, clock)
+    must = archived(conn, "New model", title_tr="Yeni model çıktı", one_liner="Bağlam penceresi büyüdü.",
+                    text="Modelin bağlam penceresi büyüdü. " * 50, url="https://ornek.dev/model")
+    repo_bulletins.replace_entries(conn, run_ctx.bulletin.id, {"must": [must]})
+    repo_bulletins.replace_messages(conn, run_ctx.bulletin.id, [{"section": "must", "body": "bir", "ref_id": must}])
+    repo_bulletins.mark_message_sent(conn, repo_bulletins.messages(conn, run_ctx.bulletin.id)[0]["id"], 4321)
+    outbox.finish(conn, run_ctx.bulletin)
+
+    question = api.push_message(CHAT, "Bağlam ne kadar?", reply_to=4321)
+    api.push_message(CHAT, None, photo=True)
+    free = api.push_message(CHAT, "kuantum hata düzeltme")
+    asked = api.push_message(CHAT, "/sor bağlam penceresi")
+    api.push_message(999, "bağlam penceresi")                          # sahip olmayan sohbet yanıtsız kalır
+
+    bot = TelegramBot(conn, cfg, TOKEN, base_url=api.base_url)
+    await bot.start()
+    try:
+        await _wait_for(lambda: len(api.calls_of("sendMessage")) >= 4)
+        await asyncio.sleep(0.3)
+    finally:
+        await bot.stop()
+    sends = api.calls_of("sendMessage")
+    assert [int(s["chat_id"]) for s in sends] == [CHAT] * 4
+    assert sends[0]["text"].startswith("[sahte] Bağlam ne kadar? sorusunun yanıtı.") and "Yeni model çıktı</a>" in sends[0]["text"]
+    assert sends[0]["reply_parameters"]["message_id"] == question
+    assert sends[1]["text"] == "Şimdilik yalnızca yazı okuyabiliyorum."
+    assert sends[2]["text"].startswith("Arşivde bu konuda bir şey bulamadım.") and sends[2]["reply_parameters"]["message_id"] == free
+    assert "<b>Kaynaklar</b>\n[1] " in sends[3]["text"] and sends[3]["reply_parameters"]["message_id"] == asked
+    assert [c.task for c in fake_llm.calls] == ["qa_item", "qa_archive"]
