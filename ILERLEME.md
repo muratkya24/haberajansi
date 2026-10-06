@@ -4,8 +4,8 @@ Bu dosya her adımdan sonra güncellenir. Yeni bir oturum önce `PLAN.md` bölü
 
 ## Şu anki durum
 
-- **Son tamamlanan adım:** 6.2 Uyku engelleme, ağ denetimi ve düzgün kapanış (2026-10-06)
-- **Sıradaki adım:** 6.3 `calistir` komutu ve launchd betikleri
+- **Son tamamlanan adım:** 6.3 `calistir` komutu ve launchd betikleri (2026-10-06)
+- **Sıradaki adım:** 7.1 Etiket sözlüğü ve odak
 - **Yarım kalan iş:** yok. Kullanıcı bu oturumda Aşama 6'nın sonunda durulmasını istedi. `data/haberajansi.db` içinde 5 Ekim'in sahte modelle yapılmış kuru çalıştırması duruyor; gerçek modelle ilk çalıştırmada sahte sonuçlar kendiliğinden temizlenir
 - **Kullanıcıyı bekleyen:** yok. Telegram belirteci ve Gemini anahtarı `.env` dosyasında dolu; yedek model kararı verildi (modelleri uygulayan oturum seçer)
 
@@ -70,7 +70,7 @@ Adımların ayrıntısı `docs/06-adimlar.md` içinde.
 ### Aşama 6 · Zamanlama ve arka plan
 - [x] 6.1 Zamanlayıcı ve tek örnek kilidi
 - [x] 6.2 Uyku engelleme, ağ denetimi ve düzgün kapanış
-- [ ] 6.3 `calistir` komutu ve launchd betikleri
+- [x] 6.3 `calistir` komutu ve launchd betikleri
 
 ### Aşama 7 · Kişiselleştirme
 - [ ] 7.1 Etiket sözlüğü ve odak
@@ -141,12 +141,14 @@ Ek kayıtlar (`tests/fixtures/`): Hugging Face makaleler yanıtı 50 kayıt dön
 
 Adım 14.5'te anahtarsız maddeler, Aşama 15'te canlı maddeler buraya işlenir.
 
+- [x] (A) Sahte saat testleri: saatinde çalışma, uykudan sonra yakalama, aynı gün tekrar etmeme. (2026-10-06, adım 6.1: `tests/unit/test_scheduler.py`)
 - [x] (A) Sahte Bot API sunucusuyla PTB testi geçiyor. (2026-10-06, adım 5.6: `uv run pytest -m e2e tests/e2e/test_ptb_glue.py`)
 
 ## Günlük
 
 En yeni kayıt üstte. Biçim: tarih, adım, ne yapıldı, varsa sorun.
 
+- 2026-10-06 · 6.3 · `service.py` (bot ve zamanlayıcı aynı döngüde; açılışta Telegram'a ulaşılamazsa süreç düşmez, 30 sn arayla yeniden dener) ve `calistir` komutu (`--sahte-telegram`, `--sahte-model`; tek örnek kilidi). `bulten` (kuru olmayan) ve `eslestir` bot çalışırken ikinci bir yoklama ya da hat başlatmaz. launchd şablonu ve kur/kaldır betikleri yazıldı, çalıştırılmadı: kurulum yapılmadı, `~/Library/LaunchAgents` altında dosya yok. `scripts/install_launchd.sh --uret out/com.haberajansi.bot.plist` yalnızca dosyayı üretti, `plutil -lint` OK. Canlı: `.venv/bin/python -m haberajansi calistir --sahte-telegram --sahte-model` başladı, bir zamanlayıcı turu attı ve kuru hattı başlattı; aynı anda başlatılan ikinci örnek "zaten çalışıyor" deyip 1 ile çıktı; SIGINT sonrası hat iptal edildi, süreç 0 ile kapandı, geride `caffeinate` süreci kalmadı. 7 yeni test (belirteçsiz `calistir` hatası, ikinci örnek, sahte Telegram kipinde kuru bülten, çevrimdışı açılış, plist) ve bir uçtan uca test (zamanlayıcı vadesi gelen bülteni sahte Bot API sunucusuna gönderiyor, ardından `/bulten` yeniden gönderme sorusunu alıyor). Aşama 6 tamam: `uv run pytest` 431 test yeşil. Kullanıcının isteğiyle Aşama 6'nın sonunda duruldu.
 - 2026-10-06 · 6.2 · `scheduler/caffeinate.py`: hat süresince `caffeinate -i -w <pid>` çalıştıran bağlam yöneticisi (ikili yoksa ya da başlatılamazsa hiçbir şey yapmaz; çıkışta `terminate`, 2 sn içinde kapanmazsa `kill`). `scheduler/net.py`: `net_check_hosts` listesindeki sunuculardan birine bağlanılabiliyorsa internet var sayılır (istek gönderilmez). Zamanlayıcı çevrimdışıyken hattı başlatmaz, 5 dakika sonra yeniden bakar. `install_signal_handlers`: SIGTERM ve SIGINT yoklamayı durdurur; `shutdown` çalışan hattı iptal eder, aşama olduğu yerde kalır. 5 test: süreç hat başında başlatılır ve hata durumunda da sonlandırılır; çevrimdışıyken hat başlamaz ve 5 dakika dolmadan yeniden denenmez; gerçek SIGTERM'den sonra bülten `fetched` aşamasında kalır ve yeni zamanlayıcı kaldığı aşamadan sürdürür. Toplam 424 yeşil.
 - 2026-10-06 · 6.1 · `scheduler/lock.py` (`data/haberajansi.lock` üzerinde `fcntl.flock`; `is_held` ile dışarıdan denetim), `scheduler/jobs.py` (günlük bültenin vade koşulu) ve `scheduler/loop.py` (`Scheduler`: her turda vadesi gelen işe bakar, hattı ayrı görev olarak başlatır; `/bulten` için `start_bulletin`). `settings.yaml` içine `scheduler` bölümü. Sahte saatle 8 test: saatten önce çalışmaz; saatten sonra bir kez; sonraki dakikada yeniden çalışmaz; saat 9 saat ileri atlayınca ilk denetimde çalışır; 3 gün kapalı kaldıktan sonra tek bülten ve 74 saatlik pencere; duraklatılmışken ve sahip yokken çalışmaz; yarıda kalan bülten her dakika yeniden denenir, üçüncü düşüşten sonra durur; ikinci örnek kilidi alamaz. Toplam 419 yeşil. Haftalık rapor, hatırlatma, yedek ve sönüm işleri kendi aşamalarında zamanlayıcıya eklenecek.
 - 2026-10-06 · 5.7 · `llm/health.py` (bülten başına yedeğe düşme, kotası dolan modeller, yanıtsız görevler; bugünün kota durumu; son 7 günün rol başına özeti; ücretli plan tahmini) ve `bot/alerts.py` (kota, zincir, ham bülten, anahtar ve öneri uyarıları; `events` tablosunda `model_alert` kaydıyla tür ve anahtar başına günde bir, öneri için haftada bir). Bülten başlığına model notları `compose.notices` ile giriyor. Hat bittikten sonra uyarılar gönderiliyor; kuru çalıştırmada gönderilmiyor, önizlemenin sonunda listeleniyor. `/durum` ve `/maliyet` gerçek model sağlığı bölümünü, `/maliyet` ayrıca ücretli plan tahminini gösteriyor. 13 yeni test (yedeğe düşmede yalnızca başlık notu; kota mesajı günde bir ve ertesi gün yeniden; zincir; ham bülten; anahtar mesajında anahtar değeri yok; 7 günün 3'ünde öneri ve tutarın `llm_calls` ile tutarlılığı; kuru çalıştırma; sahte sağlayıcı satırları). Aşama 5 tamam: `uv run pytest` 411 test yeşil.
@@ -200,6 +202,8 @@ En yeni kayıt üstte. Biçim: tarih, adım, ne yapıldı, varsa sorun.
 
 Plandan her sapma buraya gerekçesiyle yazılır.
 
+- **2026-10-06 · adım 6.3 · `--sahte-telegram` kipinde hat kuru çalışır.** Bu kipte Telegram'a bağlanılmaz ve komut dinlenmez; zamanlayıcı bülteni günde bir kez kuru çalıştırır, mesajlar `out/bulten-YYYY-AA-GG.html` önizlemesine yazılır, hiçbir haber "gönderildi" diye işaretlenmez ve sahip eşleşmesi aranmaz. Gerekçe: geliştirme kipi gerçek veritabanında o günün bültenini "gönderildi" yaparsa kullanıcı gerçek bülteni alamazdı. `docs/05` bölüm 1'deki "dosyaya yazan" üçüncü Messenger bu önizlemedir, ayrı bir sınıf yazılmadı.
+- **2026-10-06 · adım 6.3 · launchd görevi `uv` yerine sanal ortamdaki Python'u çalıştırır.** `ProgramArguments`: `.venv/bin/python -m haberajansi calistir` (planın "ortamdaki Python'un tam yolu" maddesi). `KeepAlive` açık, `ThrottleInterval` 30 sn; görevi durdurmanın yolu `scripts/uninstall_launchd.sh`. Kur betiğine yalnızca dosya üreten `--uret <dosya>` seçeneği eklendi.
 - **2026-10-06 · adım 6.1 · Üç kez düşüp `failed` olan bülten kendiliğinden yeniden denenmez.** `docs/02` bölüm 8 "bir sonraki dakikada yeniden denenir, üç kez düşerse `failed` yapılır" diyor; `failed` olduktan sonra zamanlayıcı o gün yeniden başlatmaz, kullanıcı `/bulten` ile dener (sayaç sıfırlanır). Hat iptal edilirse (kapanış) model uyarıları gönderilmez; yalnızca hat kendi bitince gider.
 - **2026-10-06 · adım 5.7 · Yanıtsız kalan görev `llm_calls` tablosuna `failed` durumuyla yazılır.** `docs/04` bölüm 5'teki durum listesinde yoktu; "bütün roller denendi ve `run_task` hata fırlattı" bilgisini ayrı sayaç tutmadan aynı tablodan okuyabilmek için eklendi (rol: görevin asıl rolü, model: `-`, `error`: hata sınıfı ve iletisi). `budget` gibi çağrı sayılmaz, kota ve maliyet sayaçlarına girmez. Anahtar sorunu bu satırın `AuthError:` önekinden anlaşılır; anahtar hiç yoksa mesaj "anahtarı yok", reddedildiyse "kabul edilmedi" der.
 - **2026-10-06 · adım 5.7 · Ham bülten uyarısının sonu değişti.** `docs/05` bölüm 8'deki metin "/bulten ile yeniden deneyebilirsin" diye bitiyordu; bülten o gün zaten gönderilmiş olduğu için `/bulten` yalnızca aynı mesajları yeniden gönderir. Mesaj "Ayrıntı için /durum." diye bitiyor. Ham bülten gittiğinde ayrıca zincir uyarısı gönderilmez (aynı olay için iki mesaj olmasın); anahtar uyarısı yine gider. Kullanıcıya oturum sonunda bildirildi.

@@ -113,6 +113,11 @@ async def _bulletin(args: argparse.Namespace) -> int:
             from haberajansi.bot.app import BotSetupError, build_application, require_token
             from haberajansi.bot.messenger import PTBMessenger
 
+            from haberajansi.scheduler.lock import is_held
+
+            if is_held():
+                print(render.cli_running_use_telegram())
+                return 1
             owner = guard.owner_chat_id(conn)
             try:
                 token = require_token()
@@ -162,7 +167,8 @@ def _cmd_bulletin(args: argparse.Namespace) -> int:
 async def _pair(args: argparse.Namespace) -> int:
     from haberajansi import timeutil
     from haberajansi.bot import guard, pairing, render
-    from haberajansi.bot.app import BotSetupError, TelegramBot, require_token
+    from haberajansi.bot.app import BotOffline, BotSetupError, TelegramBot, require_token
+    from haberajansi.scheduler.lock import is_held
 
     cfg, conn = _bootstrap()
     try:
@@ -178,18 +184,25 @@ async def _pair(args: argparse.Namespace) -> int:
             return 0
         minutes = cfg.settings.telegram.pairing_minutes
         until = pairing.open_window(conn, minutes)
-        try:
-            bot = TelegramBot(conn, cfg, token)
-            await bot.start()
-        except BotSetupError as exc:
-            print(exc)
-            return 1
+        # Bot süreci çalışıyorsa /start mesajını o işler; aynı belirteçle ikinci yoklama başlatılmaz.
+        bot = None
+        if not is_held():
+            try:
+                bot = TelegramBot(conn, cfg, token)
+                await bot.start()
+            except BotSetupError as exc:
+                print(exc)
+                return 1
+            except BotOffline:
+                print(render.cli_offline())
+                return 1
         print(render.cli_pairing_started(minutes))
         try:
             while guard.owner_chat_id(conn) is None and timeutil.now() < until:
                 await timeutil.sleep(1)
         finally:
-            await bot.stop()
+            if bot is not None:
+                await bot.stop()
         if guard.owner_chat_id(conn) is None:
             print(render.cli_pairing_timeout())
             return 1
@@ -204,6 +217,38 @@ def _cmd_pair(args: argparse.Namespace) -> int:
         return asyncio.run(_pair(args))
     except KeyboardInterrupt:
         return 130
+
+
+def _cmd_serve(args: argparse.Namespace) -> int:
+    from haberajansi import prefs, service
+    from haberajansi.bot import guard, render
+    from haberajansi.bot.app import BotSetupError, require_token
+    from haberajansi.llm import registry
+    from haberajansi.scheduler.lock import InstanceLock
+
+    cfg, conn = _bootstrap()
+    lock = InstanceLock()
+    try:
+        if not lock.acquire():
+            print(render.cli_already_running())
+            return 1
+        if args.sahte_model:
+            registry.set_fake_mode(True)
+        try:
+            if not args.sahte_telegram:
+                require_token()
+            print(render.cli_serving(fake_telegram=args.sahte_telegram, fake_model=args.sahte_model,
+                                     bulletin_time=prefs.bulletin_time(conn, cfg),
+                                     paired=guard.owner_chat_id(conn) is not None), flush=True)
+            code = asyncio.run(service.serve(conn, cfg, fake_telegram=args.sahte_telegram))
+        except BotSetupError as exc:
+            print(exc)
+            return 1
+        print(render.cli_stopped())
+        return code
+    finally:
+        lock.release()
+        conn.close()
 
 
 def _not_yet(args: argparse.Namespace) -> int:
@@ -238,6 +283,7 @@ def build_parser() -> argparse.ArgumentParser:
         return p
 
     p = add(sub, "calistir", "Botu ve zamanlayıcıyı başlatır (uzun ömürlü süreç).")
+    p.set_defaults(func=_cmd_serve)
     p.add_argument("--sahte-telegram", action="store_true", help="Telegram yerine sahte gönderici kullan.")
     p.add_argument("--sahte-model", action="store_true", help="Dil modeli yerine sahte sağlayıcı kullan.")
 

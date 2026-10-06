@@ -19,7 +19,7 @@ def time_passed(hhmm: str, now: datetime | None = None) -> bool:
     return (local.hour, local.minute) >= parsed
 
 
-def daily_due(conn: sqlite3.Connection, cfg: Config) -> bool:
+def daily_due(conn: sqlite3.Connection, cfg: Config, *, dry_run: bool = False) -> bool:
     """Günlük bültenin vadesi geldi mi.
 
     Koşul: sahip eşleştirilmiş, duraklatılmamış, yerel saat bülten saatini geçmiş ve bugün için
@@ -27,9 +27,12 @@ def daily_due(conn: sqlite3.Connection, cfg: Config) -> bool:
     üç kez düşüp 'failed' olan bülten kendiliğinden yeniden denenmez, /bulten ile denenir.
     Mac günlerce kapalı kaldıysa kaçan günler için ayrı bülten çıkmaz: tek bülten, geniş pencere.
     """
-    if guard.owner_chat_id(conn) is None or prefs.is_paused(conn):
+    if prefs.is_paused(conn) or not time_passed(prefs.bulletin_time(conn, cfg)):
         return False
-    if not time_passed(prefs.bulletin_time(conn, cfg)):
+    today = repo_bulletins.find(conn, "daily", timeutil.local_date().isoformat(), dry_run=dry_run)
+    if dry_run:
+        # Sahte Telegram kipi: sahip gerekmez, bülten yalnızca önizleme dosyasına yazılır, günde bir kez.
+        return today is None or today.finished_at is None
+    if guard.owner_chat_id(conn) is None:
         return False
-    today = repo_bulletins.find(conn, "daily", timeutil.local_date().isoformat(), dry_run=False)
     return today is None or today.stage not in ("sent", repo_bulletins.FAILED)

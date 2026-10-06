@@ -122,5 +122,6 @@ telegram:
 scheduler:
   tick_s: 60                    # vadesi gelen işlere bakma aralığı
   net_retry_s: 300              # internet yoksa hattı yeniden deneme aralığı
+  startup_retry_s: 30           # açılışta Telegram'a ulaşılamazsa yeniden deneme aralığı
   net_timeout_s: 5
   net_check_hosts: ["api.telegram.org:443", "1.1.1.1:443"]   # biri bağlanırsa internet var sayılır

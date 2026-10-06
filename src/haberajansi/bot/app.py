@@ -23,6 +23,10 @@ class BotSetupError(Exception):
     """Bot başlatılamadı. İleti Türkçedir ve belirteci içermez."""
 
 
+class BotOffline(Exception):
+    """Açılışta Telegram'a ulaşılamadı; biraz sonra yeniden denenebilir."""
+
+
 def require_token() -> str:
     token = config_mod.secret(TOKEN_ENV)
     if not token:
@@ -83,12 +87,14 @@ class TelegramBot:
     # --- yaşam döngüsü ---
 
     async def start(self) -> None:
-        from telegram.error import InvalidToken, TelegramError
+        from telegram.error import InvalidToken, NetworkError, TelegramError
 
         try:
             await self.app.initialize()            # getMe çağırır
         except InvalidToken:
             raise BotSetupError(render.token_invalid()) from None
+        except NetworkError as exc:
+            raise BotOffline(type(exc).__name__) from None
         try:
             await self.app.bot.set_my_commands(commands.menu())
         except TelegramError as exc:

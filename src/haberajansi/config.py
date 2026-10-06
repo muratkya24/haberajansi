@@ -159,6 +159,7 @@ class TelegramSettings(_Strict):
 class SchedulerSettings(_Strict):
     tick_s: float = 60
     net_retry_s: float = 300
+    startup_retry_s: float = 30
     net_timeout_s: float = 5
     net_check_hosts: list[str] = Field(default_factory=lambda: ["api.telegram.org:443", "1.1.1.1:443"])
 

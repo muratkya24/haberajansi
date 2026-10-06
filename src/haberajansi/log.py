@@ -31,6 +31,8 @@ def setup_logging(*, console: bool = True, level: int = logging.INFO) -> None:
     # İstek adreslerinde belirteç geçebilir (Telegram), bu yüzden kısılır.
     for noisy in ("httpx", "httpcore", "telegram", "trafilatura", "htmldate", "courlan"):
         logging.getLogger(noisy).setLevel(logging.WARNING)
+    # SDK her çağrıda aynı bilgi ve uyarı satırını yazar; yalnızca hatalar tutulur.
+    logging.getLogger("google_genai").setLevel(logging.ERROR)
     _configured = True
 
 

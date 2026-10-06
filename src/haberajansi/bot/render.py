@@ -340,8 +340,34 @@ def cli_paired(name: str) -> str:
     return f"Eşleşti: {name}"
 
 
+def cli_offline() -> str:
+    return "Telegram'a ulaşılamadı. İnternet bağlantını denetleyip yeniden dene."
+
+
 def cli_pairing_timeout() -> str:
     return "Süre doldu, kimse /start yazmadı. Yeniden denemek için: uv run haberajansi eslestir"
+
+
+def cli_already_running() -> str:
+    return "haberajansi zaten çalışıyor. İkinci bir örnek başlatılmadı."
+
+
+def cli_running_use_telegram() -> str:
+    return "Bot şu an çalışıyor. Bülteni Telegram'dan /bulten yazarak iste; önizleme için --kuru kullan."
+
+
+def cli_serving(*, fake_telegram: bool, fake_model: bool, bulletin_time: str, paired: bool) -> str:
+    modes = [text for flag, text in ((fake_telegram, "sahte Telegram: bülten out/ altına önizleme olarak yazılır"),
+                                     (fake_model, "sahte model")) if flag]
+    lines = ["haberajansi çalışıyor" + (f" ({'; '.join(modes)})" if modes else "") + ". Durdurmak için Ctrl-C.",
+             f"Bülten saati: {bulletin_time}."]
+    if not paired and not fake_telegram:
+        lines.append("Sahip eşleştirilmemiş: başka bir pencerede uv run haberajansi eslestir çalıştır.")
+    return "\n".join(lines)
+
+
+def cli_stopped() -> str:
+    return "haberajansi kapandı."
 
 
 def cli_not_paired() -> str:

@@ -25,13 +25,16 @@ class Scheduler:
     def __init__(self, conn: sqlite3.Connection, cfg: Config,
                  messenger_provider: Callable[[], Messenger | None], *,
                  net_check: Callable[[], Awaitable[bool]] | None = None,
-                 keep_awake: Callable[[], AbstractContextManager[Any]] = caffeinate.keep_awake) -> None:
+                 keep_awake: Callable[[], AbstractContextManager[Any]] = caffeinate.keep_awake,
+                 dry_run: bool = False) -> None:
         self.conn = conn
         self.cfg = cfg
         # Sahip sonradan eşleşebilir; Messenger her işte yeniden istenir.
         self.messenger_provider = messenger_provider
         self.net_check = net_check or self._default_net_check
         self.keep_awake = keep_awake
+        # Sahte Telegram kipi: hat kuru çalışır, hiçbir haber "gönderildi" diye işaretlenmez.
+        self.dry_run = dry_run
         self._task: asyncio.Task[None] | None = None
         self._offline_until: datetime | None = None
         self.ticks = 0
@@ -52,7 +55,7 @@ class Scheduler:
             # Hat süresince boşta uyku engellenir; hata ya da iptal durumunda da bırakılır.
             with self.keep_awake():
                 bulletin = await pipeline_run.run_daily(self.conn, self.cfg, messenger=self.messenger_provider(),
-                                                        retry_failed=retry_failed)
+                                                        retry_failed=retry_failed, dry_run=self.dry_run)
             logger.info("günlük hat bitti: bülten %s, aşama %s", bulletin.id, bulletin.stage)
         except pipeline_run.PipelineBusy:
             logger.info("hat zaten çalışıyor, yeni çalıştırma atlandı")
@@ -76,7 +79,7 @@ class Scheduler:
             return False
         if self._offline_until is not None and timeutil.now() < self._offline_until:
             return False
-        if jobs.daily_due(self.conn, self.cfg):
+        if jobs.daily_due(self.conn, self.cfg, dry_run=self.dry_run):
             if not await self.net_check():
                 # İnternet yok: hat başlatılmaz, net_retry_s sonra yeniden bakılır.
                 wait = self.cfg.settings.scheduler.net_retry_s
