@@ -137,6 +137,24 @@ async def _time(ctx: BotContext, args: str) -> None:
     await ctx.messenger.send(render.time_changed(value))
 
 
+@command("hatirlatma", "Akşam hatırlatması: /hatirlatma 20:30 ya da /hatirlatma kapat")
+async def _reminder(ctx: BotContext, args: str) -> None:
+    if not args:
+        await ctx.messenger.send(render.reminder_status(prefs.reminder_time(ctx.conn, ctx.cfg)))
+        return
+    if args.lower() in ("kapat", "kapalı", "kapali"):
+        prefs.set_reminder_time(ctx.conn, None)
+        await ctx.messenger.send(render.reminder_off())
+        return
+    parsed = timeutil.parse_hhmm(args)
+    if parsed is None:
+        await ctx.messenger.send(render.reminder_invalid())
+        return
+    value = f"{parsed[0]:02d}:{parsed[1]:02d}"
+    prefs.set_reminder_time(ctx.conn, value)
+    await ctx.messenger.send(render.reminder_set(value))
+
+
 @command("dur", "Otomatik bültenleri duraklat")
 async def _pause(ctx: BotContext, args: str) -> None:
     prefs.set_paused(ctx.conn, True)

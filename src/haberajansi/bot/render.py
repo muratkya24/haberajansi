@@ -158,6 +158,43 @@ def resumed(bulletin_time: str) -> str:
     return f"Otomatik bültenler açık. Bülten saati: {esc(bulletin_time)}."
 
 
+_POSSESSIVE = {1: "i", 2: "si", 3: "ü", 4: "ü", 5: "i", 6: "sı", 7: "si", 8: "i", 9: "u"}
+_TEN_POSSESSIVE = {1: "u", 2: "si", 3: "u", 4: "ı", 5: "si", 6: "ı", 7: "i", 8: "i", 9: "ı"}
+
+
+def _possessive(number: int) -> str:
+    """Sayının iyelik eki: 2 → si (ikisi), 3 → ü (üçü), 10 → u (onu)."""
+    if number % 10:
+        return _POSSESSIVE[number % 10]
+    return _TEN_POSSESSIVE.get(number // 10 % 10, "ü")
+
+
+def reminder(unread: int, total: int) -> str:
+    """Akşam hatırlatması (docs/05 bölüm 8): okunmamış "mutlaka oku" haberleri."""
+    if unread >= total:
+        return f"Bugünün {total} haberi seni bekliyor."
+    return f"Bugünün {total} haberinden {unread}'{_possessive(unread)} seni bekliyor."
+
+
+def reminder_status(current: str | None) -> str:
+    state = f"açık, saat {esc(current)}" if current else "kapalı"
+    return (f"Akşam hatırlatması {state}. Açmak için: <code>/hatirlatma 20:30</code>, "
+            "kapatmak için: <code>/hatirlatma kapat</code>")
+
+
+def reminder_set(value: str) -> str:
+    return (f"Akşam hatırlatması açık: saat {esc(value)}. O gün okunmamış \"mutlaka oku\" haberin varsa "
+            "tek bir mesaj yazarım.")
+
+
+def reminder_off() -> str:
+    return "Akşam hatırlatması kapatıldı."
+
+
+def reminder_invalid() -> str:
+    return "Saati SS:DD biçiminde yaz, örnek: <code>/hatirlatma 20:30</code>. Kapatmak için: <code>/hatirlatma kapat</code>"
+
+
 def profile_show(text: str) -> str:
     return (f"<b>Profilin</b>\n{esc(text) if text else '<i>Profil boş.</i>'}\n\n"
             "Değiştirmek için: <code>/profil yeni metin</code>. Özetler ve sıralama bu metne göre yapılır.")

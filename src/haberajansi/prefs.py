@@ -8,6 +8,7 @@ from haberajansi.db import repo_misc
 
 BULLETIN_TIME_KEY = "bulletin_time"
 PAUSED_KEY = "paused"
+REMINDER_TIME_KEY = "reminder_time"
 
 
 def bulletin_time(conn: sqlite3.Connection, cfg: Config) -> str:
@@ -24,3 +25,15 @@ def is_paused(conn: sqlite3.Connection) -> bool:
 
 def set_paused(conn: sqlite3.Connection, paused: bool) -> None:
     repo_misc.set_setting(conn, PAUSED_KEY, paused)
+
+
+def reminder_time(conn: sqlite3.Connection, cfg: Config) -> str | None:
+    """Akşam hatırlatmasının saati; kapalıysa None. Telegram'dan kapatıldıysa kayıt False tutar."""
+    stored = repo_misc.get_setting(conn, REMINDER_TIME_KEY)
+    if stored is None:
+        return cfg.settings.reminder.time
+    return stored or None
+
+
+def set_reminder_time(conn: sqlite3.Connection, value: str | None) -> None:
+    repo_misc.set_setting(conn, REMINDER_TIME_KEY, value or False)
