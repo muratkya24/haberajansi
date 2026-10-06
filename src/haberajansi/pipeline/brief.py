@@ -144,3 +144,9 @@ async def step_enrich(ctx: RunContext) -> None:
         ctx.stat(skim_changed=await refine_skim(ctx, skim))
     except Exception:
         logger.exception("göz at iyileştirmesi başarısız")
+    try:
+        from haberajansi.pipeline import community
+
+        ctx.stat(community=await community.summarize(ctx, must))
+    except Exception:
+        logger.exception("topluluk özeti başarısız")

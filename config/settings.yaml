@@ -71,6 +71,7 @@ enrich:
   community_reddit_max: 1
   community_min_comments: 5
   community_max_chars: 12000
+  community_hn_top: 30          # Hacker News'te okunan üst düzey yorum sayısı
   try_enabled: true
   video_enabled: true
   video_min_relevance: 6

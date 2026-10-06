@@ -38,14 +38,17 @@ def story_views(conn: sqlite3.Connection, story_ids: Sequence[int]) -> list[Stor
         own = items[story_id]
         main = next((i for i in own if i["id"] == story["canonical_item_id"]), own[0])
         brief = repo_stories.json_field(story, "brief") or None
-        discussion = main["discussion_url"] or next((i["discussion_url"] for i in own if i["discussion_url"]), None)
+        community = repo_stories.json_field(story, "community") or None
+        # Topluluk özeti yazıldıysa düğme özetlenen tartışmaya gider.
+        discussion = ((community or {}).get("url") or main["discussion_url"]
+                      or next((i["discussion_url"] for i in own if i["discussion_url"]), None))
         views.append(StoryView(
             id=story_id, title=story["title_tr"] or story["title"], url=main["url"], source=main["source_name"],
             kind=story["kind"], category=story["category"] or "diger", tags=repo_stories.tags_of(story),
             source_count=len({i["source_id"] for i in own}), discussion_url=discussion,
             one_liner=story["one_liner_tr"], minutes=(brief or {}).get("minutes"), brief=brief,
             brief_failed=story["brief_status"] == "failed",
-            rerisen=story["delivered_tier"] == "rest", community=repo_stories.json_field(story, "community") or None))
+            rerisen=story["delivered_tier"] == "rest", community=community))
     return views
 
 

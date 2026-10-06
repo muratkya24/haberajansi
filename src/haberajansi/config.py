@@ -109,6 +109,7 @@ class EnrichSettings(_Strict):
     community_reddit_max: int = 1
     community_min_comments: int = 5
     community_max_chars: int = 12000
+    community_hn_top: int = 30
     try_enabled: bool = True
     video_enabled: bool = True
     video_min_relevance: float = 6
