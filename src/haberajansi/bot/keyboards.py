@@ -68,6 +68,12 @@ def quiet_keyboard(source_id: int) -> Keyboard:
     return [[Button("Duraklat", callback_data=f"s:{source_id}:p"), Button("Kalsın", callback_data=f"s:{source_id}:o")]]
 
 
+def learning_keyboard(path_id: int, done: Collection[int] = ()) -> Keyboard:
+    """[1 tamam] [2 tamam] [3 tamam]: öğrenme yolunun adımları, aç-kapa."""
+    return [[Button(f"{step} tamam ✓" if step in done else f"{step} tamam", callback_data=f"lp:{path_id}:{step}")
+             for step in (1, 2, 3)]]
+
+
 def pager_keyboard(kind: str, bulletin_id: int, page: int, pages: int) -> Keyboard | None:
     """[◀ Önceki] [2/3] [Sonraki ▶]. Tek sayfalık listede klavye yoktur. kind: all ya da off."""
     if pages <= 1:
@@ -101,8 +107,8 @@ def _plain(text: str) -> str:
 
 
 def restate(keyboard: Keyboard | None, *, read: Collection[int] = (), votes: Mapping[int, int] | None = None,
-            watched: Collection[int] = ()) -> Keyboard | None:
-    """Kayıtlı klavyeyi güncel durumla yeniden çizer: okundu, oy ve izlendi düğmelerinin metni değişir."""
+            watched: Collection[int] = (), steps: Mapping[int, Collection[int]] | None = None) -> Keyboard | None:
+    """Kayıtlı klavyeyi güncel durumla yeniden çizer: okundu, oy, izlendi ve adım düğmelerinin metni değişir."""
     if not keyboard:
         return keyboard
     votes = votes or {}
@@ -121,6 +127,9 @@ def restate(keyboard: Keyboard | None, *, read: Collection[int] = (), votes: Map
                 text = f"{_plain(text)} ✓" if on else _plain(text)
             elif prefix == "w" and args:
                 text = "İzlendi ✓" if int(args[0]) in watched else "İzledim"
+            elif prefix == "lp" and len(args) == 2:
+                on = int(args[1]) in (steps or {}).get(int(args[0]), ())
+                text = f"{_plain(text)} ✓" if on else _plain(text)
             buttons.append(Button(text, callback_data=button.callback_data, url=button.url))
         rows.append(buttons)
     return rows

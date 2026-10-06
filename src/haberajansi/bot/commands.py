@@ -174,6 +174,17 @@ async def _source_add(ctx: BotContext, args: str) -> None:
         release=bool(source.options.get("release"))))
 
 
+@command("ogren", "Güncel öğrenme yolu ve adım durumu")
+async def _learn(ctx: BotContext, args: str) -> None:
+    from haberajansi.weekly import learning_path
+
+    row = learning_path.active(ctx.conn)
+    if row is None:
+        await ctx.messenger.send(render.learning_none())
+        return
+    await ctx.messenger.send(*learning_path.screen(ctx.conn, row))
+
+
 @command("modeller", "Son model durumu: yeni modeller, fiyat değişiklikleri")
 async def _models(ctx: BotContext, args: str) -> None:
     from haberajansi.weekly import models_status

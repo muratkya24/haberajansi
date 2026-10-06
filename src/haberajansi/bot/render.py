@@ -1172,3 +1172,33 @@ def source_add_failed(reason: str) -> str:
 
 def source_add_offline(reason: str) -> str:
     return f"Adrese şu an ulaşamadım ({esc(reason)}). Biraz sonra yeniden dener misin?"
+
+
+# --- Öğrenme yolu (docs/05 bölüm 4.4) ---
+
+def learning_message(*, theme: str, why: str, steps: Sequence[dict[str, Any]], project: dict[str, Any],
+                     done: Any = ()) -> str:
+    """Tema ve üç adım: yazı, video (ya da ikinci yazı), küçük proje. steps: verb, title, url, minutes, why."""
+    lines = ["<b>Gelecek haftanın öğrenme yolu</b>", f"<b>Tema: {esc(theme)}</b>", esc(why), ""]
+    for number, step in enumerate(steps, start=1):
+        title = link(step["url"], step["title"]) if step.get("url") else esc(step["title"])
+        minutes = f" · {step['minutes']} dk" if step.get("minutes") else ""
+        lines += [f"{number}. {step['verb']}: {title}{minutes}", f"   {esc(step['why'])}"]
+    number = len(steps) + 1
+    lines += [f"{number}. Yap: <b>{esc(project['baslik'])}</b> · {project['sure_dk']} dk", f"   {esc(project['amac'])}"]
+    lines += [f"   {chr(ord('a') + index)}. {esc(text)}" for index, text in enumerate(project["adimlar"])]
+    lines.append(f"   Ortaya çıkacak: {esc(project['cikti'])}")
+    return "\n".join(lines)
+
+
+def learning_empty() -> str:
+    return ("<b>Gelecek haftanın öğrenme yolu</b>\nBu hafta bültenlerde yol kuracak yazı çıkmadı; "
+            "yol gelecek raporda hazırlanır.")
+
+
+def learning_none() -> str:
+    return "Henüz öğrenme yolu yok. Haftalık raporla birlikte gelir; hemen hazırlamak için /hafta."
+
+
+def notice_step(done: bool) -> str:
+    return "Tamamlandı" if done else "Geri alındı"

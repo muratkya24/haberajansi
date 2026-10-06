@@ -78,8 +78,11 @@ def current_state(ctx: BotContext, keyboard: Keyboard | None) -> Keyboard | None
     """Klavyeyi veritabanındaki güncel okundu, oy ve izlendi durumuyla yeniden çizer."""
     if not keyboard:
         return keyboard
+    from haberajansi.weekly import learning_path
+
     stories: set[int] = set()
     items: set[int] = set()
+    steps: dict[int, list[int]] = {}
     for row in keyboard:
         for button in row:
             prefix, *args = (button.callback_data or "").split(":")
@@ -87,8 +90,12 @@ def current_state(ctx: BotContext, keyboard: Keyboard | None) -> Keyboard | None
                 stories.add(int(args[0]))
             elif prefix == "w" and args and args[0].isdigit():
                 items.add(int(args[0]))
+            elif prefix == "lp" and args and args[0].isdigit() and int(args[0]) not in steps:
+                path = learning_path.get(ctx.conn, int(args[0]))
+                steps[int(args[0])] = learning_path.payload_of(path).get("done", []) if path else []
     return keyboards.restate(keyboard, read=repo_state.read_ids(ctx.conn, stories),
-                             votes=repo_state.votes(ctx.conn, stories), watched=repo_state.watched_ids(ctx.conn, items))
+                             votes=repo_state.votes(ctx.conn, stories), watched=repo_state.watched_ids(ctx.conn, items),
+                             steps=steps)
 
 
 async def redraw(press: Press) -> None:
@@ -180,6 +187,16 @@ async def _try(press: Press, args: list[str]) -> str:
         except Exception as exc:
             logger.info("görev mesajı düzenlenemedi: %s", type(exc).__name__)
     return render.notice_try(done)
+
+
+@callback("lp")
+async def _learning_step(press: Press, args: list[str]) -> str:
+    """Öğrenme yolu adımını aç-kapa yapar. Kapanmış yolun düğmesi geçersizdir."""
+    from haberajansi.weekly import learning_path
+
+    _, done = learning_path.toggle_step(press.ctx.conn, int(args[0]), int(args[1]))
+    await redraw(press)
+    return render.notice_step(done)
 
 
 async def _close(press: Press, text: str) -> None:
