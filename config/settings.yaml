@@ -84,6 +84,9 @@ discovery:
   window_days: 28
   min_distinct_days: 3
   max_suggestions: 3
+  min_data_days: 21             # ilk anmadan bu kadar gün geçmeden öneri çıkmaz
+  skip_days: 28                 # "Geç" denen ya da yanıtsız kalan aday bu kadar gün yeniden önerilmez
+  youtube_resolve_max: 20       # bir raporda kanalı çözülecek en çok video anması
   trial_days: 21
   trial_ask_weeks: 2
   quiet_days: 45

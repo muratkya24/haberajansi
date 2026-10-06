@@ -995,3 +995,35 @@ def trending_message(rows: Sequence[tuple[str, str, int, str]]) -> str:
         if note:
             lines.append(f"  {esc(note)}")
     return "\n".join(lines)
+
+
+# --- Kaynak raporu (docs/05 bölüm 4.5) ---
+
+_BACK_VOWELS, _FRONT_VOWELS = "aıou", "eiöü"
+_VOICELESS = "fstkçşhp"
+
+
+def locative(name: str) -> str:
+    """Özel ada bulunma eki: "Hacker News'te", "r/LocalLLaMA'da". Son ünlüye ve son sese bakar."""
+    text = name.replace("İ", "i").replace("I", "ı").lower()
+    letters = [ch for ch in text if ch.isalpha()]
+    last_vowel = next((ch for ch in reversed(letters) if ch in _BACK_VOWELS + _FRONT_VOWELS), "e")
+    consonant = "t" if letters and letters[-1] in _VOICELESS else "d"
+    return f"{name}'{consonant}{'a' if last_vowel in _BACK_VOWELS else 'e'}"
+
+
+def evidence_text(evidence: dict[str, Any]) -> str:
+    """Adayın kanıtı; sayılar hesaplanan kanıtla aynıdır (docs/01 Ö10)."""
+    parts = []
+    hn = evidence.get("hn") or {}
+    if hn.get("count"):
+        points = f" (toplam {num(hn['points'])} puan)" if hn.get("points") else ""
+        parts.append(f"{locative('Hacker News')} {hn['count']} kez{points}")
+    parts += [f"{locative(str(name))} {count} kez" for name, count in evidence.get("reddit") or []]
+    if evidence.get("newsletter"):
+        parts.append(f"bültenlerde {evidence['newsletter']} kez")
+    return (f"son {evidence['weeks']} haftada {evidence['days']} farklı günde anıldı: " + ", ".join(parts) + ".")
+
+
+def discovery_collecting(days: int, min_days: int) -> str:
+    return f"Yeni kaynak önerisi için veri birikiyor ({days} gün oldu, en az {min_days} gün gerekiyor)."
