@@ -10,7 +10,7 @@ from haberajansi import timeutil
 from haberajansi.config import BulletinSettings
 from haberajansi.db import repo_bulletins, repo_items, repo_stories
 from haberajansi.personalization import tags
-from haberajansi.pipeline import score
+from haberajansi.pipeline import score, tools
 from haberajansi.pipeline.run import RunContext
 
 SECTIONS = ("must", "skim", "focus", "tools", "rest", "digest", "offtopic")
@@ -96,15 +96,13 @@ async def step_rank(ctx: RunContext) -> None:
     items = repo_stories.items_by_story(conn, list(stories))
     focus_tags = tags.focus_tags(conn)
     weights = score.tag_weights(conn)
-    release_ids: set[int] = set()
     for story_id, story in stories.items():
         if not items[story_id]:
             continue
         pop, total, parts = score.score_story(story, items[story_id], settings.scoring,
                                               focus_tags=focus_tags, weights=weights)
         repo_stories.save_score(conn, story_id, pop, total, parts)
-        if story["kind"] == "release" and any(i["source_category"] == "arac" for i in items[story_id]):
-            release_ids.add(story_id)
+    release_ids = tools.release_story_ids(stories, items)
     # Yükselme adayı olarak bakılıp yükselmemiş, pencerede yeni maddesi de olmayan haber bültene girmez.
     in_window = set(repo_stories.window_story_ids(conn, ctx.bulletin.window_start))
     scored = repo_stories.get_many(conn, [sid for sid in stories if items[sid]])

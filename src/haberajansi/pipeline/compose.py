@@ -15,7 +15,7 @@ from haberajansi.db import repo_bulletins, repo_stories
 from haberajansi.db.repo_bulletins import Bulletin
 from haberajansi.llm import health
 from haberajansi.personalization import tags
-from haberajansi.pipeline import tryit
+from haberajansi.pipeline import tools, tryit
 from haberajansi.pipeline.run import RunContext
 
 # "Tümünü göster" listesinin grup sırası: kategoriler, sonra videolar ve bülten sayıları.
@@ -153,9 +153,9 @@ def build_messages(conn: sqlite3.Connection, cfg: Config, bulletin: Bulletin) ->
         messages.append(_message("try", render.try_message(tryit.view(conn, task)),
                                  keyboards.try_keyboard(task["id"]) if task["status"] == "offered" else None,
                                  ref_id=task["id"]))
-    tools = story_views(conn, sections.get("tools", []))
-    if tools:
-        messages.append(_message("tools", render.tools_message(tools)))
+    tool_views = tools.with_release_names(conn, story_views(conn, sections.get("tools", [])))
+    if tool_views:
+        messages.append(_message("tools", render.tools_message(tool_views)))
     closing = _closing(conn, bulletin, sections)
     if closing:
         messages.append(closing)
