@@ -4,8 +4,8 @@ Bu dosya her adımdan sonra güncellenir. Yeni bir oturum önce `PLAN.md` bölü
 
 ## Şu anki durum
 
-- **Son tamamlanan adım:** 5.5 Temel komutlar (2026-10-06)
-- **Sıradaki adım:** 5.6 Sahte Bot API sunucusuyla uçtan uca deneme
+- **Son tamamlanan adım:** 5.6 Sahte Bot API sunucusuyla uçtan uca deneme (2026-10-06)
+- **Sıradaki adım:** 5.7 Model uyarıları
 - **Yarım kalan iş:** yok. Kullanıcı bu oturumda Aşama 6'nın sonunda durulmasını istedi. `data/haberajansi.db` içinde 5 Ekim'in sahte modelle yapılmış kuru çalıştırması duruyor; gerçek modelle ilk çalıştırmada sahte sonuçlar kendiliğinden temizlenir
 - **Kullanıcıyı bekleyen:** yok. Telegram belirteci ve Gemini anahtarı `.env` dosyasında dolu; yedek model kararı verildi (modelleri uygulayan oturum seçer)
 
@@ -64,7 +64,7 @@ Adımların ayrıntısı `docs/06-adimlar.md` içinde.
 - [x] 5.3 Gönderim kuyruğu
 - [x] 5.4 Düğmeler
 - [x] 5.5 Temel komutlar
-- [ ] 5.6 Sahte Bot API sunucusuyla uçtan uca deneme
+- [x] 5.6 Sahte Bot API sunucusuyla uçtan uca deneme
 - [ ] 5.7 Model uyarıları
 
 ### Aşama 6 · Zamanlama ve arka plan
@@ -141,10 +141,13 @@ Ek kayıtlar (`tests/fixtures/`): Hugging Face makaleler yanıtı 50 kayıt dön
 
 Adım 14.5'te anahtarsız maddeler, Aşama 15'te canlı maddeler buraya işlenir.
 
+- [x] (A) Sahte Bot API sunucusuyla PTB testi geçiyor. (2026-10-06, adım 5.6: `uv run pytest -m e2e tests/e2e/test_ptb_glue.py`)
+
 ## Günlük
 
 En yeni kayıt üstte. Biçim: tarih, adım, ne yapıldı, varsa sorun.
 
+- 2026-10-06 · 5.6 · `tests/fake_botapi.py`: standart kütüphaneyle sahte Bot API sunucusu (`getMe`, `getUpdates`, `sendMessage`, `editMessageText`, `editMessageReplyMarkup`, `answerCallbackQuery`, `setMyCommands`, `deleteWebhook`). `tests/e2e/test_ptb_glue.py`: PTB uygulaması bu adrese bağlanıyor; sıradaki `/start` eşleştiriyor, `/yardim` yanıtlanıyor, okundu düğmesi basışı `answerCallbackQuery` ve yeniden çizilmiş klavyeyle `editMessageReplyMarkup` üretiyor, sahip olmayan sohbete yanıt gitmiyor; mesajlar `parse_mode=HTML` ve kapalı bağlantı önizlemesiyle gidiyor. PTB yerel adrese sorunsuz bağlandı, httpx ile yedek istemciye gerek kalmadı. `uv run pytest -m e2e tests/e2e/test_ptb_glue.py`: 2 test 1,9 sn. Sorun: `http.server` açılışta makine adını DNS'ten çözdüğü için ilk test 35 sn bekliyordu; `server_bind` ezilerek giderildi. Toplam 398 yeşil.
 - 2026-10-06 · 5.5 · `/yardim`, `/bugun`, `/bulten`, `/durum`, `/maliyet`, `/saat`, `/dur`, `/devam`, `/profil`. Telegram'dan değişen ayarlar (`bulletin_time`, `paused`, `profile_text`) `settings` tablosuna yazılır ve dosyadaki varsayılanın önüne geçer. `/bulten` hattı `BotContext.start_bulletin` üzerinden arka planda başlatır (süreç 6.3'te bağlanacak); hat çalışırken "Zaten hazırlanıyor", bugün gönderildiyse [Yeniden gönder] düğmesi. Seri: en az bir "mutlaka oku" okunan ardışık gün (bugün okunmadıysa dünden sayılır). `/maliyet` sayıları `llm_calls` ile birebir; sayılar Türkçe biçimde (1.234,50). `/durum` ve `/maliyet` içindeki model sağlığı satırı yer tutucu, 5.7'de dolacak. 10 yeni test, toplam 396 yeşil.
 - 2026-10-06 · 5.4 · `db/repo_state.py` (okundu aç-kapa, oy, izlendi sorguları; her değişiklik `events` tablosuna yazılır) ve `bot/callbacks.py`: okundu (`r`), oy (`v`), "Tümünü göster" (`all`) ve "Konu dışı" (`off`) sayfaları, yeniden gönderme (`resend`). Basıştan sonra mesajın klavyesi güncel durumla yeniden çizilir. Bilinmeyen ya da bozuk veri "Bu düğme artık geçerli değil" yanıtı alır; yanıt verilemeyen çok eski basış yine işlenir. 7 yeni test: okundu iki basışta eski haline döner; oy 1, −1, 0; 60 haberlik liste 25+25+10 ve hiçbir haber iki sayfada değil; 12 bozuk veri çökertmiyor. Toplam 386 yeşil. Oyların ağırlıklara yansıması 7.2'de.
 - 2026-10-06 · 5.3 · `bot/outbox.py`: bekleyen mesajlar sırayla ve en az 1 sn arayla gönderilir, her mesajın Telegram kimliği gönderilir gönderilmez yazılır; hepsi bitince tek işlemde teslim bilgisi haberlere işlenir, `sent_at` ve `bulletin_sent` olayı yazılır. Hattın `sending` ve `sent` adımları bağlandı. `bulten` komutu `--kuru` olmadan gerçek gönderim yapıyor (belirteç ve eşleşmiş sahip ister, yoksa Türkçe ileti). 4 yeni test: sıra ve aralık, üçüncü mesajda hata sonrası yalnızca kalanların gitmesi, hiçbir mesajın iki kez gitmemesi, kuru çalıştırmada teslim işlenmemesi. Toplam 379 yeşil.
