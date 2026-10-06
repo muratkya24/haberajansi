@@ -241,3 +241,20 @@ def test_time_suffix_and_notes():
         "Video özeti yazılamadı: modeller yanıt vermedi.", "m günlük kotası doldu, bugün kısa."]
     assert "5'inde" in render.alert_upgrade(5, 7, ["m"], 180, 300) and "6'sında" in render.alert_upgrade(6, 7, ["m"], 1, 300)
     assert repo_llm.NOT_CALLS == ("budget", "failed")
+
+
+async def test_budget_warning_once_a_month(limited, cfg, conn, messenger, clock):
+    """Fiilen ödenen tutar bütçenin yüzde 80'ini geçince tek mesaj; ücretsiz katmanda hiç gitmez."""
+    role = cfg.models.roles["kaliteli"]
+    repo_llm.insert_call(conn, task="brief", role="kaliteli", provider=role.provider, model=role.model, status="ok",
+                         input_tokens=5_000_000, output_tokens=500_000)
+    assert await alerts.send_due(conn, cfg, messenger) == []            # free_tier: ödenen 0 TL
+    role.free_tier = False
+    cfg.models.limits.monthly_budget_tl = 300
+    paid = usage.month_summary(conn, cfg).paid_tl
+    assert paid >= 240
+    sent = await alerts.send_due(conn, cfg, messenger)
+    assert [a.kind for a in sent] == ["budget"]
+    assert messenger.sent[-1].text == f"Bu ay model kullanımı {render.num(paid)} TL'ye ulaştı (bütçe 300 TL)."
+    clock.advance(days=3)
+    assert await alerts.send_due(conn, cfg, messenger) == []            # aynı ay içinde yinelenmez

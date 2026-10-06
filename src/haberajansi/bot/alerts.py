@@ -15,7 +15,7 @@ from haberajansi.bot.messenger import Messenger
 from haberajansi.config import Config
 from haberajansi.db import repo_misc
 from haberajansi.db.repo_bulletins import Bulletin
-from haberajansi.llm import health
+from haberajansi.llm import health, usage
 
 logger = log.get("bot")
 
@@ -24,14 +24,16 @@ EVENT = "model_alert"
 
 @dataclass(frozen=True)
 class Alert:
-    kind: str          # quota | chain | raw | auth | upgrade
+    kind: str          # quota | chain | raw | auth | upgrade | budget
     key: str           # model, sağlayıcı ya da boş
     text: str
     weekly: bool = False
+    monthly: bool = False
 
 
 def _already_sent(conn: sqlite3.Connection, alert: Alert) -> bool:
-    since = timeutil.week_start() if alert.weekly else timeutil.day_start()
+    since = (timeutil.month_start() if alert.monthly else timeutil.week_start() if alert.weekly
+             else timeutil.day_start())
     rows = conn.execute("SELECT data FROM events WHERE type=? AND at >= ?", (EVENT, timeutil.iso(since)))
     for row in rows:
         data = json.loads(row["data"] or "{}")
@@ -67,6 +69,10 @@ def candidates(conn: sqlite3.Connection, cfg: Config, bulletin: Bulletin | None 
         alerts.append(Alert("upgrade", "", render.alert_upgrade(
             len(days), limits.upgrade_hint_window_days, models, health.upgrade_estimate_tl(conn, cfg),
             limits.monthly_budget_tl), weekly=True))
+    if usage.budget_warning_due(conn, cfg):
+        # Fiilen ödenen tutar bütçenin uyarı oranını geçti (docs/01 D2); ayda bir kez.
+        alerts.append(Alert("budget", "", render.alert_budget(usage.month_summary(conn, cfg).paid_tl,
+                                                              limits.monthly_budget_tl), monthly=True))
     return alerts
 
 

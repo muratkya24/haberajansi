@@ -399,6 +399,10 @@ def alert_auth(provider: str, env_name: str, *, missing: bool = False) -> str:
     return f"{esc(provider)} anahtarı kabul edilmedi. .env dosyasındaki {esc(env_name)} değerini denetle."
 
 
+def alert_budget(paid_tl: float, budget_tl: float) -> str:
+    return f"Bu ay model kullanımı {num(paid_tl)} TL'ye ulaştı (bütçe {num(budget_tl)} TL)."
+
+
 def alert_upgrade(days: int, window: int, models: Sequence[str], monthly_tl: float, budget_tl: float) -> str:
     return (f"Son {window} günün {days}'{_OF_SUFFIX.get(days % 10, 'inde')} ücretsiz kota doldu "
             f"({esc(', '.join(models))}). Ücretli plana geçersen bu kullanım liste fiyatıyla ayda yaklaşık "
