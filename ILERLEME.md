@@ -4,8 +4,8 @@ Bu dosya her adımdan sonra güncellenir. Yeni bir oturum önce `PLAN.md` bölü
 
 ## Şu anki durum
 
-- **Son tamamlanan adım:** 14.5 Uçtan uca prova (2026-10-06)
-- **Sıradaki adım:** 15.1 Telegram botu (kullanıcıyla)
+- **Son tamamlanan adım:** 15.1 Telegram botu (2026-10-06)
+- **Sıradaki adım:** 15.2 Model anahtarı ve model seçimi (kullanıcıyla)
 - **Yarım kalan iş:** yok. Kullanıcı bu oturumda Aşama 14'ün sonunda durulmasını istedi; 0-14 arasındaki bütün adımlar işaretli, `uv run pytest` 586 test yeşil. Sıradaki Aşama 15 kullanıcıyla birlikte yapılır (gerçek bot, gerçek model, ilk gerçek bülten). `data/haberajansi.db` içinde yalnızca kuru çalıştırma kayıtları, OpenRouter kopyaları ve bir yedek var; hiçbir bülten Telegram'a gönderilmedi; launchd görevi kurulmadı
 - **Kullanıcıyı bekleyen:** (1) 6 Ekim akşamı `uv run haberajansi doktor` Telegram satırında "Telegram'a ulaşılamadı (TimedOut)" dedi; belirteç `.env` içinde var, sorun ağ erişimi olabilir (`api.telegram.org`). 15.1'de yeniden denenecek. (2) Sahip henüz eşleşmedi: `uv run haberajansi eslestir`. (3) Aynı denemede `kaliteli` ve `yedek` rollerinin modelleri 503 (yoğunluk) verdi, `hizli` ve `yedek-ucuz` yanıt verdi; 15.2'de `model-karsilastir` ile model seçimi yapılacak. (4) `ARTIFICIAL_ANALYSIS_API_KEY` artık `.env` içinde var; ilk haftalık raporda yanıtın alan adları doğrulanmalı. (5) AI Studio'daki rpm ve rpd sınırları
 
@@ -116,7 +116,7 @@ Adımların ayrıntısı `docs/06-adimlar.md` içinde.
 - [x] 14.5 Uçtan uca prova
 
 ### Aşama 15 · Canlıya alma (kullanıcıyla)
-- [ ] 15.1 Telegram botu
+- [x] 15.1 Telegram botu
 - [ ] 15.2 Model anahtarı ve model seçimi
 - [ ] 15.3 Eşleştirme ve ilk gerçek bülten
 - [ ] 15.4 Düzeltmeler
@@ -194,6 +194,7 @@ Ek kayıtlar (`tests/fixtures/`): Hugging Face makaleler yanıtı 50 kayıt dön
 
 En yeni kayıt üstte. Biçim: tarih, adım, ne yapıldı, varsa sorun.
 
+- 2026-10-06 · 15.1 · `doktor` Telegram satırı "bağlantı kuruldu: @yapaygundem1_bot" gösterdi; akşamki TimedOut geçiciymiş. Sahip henüz eşleşmedi (15.3). `kaliteli` ve `yedek` modelleri yine 503 verdi (15.2'de ele alınacak).
 - 2026-10-06 · 14.5 · `tests/e2e/test_eight_days.py`: zamanlayıcı sahte saatle dokuz gün boyunca günde bir kez tetiklenir; ilk gün kayıtlı akışlar, sonraki günler o gün için üretilen girdiler ve Hacker News hikâyeleri gelir; arada bir oy ve her gün bir okundu işareti verilir; sekizinci gün haftalık rapor çıkar. Doğrulananlar: hiçbir haber iki bültende üst kademede yer almaz; beğenilen etiketi taşıyan ikiz haber ertesi gün tam 0,3 puan öne geçer ve sırada öne alınır, diğeri listede kalır; haftalık raporda bütün bölümler var (başlık, haftanın 10'u, karne, öğrenme yolu, kaynak raporu, öneri, model durumu, yükselen depolar); dört günde anılan site kanıtıyla önerilir, onaysız eklenmez, Ekle ile deneme kaynağı olur ve ertesi gün çekilir; her gün bölümlerin toplamı taranan haber sayısına eşit. Gerçek kaynaklarla: `uv run haberajansi kaynaklar kontrol` 47/47 tamam; `uv run haberajansi bulten --kuru --sahte-model` 47/47 kaynak, 241 madde, 234 haber (3 mutlaka oku, 7 göz at, günün videosu, bunu dene, 3 araç, 177 geri kalan, 6 bülten sayısı, 38 konu dışı); ikinci kuru çalıştırma 0 yeni madde ekledi; `uv run haberajansi haftalik --kuru --sahte-model` 6 mesaj üretti (bu hafta gerçek bülten olmadığı için karne yok, haftanın 10'u ve öğrenme yolu nedenini yazıyor). `.env` içindeki üç gizli değer günlüklerde, `out/` altında ve `git log -p` çıktısında aranmış, hiçbirinde bulunmadı. Ayıklayıcının konsola yazdığı bağlantı uyarıları kısıldı. Aşama 14 tamam: `uv run pytest` 586 test yeşil (21 saniye).
 - 2026-10-06 · 14.4 · `README.md`: ne olduğu, kurulum, Telegram botu ve Gemini anahtarı adımları, eşleştirme ve ilk çalıştırma, arka planda çalıştırma, Telegram komut tablosu, komut satırı tablosu, ayar dosyaları, model değiştirme, maliyet, veri ve yedek konumu, sorun giderme, kaldırma. 12 yeni test (`tests/unit/test_readme.py`): belgedeki her `uv run haberajansi ...` satırı ayrıştırıcıdan geçer ve gerçek bir işleve bağlıdır, her üst komut belgede geçer, hiçbir alt komut "henüz yok" değildir; belgedeki her `/komut` kayıt defterinde vardır ve kayıtlı her komut belgede anlatılır; adı geçen dosyalar vardır. Belgeyi yazarken bir eksik çıktı ve giderildi: "aylık bütçenin yüzde 80'i aşıldı" uyarısının koşulu yazılmış ama hiçbir yerden çağrılmıyordu; uyarı listesine eklendi (ayda bir kez, yalnızca fiilen ödenen tutar için) ve 1 testle sınandı. Toplam 585 yeşil.
 - 2026-10-06 · 14.3 · `tools/doctor.py` dokuz bölüm basar: ayar dosyaları, veritabanı ve şema sürümü, kaynak özeti ve bozuk kaynaklar, anahtarların varlığı (değerleri olmadan), model deneme çağrıları, Telegram bağlantısı ve sahip, süreç ve launchd görevi, `data/` boyutu ve yedekler, sıradaki bülten ve rapor zamanı. Bir bölümün hatası diğerlerini durdurmaz, komut her zaman 0 ile çıkar. `tools/compare_models.py` ve `model-karsilastir --roller ... --adet N [--sahte-model]`: son haberlere (önce metni okunmuş olanlar) her rolün modeliyle aynı özet görevini verir (`runner.run_with_role`, yedek zinciri olmadan; kullanım kaydedilir), `out/model-karsilastirma-YYYYAAGG-SSDD.md` raporunu yazar: token ve liste fiyatı tablosu, haber başına yan yana çıktılar. Komut satırına `durum` da bağlandı (son bülten ve rapor). 7 yeni test: anahtarsız doktor bütün bölümleri sırayla basar ve 0 ile çıkar; kurulu durumda "tamam" satırları, bozuk kaynak, gizli değerler çıktıda yok, düşen bölüm diğerlerini durdurmaz; bozuk ayar dosyası; karşılaştırma raporu (yan yana, başarısız çağrı, dikey çizgi kaçışı); liste fiyatı ve kullanım kaydı; haber yokken açıklama; `durum`. Canlı: `uv run haberajansi doktor` gerçek kurulumda çalıştı (anahtarlar var; `hizli` ve `yedek-ucuz` yanıt verdi, `kaliteli` ve `yedek` o an 503 verdi; Telegram bağlantısı zaman aşımına uğradı, sahip henüz eşleşmedi). `uv run haberajansi model-karsilastir --sahte-model --roller kaliteli,hizli,yedek --adet 3` raporu yazdı. Toplam 572 yeşil.
@@ -343,7 +344,7 @@ Plandan her sapma buraya gerekçesiyle yazılır.
 |---|---|---|
 | Paket kurulum onayı | 0.1 | verildi (2026-10-05) |
 | git kimliği (ayarlı değilse) | 0.1 | gerekmedi, genel ayarda vardı |
-| Telegram botu ve belirteç | 15.1 | belirteç `.env` dosyasında dolu (2026-10-05, yalnızca varlığı denetlendi). Bağlantı doğrulaması (`doktor` Telegram satırı) 15.1'de |
+| Telegram botu ve belirteç | 15.1 | tamam (2026-10-06): `doktor` @yapaygundem1_bot ile bağlantı kurdu |
 | Gemini API anahtarı ve AI Studio sınırları | 15.2 | anahtar `.env` dosyasında dolu ve çalışıyor (2026-10-05, `doktor`). AI Studio'daki rpm ve rpd sınırları henüz alınmadı; kotanın model başına mı proje başına mı sayıldığı da oradan doğrulanacak |
 | Ücretli plana geçme kararı | uyarı gelince | kullanıcı karar verir; uygulama yalnızca haber verir ve tahmini gösterir |
 | Model seçimi (karşılaştırma raporuna göre) | 15.2 | uygulama bitince |
