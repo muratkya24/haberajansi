@@ -150,3 +150,9 @@ async def step_enrich(ctx: RunContext) -> None:
         ctx.stat(community=await community.summarize(ctx, must))
     except Exception:
         logger.exception("topluluk özeti başarısız")
+    try:
+        from haberajansi.pipeline import tryit
+
+        ctx.stat(try_task=await tryit.make_task(ctx))
+    except Exception:
+        logger.exception("bunu dene görevi başarısız")

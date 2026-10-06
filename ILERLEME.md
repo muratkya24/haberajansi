@@ -4,8 +4,8 @@ Bu dosya her adımdan sonra güncellenir. Yeni bir oturum önce `PLAN.md` bölü
 
 ## Şu anki durum
 
-- **Son tamamlanan adım:** 8.1 Topluluk özeti (2026-10-06)
-- **Sıradaki adım:** 8.2 Bunu dene
+- **Son tamamlanan adım:** 8.2 Bunu dene (2026-10-06)
+- **Sıradaki adım:** 8.3 Araçlar köşesi
 - **Yarım kalan iş:** yok. Kullanıcı bu oturumda Aşama 6'nın sonunda durulmasını istedi; Aşama 7 sıradaki oturumda başlar. `data/haberajansi.db` içinde sahte modelle yapılmış kuru çalıştırma kayıtları duruyor (5 Ekim tamamlanmış, 6 Ekim `calistir` denemesinde iptal edilmiş); gerçek modelle ilk çalıştırmada sahte sonuçlar kendiliğinden temizlenir. launchd görevi kurulmadı
 - **Kullanıcıyı bekleyen:** yok. İstersen şimdiden `uv run haberajansi eslestir` ile botu eşleştirip `uv run haberajansi calistir` ile gerçek bülteni deneyebilirsin; plan bunu Aşama 15'e bırakıyor (adım 15.3)
 
@@ -79,7 +79,7 @@ Adımların ayrıntısı `docs/06-adimlar.md` içinde.
 
 ### Aşama 8 · Zenginleştirme
 - [x] 8.1 Topluluk özeti
-- [ ] 8.2 Bunu dene
+- [x] 8.2 Bunu dene
 - [ ] 8.3 Araçlar köşesi
 
 ### Aşama 9 · Video
@@ -148,6 +148,7 @@ Adım 14.5'te anahtarsız maddeler, Aşama 15'te canlı maddeler buraya işlenir
 
 En yeni kayıt üstte. Biçim: tarih, adım, ne yapıldı, varsa sorun.
 
+- 2026-10-06 · 8.2 · `pipeline/tryit.py`: aday, üst kademedeki (mutlaka oku ve göz at) "denenebilir" işaretli, kategorisi `model`, `arac` ya da `uygulama` olan en yüksek puanlı haber; metni okunur, `try` görevine verilir, `uygun=true` ise `try_tasks` kaydı açılır. Bülten başına tek deneme (`stats.try_checked`). Bileşimde "Bunu dene" mesajı araçlardan önce gelir. `t:<id>:d|s` düğmeleri durumu ve olayı (`try_done`, `try_skipped`) yazar, klavyeyi kaldırır, sonucu mesajın altına ekler; kuyruktaki kayıt da güncellenir, yeniden gönderimde düğmesiz gelir. Sahte modelle üretilen bekleyen görevler gerçek modelle çalışırken silinir. 5 yeni test: aday kuralı; aday yokken çağrı yok; model hatasında ve `uygun=false` yanıtında mesaj yok, "uygun değil" o gün yeniden sorulmaz; mesaj içeriği, "Yaptım" ve "Geç". Toplam 457 yeşil.
 - 2026-10-06 · 8.1 · `pipeline/community.py`: haberin tartışması bulunur (ikisi de varsa Hacker News), yorumlar çekilir (Hacker News: Algolia `items`, ilk 30 üst düzey yorum; Reddit: gönderinin `.rss` akışı, aynı 65 sn sırasından), `discussions` tablosuna yazılır ve `community` görevine verilir. 5'ten az yorumda model çağrılmaz; `ton` "yetersiz" ise satır yazılmaz; sonuç `stories.community` içinde saklanır ve yeniden istenmez. Zenginleştirme aşamasına bağlandı; [Tartışma ↗] düğmesi özetlenen tartışmaya gider. `settings.yaml` içine `enrich.community_hn_top: 30`. Kayıtlar 0.3'te alınmıştı (`hn_item.json` 78 yorum, `reddit_comments.xml` 146 yorum). 7 yeni test: kayıtlı yanıtların ayrıştırılması; tartışması olan haberde satır ve yorum sayısı, olmayanda yok, ikinci çalıştırmada istek ve çağrı yok; 4 yorumda model çağrılmaz; iki Reddit tartışmasından yalnızca biri çekilir; ikisi de varsa Hacker News; "yetersiz" tonda satır yok; model ya da çekme hatası yalnızca o satırı düşürür. Toplam 452 yeşil.
 - 2026-10-06 · 7.3 · `/hatirlatma 20:30` ve `/hatirlatma kapat` (`prefs.reminder_time`; Telegram'dan kapatılınca dosyadaki varsayılanın önüne geçer). `jobs.reminder_due` ve `send_reminder_if_due`: hatırlatma açık, saati geçmiş, bugünün bülteni gönderilmiş ve okunmamış "mutlaka oku" varsa tek mesaj; `last_reminder_date` ve `reminder_sent` olayı. Zamanlayıcı her turda bakar (sahte Telegram kipinde bakmaz). Sayı eki okunuşa göre ("2'si", "3'ü", "6'sı"). 6 yeni test: kapalıyken gönderilmez; saatinden önce gönderilmez, sonra bir kez, aynı gün ikinci kez gönderilmez, ertesi gün yeniden; hepsi okunduysa ya da bülten yoksa gönderilmez; gönderim hatasında sonraki turda yeniden denenir; komut açar ve kapatır. Aşama 7 tamam: `uv run pytest` 445 test yeşil.
 - 2026-10-06 · 7.2 · `personalization/feedback.py`: `apply_vote` oyun farkını haberin etiketlerine (±0,3, sınır ±1,5) ve ana kaynağına (±0,1, sınır ±0,5) işler; oy düğmesi bunu çağırır. `decay_if_due` haftada bir kez bütün ağırlıkları 0,95 ile çarpar (`last_decay_week`); zamanlayıcı her turda `jobs.run_maintenance` ile bakar. 4 yeni test: iki etiketli habere olumlu oy her etikete 0,3 ekler, olumsuza dönünce −0,3 olur, ikinci basış sıfırlar; 8 oyla sınırlar aşılmaz; sönüm aynı hafta ikinci kez uygulanmaz, üç hafta kapalı kalınca tek sönüm; olumsuz oy alan haber ve kaynağı listede kalır, aynı etiketli yeni haber 0,4 puan geriler. Toplam 439 yeşil.
@@ -206,6 +207,7 @@ En yeni kayıt üstte. Biçim: tarih, adım, ne yapıldı, varsa sorun.
 
 Plandan her sapma buraya gerekçesiyle yazılır.
 
+- **2026-10-06 · adım 8.2 · Karar verilmiş görevin düğmesi "artık geçerli değil" yanıtı alır.** Yaptım ya da Geç'e basıldıktan sonra klavye kalkar; eski bir mesajdan yeniden basılırsa durum değişmez (aç-kapa değildir, `docs/05` bölüm 5 karar düğmeleri). Model hata verirse görev o bülten için bir sonraki çalıştırmada yeniden denenir; "uygun değil" yanıtı yeniden sorulmaz. Aday "göz at" haberiyse metni görev için ayrıca okunur.
 - **2026-10-06 · adım 8.1 · Yorum sayısı ağacın tamamından, metin üst düzey yorumlardan.** "5'ten az yorum" eşiği ve mesajdaki "(Hacker News, 212 yorum)" sayısı yanıt ağacındaki bütün yorumları sayar; modele yalnızca ilk 30 üst düzey yorum gider, 12.000 karakter sınırında yorum ortasından kesilmez. Reddit sınırı (bülten başına 1) `bulletins.stats.community_reddit` ile tutulur, hat yeniden başlasa da aşılmaz. Yorumlar çekilemezse ya da model yanıt vermezse sonuç yazılmaz, hat aynı bülten için yeniden çalışırsa bir kez daha denenir.
 - **2026-10-06 · adım 7.3 · Hatırlatma yalnızca bugünün bülteni gönderildiyse çıkar; hepsi okunmamışsa metin kısalır.** `docs/01` D5 "o gün okunmamış mutlaka oku haberi varsa" diyor; bülten o gün hiç gönderilmediyse hatırlatılacak haber yoktur. Hiçbiri okunmadıysa "Bugünün 3 haberi seni bekliyor.", bir kısmı okunduysa "Bugünün 3 haberinden 2'si seni bekliyor." Mac hatırlatma saatinden sonra uyanırsa mesaj o gün içinde geç de olsa gider.
 - **2026-10-06 · adım 7.2 · Sönüm kaçan haftalar için birikmez; ilk çalıştırmada uygulanmaz.** Mac haftalarca kapalı kaldıysa açılışta tek bir 0,95 çarpımı yapılır (kaçan bülten günleri gibi). `last_decay_week` hiç yokken yalnızca hafta kaydedilir. Oy değişiminde "eski etkiyi geri al" oyların farkı uygulanarak yapılır (+1 → −1 etikete −0,6); ağırlık sınıra dayanmışsa ya da arada sönüm olduysa geri alma tam aynı değere dönmez, sınırlar yine korunur.

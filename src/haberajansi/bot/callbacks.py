@@ -153,6 +153,26 @@ async def _offtopic(press: Press, args: list[str]) -> str:
     return await _show_list(press, "off", args)
 
 
+@callback("t")
+async def _try(press: Press, args: list[str]) -> str:
+    """Yaptım / Geç: durum yazılır, klavye kaldırılır ve sonuç mesajın altına eklenir."""
+    from haberajansi.pipeline import tryit
+
+    ctx = press.ctx
+    if args[1] not in tryit.STATUS_BY_CODE:
+        raise ValueError(args[1])
+    task, done = tryit.decide(ctx.conn, int(args[0]), args[1])
+    text = f"{render.try_message(tryit.view(ctx.conn, task))}\n\n{render.try_result(done)}"
+    if task["bulletin_id"] is not None:
+        repo_bulletins.update_message(ctx.conn, task["bulletin_id"], "try", task["id"], body=text, keyboard=None)
+    if press.message_id is not None:
+        try:
+            await ctx.messenger.edit_text(press.message_id, text, None)
+        except Exception as exc:
+            logger.info("görev mesajı düzenlenemedi: %s", type(exc).__name__)
+    return render.notice_try(done)
+
+
 async def _redraw_tags(press: Press) -> None:
     from haberajansi.bot import commands
 

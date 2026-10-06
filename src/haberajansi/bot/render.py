@@ -761,6 +761,10 @@ def try_result(done: bool) -> str:
     return "<i>Yapıldı olarak işaretlendi.</i>" if done else "<i>Geçildi.</i>"
 
 
+def notice_try(done: bool) -> str:
+    return "Yapıldı olarak işaretlendi" if done else "Geçildi"
+
+
 # --- "Tümünü göster" ve "Konu dışı" listeleri (docs/05 bölüm 3.8) ---
 
 LIST_TITLES = {"all": "Geri kalanlar", "off": "Konu dışı sayılanlar"}

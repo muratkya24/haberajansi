@@ -28,4 +28,5 @@ def purge_fake(conn: sqlite3.Connection) -> dict[str, int]:
         "UPDATE stories SET triage_status='pending', is_ai=NULL, relevance=NULL, category=NULL, tags=NULL, "
         "title_tr=NULL, one_liner_tr=NULL, actionable=NULL, brief=NULL, brief_status='none', community=NULL, "
         "fake=0 WHERE fake=1 AND delivered_tier IS NULL").rowcount
+    conn.execute("DELETE FROM try_tasks WHERE status='offered' AND json_extract(payload, '$.fake') = 1")
     return {"items": len(rows), "issues": issues, "stories": stories}
