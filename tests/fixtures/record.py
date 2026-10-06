@@ -44,6 +44,15 @@ TRENDING = {
     "github_trending_weekly.html": "https://github.com/trending?since=weekly",
     "github_trending_python_weekly.html": "https://github.com/trending/python?since=weekly",
 }
+# Akış bulma (adım 11.2): akış etiketi olan ve olmayan birer ana sayfa, oEmbed yanıtı ve kanal sayfasının başı.
+HOMES = {
+    "home_with_feed.html": "https://simonwillison.net/",
+    "home_without_feed.html": "https://eugeneyan.com/",
+}
+OEMBED = {"youtube_oembed.json": "https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=_fHTqOs5wQA&format=json"}
+# Kanal sayfası ~1,7 MB; yalnızca link ve meta etiketleri saklanır.
+CHANNEL = {"youtube_channel_head.html": "https://www.youtube.com/@aiDotEngineer"}
+HEAD_TAG = re.compile(rb"<(?:link|meta)\b[^>]*>")
 ARTICLE = re.compile(rb'<article class="Box-row">.*?</article>', re.S)
 NOISE = re.compile(rb"\s+data-hydro-click(?:-hmac)?=\"[^\"]*\"", re.S)
 ENTRY = re.compile(rb"<(item|entry)[\s>].*?</\1>", re.S)
@@ -72,8 +81,13 @@ def trim_trending(data: bytes) -> bytes:
     return b"<html><body><main>\n" + b"\n".join(rows) + b"\n</main></body></html>\n"
 
 
+def trim_head(data: bytes) -> bytes:
+    """Sayfadaki link ve meta etiketleri (YouTube kanal kimliğini gövdedeki meta etiketlerinde de verir)."""
+    return b"<html><head>\n" + b"\n".join(HEAD_TAG.findall(data)[:200]) + b"\n</head><body></body></html>\n"
+
+
 def main(names: list[str]) -> None:
-    targets = {**FEEDS, **OTHERS, **PAGES, **TRENDING}
+    targets = {**FEEDS, **OTHERS, **PAGES, **TRENDING, **HOMES, **OEMBED, **CHANNEL}
     if names:
         targets = {k: v for k, v in targets.items() if k in names}
     with httpx.Client(headers={"User-Agent": UA}, timeout=20, follow_redirects=True) as client:
@@ -85,8 +99,12 @@ def main(names: list[str]) -> None:
                 data = trim_feed(data)
             elif name in TRENDING:
                 data = trim_trending(data)
-            elif name in PAGES:
+            elif name in PAGES or name in HOMES:
                 data = data[:MAX_BYTES]
+            elif name in CHANNEL:
+                data = trim_head(data)
+            elif name in OEMBED:
+                data = json.dumps(response.json(), ensure_ascii=False).encode()
             elif name.endswith(".json"):
                 data = json.dumps(response.json()[:25], ensure_ascii=False).encode()
             (HERE / name).write_bytes(data)

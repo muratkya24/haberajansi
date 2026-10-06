@@ -19,9 +19,16 @@ HN_STRONG_POINTS = 100
 REDDIT_STRONG_RANK = 10
 # Kanal kimliği video adresinden çıkmaz; adım 11.2'de çözülene kadar geçici anahtar.
 YOUTUBE_PENDING_KEY = "yt:pending"
+# Kanalı çözülemeyen (silinmiş, gizli) videoların anahtarı; aday olmaz.
+YOUTUBE_UNKNOWN_KEY = "yt:unknown"
 # Bülten içeriğindeki görsel ve medya bağlantıları (substackcdn.com gibi) site anması değildir.
 MEDIA_SUFFIXES = (".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".avif", ".mp4", ".mov", ".mp3", ".wav")
 _MEDIA_HOST_LABEL = re.compile(r"^(?:cdn|static|img|images|media|assets)\d*$|cdn$")
+
+
+def youtube_key(channel_id: str) -> str:
+    """YouTube kanalının site anahtarı."""
+    return f"yt:{channel_id}"
 
 
 def is_media_link(url: str) -> bool:

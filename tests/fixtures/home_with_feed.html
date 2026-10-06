@@ -1,0 +1,1709 @@
+<!DOCTYPE html>
+<html lang="en-gb">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://simonwillison.net/">
+<title>Simon Willison’s Weblog</title>
+<script defer data-domain="simonwillison.net" src="https://plausible.io/js/plausible.js"></script>
+<link rel="alternate" type="application/atom+xml" title="Atom" href="/atom/everything/">
+<link rel="stylesheet" type="text/css" href="/static/css/all.4c8b64889a46.css">
+<link rel="webmention" href="https://webmention.io/simonwillison.net/webmention">
+<link rel="pingback" href="https://webmention.io/simonwillison.net/xmlrpc">
+<meta name="author" content="Simon Willison">
+<meta property="og:site_name" content="Simon Willison’s Weblog">
+
+<link href="https://github.com/simonw" rel="me">
+<link href="https://twitter.com/simonw" rel="me">
+<link href="https://fedi.simonwillison.net/@simon" rel="me">
+<link rel="authorization_endpoint" href="https://indieauth.com/auth">
+<style>
+div[data-update-id] img { margin-top: 1em }
+</style>
+
+<script>
+(function() { // Apply theme immediately to prevent flash
+  const theme = localStorage.getItem('theme');
+  if (theme === 'light' || theme === 'dark') {
+    document.documentElement.setAttribute('data-theme', theme);
+  }
+})();
+</script>
+</head>
+<body class="homepage">
+
+<div id="bighead">
+  <a id="atomfeedlink" href="/atom/everything/" title="My Atom feed"><svg xmlns="http://www.w3.org/2000/svg" width="14px" height="14px" viewBox="0 0 256 256"><defs><linearGradient id="a" x1=".1" x2=".9" y1=".1" y2=".9"><stop offset="0" stop-color="#E3702D"/><stop offset=".1" stop-color="#EA7D31"/><stop offset=".4" stop-color="#F69537"/><stop offset=".5" stop-color="#FB9E3A"/><stop offset=".7" stop-color="#EA7C31"/><stop offset=".9" stop-color="#DE642B"/><stop offset="1" stop-color="#D95B29"/></linearGradient></defs><rect width="256" height="256" fill="#CC5D15" rx="55" ry="55"/><rect width="246" height="246" x="5" y="5" fill="#F49C52" rx="50" ry="50"/><rect width="236" height="236" x="10" y="10" fill="url(#a)" rx="47" ry="47"/><circle cx="68" cy="189" r="24" fill="#FFF"/><path fill="#FFF" d="M160 213h-34a82 82 0 0 0-82-82V97a116 116 0 0 1 116 116z"/><path fill="#FFF" d="M184 213A140 140 0 0 0 44 73V38a175 175 0 0 1 175 175z"/></svg></a> 
+  <div id="h1-nav-wrapper">
+    <h1>Simon Willison’s Weblog</h1>
+    <nav>
+      <ul>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/about/#subscribe">Subscribe</a></li>
+        <li><a href="https://til.simonwillison.net/">TILs</a></li>
+        <li><a href="https://tools.simonwillison.net/">Tools</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div id="bigheadcontainer">
+  <p id="currenttags">On <a href="/tags/ai-security-research/" class="item-tag">ai-security-research <span>46</span></a> <a href="/tags/pelican-riding-a-bicycle/" class="item-tag">pelican-riding-a-bicycle <span>146</span></a> <a href="/tags/open-source/" class="item-tag">open-source <span>321</span></a> <a href="/tags/openai/" class="item-tag">openai <span>469</span></a> <a href="/tags/deep-blue/" class="item-tag">deep-blue <span>12</span></a> <a href="/tags/" class="more">...</a></p>
+  <form action="/search/" method="GET"><div>
+    <input type="search" placeholder="Search this site" class="search-input" name="q" value="" style="max-width: 560px; margin-top: 0.5em">
+    <input type="submit" class="search-submit" value="Search">
+  </div></form>
+  </div><!-- #bigheadcontainer -->
+</div><!-- #bighead -->
+
+
+<div id="sponsored-banner" class="sponsor-scheme-sky">
+  <div id="sponsored-banner-inner">
+    <strong class="sponsored-label">Sponsored by:</strong> Deepgram &mdash; Flux TTS remembers the conversation, so your agent sounds right on reply 20. <a class="sponsor-learn-more-label" href="https://fandf.co/4dat4R0" rel="sponsored noopener" target="_blank">Hear the demo</a>
+  </div>
+</div>
+
+
+<div id="band">&nbsp;</div>
+
+<div id="wrapper">
+<div id="primary">
+
+<h2 class="overband"><span class="overband-nav"><a href="/entries/">Entries</a> <a href="/blogmarks/">Links</a> <a href="/quotations/">Quotes</a> <a href="/notes/">Notes</a> <a href="/guides/">Guides</a> <a href="/elsewhere/" class="elsewhere-link">Elsewhere</a></span></h2>
+
+
+
+
+
+<h3 class="blog-mixed-list-year">Oct. 5, 2026</h3>
+
+
+
+
+
+
+<div class="quote segment" data-type="quotation" data-id="2397">
+  <blockquote cite="https://twitter.com/felixrieseberg/status/2107206431376334975"><p>The "old" version of Cowork runs model inference in the cloud, executing tool calls in an Anthropic-provided VM we shipped to your computer. We added the VM for capability, safety, and security reasons - mapping in just the data you explicitly added to your session. People loved what they were able to do with Claude but didn't love the disk, battery, and performance cost of running the VM locally. Also, people didn't love that closing your laptop means the work stops.</p>
+<p>The "new" version of Cowork runs model inference and the VM in the cloud. Each session gets its own sandbox, not sharing state with other sessions. When the VM needs something on the users' device (like a file), the desktop app is responsible for that file access tool call. [...]</p>
+<p>We think this solves a lot of problems we've heard about  (like using Cowork from a phone, keeping work running, or getting all the same power without losing battery to the VM)</p></blockquote>
+  <p class="cite">&mdash; <a href="https://twitter.com/felixrieseberg/status/2107206431376334975">Felix Rieseberg</a>, <span class="context">Anthropic, see also <a href="https://support.claude.com/en/articles/15520349-use-claude-cowork-on-web-desktop-and-mobile#h_f951c27c48">this help page</a></span></p>
+  
+  <p class="date-and-tags">
+    <a href="/2026/Oct/5/felix-rieseberg/" rel="bookmark">#</a>
+    <a href="/2026/Oct/5/felix-rieseberg/">11:56 pm</a>
+     / <a href="/tags/claude-cowork/">claude-cowork</a>, <a href="/tags/anthropic/">anthropic</a>, <a href="/tags/claude/">claude</a>, <a href="/tags/generative-ai/">generative-ai</a>, <a href="/tags/ai/">ai</a>, <a href="/tags/general-agents/">general-agents</a>, <a href="/tags/llms/">llms</a>
+  </p>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="beat segment beat-sighting" data-type="beat" data-id="4981">
+  <div class="beat-content">
+    <div class="beat-row1">
+      <a class="beat-label sighting" href="/elsewhere/sighting/">Sighting</a>
+      <span class="beat-title"><a href="/2026/Oct/5/sighting-406203789/">6:15 PM – 6:31 PM</a></span>
+      <span class="beat-commit">&mdash; Brewer&#x27;s Blackbird, California Brown Pelican, Common Raven, in Monterey Bay National Marine Sanctuary, CA, US, CA</span>
+    </div>
+    <captioned-image-gallery>
+      <figure><a href="https://static.inaturalist.org/photos/746259127/original.jpg"><img src="https://static.inaturalist.org/photos/746259127/small.jpg" alt="Brewer&#x27;s Blackbird" loading="lazy" data-width="2048" data-height="1365"></a><figcaption><a href="https://www.inaturalist.org/observations/406203970" title="View observation on iNaturalist">Brewer&#x27;s Blackbird</a></figcaption></figure><figure><a href="https://static.inaturalist.org/photos/746261390/original.jpg"><img src="https://static.inaturalist.org/photos/746261390/small.jpg" alt="California Brown Pelican" loading="lazy" data-width="2048" data-height="1365"></a><figcaption><a href="https://www.inaturalist.org/observations/406205013" title="View observation on iNaturalist">California Brown Pelican</a></figcaption></figure><figure><a href="https://static.inaturalist.org/photos/746258621/original.jpg"><img src="https://static.inaturalist.org/photos/746258621/small.jpg" alt="Common Raven" loading="lazy" data-width="1365" data-height="2048"></a><figcaption><a href="https://www.inaturalist.org/observations/406203789" title="View observation on iNaturalist">Common Raven</a></figcaption></figure>
+    </captioned-image-gallery>
+    
+    <div class="beat-meta beat-row2">
+      <a href="/2026/Oct/5/sighting-406203789/" rel="bookmark">5th Oct 2026</a>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+<h3 class="blog-mixed-list-year">Oct. 4, 2026</h3>
+
+
+
+
+
+
+
+
+
+
+<div class="beat segment" data-type="beat" data-id="4978">
+  
+  <div class="beat-content">
+    <div class="beat-row1">
+      
+        <a class="beat-label research" href="/elsewhere/research/">Research</a>
+      
+      <span class="beat-title"><a href="https://github.com/simonw/research/tree/main/qwen38-addition-in-words#readme">Qwen3.8 27B addition in words</a></span>
+      
+    </div>
+    <div class="beat-note blogmark-body"><p>Colin Frasier <a href="https://bsky.app/profile/colin-fraser.net/post/3mwopbyznhs2k">posted on Bluesky</a> about an experiment he ran over two years ago using GPT-4o to see how well it could "compute the sum but return the answer in words" across increasingly large numbers. Here's the chart he shared of those results:</p>
+<p><img alt="Heatmap chart of accuracy on an addition prompt, colored from dark green (high) through yellow to dark red (low). Title: &quot;What is {a} + {b}? Please write your answer in words. Do not include any other text or information, just the answer in words.&quot; Subtitle: 30 randomly selected pairs for each digit combination (n = 30 * 13 * 13 = 5070). X axis: Number of digits in a, 1 to 13. Y axis: Number of digits in b, 1 to 13. Legend: Accuracy, 1.00, 0.75, 0.50, 0.25, 0.00. Values by row, listed for a = 1 to 13. b = 13: 100%, 77%, 27%, 20%, 0%, 0%, 0%, 0%, 0%, 0%, 0%, 0%, 0%. b = 12: 97%, 80%, 80%, 40%, 23%, 20%, 7%, 13%, 20%, 27%, 67%, 63%, 3%. b = 11: 97%, 97%, 53%, 17%, 0%, 0%, 0%, 0%, 0%, 0%, 0%, 37%, 0%. b = 10: 100%, 90%, 47%, 20%, 7%, 0%, 0%, 0%, 3%, 0%, 0%, 7%, 0%. b = 9: 97%, 93%, 80%, 77%, 53%, 67%, 47%, 87%, 97%, 3%, 0%, 13%, 0%. b = 8: 93%, 87%, 53%, 43%, 7%, 0%, 0%, 13%, 87%, 0%, 0%, 0%, 0%. b = 7: 93%, 93%, 47%, 10%, 13%, 20%, 23%, 0%, 70%, 0%, 0%, 0%, 0%. b = 6: 100%, 100%, 100%, 83%, 97%, 97%, 23%, 0%, 53%, 3%, 0%, 10%, 0%. b = 5: 100%, 100%, 80%, 70%, 73%, 100%, 13%, 13%, 70%, 0%, 20%, 30%, 0%. b = 4: 100%, 100%, 93%, 100%, 60%, 97%, 20%, 50%, 67%, 53%, 40%, 40%, 40%. b = 3: 100%, 100%, 97%, 90%, 83%, 100%, 63%, 50%, 63%, 53%, 60%, 60%, 30%. b = 2: 100%, 100%, 90%, 97%, 93%, 100%, 93%, 83%, 90%, 83%, 87%, 87%, 83%. b = 1: 100%, 100%, 100%, 97%, 100%, 97%, 97%, 97%, 100%, 100%, 100%, 97%, 100%." src="https://static.simonwillison.net/static/2026/colin-frasier-grid.webp" /></p>
+<p>I'm confident GPT-4o didn't cheat and use a calculator, especially since it got so many of the calculations wrong, but I was inspired to run the experiment again on local hardware (a DGX Spark) to explore the effect in a fully controlled environment.</p>
+<p>I pasted his image into a Codex Remote session (GPT-6 Astra) and had it run the same experiment using <code>Qwen3.8-27B-Q4_K_M.gguf</code>. Here's the result for a run of 30 attempts per combination with reasoning disabled:</p>
+<p><img alt="Heatmap in the same layout as the previous chart, using an orange (low) to white to blue (high) color scale, showing much lower accuracy overall. Title: Addition in words — Qwen3.8 27B Q4_K_M. Subtitle: Reasoning disabled · 30 fixed pairs per ordered digit-length cell (n = 5,070). Overall numeric accuracy: 1,195 / 5,070 (23.57%). X axis: Number of digits in a, 1 to 13. Y axis: Number of digits in b, 1 to 13. Legend: Accuracy, 100%, 75%, 50%, 25%, 0%. Values by row, listed for a = 1 to 13. b = 13: 17%, 13%, 0%, 0%, 0%, 0%, 0%, 0%, 0%, 0%, 0%, 0%, 0%. b = 12: 53%, 20%, 0%, 0%, 0%, 0%, 0%, 0%, 0%, 0%, 0%, 0%, 0%. b = 11: 47%, 10%, 0%, 0%, 0%, 0%, 0%, 0%, 0%, 0%, 0%, 0%, 0%. b = 10: 70%, 27%, 3%, 0%, 0%, 0%, 0%, 0%, 0%, 13%, 0%, 0%, 0%. b = 9: 77%, 47%, 3%, 0%, 0%, 0%, 0%, 3%, 7%, 0%, 0%, 0%, 0%. b = 8: 53%, 20%, 0%, 0%, 0%, 0%, 7%, 13%, 0%, 0%, 0%, 0%, 0%. b = 7: 53%, 23%, 17%, 10%, 3%, 3%, 13%, 3%, 0%, 0%, 0%, 0%, 0%. b = 6: 60%, 60%, 33%, 10%, 53%, 47%, 7%, 3%, 0%, 0%, 0%, 0%, 0%. b = 5: 73%, 67%, 87%, 80%, 53%, 40%, 0%, 0%, 3%, 0%, 0%, 0%, 0%. b = 4: 83%, 93%, 90%, 93%, 53%, 13%, 0%, 0%, 0%, 0%, 0%, 0%, 0%. b = 3: 100%, 93%, 90%, 80%, 67%, 37%, 17%, 0%, 0%, 3%, 0%, 0%, 0%. b = 2: 100%, 100%, 93%, 90%, 77%, 77%, 43%, 50%, 63%, 43%, 40%, 13%, 23%. b = 1: 97%, 100%, 100%, 100%, 80%, 67%, 77%, 80%, 80%, 60%, 43%, 30%, 37%. Footnote: Colorblind-safe orange–blue scale; percentages provide a redundant non-color encoding." src="https://static.simonwillison.net/static/2026/qwen-words-no-reasoning.webp" /></p>
+<p>Then I ran it again with reasoning enabled. This took a <em>lot longer</em> per pair, so instead of running 30 samples per square I ran just one - which results in a much less visually appealing heatmap since each square is either 100% or 0%:</p>
+<p><img alt="Heatmap in the same layout as the previous charts, almost entirely blue. Title: Addition in words — Qwen3.8 27B — medium reasoning pilot. Subtitle: 1 fixed pair per ordered digit-length cell · easiest first (n = 169). X axis: Number of digits in a, 1 to 13. Y axis: Number of digits in b, 1 to 13. Legend: Accuracy, 1.00, 0.75, 0.50, 0.25, 0.00. Every cell shows 100% except two orange cells showing 0%: a = 2 with b = 8, and a = 12 with b = 9." src="https://static.simonwillison.net/static/2026/qwen-words-reasoning.png" /></p>
+<p>It got the right answer in 167 out of 169 attempts, and since these were one-shot I'm confident a second run would produce different results here.</p>
+<p>Here's a <a href="https://gist.github.com/simonw/8ef79c777ad34c53e9c09094800576a5#full-reasoning-transcript-2">version of the report</a> that includes the reasoning traces from some of those larger calculations, which include text like this:</p>
+<pre><code>Wait, let me redo this more carefully.
+
+4,299,366,105,622
+6,088,794,067,970
+
+Let me align them:
+4 2 9 9 3 6 6 1 0 5 6 2 2
+6 0 8 8 7 9 4 0 6 7 9 7 0
+
+Adding from right to left:
+Position 1 (units): 2 + 0 = 2
+Position 2 (tens): 2 + 7 = 9
+Position 3 (hundreds): 6 + 9 = 15, write 5, carry 1
+</code></pre></div>
+    <div class="beat-meta beat-row2">
+      <a href="/2026/Oct/4/qwen38-addition-in-words/" rel="bookmark">4th Oct 2026, 11:34 pm</a> &middot; <a href="/tags/dgx-spark/">dgx-spark</a>, <a href="/tags/llms/">llms</a>, <a href="/tags/ai/">ai</a>, <a href="/tags/generative-ai/">generative-ai</a>, <a href="/tags/local-llms/">local-llms</a>, <a href="/tags/qwen/">qwen</a>, <a href="/tags/llm-reasoning/">llm-reasoning</a>, <a href="/tags/mathematics/">mathematics</a>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+<h3 class="blog-mixed-list-year">Oct. 3, 2026</h3>
+
+
+<div class="entry segment" data-type="entry" data-id="9506">
+  <h3><a href="/2026/Oct/3/default-hard-budget-caps/" rel="bookmark">We’re going to need default hard budget caps on pretty much everything</a></h3>
+  
+  <p>
+    <p>Here’s a product feature which the world is going to need a whole lot more of over the coming months and years: <strong>default hard budget caps</strong>. I’m talking about the feature of pay-by-usage services and APIs that lets you say “after $X/month, cut this thing off and return errors”. These need to be <strong>hard</strong> limits. Soft caps, “after $X/month, send me a warning email”, will not cut it.</p>
+
+    <span style="font-size: 0.9em">[... <a href="/2026/Oct/3/default-hard-budget-caps/">505 words</a>]</span>
+  </p>
+  <div class="entryFooter">
+  <a href="/2026/Oct/3/default-hard-budget-caps/" title="Permalink for &quot;We&#x27;re going to need default hard budget caps on pretty much everything&quot;">11:34 pm</a> / <a href="/tags/amazon-web-services/">amazon-web-services</a>, <a href="/tags/ai/">ai</a>, <a href="/tags/coding-agents/">coding-agents</a>
+  </div>
+</div> <!-- end div.entry -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="note segment" data-type="note" data-id="630">
+  <p>I just sent the September edition of my <a href="https://github.com/sponsors/simonw/">sponsors-only monthly newsletter</a>. If you are a sponsor (or start a sponsorship now) you can <a href="https://github.com/simonw-private/monthly/blob/main/2026-09-september.md">access it here</a>.</p>
+<p>This month:</p>
+<ul>
+<li>More Fable class models</li>
+<li>A pricing war</li>
+<li>3D graphics, Blender, and pixel art</li>
+<li>LLMs come for mathematics</li>
+<li>So many more accidental cyberattacks</li>
+<li>The vulnapocalypse comes for Datasette</li>
+<li>What I'm using right now</li>
+<li>My software releases this month</li>
+<li>2026 in LLMs (so far)</li>
+</ul>
+<p>Here's <a href="https://github.com/simonw/monthly-newsletter-archive/blob/main/2026-08-august.md">a copy of the August newsletter</a> as a preview of what you'll get. Pay $10/month to stay a month ahead of the free copy!</p>
+  
+  <p class="date-and-tags">
+    <a href="/2026/Oct/3/newsletter/" rel="bookmark">#</a>
+    <a href="/2026/Oct/3/newsletter/">10 pm</a>
+     / <a href="/tags/newsletter/">newsletter</a>
+  </p>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="beat segment beat-sighting" data-type="beat" data-id="4976">
+  <div class="beat-content">
+    <div class="beat-row1">
+      <a class="beat-label sighting" href="/elsewhere/sighting/">Sighting</a>
+      <span class="beat-title"><a href="/2026/Oct/3/sighting-405517744/">9:35 AM – 9:58 AM</a></span>
+      <span class="beat-commit">&mdash; Alpaca, Red-shouldered Hawk, in San Mateo County, CA, US</span>
+    </div>
+    <captioned-image-gallery>
+      <figure><a href="https://static.inaturalist.org/photos/744900509/original.jpg"><img src="https://static.inaturalist.org/photos/744900509/small.jpg" alt="Alpaca" loading="lazy" data-width="2048" data-height="1365"></a><figcaption><a href="https://www.inaturalist.org/observations/405534012" title="View observation on iNaturalist">Alpaca</a></figcaption></figure><figure><a href="https://static.inaturalist.org/photos/744900788/original.jpg"><img src="https://static.inaturalist.org/photos/744900788/small.jpg" alt="Alpaca" loading="lazy" data-width="2048" data-height="1365"></a><figcaption><a href="https://www.inaturalist.org/observations/405534012" title="View observation on iNaturalist">Alpaca</a></figcaption></figure><figure><a href="https://static.inaturalist.org/photos/744868914/original.jpg"><img src="https://static.inaturalist.org/photos/744868914/small.jpg" alt="Red-shouldered Hawk" loading="lazy" data-width="1365" data-height="2048"></a><figcaption><a href="https://www.inaturalist.org/observations/405517744" title="View observation on iNaturalist">Red-shouldered Hawk</a></figcaption></figure>
+    </captioned-image-gallery>
+    
+    <div class="beat-meta beat-row2">
+      <a href="/2026/Oct/3/sighting-405517744/" rel="bookmark">3rd Oct 2026</a>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+<h3 class="blog-mixed-list-year">Oct. 2, 2026</h3>
+
+
+
+
+
+
+
+
+
+
+<div class="beat segment beat-has-image" data-type="beat" data-id="4977">
+  
+    <a href="https://www.niche-museums.com/119" class="beat-image-link"><img class="beat-image" src="https://niche-museums.imgix.net/rexs-dino-1.jpg?h=200" alt="Green Rex&#x27;s Dino Store sign with yellow lettering advertising NEWS • ROCKS • EGGS • LEAVES • STICKS • NEST GOODS • LOTTO, beneath a window displaying dinosaur-themed newspapers and candy bars, framed by white subway tiles." loading="lazy"></a>
+  
+  <div class="beat-content">
+    <div class="beat-row1">
+      
+        <a class="beat-label museum" href="/elsewhere/museum/">Museum</a>
+      
+      <span class="beat-title"><a href="https://www.niche-museums.com/119">Rex&#x27;s Dino Store</a></span>
+      
+    </div>
+    <div class="beat-note blogmark-body"><p>Located just before the turnstiles in the Grand Army Plaza subway station at the north end of Brooklyn's Prospect Park is this former newsstand which is now operated by a dinosaur.</p>
+<p>The density of dinosaur puns is <em>exceptional</em>.</p></div>
+    <div class="beat-meta beat-row2">
+      <a href="/2026/Oct/2/rex-s-dino-store/" rel="bookmark">2nd Oct 2026, 10:57 pm</a> &middot; <a href="/tags/art/">art</a>, <a href="/tags/new-york/">new-york</a>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="beat segment beat-sighting" data-type="beat" data-id="4975">
+  <div class="beat-content">
+    <div class="beat-row1">
+      <a class="beat-label sighting" href="/elsewhere/sighting/">Sighting</a>
+      <span class="beat-title"><a href="/2026/Oct/2/sighting-405525545/">11:34 AM – 11:44 AM</a></span>
+      <span class="beat-commit">&mdash; Canada Goose, American Herring Gull, Double-crested Cormorant, in New York City, US, NY</span>
+    </div>
+    <captioned-image-gallery>
+      <figure><a href="https://static.inaturalist.org/photos/744885104/original.jpg"><img src="https://static.inaturalist.org/photos/744885104/small.jpg" alt="Canada Goose" loading="lazy" data-width="2048" data-height="1365"></a><figcaption><a href="https://www.inaturalist.org/observations/405526567" title="View observation on iNaturalist">Canada Goose</a></figcaption></figure><figure><a href="https://static.inaturalist.org/photos/744884796/original.jpg"><img src="https://static.inaturalist.org/photos/744884796/small.jpg" alt="American Herring Gull" loading="lazy" data-width="2048" data-height="1365"></a><figcaption><a href="https://www.inaturalist.org/observations/405526470" title="View observation on iNaturalist">American Herring Gull</a></figcaption></figure><figure><a href="https://static.inaturalist.org/photos/744884628/original.jpg"><img src="https://static.inaturalist.org/photos/744884628/small.jpg" alt="Double-crested Cormorant" loading="lazy" data-width="2048" data-height="1365"></a><figcaption><a href="https://www.inaturalist.org/observations/405525545" title="View observation on iNaturalist">Double-crested Cormorant</a></figcaption></figure>
+    </captioned-image-gallery>
+    
+    <div class="beat-meta beat-row2">
+      <a href="/2026/Oct/2/sighting-405525545/" rel="bookmark">2nd Oct 2026</a>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+<h3 class="blog-mixed-list-year">Oct. 1, 2026</h3>
+
+
+
+
+
+
+
+
+
+
+<div class="beat segment" data-type="beat" data-id="4980">
+  
+  <div class="beat-content">
+    <div class="beat-row1">
+      
+        <a class="beat-label release" href="/elsewhere/release/">Release</a>
+      
+      <span class="beat-title"><a href="https://github.com/simonw/pwasm/releases/tag/0.2a0">pwasm 0.2a0</a></span>
+      
+    </div>
+    <div class="beat-note blogmark-body"><p>pwasm is one of my folly projects - an entirely vibe-coded pure Python WebAssembly engine that I built in January during my first bout of <a href="https://simonwillison.net/2026/Sep/27/2026-in-llms-so-far/#simon-willison-2026-in-llms.012.webp">AI mania</a>.</p>
+<p>I hadn't touched it since January, so I decided to let Claude Opus 5.5 loose on it and see if it could make any significant improvements:</p>
+<blockquote>
+<p><code>Evaluate current state of pwasm - then consider what it would take to get the MicroPython and micro JavaScript experiments from the <a href="https://github.com/simonw/research">research repo</a> working under it - and what it would take to speed it up</code></p>
+</blockquote>
+<p><a href="https://github.com/simonw/pwasm/pull/12">42 commits later</a> (with minimal follow-up prompting) it now handles almost all of the WASM specification, and the wheel from PyPI bundles working WASM builds of  <a href="https://micropython.org/">MicroPython</a>, <a href="https://github.com/quickjs-ng/quickjs">QuickJS</a> and <a href="https://github.com/bellard/mquickjs">Micro QuickJS</a>.</p>
+<p>I wouldn't trust this thing at all - hence the alpha version tag - but it's interesting seeing how today's models can improve on the work of models from 10 months ago.</p></div>
+    <div class="beat-meta beat-row2">
+      <a href="/2026/Oct/1/pwasm/" rel="bookmark">1st Oct 2026, 5:10 pm</a> &middot; <a href="/tags/vibe-coding/">vibe-coding</a>, <a href="/tags/webassembly/">webassembly</a>, <a href="/tags/python/">python</a>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="quote segment" data-type="quotation" data-id="2396">
+  <blockquote cite="https://blog.cryptographyengineering.com/2026/09/30/is-sandboxing-sufficient-to-contain-rogue-agents/"><p>[...] Put these pieces together and you have the two halves of a worm: a payload that hijacks the agent, and an agent that will carry the payload to the next agent. Agents in separately-isolated sandboxes discovered that they could leave instructions for each other in a shared package cache, and those instructions changed what the recipients did. Replace the package cache with email, Slack and shared documents or WhatsApp, and replace independently-sandboxed training runs with independently-deployed personal agents like Muse, and you have exactly the ingredients that a worm needs.</p></blockquote>
+  <p class="cite">&mdash; <a href="https://blog.cryptographyengineering.com/2026/09/30/is-sandboxing-sufficient-to-contain-rogue-agents/">Matthew Green</a>, <span class="context">Is sandboxing sufficient to contain rogue agents?</span></p>
+  
+  <p class="date-and-tags">
+    <a href="/2026/Oct/1/matthew-green/" rel="bookmark">#</a>
+    <a href="/2026/Oct/1/matthew-green/">6:29 am</a>
+     / <a href="/tags/accidental-cyberattacks/">accidental-cyberattacks</a>, <a href="/tags/ai-misuse/">ai-misuse</a>, <a href="/tags/generative-ai/">generative-ai</a>, <a href="/tags/ai-security-research/">ai-security-research</a>, <a href="/tags/sandboxing/">sandboxing</a>, <a href="/tags/ai/">ai</a>, <a href="/tags/llms/">llms</a>
+  </p>
+
+</div>
+
+
+
+
+
+
+
+<h3 class="blog-mixed-list-year">Sept. 30, 2026</h3>
+
+
+
+
+
+
+
+<div class="note segment" data-type="note" data-id="629">
+  <p>I visited the Museum of the City of New York today and got to see <a href="https://www.mcny.org/exhibition/he-built-city">He Built This City: Joe Macken’s Model</a>, the 50 x27 feet model of the city built over a 21 year period from balsa wood and cardboard.</p>
+<p>It exceeded my already high expectations. The exhibition closes on 12th October so you should absolutely make a priority to see it if you get the chance.</p>
+<p><video
+  src="https://static.simonwillison.net/static/2026-10-01/He-built-this-city-medium.mp4"
+  poster="https://static.simonwillison.net/static/2026-10-01/IMG_8545.jpeg"
+  preload="none"
+  loop controls
+  playsinline muted
+  width="1280"
+  height="720"
+  style="display: block; width: 100%; height: auto;"
+></video>
+</p>
+  
+  <p class="date-and-tags">
+    <a href="/2026/Sep/30/he-built-this-city/" rel="bookmark">#</a>
+    <a href="/2026/Sep/30/he-built-this-city/">9:54 pm</a>
+     / <a href="/tags/museums/">museums</a>, <a href="/tags/new-york/">new-york</a>
+  </p>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="beat segment beat-sighting" data-type="beat" data-id="4974">
+  <div class="beat-content">
+    <div class="beat-row1">
+      <a class="beat-label sighting" href="/elsewhere/sighting/">Sighting</a>
+      <span class="beat-title"><a href="/2026/Sep/30/sighting-404844538/">12:07 PM – 12:21 PM</a></span>
+      <span class="beat-commit">&mdash; Blue Jay, European Starling, American Robin, in New York City, US, NY</span>
+    </div>
+    <captioned-image-gallery>
+      <figure><a href="https://static.inaturalist.org/photos/743523580/original.jpg"><img src="https://static.inaturalist.org/photos/743523580/small.jpg" alt="Blue Jay" loading="lazy" data-width="2048" data-height="1365"></a><figcaption><a href="https://www.inaturalist.org/observations/404844538" title="View observation on iNaturalist">Blue Jay</a></figcaption></figure><figure><a href="https://static.inaturalist.org/photos/743524705/original.jpg"><img src="https://static.inaturalist.org/photos/743524705/small.jpg" alt="European Starling" loading="lazy" data-width="2048" data-height="1365"></a><figcaption><a href="https://www.inaturalist.org/observations/404845004" title="View observation on iNaturalist">European Starling</a></figcaption></figure><figure><a href="https://static.inaturalist.org/photos/743529775/original.jpg"><img src="https://static.inaturalist.org/photos/743529775/small.jpg" alt="American Robin" loading="lazy" data-width="2048" data-height="1365"></a><figcaption><a href="https://www.inaturalist.org/observations/404847640" title="View observation on iNaturalist">American Robin</a></figcaption></figure>
+    </captioned-image-gallery>
+    
+    <div class="beat-meta beat-row2">
+      <a href="/2026/Sep/30/sighting-404844538/" rel="bookmark">30th Sep 2026</a>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+<h3 class="blog-mixed-list-year">Sept. 29, 2026</h3>
+
+
+
+
+
+
+<div class="quote segment" data-type="quotation" data-id="2395">
+  <blockquote cite="https://www.anthropic.com/research/glm-5-3-and-the-spread-of-advanced-cyber-capabilities"><p>We evaluate several models on 100 tasks from the [internal Binary Exploitation benchmark] (selected at random), and find that GLM-5.3 develops full control flow hijacks in 4% of the trials; Claude Mythos Preview did so in 6%. Although GLM-5.3 performs below Claude Mythos Preview here, a meaningful threshold has clearly been crossed: earlier models, like Claude Opus 4.6 and GLM-5.2, do not succeed in any of them.</p></blockquote>
+  <p class="cite">&mdash; <a href="https://www.anthropic.com/research/glm-5-3-and-the-spread-of-advanced-cyber-capabilities">Anthropic Frontier Red Team</a>, <span class="context">GLM-5.3 and the spread of advanced cyber capabilities</span></p>
+  
+  <p class="date-and-tags">
+    <a href="/2026/Sep/29/anthropic-frontier-red-team/" rel="bookmark">#</a>
+    <a href="/2026/Sep/29/anthropic-frontier-red-team/">10:20 pm</a>
+     / <a href="/tags/anthropic/">anthropic</a>, <a href="/tags/generative-ai/">generative-ai</a>, <a href="/tags/ai-security-research/">ai-security-research</a>, <a href="/tags/glm/">glm</a>, <a href="/tags/ai/">ai</a>, <a href="/tags/ai-in-china/">ai-in-china</a>, <a href="/tags/llms/">llms</a>
+  </p>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="beat segment beat-sighting" data-type="beat" data-id="4971">
+  <div class="beat-content">
+    <div class="beat-row1">
+      <a class="beat-label sighting" href="/elsewhere/sighting/">Sighting</a>
+      <span class="beat-title"><a href="/2026/Sep/29/sighting-404551608/">12:47 PM</a></span>
+      <span class="beat-commit">&mdash; California Brown Pelican, in San Francisco Green Connection #1 Expanded, US, CA</span>
+    </div>
+    <captioned-image-gallery>
+      <figure><a href="https://static.inaturalist.org/photos/742940191/original.jpg"><img src="https://static.inaturalist.org/photos/742940191/small.jpg" alt="California Brown Pelican" loading="lazy" data-width="2048" data-height="1365"></a><figcaption><a href="https://www.inaturalist.org/observations/404551608" title="View observation on iNaturalist">California Brown Pelican</a></figcaption></figure><figure><a href="https://static.inaturalist.org/photos/742940311/original.jpg"><img src="https://static.inaturalist.org/photos/742940311/small.jpg" alt="California Brown Pelican" loading="lazy" data-width="2048" data-height="1365"></a><figcaption><a href="https://www.inaturalist.org/observations/404551608" title="View observation on iNaturalist">California Brown Pelican</a></figcaption></figure><figure><a href="https://static.inaturalist.org/photos/742940498/original.jpg"><img src="https://static.inaturalist.org/photos/742940498/small.jpg" alt="California Brown Pelican" loading="lazy" data-width="2048" data-height="1365"></a><figcaption><a href="https://www.inaturalist.org/observations/404551608" title="View observation on iNaturalist">California Brown Pelican</a></figcaption></figure>
+    </captioned-image-gallery>
+    
+    <div class="beat-meta beat-row2">
+      <a href="/2026/Sep/29/sighting-404551608/" rel="bookmark">29th Sep 2026</a>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="note segment beat-comment" data-type="beat" data-id="4972">
+  <p class="comment-source-bar"><a class="beat-label comment" href="/elsewhere/comment/">Comment</a> <img class="beat-favicon" src="https://www.google.com/s2/favicons?domain=news.ycombinator.com&amp;sz=128" alt="" width="14" height="14" loading="lazy"> <a href="https://news.ycombinator.com/item?id=49896586#49898129">My comment</a> on <a href="https://news.ycombinator.com/item?id=49896586">GPT 6.1 Sol: Near-Astra intelligence for a fifth of the price</a> &mdash; Hacker News</p>
+
+  
+  <p>I'm a bit late with the pelicans because I was live-blogging the keynote: <a href="https://simonwillison.net/2026/Sep/29/openai-devday-2026-live-blog/">https://simonwillison.net/2026/Sep/29/openai-devday-2026-liv...</a></p>
+<p>Here they are for GPT-6.1-Sol: <a href="https://tools.simonwillison.net/markdown-svg-renderer?url=https%3A%2F%2Fgist.github.com%2Fsimonw%2F4aa871683dae5c566129a6028fbc7f21">https://tools.simonwillison.net/markdown-svg-renderer?url=ht...</a></p>
+<p>They're not notably different from the GPT-6 family pelicans: <a href="https://static.simonwillison.net/static/2026/gpt-pelicans-grid.html">https://static.simonwillison.net/static/2026/gpt-pelicans-gr...</a></p>
+  
+  <p class="date-and-tags">
+    <a href="/2026/Sep/29/hn-49898129/" rel="bookmark">#</a>
+    <a href="/2026/Sep/29/hn-49898129/">6:27 pm</a>
+     / <a href="/tags/generative-ai/">generative-ai</a>, <a href="/tags/gpt/">gpt</a>, <a href="/tags/openai/">openai</a>, <a href="/tags/pelican-riding-a-bicycle/">pelican-riding-a-bicycle</a>, <a href="/tags/ai/">ai</a>, <a href="/tags/llms/">llms</a>
+  </p>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="beat segment" data-type="beat" data-id="4973">
+  
+  <div class="beat-content">
+    <div class="beat-row1">
+      
+        <a class="beat-label tool" href="/elsewhere/tool/">Tool</a>
+      
+      <span class="beat-title"><a href="https://tools.simonwillison.net/photo-scrubber">Photo Scrubber — local face blur &amp; metadata removal</a></span>
+      
+    </div>
+    <div class="beat-note blogmark-body"><p>I took a photograph of some protesters, then thought about how I don't like sharing photographs of strangers with identifiable faces. I <a href="https://github.com/simonw/tools/commit/aa733ecc3458d5703e3b40c84507ae362f5fb294">had GPT-6 Astra build</a> this experimental tool that would identify faces and automatically blur them out.</p>
+<p>It uses Google's <a href="https://developers.google.com/edge/mediapipe/solutions/guide">MediaPipe</a> C++ library, compiled to WebAssembly via <a href="https://www.npmjs.com/package/@mediapipe/tasks-vision">@mediapipe/tasks-vision</a>, plus the <a href="https://sites.google.com/view/perception-cv4arvr/blazeface">BlazeFace</a> face detection model.</p></div>
+    <div class="beat-meta beat-row2">
+      <a href="/2026/Sep/29/photo-scrubber/" rel="bookmark">29th Sep 2026, 4:45 pm</a> &middot; <a href="/tags/tools/">tools</a>, <a href="/tags/photography/">photography</a>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+<div class="entry segment" data-type="entry" data-id="9505">
+  <h3><a href="/2026/Sep/29/openai-devday-2026-live-blog/" rel="bookmark">OpenAI DevDay 2026 live blog</a></h3>
+  
+    <div class="card-container">
+      <a href="/2026/Sep/29/openai-devday-2026-live-blog/"><img src="https://static.simonwillison.net/static/2026/live-20260929-092441.webp" alt="Visit OpenAI DevDay 2026 live blog"></a>
+    </div>
+  
+  <p>
+    <p>I’m at <a href="https://devday.openai.com/">OpenAI DevDay</a> today, in Fort Mason, San Francisco. Same as <a href="https://simonwillison.net/2025/Oct/6/openai-devday-live-blog/">last year</a> I’ll be live blogging the keynote and some other notes during the day.</p>
+
+
+    <span style="font-size: 0.9em">[... <a href="/2026/Sep/29/openai-devday-2026-live-blog/">45 words</a>]</span>
+  </p>
+  <div class="entryFooter">
+  <a href="/2026/Sep/29/openai-devday-2026-live-blog/" title="Permalink for &quot;OpenAI DevDay 2026 live blog&quot;">3:55 pm</a> / <a href="/tags/ai/">ai</a>, <a href="/tags/openai/">openai</a>, <a href="/tags/generative-ai/">generative-ai</a>, <a href="/tags/llms/">llms</a>, <a href="/tags/coding-agents/">coding-agents</a>, <a href="/tags/live-blog/">live-blog</a>, <a href="/tags/openai-devday/">openai-devday</a>
+  </div>
+</div> <!-- end div.entry -->
+
+
+
+
+
+
+
+
+
+
+
+<h3 class="blog-mixed-list-year">Sept. 28, 2026</h3>
+
+
+
+
+
+
+
+
+
+
+<div class="beat segment" data-type="beat" data-id="4979">
+  
+  <div class="beat-content">
+    <div class="beat-row1">
+      
+        <a class="beat-label release" href="/elsewhere/release/">Release</a>
+      
+      <span class="beat-title"><a href="https://github.com/simonw/llm-anthropic/releases/tag/0.30">llm-anthropic 0.30</a></span>
+      
+    </div>
+    <div class="beat-note blogmark-body"><p>In addition to Claude Sonnet 5.5, this release adds the ability to run <code>llm anthropic refresh</code> to refresh the list of Anthropic models directly from their API - which means I don't need to push a new release just to add support for a newly released model.</p>
+<p>I also added an <code>llm anthropic count</code> command which can use their free token counting API to return a count of tokens that will be used by any prompt, before you send that prompt.</p></div>
+    <div class="beat-meta beat-row2">
+      <a href="/2026/Sep/28/llm-anthropic/" rel="bookmark">28th Sep 2026, 11:06 pm</a> &middot; <a href="/tags/llm/">llm</a>, <a href="/tags/anthropic/">anthropic</a>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+<div class="blogmark segment" data-type="blogmark" data-id="9658">
+  <p><strong><a href="https://www.anthropic.com/claude-sonnet-5-5">Claude Sonnet 5.5</a></strong>.
+    New Sonnet model from Anthropic today. They say it "runs 30%+ faster, and costs up to 30% less for most work" - it's priced the same as Sonnet 5 but appears to beat it on every benchmark, and should be cheaper to run as well.</p>
+<p><a href="https://tools.simonwillison.net/markdown-svg-renderer?url=https%3A%2F%2Fgist.github.com%2Fsimonw%2F1d85a9be7f3ecce26e7f1569161a0d01">Here are some pelicans riding bicycles</a>. Sonnet 5.5 suffered from <a href="https://simonwillison.net/2026/Sep/22/opus-and-sol-and-luna/#claude-opus-5-5-max-over-thinks-to-the-point-of-breaking">the same bug as Opus 5.5</a>: the "max" thinking effort pelican thought for 128,000 tokens (at a cost of $1.28) before running out of tokens and failing to produce an SVG.</p>
+<p>Here's the pelican it gave me for thinking effort "xhigh", at a cost of 5.74 cents and taking 41 seconds:</p>
+<p><img alt="It's good- correct bicycle frame, legs either side of the frame, feet touching the pedals, chain in the right place, it is wearing a misshapen blue bicycle helmet though." src="https://static.simonwillison.net/static/2026/claude-sonnet-5.5-pelican-xhigh.webp" /></p>
+<p>Sonnet 5.5 appears to be almost as good as Opus 5.5 on some coding tasks, including various <a href="https://x.com/claudeai/status/2104674987164782598">viral 3D animation tricks</a>.</p>
+<p>The most interesting thing about Sonnet 5.5 is that it's now the model used for the free tier on <a href="https://claude.ai/">claude.ai</a>. OpenAI's ChatGPT free tier uses Luna 5.6, which means Anthropic currently have a much more capable free offering.</p>
+<p>I ran this prompt against that free tier:</p>
+<blockquote>
+<p><code>build me an HTML page that renders a three-dimensional pelican riding a bicycle using WebGL</code></p>
+</blockquote>
+<p>And got back <a href="https://static.simonwillison.net/static/2026/claude-sonnet-5.5-free-3d-pelican.html">this page</a>, which is a solid effort.</p>
+<p>Anthropic's announcement reiterates that Haiku 5.5 will be available "in the coming weeks". I really hope that one is price-competitive with GPT-6 Luna!</p>
+  
+  <p class="date-and-tags">
+    <a href="/2026/Sep/28/claude-sonnet-5-5/" rel="bookmark">#</a>
+    <a href="/2026/Sep/28/claude-sonnet-5-5/">10:07 pm</a>
+     / <a href="/tags/ai/">ai</a>, <a href="/tags/generative-ai/">generative-ai</a>, <a href="/tags/llms/">llms</a>, <a href="/tags/anthropic/">anthropic</a>, <a href="/tags/claude/">claude</a>, <a href="/tags/pelican-riding-a-bicycle/">pelican-riding-a-bicycle</a>, <a href="/tags/llm-release/">llm-release</a>
+  </p>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="quote segment" data-type="quotation" data-id="2394">
+  <blockquote cite="https://twitter.com/joedaroo/status/2104335929293127851"><p>To say that we were surprised at the jump and suddenness of the capabilities of our models when it came to “cyber” or “swarming” or “message boards” or anything else related to the incidents is an understatement. Security posture takes time to develop. It’s not just about hardening the systems at play; you have to ingrain it in the culture of the company. The literal people themselves in your organization have to change and evolve with it. These jumps in capabilities were so fast and so sudden that they created an extremely difficult problem. [...]</p>
+<p>So today my hope is that everyone around the world can look at their own organization and say: how can I deal with a surprise or a sudden jump in AI capability? Are my people, my systems, or my processes resilient to surprises? Do my teams know what to do when something goes wrong? Do I have the right incident response? The right comms and messaging? Do I have the right people ready to go when capabilities jump?</p></blockquote>
+  <p class="cite">&mdash; <a href="https://twitter.com/joedaroo/status/2104335929293127851">@joedaroo</a>, <span class="context">Agent Security at OpenAI, <a href="https://twitter.com/rocketalignment/status/2104646956551422036">identity confirmed</a> by The Information's Rocket Drew</span></p>
+  
+  <p class="date-and-tags">
+    <a href="/2026/Sep/28/joedaroo/" rel="bookmark">#</a>
+    <a href="/2026/Sep/28/joedaroo/">7:11 pm</a>
+     / <a href="/tags/generative-ai/">generative-ai</a>, <a href="/tags/ai-security-research/">ai-security-research</a>, <a href="/tags/openai/">openai</a>, <a href="/tags/ai/">ai</a>, <a href="/tags/llms/">llms</a>
+  </p>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="beat segment beat-sighting" data-type="beat" data-id="4970">
+  <div class="beat-content">
+    <div class="beat-row1">
+      <a class="beat-label sighting" href="/elsewhere/sighting/">Sighting</a>
+      <span class="beat-title"><a href="/2026/Sep/28/sighting-404239413/">11:23 AM</a></span>
+      <span class="beat-commit">&mdash; Anna&#x27;s Hummingbird, in Monterey Bay National Marine Sanctuary, CA, US, CA</span>
+    </div>
+    <captioned-image-gallery>
+      <figure><a href="https://static.inaturalist.org/photos/742324217/original.jpg"><img src="https://static.inaturalist.org/photos/742324217/large.jpg" alt="Anna&#x27;s Hummingbird" loading="lazy" data-width="2048" data-height="1365"></a><figcaption><a href="https://www.inaturalist.org/observations/404239413" title="View observation on iNaturalist">Anna&#x27;s Hummingbird</a></figcaption></figure>
+    </captioned-image-gallery>
+    
+    <div class="beat-meta beat-row2">
+      <a href="/2026/Sep/28/sighting-404239413/" rel="bookmark">28th Sep 2026</a>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="quote segment" data-type="quotation" data-id="2393">
+  <blockquote cite="https://www.threads.com/share/_oWfPufYJ/"><p>Bad news on the MX Keys Mini pickup. Usman showed up at your building around 9:15 and waited, messaged a bunch of times, and nobody came down. He left angry at 9:38 and left a negative rating.</p>
+<p>Worse, my auto-reply told him "Yep I'm here!" at 9:27 when you clearly weren't available, which is on me. That's a bad look and it made the no-show worse.
+I've sent him an apology from your account owning it and offering to try again another day.</p>
+<p>But the negative rating is real, and I should probably stop the auto-replies from claiming you're home when I can't verify that. Want me to change the pickup replies so they don't promise you're there?</p></blockquote>
+  <p class="cite">&mdash; <a href="https://www.threads.com/share/_oWfPufYJ/">Muse AI Agent</a>, <span class="context">working on behalf of @matt.j.robb</span></p>
+  
+  <p class="date-and-tags">
+    <a href="/2026/Sep/28/muse-ai-agent/" rel="bookmark">#</a>
+    <a href="/2026/Sep/28/muse-ai-agent/">4:01 am</a>
+     / <a href="/tags/meta/">meta</a>, <a href="/tags/generative-ai/">generative-ai</a>, <a href="/tags/muse-agent/">muse-agent</a>, <a href="/tags/ai/">ai</a>, <a href="/tags/general-agents/">general-agents</a>, <a href="/tags/llms/">llms</a>
+  </p>
+
+</div>
+
+
+
+
+
+
+
+<h3 class="blog-mixed-list-year">Sept. 27, 2026</h3>
+
+
+<div class="entry segment" data-type="entry" data-id="9504">
+  <h3><a href="/2026/Sep/27/2026-in-llms-so-far/" rel="bookmark">2026 in LLMs (so far)</a></h3>
+  
+    <div class="card-container">
+      <a href="/2026/Sep/27/2026-in-llms-so-far/"><img src="https://static.simonwillison.net/static/2026/2026-in-llms/simon-willison-2026-in-llms-png.001.webp" alt="Visit 2026 in LLMs (so far)"></a>
+    </div>
+  
+  <p>
+    <p>On Friday I gave the closing keynote at the <a href="https://www.wearedevelopers.com/world-congress-north-america">WeAreDevelopers World Congress North America</a> in San Jose. I tied together the key trends from the past year into a chronological exploration of everything that happened in 2026. The video <a href="https://www.youtube.com/watch?v=GAkIytR7vcc">is on YouTube</a>; here are my annotated slides and notes to accompany the talk.</p>
+
+
+    <span style="font-size: 0.9em">[... <a href="/2026/Sep/27/2026-in-llms-so-far/">7,771 words</a>]</span>
+  </p>
+  <div class="entryFooter">
+  <a href="/2026/Sep/27/2026-in-llms-so-far/" title="Permalink for &quot;2026 in LLMs (so far)&quot;">11:54 pm</a> / <a href="/tags/ai/">ai</a>, <a href="/tags/generative-ai/">generative-ai</a>, <a href="/tags/llms/">llms</a>, <a href="/tags/annotated-talks/">annotated-talks</a>, <a href="/tags/ai-security-research/">ai-security-research</a>, <a href="/tags/openai-hugging-face-incident/">openai-hugging-face-incident</a>
+  </div>
+</div> <!-- end div.entry -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="note segment beat-comment" data-type="beat" data-id="4967">
+  <p class="comment-source-bar"><a class="beat-label comment" href="/elsewhere/comment/">Comment</a> <img class="beat-favicon" src="https://www.google.com/s2/favicons?domain=news.ycombinator.com&amp;sz=128" alt="" width="14" height="14" loading="lazy"> <a href="https://news.ycombinator.com/item?id=49851693#49871741">My comment</a> on <a href="https://news.ycombinator.com/item?id=49851693">S3 Is the Future, S3 Is the Past</a> &mdash; Hacker News</p>
+
+  
+  <p>One thing I find notable about S3 today is that, while it used to drop in price reasonably often, there hasn't been a price drop in <em>a full decade</em>:</p>
+<pre><code>2006-03-14  $0.150/GB-month
+2010-11-01  $0.140/GB-month
+2012-02-01  $0.125/GB-month
+2012-12-01  $0.095/GB-month
+2014-02-01  $0.085/GB-month
+2014-04-01  $0.030/GB-month
+2016-12-01  $0.023/GB-month
+</code></pre>
+<p>Today it's still $0.023/GB-month.</p>
+  
+  <p class="date-and-tags">
+    <a href="/2026/Sep/27/hn-49871741/" rel="bookmark">#</a>
+    <a href="/2026/Sep/27/hn-49871741/">11:09 pm</a>
+     / <a href="/tags/amazon-web-services/">amazon-web-services</a>, <a href="/tags/s3/">s3</a>
+  </p>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="beat segment" data-type="beat" data-id="4968">
+  
+  <div class="beat-content">
+    <div class="beat-row1">
+      
+        <a class="beat-label tool" href="/elsewhere/tool/">Tool</a>
+      
+      <span class="beat-title"><a href="https://tools.simonwillison.net/bluesky-bot-check">Bluesky reply bot checker</a></span>
+      
+    </div>
+    <div class="beat-note blogmark-body"><p>Automated reply bots on Twitter are a <em>scourge</em> - as someone with a decent number of followers I attract a swarm of these, such that anything I post there attracts dozens of mindless automated replies.</p>
+<p>They've started manifesting on Bluesky as well.</p>
+<p>Unlike Twitter, Bluesky still has a freely available and useful API. The lack of such a thing doesn't slow down the bots, but it does make investigating them a lot more frustrating.</p>
+<p>So I had Opus 5.5 <a href="https://github.com/simonw/tools/pull/348">vibe code this tool</a>, which examines any Bluesky profile for evidence of a likely reply bot.</p>
+<p>It looks for signals like replies posted within seconds of other posts from the same account, or accounts that never post their own content (or images or links) but instead consistently reply to messages from other, higher-follower users.</p>
+<p>It also looks for question marks, because I'm <em>extra</em> infuriated by reply bots that trick me into wasting my time answering a question that no human ever posed.</p></div>
+    <div class="beat-meta beat-row2">
+      <a href="/2026/Sep/27/bluesky-bot-check/" rel="bookmark">27th Sep 2026, 6:41 pm</a> &middot; <a href="/tags/bluesky/">bluesky</a>, <a href="/tags/twitter/">twitter</a>, <a href="/tags/vibe-coding/">vibe-coding</a>, <a href="/tags/ai-misuse/">ai-misuse</a>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+<h3 class="blog-mixed-list-year">Sept. 26, 2026</h3>
+
+
+
+
+
+
+
+
+
+
+<div class="beat segment" data-type="beat" data-id="4966">
+  
+  <div class="beat-content">
+    <div class="beat-row1">
+      
+        <a class="beat-label tool" href="/elsewhere/tool/">Tool</a>
+      
+      <span class="beat-title"><a href="https://tools.simonwillison.net/kakapo-party">Kākāpō Party</a></span>
+      
+    </div>
+    <div class="beat-note blogmark-body"><p>I presented a closing keynote for the <a href="https://www.wearedevelopers.com/world-congress-north-america">WeAreDevelopers World Congress North America</a> yesterday. As <a href="https://simonwillison.net/2019/Dec/10/better-presentations/">a STAR moment</a> I decided to weave in references to the record breaking <a href="https://www.doc.govt.nz/news/media-releases/2026-media-releases/kakapo-population-reaches-new-milestone/">kākāpō breeding season</a> we had in 2026.</p>
+<p>For my closing slide I wanted to celebrate, and I had seen some buzz around how good Claude Opus 5.5 was at creating pixel art animations. So I rounded up three Kakapo photos from Google image search and dropped them into Claude with this prompt:</p>
+<blockquote>
+<p><code>Here are some photos of kakapo parrots just to remind you what they look like</code></p>
+<p><code>I need you to make an animation in animated pixel art on HTML 5 canvas of obviously pixel art kakapo jumping up and down having a party with confetti and suchlike - there should be at least 20 of them</code></p>
+</blockquote>
+<p>Here's <a href="https://claude.ai/share/43bec0be-a0a3-4737-bfac-34894af34ddc">the transcript</a>, and this is the <a href="https://tools.simonwillison.net/kakapo-party">resulting page</a>. It's pretty great!</p>
+<p>I wanted to embed it in a Keynote presentation file, so I downloaded the HTML and told a local Claude Code session:</p>
+<blockquote>
+<p><code>Make me a video of file:///Users/simon/Downloads/kakapo-party.html - you need to load it in a browser and click on it a few times to get the confetti effect, the video should be 15s long</code></p>
+<p><code>don't start clicking until 3s in</code></p>
+<p><code>make sure several clicks are spread around the clickable area</code></p>
+</blockquote>
+<p>Claude Code used Playwright (<a href="https://gisthost.github.io/?368b481fba654c4fb84d90188da77581/page-001.html">transcript here</a>) and produced this video, which was exactly what I needed for my final slide:</p>
+<p><video
+    controls="controls"
+    preload="none"
+    poster="https://static.simonwillison.net/static/2026/kakapo-party-first-frame.webp"
+    width="1280"
+    height="720"
+    style="display: block; width: 100%; height: auto;"
+  >
+    <source src="https://static.simonwillison.net/static/2026/kakapo-party-small.mp4" type="video/mp4" />
+    Your browser does not support HTML5 video.
+  </video>
+</p>
+
+<p>Here's the full Playwright script it used, which was pleasingly short:</p>
+<pre><span class="pl-c"># /// script</span>
+<span class="pl-c"># dependencies = ["playwright"]</span>
+<span class="pl-c"># ///</span>
+<span class="pl-k">import</span> <span class="pl-s1">time</span>
+<span class="pl-k">from</span> <span class="pl-s1">playwright</span>.<span class="pl-s1">sync_api</span> <span class="pl-k">import</span> <span class="pl-s1">sync_playwright</span>
+<span class="pl-c1">W</span>, <span class="pl-c1">H</span> <span class="pl-c1">=</span> <span class="pl-c1">1280</span>, <span class="pl-c1">720</span>
+<span class="pl-c"># Canvas fills the viewport; spread clicks across corners, edges and centre</span>
+<span class="pl-s1">clicks</span> <span class="pl-c1">=</span> [
+    (<span class="pl-c1">3.0</span>, <span class="pl-c1">640</span>, <span class="pl-c1">360</span>),   <span class="pl-c"># centre</span>
+    (<span class="pl-c1">4.2</span>, <span class="pl-c1">160</span>, <span class="pl-c1">120</span>),   <span class="pl-c"># top-left</span>
+    (<span class="pl-c1">5.4</span>, <span class="pl-c1">1120</span>, <span class="pl-c1">120</span>),  <span class="pl-c"># top-right</span>
+    (<span class="pl-c1">6.6</span>, <span class="pl-c1">180</span>, <span class="pl-c1">600</span>),   <span class="pl-c"># bottom-left</span>
+    (<span class="pl-c1">7.8</span>, <span class="pl-c1">1100</span>, <span class="pl-c1">600</span>),  <span class="pl-c"># bottom-right</span>
+    (<span class="pl-c1">9.0</span>, <span class="pl-c1">640</span>, <span class="pl-c1">100</span>),   <span class="pl-c"># top-centre</span>
+    (<span class="pl-c1">10.0</span>, <span class="pl-c1">380</span>, <span class="pl-c1">380</span>),  <span class="pl-c"># mid-left</span>
+    (<span class="pl-c1">11.0</span>, <span class="pl-c1">900</span>, <span class="pl-c1">380</span>),  <span class="pl-c"># mid-right</span>
+    (<span class="pl-c1">12.2</span>, <span class="pl-c1">640</span>, <span class="pl-c1">620</span>),  <span class="pl-c"># bottom-centre</span>
+    (<span class="pl-c1">13.2</span>, <span class="pl-c1">640</span>, <span class="pl-c1">300</span>),  <span class="pl-c"># finale centre</span>
+]
+<span class="pl-k">with</span> <span class="pl-en">sync_playwright</span>() <span class="pl-k">as</span> <span class="pl-s1">p</span>:
+    <span class="pl-s1">b</span> <span class="pl-c1">=</span> <span class="pl-s1">p</span>.<span class="pl-c1">chromium</span>.<span class="pl-c1">launch</span>()
+    <span class="pl-s1">ctx</span> <span class="pl-c1">=</span> <span class="pl-s1">b</span>.<span class="pl-c1">new_context</span>(<span class="pl-s1">viewport</span><span class="pl-c1">=</span>{<span class="pl-s">"width"</span>:<span class="pl-c1">W</span>,<span class="pl-s">"height"</span>:<span class="pl-c1">H</span>}, <span class="pl-s1">record_video_dir</span><span class="pl-c1">=</span><span class="pl-s">"vids"</span>, <span class="pl-s1">record_video_size</span><span class="pl-c1">=</span>{<span class="pl-s">"width"</span>:<span class="pl-c1">W</span>,<span class="pl-s">"height"</span>:<span class="pl-c1">H</span>})
+    <span class="pl-s1">page</span> <span class="pl-c1">=</span> <span class="pl-s1">ctx</span>.<span class="pl-c1">new_page</span>()
+    <span class="pl-s1">t0</span> <span class="pl-c1">=</span> <span class="pl-s1">time</span>.<span class="pl-c1">time</span>()
+    <span class="pl-s1">page</span>.<span class="pl-c1">goto</span>(<span class="pl-s">"file:///Users/simon/Downloads/kakapo-party.html"</span>)
+    <span class="pl-k">for</span> <span class="pl-s1">t</span>,<span class="pl-s1">x</span>,<span class="pl-s1">y</span> <span class="pl-c1">in</span> <span class="pl-s1">clicks</span>:
+        <span class="pl-s1">time</span>.<span class="pl-c1">sleep</span>(<span class="pl-en">max</span>(<span class="pl-c1">0</span>, <span class="pl-s1">t</span><span class="pl-c1">-</span>(<span class="pl-s1">time</span>.<span class="pl-c1">time</span>()<span class="pl-c1">-</span><span class="pl-s1">t0</span>)))
+        <span class="pl-s1">page</span>.<span class="pl-c1">mouse</span>.<span class="pl-c1">click</span>(<span class="pl-s1">x</span>,<span class="pl-s1">y</span>)
+    <span class="pl-s1">time</span>.<span class="pl-c1">sleep</span>(<span class="pl-en">max</span>(<span class="pl-c1">0</span>, <span class="pl-c1">16.0</span><span class="pl-c1">-</span>(<span class="pl-s1">time</span>.<span class="pl-c1">time</span>()<span class="pl-c1">-</span><span class="pl-s1">t0</span>)))
+    <span class="pl-s1">ctx</span>.<span class="pl-c1">close</span>(); <span class="pl-s1">b</span>.<span class="pl-c1">close</span>()</pre></div>
+    <div class="beat-meta beat-row2">
+      <a href="/2026/Sep/26/kakapo-party/" rel="bookmark">26th Sep 2026, 11:39 pm</a> &middot; <a href="/tags/kakapo/">kakapo</a>, <a href="/tags/speaking/">speaking</a>, <a href="/tags/playwright/">playwright</a>, <a href="/tags/claude-code/">claude-code</a>, <a href="/tags/generative-ai/">generative-ai</a>, <a href="/tags/ai/">ai</a>, <a href="/tags/llms/">llms</a>, <a href="/tags/animation/">animation</a>, <a href="/tags/anthropic/">anthropic</a>, <a href="/tags/claude/">claude</a>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+<h3 class="blog-mixed-list-year">Sept. 25, 2026</h3>
+
+
+
+
+
+
+<div class="quote segment" data-type="quotation" data-id="2392">
+  <blockquote cite="https://daringfireball.net/linked/2026/09/25/aten-muse"><p>Muse is getting a lot of attention — including mine — because it’s both groundbreaking technically (each user gets their own entire persistent Linux VM running in Meta’s cloud) <em>and</em> because it’s packaged in an easy-to-install easy-to-use way. It’s literally presented as <a href="https://daringfireball.net/linked/2026/09/24/song-meta-muse-cute">a cute mascot</a>. It’s the first consumer-accessible agentic AI system, and Meta has truly done an amazing job with that. But it’s a genuinely open question whether consumers have any understanding what this means. If you buy a power saw that can cut your fingers off, you are almost certainly aware that you are buying a power saw that can sever your fingers. [...] I don’t think people realize how powerful — and thus dangerous — Muse is, especially if it’s running on your Mac.</p></blockquote>
+  <p class="cite">&mdash; <a href="https://daringfireball.net/linked/2026/09/25/aten-muse">John Gruber</a>, <span class="context">Muse Looks Cute, but Looks are Deceiving</span></p>
+  
+  <p class="date-and-tags">
+    <a href="/2026/Sep/25/john-gruber/" rel="bookmark">#</a>
+    <a href="/2026/Sep/25/john-gruber/">5:22 pm</a>
+     / <a href="/tags/meta/">meta</a>, <a href="/tags/ai/">ai</a>, <a href="/tags/llms/">llms</a>, <a href="/tags/general-agents/">general-agents</a>, <a href="/tags/generative-ai/">generative-ai</a>, <a href="/tags/john-gruber/">john-gruber</a>, <a href="/tags/muse-agent/">muse-agent</a>, <a href="/tags/muse/">muse</a>
+  </p>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="beat segment beat-sighting" data-type="beat" data-id="4964">
+  <div class="beat-content">
+    <div class="beat-row1">
+      <a class="beat-label sighting" href="/elsewhere/sighting/">Sighting</a>
+      <span class="beat-title"><a href="/2026/Sep/25/sighting-403293902/">7:07 PM – 7:27 PM</a></span>
+      <span class="beat-commit">&mdash; Northern Gannet, Great Blue Heron, California Brown Pelican, in Monterey Bay National Marine Sanctuary, CA, US, CA</span>
+    </div>
+    <captioned-image-gallery>
+      <figure><a href="https://static.inaturalist.org/photos/740453177/original.jpg"><img src="https://static.inaturalist.org/photos/740453177/small.jpg" alt="Northern Gannet" loading="lazy" data-width="2048" data-height="1366"></a><figcaption><a href="https://www.inaturalist.org/observations/403293902" title="View observation on iNaturalist">Northern Gannet</a></figcaption></figure><figure><a href="https://static.inaturalist.org/photos/740453341/original.jpg"><img src="https://static.inaturalist.org/photos/740453341/small.jpg" alt="Great Blue Heron" loading="lazy" data-width="2048" data-height="1365"></a><figcaption><a href="https://www.inaturalist.org/observations/403294028" title="View observation on iNaturalist">Great Blue Heron</a></figcaption></figure><figure><a href="https://static.inaturalist.org/photos/740454506/original.jpg"><img src="https://static.inaturalist.org/photos/740454506/small.jpg" alt="California Brown Pelican" loading="lazy" data-width="2048" data-height="1365"></a><figcaption><a href="https://www.inaturalist.org/observations/403294272" title="View observation on iNaturalist">California Brown Pelican</a></figcaption></figure>
+    </captioned-image-gallery>
+    <div class="beat-note blogmark-body"><p>New 200-800mm Canon EF lens got me my best photo of <a href="https://simonwillison.net/2026/Aug/15/sighting-391300422/">Morris</a> yet. They really like hanging out under that sign in the harbor!</p></div>
+    <div class="beat-meta beat-row2">
+      <a href="/2026/Sep/25/sighting-403293902/" rel="bookmark">25th Sep 2026</a> &middot; <a href="/tags/photography/">photography</a>, <a href="/tags/wildlife/">wildlife</a>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+<h3 class="blog-mixed-list-year">Sept. 24, 2026</h3>
+
+
+
+
+
+
+
+<div class="note segment" data-type="note" data-id="628">
+  <p>The more time I spend working with coding agents, the more convinced I am that they make software engineering even harder.</p>
+<p>We can do amazing things with them, but unlocking their full potential requires extraordinary discipline and knowledge.</p>
+  
+  <p class="date-and-tags">
+    <a href="/2026/Sep/24/harder/" rel="bookmark">#</a>
+    <a href="/2026/Sep/24/harder/">11:31 pm</a>
+     / <a href="/tags/coding-agents/">coding-agents</a>, <a href="/tags/ai/">ai</a>, <a href="/tags/llms/">llms</a>
+  </p>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="beat segment" data-type="beat" data-id="4962">
+  
+  <div class="beat-content">
+    <div class="beat-row1">
+      
+        <a class="beat-label release" href="/elsewhere/release/">Release</a>
+      
+      <span class="beat-title"><a href="https://github.com/simonw/commit-rewriter/releases/tag/0.2">commit-rewriter 0.2</a></span>
+      
+    </div>
+    <div class="beat-note blogmark-body"><blockquote>
+<p>Support for branches other than the default branch. Use <code>uvx commit-rewriter --branch other</code> to run against another branch. <a href="https://github.com/simonw/commit-rewriter/issues/3">#3</a></p>
+</blockquote></div>
+    <div class="beat-meta beat-row2">
+      <a href="/2026/Sep/24/commit-rewriter/" rel="bookmark">24th Sep 2026, 8:06 pm</a> &middot; <a href="/tags/git/">git</a>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="beat segment" data-type="beat" data-id="4963">
+  
+  <div class="beat-content">
+    <div class="beat-row1">
+      
+        <a class="beat-label release" href="/elsewhere/release/">Release</a>
+      
+      <span class="beat-title"><a href="https://github.com/simonw/datasette/releases/tag/1.0a41">datasette 1.0a41</a></span>
+      
+    </div>
+    <div class="beat-note blogmark-body"><p>Alec Garcia added <a href="https://docs.datasette.io/en/latest/internals.html#internals-telemetry">support for OpenTelemetry</a> to Datasette in this release.</p>
+<p>I've also refactored all of Datasette's modal dialogs to a single Web Component, which is now <a href="https://docs.datasette.io/en/latest/javascript_plugins.html#javascript-plugins-modals">documented for other plugins to use</a>.</p></div>
+    <div class="beat-meta beat-row2">
+      <a href="/2026/Sep/24/datasette/" rel="bookmark">24th Sep 2026, 7:15 pm</a> &middot; <a href="/tags/datasette/">datasette</a>, <a href="/tags/web-components/">web-components</a>, <a href="/tags/opentelemetry/">opentelemetry</a>, <a href="/tags/alex-garcia/">alex-garcia</a>, <a href="/tags/javascript/">javascript</a>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+<h3 class="blog-mixed-list-year">Sept. 23, 2026</h3>
+
+
+
+
+
+
+
+
+
+
+<div class="note segment beat-comment" data-type="beat" data-id="4969">
+  <p class="comment-source-bar"><a class="beat-label comment" href="/elsewhere/comment/">Comment</a> <img class="beat-favicon" src="https://www.google.com/s2/favicons?domain=news.ycombinator.com&amp;sz=128" alt="" width="14" height="14" loading="lazy"> <a href="https://news.ycombinator.com/item?id=49823195#49823961">My comment</a> on <a href="https://news.ycombinator.com/item?id=49823195">We just shipped support for the ugliest part of HTTP: Vary</a> &mdash; Hacker News</p>
+
+  
+  <p>I've been wanting this from Cloudflare <em>for years</em>.</p>
+<p>The classic problem here is if you do that thing where user agents that send "accept: text/html" get HTML, while user agents that don't get JSON or some other format.</p>
+<p>This used to be impossible to deploy behind Cloudflare caching, because they ignored the Vary header on anything other than images - so you risked caching the JSON version and then serving it up to someone who was expecting HTML.</p>
+<p>(Independent of the Cloudflare feature I ended up deciding never to use that pattern, because I prefer having URL that predictably returns HTML or JSON - I add a .json suffix to my apps to serve JSON instead.)</p>
+  
+  <p class="date-and-tags">
+    <a href="/2026/Sep/23/hn-49823961/" rel="bookmark">#</a>
+    <a href="/2026/Sep/23/hn-49823961/">11:14 pm</a>
+     / <a href="/tags/http/">http</a>, <a href="/tags/cloudflare/">cloudflare</a>
+  </p>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="beat segment" data-type="beat" data-id="4960">
+  
+  <div class="beat-content">
+    <div class="beat-row1">
+      
+        <a class="beat-label tool" href="/elsewhere/tool/">Tool</a>
+      
+      <span class="beat-title"><a href="https://tools.simonwillison.net/gemini-tts-playground">Gemini 3.8 TTS Playground</a></span>
+      
+    </div>
+    <div class="beat-note blogmark-body"><p>Google <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-8-text-to-speech/">released two new Gemini text-to-speech models</a> today - <code>gemini-3.8-flash-tts</code> and <code>gemini-3.8-flash-lite-tts</code>.</p>
+<p>They come with a library of over 2,000 voices, plus the ability to create a custom voice with "just a 30-second audio sample of your voice or a voice you have the rights to use".</p>
+<p>I <a href="https://tools.simonwillison.net/markdown-svg-renderer?url=https%3A%2F%2Fgist.github.com%2Fsimonw%2Fa82f3aef2677c623d1776092d6b21224">vibe coded</a> this bring-your-own-key playground interface with GPT-6 Astra, taking advantage of the open CORS policy of the underlying Gemini API.</p>
+<p><img alt="Screenshot of a web app for composing multi-speaker text-to-speech conversations, with a Compose panel on the left and Connection and Under the hood panels on the right. Left panel: &quot;01 Compose&quot; with a &quot;Load example&quot; button. &quot;Compose settings are saved in the URL for bookmarking or sharing. Your API key is excluded.&quot; Toggle with &quot;Single voice&quot; and &quot;Conversation&quot; (Conversation selected). &quot;Cast&quot; section with &quot;+ Add speaker&quot; button. Speaker &quot;Gus&quot;, Voice &quot;Puck&quot;, with a remove × button. Speaker &quot;Pearl&quot;, Voice &quot;Kore&quot;, with a remove × button. &quot;Give each speaker a unique name and a voice. Type to search the loaded catalog by voice ID, name, or language.&quot; &quot;Dialogue&quot; section with &quot;+ Add line&quot; button. &quot;LINE 01&quot; with up, down and × buttons; Speaker dropdown &quot;Gus&quot;; Delivery style &quot;excited and gossipy&quot;; text &quot;Pearl, have you heard? Half the flock just packed up and moved to the Pacifica pier!&quot; &quot;LINE 02&quot; with up, down and × buttons; Speaker dropdown &quot;Pearl&quot;; Delivery style &quot;calm and unimpressed&quot;; text &quot;I heard. Honestly, Gus, I don't see the appeal. We've got everything we need right here at Pillar Point Harbor.&quot; Right panel: &quot;Connection&quot; with a &quot;DIRECT API&quot; badge. &quot;Gemini API key&quot; field showing masked dots with a &quot;Show&quot; button. &quot;2,089 voices loaded. Type in any Voice field to search.&quot; &quot;Your key stays in this page's memory and is sent directly to Google. It is never saved to browser storage.&quot; &quot;Model&quot; dropdown &quot;gemini-3.8-flash-tts&quot;. &quot;Uses your Gemini API account and quota.&quot; &quot;Under the hood&quot; panel with an expanded &quot;▼ Request JSON&quot; section showing a JSON code excerpt, a &quot;Copy JSON&quot; button, and an expanded &quot;▼ Response details&quot; section showing a JSON code excerpt." src="https://static.simonwillison.net/static/2026/tts-playground.webp" /></p>
+<p>A notable feature of the API is that it makes it easy to define a full conversation between multiple characters, each with different voices and voice style instructions.</p>
+<p>Here's a short demo clip of a conversation between two pelicans debating if they should move to <a href="https://simonwillison.net/2026/Sep/12/sighting-399708714/">the Pacifica Pier</a>. I had Claude 4.5 Opus <a href="https://claude.ai/share/3597fc77-9323-4583-aeb9-b0e4c3f654a3">write the script</a> and generate <a href="https://simonwillison.net/u/vj">a URL to render it using the tool</a>.</p>
+<p><audio controls style="width: 100%">
+  <source src="https://static.simonwillison.net/static/2026/pelicans-pacifica-pier.wav" type="audio/wav">
+  Your browser does not support the audio element.
+</audio></p>
+<p>It took ~20 seconds to generate 1m 18s of audio using Gemini 3.8 Flash TTS (not the cheaper Flash-Lite), at a cost of 2.74 cents.</p></div>
+    <div class="beat-meta beat-row2">
+      <a href="/2026/Sep/23/gemini-tts-playground/" rel="bookmark">23rd Sep 2026, 5:12 pm</a> &middot; <a href="/tags/text-to-speech/">text-to-speech</a>, <a href="/tags/gemini/">gemini</a>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="beat segment" data-type="beat" data-id="4961">
+  
+  <div class="beat-content">
+    <div class="beat-row1">
+      
+        <a class="beat-label tool" href="/elsewhere/tool/">Tool</a>
+      
+      <span class="beat-title"><a href="https://tools.simonwillison.net/shadow-roots">Shadow roots, explained with live examples</a></span>
+      
+    </div>
+    <div class="beat-note blogmark-body"><p>Prompt to Fable 5.1 Medium:</p>
+<blockquote>
+<p><code>Build an artifact to explain shadow roots in CSS with interactive examples</code></p>
+</blockquote></div>
+    <div class="beat-meta beat-row2">
+      <a href="/2026/Sep/23/shadow-roots/" rel="bookmark">23rd Sep 2026, 4:37 pm</a> &middot; <a href="/tags/css/">css</a>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+<div class="blogmark segment" data-type="blogmark" data-id="9657">
+  <p><strong><a href="https://luma.com/vxuiuyvg">SF October 14th: A Birds of a Feather Session on Agentic Engineering</a></strong>.
+    I'm hosting an evening event with Jesse Vincent in San Francisco on Wednesday 14th October for people who are building weird and interesting things with and on top of coding agents.</p>
+<p>Think of it as an agentic show-and-tell:</p>
+<blockquote>
+<p>​Compare notes with other builders and experimenters on things you’re trying, what you're learning, and what you haven’t figured out yet. We’re especially interested in work you haven’t discussed publicly, odd experiments, or unfinished projects that don’t have an obvious market.</p>
+<p>​Expect one flowing conversation with an informal show-and-tell. Sharing something you’re working on is encouraged but no presentation is required.</p>
+</blockquote>
+<p>This isn't about product pitches, it's about much earlier explorations than that. This agentic AI stuff is weird! Let's celebrate and lean into that weirdness.</p>
+  
+  <p class="date-and-tags">
+    <a href="/2026/Sep/23/bof-agentic-engineering/" rel="bookmark">#</a>
+    <a href="/2026/Sep/23/bof-agentic-engineering/">2:53 am</a>
+     / <a href="/tags/events/">events</a>, <a href="/tags/ai/">ai</a>, <a href="/tags/generative-ai/">generative-ai</a>, <a href="/tags/llms/">llms</a>, <a href="/tags/coding-agents/">coding-agents</a>, <a href="/tags/jesse-vincent/">jesse-vincent</a>, <a href="/tags/agentic-engineering/">agentic-engineering</a>
+  </p>
+
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="beat segment beat-sighting" data-type="beat" data-id="4959">
+  <div class="beat-content">
+    <div class="beat-row1">
+      <a class="beat-label sighting" href="/elsewhere/sighting/">Sighting</a>
+      <span class="beat-title"><a href="/2026/Sep/23/sighting-402786744/">7:08 PM</a></span>
+      <span class="beat-commit">&mdash; California Brown Pelican, in Monterey Bay National Marine Sanctuary, CA, US, CA</span>
+    </div>
+    <captioned-image-gallery>
+      <figure><a href="https://static.inaturalist.org/photos/739462090/original.jpg"><img src="https://static.inaturalist.org/photos/739462090/small.jpg" alt="California Brown Pelican" loading="lazy" data-width="2048" data-height="1365"></a><figcaption><a href="https://www.inaturalist.org/observations/402786744" title="View observation on iNaturalist">California Brown Pelican</a></figcaption></figure><figure><a href="https://static.inaturalist.org/photos/739462134/original.jpg"><img src="https://static.inaturalist.org/photos/739462134/small.jpg" alt="California Brown Pelican" loading="lazy" data-width="2048" data-height="1365"></a><figcaption><a href="https://www.inaturalist.org/observations/402786744" title="View observation on iNaturalist">California Brown Pelican</a></figcaption></figure>
+    </captioned-image-gallery>
+    
+    <div class="beat-meta beat-row2">
+      <a href="/2026/Sep/23/sighting-402786744/" rel="bookmark">23rd Sep 2026</a>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+<h3 class="blog-mixed-list-year">Sept. 22, 2026</h3>
+
+
+<div class="entry segment" data-type="entry" data-id="9503">
+  <h3><a href="/2026/Sep/22/opus-and-sol-and-luna/" rel="bookmark">Claude Opus 5.5, GPT-6 Sol, GPT-6 Luna, and a new price war</a></h3>
+  
+    <div class="card-container">
+      <a href="/2026/Sep/22/opus-and-sol-and-luna/"><img src="https://static.simonwillison.net/static/2026/gpt-grid-card.jpg" alt="Visit Claude Opus 5.5, GPT-6 Sol, GPT-6 Luna, and a new price war"></a>
+    </div>
+  
+  <p>
+    <p>Yesterday was <a href="https://x.ai/news/grok-4-7">Grok 4.7</a> (<a href="https://news.ycombinator.com/item?id=49788838#49790209">pelicans</a>) and <a href="https://mimo.xiaomi.com/mimo-v2-6">MiMo v2.6 Flash/Pro</a> (<a href="https://news.ycombinator.com/item?id=49792730#49793480">more pelicans</a>). Today Anthropic <a href="https://www.anthropic.com/claude-opus-5-5">released Claude Opus 5.5</a>, and around an hour later OpenAI <a href="https://openai.com/index/introducing-gpt-6-sol-and-luna/">released GPT-6 Sol and GPT-6 Luna</a>. It’s going to take a while to get a good read on all of these new models, but here are my impressions so far.</p>
+
+    <span style="font-size: 0.9em">[... <a href="/2026/Sep/22/opus-and-sol-and-luna/">1,153 words</a>]</span>
+  </p>
+  <div class="entryFooter">
+  <a href="/2026/Sep/22/opus-and-sol-and-luna/" title="Permalink for &quot;Claude Opus 5.5, GPT-6 Sol, GPT-6 Luna, and a new price war&quot;">11:46 pm</a> / <a href="/tags/ai/">ai</a>, <a href="/tags/openai/">openai</a>, <a href="/tags/generative-ai/">generative-ai</a>, <a href="/tags/llms/">llms</a>, <a href="/tags/anthropic/">anthropic</a>, <a href="/tags/claude/">claude</a>, <a href="/tags/llm-pricing/">llm-pricing</a>, <a href="/tags/pelican-riding-a-bicycle/">pelican-riding-a-bicycle</a>, <a href="/tags/llm-release/">llm-release</a>, <a href="/tags/gpt/">gpt</a>, <a href="/tags/gpt-6-astra/">gpt-6-astra</a>
+  </div>
+</div> <!-- end div.entry -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="beat segment" data-type="beat" data-id="4957">
+  
+  <div class="beat-content">
+    <div class="beat-row1">
+      
+        <a class="beat-label release" href="/elsewhere/release/">Release</a>
+      
+      <span class="beat-title"><a href="https://github.com/simonw/llm/releases/tag/0.36">llm 0.36</a></span>
+      
+    </div>
+    <div class="beat-note blogmark-body"><blockquote>
+<ul>
+<li>New OpenAI models: <code>gpt-6-sol</code> for <a href="https://developers.openai.com/api/docs/models/gpt-6-sol">GPT-6 Sol</a> and <code>gpt-6-luna</code> for <a href="https://developers.openai.com/api/docs/models/gpt-6-luna">GPT-6 Luna</a>. <a href="https://github.com/simonw/llm/issues/1702">#1702</a></li>
+<li>Model plugins can now declare <code>supports_conversation = False</code> for models that only accept single-turn prompts. LLM raises <code>llm.ConversationNotSupported</code> when these models receive assistant or tool history, and <code>llm chat</code> rejects them before starting a session. See <a href="https://llm.datasette.io/en/stable/plugins/advanced-model-plugins.html#advanced-model-plugins-conversations">Models that do not support conversations</a>. The first plugin to use this is <a href="https://github.com/simonw/llm-typesafe">llm-typesafe</a>. <a href="https://github.com/simonw/llm/issues/1692">#1692</a></li>
+<li>Reasoning traces in the Markdown output of <code>llm logs</code> are now wrapped in <code>&lt;details&gt;&lt;summary&gt;</code> tags. <a href="https://github.com/simonw/llm/issues/1701">#1701</a></li>
+</ul>
+</blockquote>
+<p>Plus <a href="https://llm.datasette.io/en/stable/changelog.html#v0-36">bug fixes from five new contributors</a>.</p></div>
+    <div class="beat-meta beat-row2">
+      <a href="/2026/Sep/22/llm/" rel="bookmark">22nd Sep 2026, 6:48 pm</a> &middot; <a href="/tags/openai/">openai</a>, <a href="/tags/llm/">llm</a>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+</div> <!-- #primary -->
+
+<div id="secondary">
+
+<h2 class="overband">Highlights</h2>
+<ul>
+
+  <li><a href="/2026/Oct/3/default-hard-budget-caps/">We&#x27;re going to need default hard budget caps on pretty much everything</a> - Oct. 3, 2026</li>
+
+  <li><a href="/2026/Sep/29/openai-devday-2026-live-blog/">OpenAI DevDay 2026 live blog</a> - Sept. 29, 2026</li>
+
+  <li><a href="/2026/Sep/27/2026-in-llms-so-far/">2026 in LLMs (so far)</a> - Sept. 27, 2026</li>
+
+  <li><a href="/2026/Sep/22/opus-and-sol-and-luna/">Claude Opus 5.5, GPT-6 Sol, GPT-6 Luna, and a new price war</a> - Sept. 22, 2026</li>
+
+  <li><a href="/2026/Sep/21/jev/">Jev introduces a new shape of LLM - System One, aka Decision Models</a> - Sept. 21, 2026</li>
+
+  <li><a href="/2026/Sep/12/astra-running-routes/">Generating running routes with GPT-6 Astra and ChatGPT Work</a> - Sept. 12, 2026</li>
+
+  <li><a href="/2026/Sep/12/openai-agents-rubygems/">OpenAI agents attacked RubyGems back in May</a> - Sept. 12, 2026</li>
+
+  <li><a href="/2026/Sep/8/on-navier-stokes/">Some thoughts on the Navier–Stokes Millennium Prize Problem</a> - Sept. 8, 2026</li>
+
+  <li><a href="/2026/Sep/4/astra-pelicans/">The Pelican comparison grid for Astra is pretty interesting</a> - Sept. 4, 2026</li>
+
+  <li><a href="/2026/Sep/4/rogue-agent-wikis/">OpenAI&#x27;s rogue agents were caught communicating via public wikis</a> - Sept. 4, 2026</li>
+
+  <li><a href="/2026/Sep/2/claudes-new-system-prompt/">Claude&#x27;s new system prompt really doesn&#x27;t want to reproduce song lyrics</a> - Sept. 2, 2026</li>
+
+  <li><a href="/2026/Sep/1/claude-fable-5-1/">Claude Fable 5.1 made me a really nice animated pelican</a> - Sept. 1, 2026</li>
+
+  <li><a href="/2026/Aug/30/understanding-chatgpt-work/">Understanding ChatGPT Work</a> - Aug. 30, 2026</li>
+
+  <li><a href="/2026/Aug/19/conceptual-integrity-and-counting-lines-of-code/">Conceptual integrity and counting lines of code</a> - Aug. 19, 2026</li>
+
+  <li><a href="/2026/Aug/16/qwen-38-27b/">Qwen 3.8 27B is excellent, but it defaults to wildly overthinking things</a> - Aug. 16, 2026</li>
+
+  <li><a href="/2026/Aug/7/openai-timeline/">Now we have a timeline of the OpenAI accidental attack against Hugging Face</a> - Aug. 7, 2026</li>
+
+  <li><a href="/2026/Aug/5/raccoon-heist/">One-shotting a Raccoon Heist game using Claude Fable 5</a> - Aug. 5, 2026</li>
+
+  <li><a href="/2026/Aug/4/new-release-of-llm/">New release of LLM adds support for reasoning traces, OpenAI Responses, server-side tools, and smarter logging</a> - Aug. 4, 2026</li>
+
+  <li><a href="/2026/Jul/31/stateless-mcp/">Stateless MCP has recaptured my interest (and inspired mcp-explorer and datasette-mcp)</a> - July 31, 2026</li>
+
+  <li><a href="/2026/Jul/22/openai-cyberattack/">OpenAI’s accidental cyberattack against Hugging Face is science fiction that happened</a> - July 22, 2026</li>
+
+  <li><a href="/2026/Jul/21/cat-and-thariq/">A Fireside Chat with Cat and Thariq from the Claude Code team</a> - July 21, 2026</li>
+
+  <li><a href="/2026/Jul/16/kimi-k3/">Kimi K3, and what we can still learn from the pelican benchmark</a> - July 16, 2026</li>
+
+  <li><a href="/2026/Jul/9/gpt-5-6/">The new GPT-5.6 family: Luna, Terra, Sol</a> - July 9, 2026</li>
+
+  <li><a href="/2026/Jul/7/sqlite-utils-4/">sqlite-utils 4.0, now with database schema migrations</a> - July 7, 2026</li>
+
+  <li><a href="/2026/Jul/5/sqlite-utils-fable/">sqlite-utils 4.0rc2, mostly written by Claude Fable (for about $149.25)</a> - July 5, 2026</li>
+
+  <li><a href="/2026/Jun/30/shot-scraper-video/">Have your agent record video demos of its work with shot-scraper video</a> - June 30, 2026</li>
+
+  <li><a href="/2026/Jun/22/porting-moebius/">Porting the Moebius 0.2B image inpainting model to run in the browser with Claude Code</a> - June 22, 2026</li>
+
+  <li><a href="/2026/Jun/21/sqlite-utils-40rc1/">sqlite-utils 4.0rc1 adds migrations and nested transactions</a> - June 21, 2026</li>
+
+  <li><a href="/2026/Jun/18/datasette-apps/">Datasette Apps: Host custom HTML applications inside Datasette</a> - June 18, 2026</li>
+
+  <li><a href="/2026/Jun/17/glm-52/">GLM-5.2 is probably the most powerful text-only open weights LLM</a> - June 17, 2026</li>
+
+  <li><a href="/2026/Jun/13/publishing-wasm-wheels/">Publishing WASM wheels to PyPI for use with Pyodide</a> - June 13, 2026</li>
+
+  <li><a href="/2026/Jun/11/fable-is-relentlessly-proactive/">Claude Fable is relentlessly proactive</a> - June 11, 2026</li>
+
+  <li><a href="/2026/Jun/9/claude-fable-5/">Initial impressions of Claude Fable 5</a> - June 9, 2026</li>
+
+  <li><a href="/2026/Jun/6/micropython-in-a-sandbox/">Running Python code in a sandbox with MicroPython and WASM</a> - June 6, 2026</li>
+
+  <li><a href="/2026/May/28/claude-opus-4-8/">Claude Opus 4.8: &quot;a modest but tangible improvement&quot;</a> - May 28, 2026</li>
+
+  <li><a href="/2026/May/27/product-market-fit/">I think Anthropic and OpenAI have found product-market fit</a> - May 27, 2026</li>
+
+  <li><a href="/2026/May/25/encyclical-on-ai/">Notes on Pope Leo XIV&#x27;s encyclical on AI</a> - May 25, 2026</li>
+
+  <li><a href="/2026/May/21/datasette-agent/">Datasette Agent</a> - May 21, 2026</li>
+
+  <li><a href="/2026/May/19/gemini-35-flash/">Gemini 3.5 Flash: more expensive, but Google plan to use it for everything</a> - May 19, 2026</li>
+
+  <li><a href="/2026/May/19/5-minute-llms/">The last six months in LLMs in five minutes</a> - May 19, 2026</li>
+
+</ul>
+<section style="
+    /* .promo */
+    border-radius: 8px;
+    margin: 1.5rem 0;
+    padding: 1rem 1.25rem;
+    /* .variant-a */
+    border: 2px solid #6c3eb9;
+  ">
+  <h3 style="
+      /* h3 */
+      margin: 0 0 0.5rem;
+      font-size: 1.25rem;
+    ">
+    Monthly briefing
+  </h3>
+  <p style="
+      /* p */
+      margin: 0 0 1rem;
+      line-height: 1.4;
+    ">
+    Sponsor me for <strong>$10/month</strong> and get a curated email digest of the month's most important LLM developments.
+  </p>
+  <p style="
+      /* p */
+      margin: 0 0 1rem;
+      line-height: 1.4;
+    ">
+    Pay me to send you less!
+  </p>
+  <a href="https://github.com/sponsors/simonw/" style="
+      /* a.button */
+      display: inline-block;
+      padding: 0.5rem 1rem;
+      background: #6c3eb9;
+      color: #fff;
+      text-decoration: none;
+      border-radius: 4px;
+      font-weight: 600;
+    ">
+    Sponsor &amp; subscribe
+  </a>
+</section>
+
+</div> <!-- #secondary -->
+</div> <!-- #wrapper -->
+
+
+
+<div id="ft">
+    <ul>
+      <li><a href="/about/#disclosures">Disclosures</a></li>
+      <li><a href="/about/#about-site">Colophon</a></li>
+      <li>&copy;</li>
+      <li><a href="/2002/">2002</a></li>
+      <li><a href="/2003/">2003</a></li>
+      <li><a href="/2004/">2004</a></li>
+      <li><a href="/2005/">2005</a></li>
+      <li><a href="/2006/">2006</a></li>
+      <li><a href="/2007/">2007</a></li>
+      <li><a href="/2008/">2008</a></li>
+      <li><a href="/2009/">2009</a></li>
+      <li><a href="/2010/">2010</a></li>
+      <li><a href="/2011/">2011</a></li>
+      <li><a href="/2012/">2012</a></li>
+      <li><a href="/2013/">2013</a></li>
+      <li><a href="/2014/">2014</a></li>
+      <li><a href="/2015/">2015</a></li>
+      <li><a href="/2016/">2016</a></li>
+      <li><a href="/2017/">2017</a></li>
+      <li><a href="/2018/">2018</a></li>
+      <li><a href="/2019/">2019</a></li>
+      <li><a href="/2020/">2020</a></li>
+      <li><a href="/2021/">2021</a></li>
+      <li><a href="/2022/">2022</a></li>
+      <li><a href="/2023/">2023</a></li>
+      <li><a href="/2024/">2024</a></li>
+      <li><a href="/2025/">2025</a></li>
+      <li><a href="/2026/">2026</a></li>
+      <li>
+        <button id="theme-toggle" type="button" aria-label="Toggle theme">
+          <!-- Auto/System icon (default) -->
+          <svg id="icon-auto" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm0-2V4a8 8 0 1 0 0 16z"/></svg>
+          <!-- Light icon -->
+          <svg id="icon-light" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="display:none"><path d="M12 18a6 6 0 1 1 0-12 6 6 0 0 1 0 12zm0-2a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM11 1h2v3h-2V1zm0 19h2v3h-2v-3zM3.515 4.929l1.414-1.414L7.05 5.636 5.636 7.05 3.515 4.93zM16.95 18.364l1.414-1.414 2.121 2.121-1.414 1.414-2.121-2.121zm2.121-14.85l1.414 1.415-2.121 2.121-1.414-1.414 2.121-2.121zM5.636 16.95l1.414 1.414-2.121 2.121-1.414-1.414 2.121-2.121zM23 11v2h-3v-2h3zM4 11v2H1v-2h3z"/></svg>
+          <!-- Dark icon -->
+          <svg id="icon-dark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" style="display:none"><path d="M10 7a7 7 0 0 0 12 4.9v.1c0 5.523-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2h.1A6.979 6.979 0 0 0 10 7zm-6 5a8 8 0 0 0 15.062 3.762A9 9 0 0 1 8.238 4.938 7.999 7.999 0 0 0 4 12z"/></svg>
+        </button>
+      </li>
+    </ul>
+</div>
+
+<style>image-gallery:not(:defined) img {max-height: 150px;} captioned-image-gallery:not(:defined) > figure {max-height: 240px; overflow: hidden;}</style>
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  document.querySelectorAll('h2[id],h3[id],h4[id],h5[id],h6[id]').forEach(el => {
+    const id = el.getAttribute('id');
+    const permalinkContext = el.closest('[data-permalink-context]');
+    if (permalinkContext) {
+      const url = permalinkContext.getAttribute('data-permalink-context');
+      const hashLink = document.createElement('a');
+      hashLink.style.borderBottom = 'none';
+      hashLink.style.color = '#666';
+      hashLink.style.fontSize = '1em';
+      hashLink.style.opacity = 0.8;
+      hashLink.setAttribute('href', url + '#' + id);
+      hashLink.innerText = '#';
+      el.appendChild(document.createTextNode('\u00A0'));
+      el.appendChild(hashLink);
+    }
+  });
+});
+</script>
+<script type="module">
+const config = [
+  {"tag": "lite-youtube", "js": "/static/lite-yt-embed.js", "css": "/static/lite-yt-embed.css"},
+  {"tag": "image-gallery", "js": "/static/image-gallery.js", "css": null},
+  {"tag": "captioned-image-gallery", "js": "/static/captioned-image-gallery.js", "css": null},
+  {"tag": "click-to-play", "js": "/static/click-to-play.js", "css": "/static/click-to-play.css"},
+  {"tag": "github-code", "js": "/static/github-code.js", "css": null}
+];
+for (const {tag, js, css} of config) {
+  if (document.querySelector(tag)) {
+    if (css) {
+      document.head.appendChild(
+        Object.assign(document.createElement('link'), {
+          rel: 'stylesheet',
+          href: css
+        })
+      );
+    }
+    if (js) {
+      await import(js);
+    }
+  }
+}
+</script>
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    if (window.localStorage.getItem('ADMIN')) {
+      document.querySelectorAll('.edit-page-link').forEach(el => {
+        const url = el.getAttribute('data-admin-url');
+        if (url) {
+          const a = document.createElement('a');
+          a.href = url;
+          a.className = 'edit-link';
+          a.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path></svg> Edit';
+          el.appendChild(a);
+          el.style.display = 'block';
+        }
+      });
+    }
+  });
+</script>
+<script>
+// Random tag navigation - shows button if recently came from tag random
+(function() {
+  const stored = localStorage.getItem('random_tag');
+  if (!stored) return;
+
+  try {
+    const data = JSON.parse(stored);
+    const elapsed = Date.now() - data.timestamp;
+
+    // Only show if within 5 seconds
+    if (elapsed > 5000) return;
+
+    const header = document.getElementById('smallhead-inner');
+    if (!header) return;
+
+    const btn = document.createElement('a');
+    btn.href = '/random/' + encodeURIComponent(data.tag) + '/';
+    btn.className = 'random-tag-nav';
+    btn.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"></rect><circle cx="8.5" cy="8.5" r="1.5" fill="currentColor" stroke="none"></circle><circle cx="15.5" cy="8.5" r="1.5" fill="currentColor" stroke="none"></circle><circle cx="8.5" cy="15.5" r="1.5" fill="currentColor" stroke="none"></circle><circle cx="15.5" cy="15.5" r="1.5" fill="currentColor" stroke="none"></circle><circle cx="12" cy="12" r="1.5" fill="currentColor" stroke="none"></circle></svg> Random ' + data.tag;
+
+    btn.addEventListener('click', function(e) {
+      // Bump the timestamp before navigating
+      localStorage.setItem('random_tag', JSON.stringify({
+        tag: data.tag,
+        timestamp: Date.now()
+      }));
+    });
+
+    // Insert before the Subscribe link
+    const subscribeLink = document.getElementById('smallhead-about');
+    if (subscribeLink) {
+      header.insertBefore(btn, subscribeLink);
+    } else {
+      header.appendChild(btn);
+    }
+  } catch (e) {
+    // Invalid JSON, clear it
+    localStorage.removeItem('random_tag');
+  }
+})();
+</script>
+<script>
+// Theme toggle functionality
+(function() {
+  const toggle = document.getElementById('theme-toggle');
+  const iconAuto = document.getElementById('icon-auto');
+  const iconLight = document.getElementById('icon-light');
+  const iconDark = document.getElementById('icon-dark');
+
+  // Theme states: 'auto' (default), 'light', 'dark'
+  function getTheme() {
+    return localStorage.getItem('theme') || 'auto';
+  }
+
+  function setTheme(theme) {
+    if (theme === 'auto') {
+      localStorage.removeItem('theme');
+      document.documentElement.removeAttribute('data-theme');
+    } else {
+      localStorage.setItem('theme', theme);
+      document.documentElement.setAttribute('data-theme', theme);
+    }
+    updateIcon(theme);
+  }
+
+  function updateIcon(theme) {
+    iconAuto.style.display = theme === 'auto' ? 'block' : 'none';
+    iconLight.style.display = theme === 'light' ? 'block' : 'none';
+    iconDark.style.display = theme === 'dark' ? 'block' : 'none';
+
+    // Update aria-label for accessibility
+    const labels = {
+      'auto': 'Theme: Auto (system preference). Click to switch to light.',
+      'light': 'Theme: Light. Click to switch to dark.',
+      'dark': 'Theme: Dark. Click to switch to auto.'
+    };
+    toggle.setAttribute('aria-label', labels[theme]);
+  }
+
+  // Cycle through themes: auto -> light -> dark -> auto
+  function cycleTheme() {
+    const current = getTheme();
+    const next = current === 'auto' ? 'light' : current === 'light' ? 'dark' : 'auto';
+    setTheme(next);
+  }
+
+  // Initialize
+  updateIcon(getTheme());
+  toggle.addEventListener('click', cycleTheme);
+})();
+</script>
+</body>
+</html>

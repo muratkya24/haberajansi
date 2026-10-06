@@ -18,9 +18,6 @@ from haberajansi.db import repo_discovery, repo_sources
 from haberajansi.sources import mentions
 from haberajansi.sources.orchestrate import followed_site_keys
 
-YOUTUBE_PREFIX = "yt:"
-# Kanalı çözülemeyen (silinmiş, gizli) videoların anahtarı; aday olmaz.
-YOUTUBE_UNKNOWN_KEY = "yt:unknown"
 MAX_WEEKS = 4
 
 
@@ -40,10 +37,6 @@ class Result:
     candidates: list[Found] = field(default_factory=list)
 
 
-def youtube_key(channel_id: str) -> str:
-    return f"{YOUTUBE_PREFIX}{channel_id}"
-
-
 def followed_keys(conn: sqlite3.Connection, cfg: Config) -> set[str]:
     """Kayıtlı bütün kaynakların site ve kanal anahtarları. Duraklatılan ve çıkarılan kaynak da yeniden önerilmez."""
     sources = repo_sources.list_sources(conn)
@@ -52,7 +45,7 @@ def followed_keys(conn: sqlite3.Connection, cfg: Config) -> set[str]:
         if source.kind == "youtube":
             channel = source.options.get("channel_id") or source.url.partition("channel_id=")[2]
             if channel:
-                keys.add(youtube_key(channel))
+                keys.add(mentions.youtube_key(channel))
     return keys
 
 
@@ -94,7 +87,7 @@ def compute(conn: sqlite3.Connection, cfg: Config) -> Result:
     for row in repo_discovery.mentions_since(conn, since):
         by_site.setdefault(row["site_key"], []).append(row)
     skip = followed_keys(conn, cfg) | repo_discovery.blocked_keys(conn) | {mentions.YOUTUBE_PENDING_KEY,
-                                                                          YOUTUBE_UNKNOWN_KEY}
+                                                                          mentions.YOUTUBE_UNKNOWN_KEY}
     found = []
     for site_key, rows in by_site.items():
         if site_key in skip:

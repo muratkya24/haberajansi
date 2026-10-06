@@ -48,7 +48,10 @@ def pending_youtube(conn: sqlite3.Connection, pending_key: str, since: str, limi
 
 
 def set_mention_site(conn: sqlite3.Connection, mention_id: int, site_key: str) -> None:
-    conn.execute("UPDATE OR IGNORE link_mentions SET site_key=? WHERE id=?", (site_key, mention_id))
+    """Anmanın site anahtarını değiştirir. Aynı (site, adres, kaynak) zaten kayıtlıysa yinelenen satır silinir."""
+    cur = conn.execute("UPDATE OR IGNORE link_mentions SET site_key=? WHERE id=?", (site_key, mention_id))
+    if cur.rowcount == 0:
+        conn.execute("DELETE FROM link_mentions WHERE id=?", (mention_id,))
 
 
 # --- candidates ---
