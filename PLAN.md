@@ -38,7 +38,7 @@ Bu kararlar kullanıcıyla konuşularak alındı. Değiştirmeden önce kullanı
 | Kapsam | 15 özelliğin hepsi tek seferde yapılır. Aşamalar yalnızca çalışma sırasıdır, ayrı sürüm değildir |
 | Çalıştığı yer | Kullanıcının MacBook Air'i. Mac açıkken arka planda bekleyen küçük bir süreç. Uykudan sonra kaldığı yerden devam eder |
 | Dil modeli | Sağlayıcıdan bağımsız katman. Model ve sağlayıcı ayar dosyasından değişir, kod değişmez |
-| Varsayılan model | Gemini ücretsiz katman. Hızlı iş için `gemini-3.5-flash-lite`, kaliteli iş için `gemini-3.8-flash` |
+| Varsayılan model | Gemini ücretsiz katman. 6 Ekim 2026'da karşılaştırma raporuna göre değişti (kullanıcı kararı): hızlı iş için `gemini-3.1-flash-lite`, özetler için `gemini-3.5-flash-lite`; `gemini-3.8-flash` (ücretsiz katmanda günde 20 istek) ve `gemini-3.5-flash` yalnızca yedek |
 | Yedek modeller | Modelleri uygulayan oturum seçer (kullanıcı kararı, 5 Ekim 2026). Yedekler: `gemini-3.5-flash` ve `gemini-3.1-flash-lite`. Her rol ayrı bir model kullanır ki günlük kotalar birbirini tüketmesin |
 | Model uyarıları | Modelden yanıt alınamadığında kullanıcı haberdar edilir: kota dolması, zincirin tamamının düşmesi, ham bülten ve geçersiz anahtar için anında Telegram mesajı (tür başına günde en çok 1); yedeğe düşme yalnızca bülten başlığında not. Ücretli plana geçme kararını kullanıcı verir, uygulama veriyi ve tahmini maliyeti gösterir (bkz. `docs/04` bölüm 5.1) |
 | Bütçe | Hedef ayda 0 TL. Üst sınır ayda 300 TL, hiçbir koşulda 500 TL'yi geçmez |

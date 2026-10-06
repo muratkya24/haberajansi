@@ -10,35 +10,9 @@ providers:
 # Rol: bir işin hangi modelle yapılacağını belirleyen ad.
 # price_in ve price_out: milyon token başına dolar (liste fiyatı). free_tier: gerçekte ücret alınmıyor.
 roles:
+  # 6 Ekim 2026 seçimi (kullanıcı kararı, model-karsilastir raporuna göre): asıl işler hafif modellerde.
+  # gemini-3.8-flash ücretsiz katmanda günde 20 istek veriyor ve sık sık 503 döndürüyor; yalnızca yedek.
   hizli:
-    provider: gemini
-    model: gemini-3.5-flash-lite
-    price_in: 0.30
-    price_out: 2.50
-    free_tier: true
-    rpm: 10
-    rpd: 300
-    reasoning: "off"
-  kaliteli:
-    provider: gemini
-    model: gemini-3.8-flash
-    price_in: 0.75
-    price_out: 3.75
-    free_tier: true
-    rpm: 5
-    rpd: 100
-    reasoning: low
-  # Yedekler. Her rol ayrı bir model kullanır: ücretsiz katmanda günlük kota model başına sayılır.
-  yedek:
-    provider: gemini
-    model: gemini-3.5-flash
-    price_in: 1.50
-    price_out: 9.00
-    free_tier: true
-    rpm: 5
-    rpd: 100
-    reasoning: low
-  yedek-ucuz:
     provider: gemini
     model: gemini-3.1-flash-lite
     price_in: 0.25
@@ -47,6 +21,34 @@ roles:
     rpm: 10
     rpd: 300
     reasoning: "off"
+  kaliteli:
+    provider: gemini
+    model: gemini-3.5-flash-lite
+    price_in: 0.30
+    price_out: 2.50
+    free_tier: true
+    rpm: 10
+    rpd: 300
+    reasoning: "off"
+  # Yedekler. Her rol ayrı bir model kullanır: ücretsiz katmanda günlük kota model başına sayılır.
+  yedek:
+    provider: gemini
+    model: gemini-3.8-flash
+    price_in: 0.75
+    price_out: 3.75
+    free_tier: true
+    rpm: 5
+    rpd: 20              # ölçüldü (429 ayrıntısı, 6 Ekim 2026): GenerateRequestsPerDayPerProjectPerModel-FreeTier = 20
+    reasoning: low
+  yedek-ucuz:
+    provider: gemini
+    model: gemini-3.5-flash
+    price_in: 1.50
+    price_out: 9.00
+    free_tier: true
+    rpm: 5
+    rpd: 100
+    reasoning: low
   # Başka sağlayıcı örnekleri. Kullanmak için anahtarı .env dosyasına koy ve fallback listesine ekle.
   # claude:
   #   provider: anthropic
@@ -85,8 +87,8 @@ tasks:
 
 # Bir rol kota ya da hata yüzünden yanıt veremezse sırayla denenecek roller.
 fallback:
-  kaliteli: [yedek, hizli]
-  hizli: [yedek-ucuz, yedek]
+  kaliteli: [hizli, yedek]
+  hizli: [kaliteli, yedek-ucuz]
 
 limits:
   daily_requests: 250

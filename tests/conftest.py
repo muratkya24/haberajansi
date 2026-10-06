@@ -54,6 +54,8 @@ def project(tmp_path, monkeypatch):
     root = tmp_path / "proje"
     root.mkdir()
     shutil.copytree(REPO / "config", root / "config")
+    # Model seçimi canlıda değişebilir; testler sabit bir kopyaya dayanır.
+    shutil.copy(REPO / "tests" / "fixtures" / "models.yaml", root / "config" / "models.yaml")
     if (REPO / "prompts").is_dir():
         shutil.copytree(REPO / "prompts", root / "prompts")
     monkeypatch.setenv("HABERAJANSI_HOME", str(root))
