@@ -60,7 +60,7 @@ async def test_disabled_makes_no_call(ctx, conn, fake_llm):
 
 async def test_error_keeps_old_lines(ctx, conn, fake_llm):
     stories = [add_story(ctx, n) for n in range(2)]
-    for _ in range(2):
+    for _ in range(3):
         fake_llm.script("skim_refine", LLMError("sunucu hatası"))
     assert await brief.refine_skim(ctx, stories) == 0
     assert _lines(conn, stories[0]) == ("Eski başlık 0", "Eski satır 0.")

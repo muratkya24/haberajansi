@@ -35,6 +35,11 @@ def role_requests_today(conn: sqlite3.Connection, role: str) -> int:
     return repo_llm.usage_between(conn, *_today(), role=role).requests
 
 
+def quota_hit_today(conn: sqlite3.Connection, spec: RoleSpec) -> bool:
+    """Bu model bugün günlük kota hatası verdi mi. Verdiyse günün geri kalanında denenmez."""
+    return repo_llm.quota_hit(conn, spec.provider, spec.model, *_today())
+
+
 def check_daily(conn: sqlite3.Connection, limits: LimitsSpec) -> None:
     """Genel günlük sınırlar. Dolmuşsa BudgetExceeded; çağrı yapılmaz."""
     used = today_usage(conn)

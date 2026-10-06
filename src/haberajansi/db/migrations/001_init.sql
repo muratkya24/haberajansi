@@ -154,7 +154,7 @@ CREATE TABLE llm_calls (
   input_tokens INTEGER,
   output_tokens INTEGER,
   duration_ms INTEGER,
-  status TEXT NOT NULL,             -- ok|invalid_output|rate_limited|error|budget
+  status TEXT NOT NULL,             -- ok|invalid_output|rate_limited|quota_day|transient|error|budget
   attempt INTEGER NOT NULL DEFAULT 1,
   error TEXT,
   bulletin_id INTEGER

@@ -3,7 +3,9 @@ from __future__ import annotations
 
 from typing import Any
 
-from haberajansi.llm.base import AuthError, LLMError, LLMRequest, LLMResult, RateLimited, Refused
+from haberajansi.llm.base import (
+    TRANSIENT_CODES, AuthError, LLMError, LLMRequest, LLMResult, RateLimited, Refused, Transient, looks_daily,
+)
 
 TIMEOUT_S = 120
 # Yanıt biçimi basamakları: JSON şeması, düz JSON kipi, yalnızca istemdeki yönerge.
@@ -61,14 +63,18 @@ class OpenAICompatClient:
                 retry_after = float(exc.response.headers.get("retry-after"))
             except (TypeError, ValueError):
                 pass
-            return RateLimited(f"{self.provider} hız sınırı", retry_after)
+            daily = looks_daily(str(exc), retry_after)
+            return RateLimited(f"{self.provider} {'günlük kotası doldu' if daily else 'hız sınırı'}",
+                               retry_after, daily=daily)
         if isinstance(exc, (openai.AuthenticationError, openai.PermissionDeniedError)):
             return AuthError(f"'{self.provider}' anahtarı geçersiz ya da yetkisiz: .env dosyasını denetle.")
         if isinstance(exc, openai.APITimeoutError):
-            return LLMError(f"{self.provider} zaman aşımına uğradı")
+            return Transient(f"{self.provider} zaman aşımına uğradı")
         if isinstance(exc, openai.APIConnectionError):
             return LLMError(f"{self.provider} sunucusuna bağlanılamadı ({self.base_url})")
         status = getattr(exc, "status_code", None)
+        if status in TRANSIENT_CODES:
+            return Transient(f"{self.provider} geçici hata ({status})")
         return LLMError(f"{self.provider} hatası ({status}): {str(exc)[:300]}")
 
     def _downgrade(self, req: LLMRequest, exc: Exception) -> bool:

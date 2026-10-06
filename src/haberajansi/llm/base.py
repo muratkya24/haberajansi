@@ -41,9 +41,28 @@ class LLMError(Exception):
 
 
 class RateLimited(LLMError):
-    def __init__(self, message: str = "hız sınırı", retry_after: float | None = None) -> None:
+    def __init__(self, message: str = "hız sınırı", retry_after: float | None = None, *,
+                 daily: bool = False) -> None:
         super().__init__(message)
         self.retry_after = retry_after
+        self.daily = daily                      # günlük kota doldu: beklemek işe yaramaz
+
+
+class Transient(LLMError):
+    """Geçici sunucu hatası (500, 502, 503, 504) ya da zaman aşımı."""
+
+
+# Bu süreden uzun bekleme isteyen 429 günlük kota sayılır.
+DAILY_RETRY_AFTER_S = 600
+TRANSIENT_CODES = (500, 502, 503, 504, 529)
+
+
+def looks_daily(text: str, retry_after: float | None = None) -> bool:
+    """429 iletisi günlük kotadan mı geliyor. Ayırt edilemiyorsa dakikalık sayılır."""
+    low = text.lower().replace("_", "").replace(" ", "")
+    if "perday" in low or "daily" in low or "insufficientquota" in low:
+        return True
+    return retry_after is not None and retry_after > DAILY_RETRY_AFTER_S
 
 
 class AuthError(LLMError):

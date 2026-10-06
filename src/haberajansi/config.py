@@ -225,6 +225,9 @@ class LimitsSpec(_Strict):
     call_timeout_s: float = 120
     rate_limit_wait_s: float = 30
     rate_limit_retries: int = 2
+    transient_wait_s: float = 5
+    upgrade_hint_days: int = 3
+    upgrade_hint_window_days: int = 7
 
 
 class ModelsFile(_Strict):

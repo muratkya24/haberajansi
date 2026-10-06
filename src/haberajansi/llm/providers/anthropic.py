@@ -3,7 +3,9 @@ from __future__ import annotations
 
 from typing import Any
 
-from haberajansi.llm.base import AuthError, LLMError, LLMRequest, LLMResult, RateLimited, Refused
+from haberajansi.llm.base import (
+    TRANSIENT_CODES, AuthError, LLMError, LLMRequest, LLMResult, RateLimited, Refused, Transient, looks_daily,
+)
 from haberajansi.llm.schemas import strictify
 
 TIMEOUT_S = 120.0
@@ -58,12 +60,15 @@ class AnthropicClient:
                 retry_after = float(exc.response.headers.get("retry-after"))
             except (TypeError, ValueError):
                 pass
-            return RateLimited("Anthropic hız sınırı", retry_after)
+            daily = looks_daily(str(exc), retry_after)
+            return RateLimited(f"Anthropic {'günlük kotası doldu' if daily else 'hız sınırı'}", retry_after, daily=daily)
         if isinstance(exc, anthropic.APITimeoutError):
-            return LLMError("Anthropic zaman aşımına uğradı")
+            return Transient("Anthropic zaman aşımına uğradı")
         if isinstance(exc, anthropic.APIConnectionError):
             return LLMError("Anthropic sunucusuna bağlanılamadı")
         status = getattr(exc, "status_code", None)
+        if status in TRANSIENT_CODES:
+            return Transient(f"Anthropic geçici hata ({status})")
         return LLMError(f"Anthropic hatası ({status}): {str(exc)[:300]}")
 
     async def complete(self, req: LLMRequest) -> LLMResult:

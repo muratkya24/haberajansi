@@ -2,7 +2,7 @@ import pytest
 
 from haberajansi.config import ProviderSpec
 from haberajansi.llm import hype, registry, runner, usage
-from haberajansi.llm.base import AuthError, BudgetExceeded, InvalidOutput, LLMError, RateLimited
+from haberajansi.llm.base import AuthError, BudgetExceeded, InvalidOutput, LLMError, RateLimited, Transient
 from haberajansi.llm.runner import run_task
 
 COMMUNITY = {"baslik": "Yeni model", "platform": "Hacker News", "yorum_sayisi": 12, "yorumlar": "iyi"}
@@ -78,18 +78,66 @@ async def test_rate_limit_exhausted_falls_back(limited, cfg, conn, clock):
     out = await run_task(conn, "community", COMMUNITY, cfg=cfg)
     assert out.ton == "karisik"
     assert [(r["role"], r["status"]) for r in _rows(conn)] == [
-        ("kaliteli", "rate_limited"), ("kaliteli", "rate_limited"), ("kaliteli", "rate_limited"), ("hizli", "ok")]
+        ("kaliteli", "rate_limited"), ("kaliteli", "rate_limited"), ("kaliteli", "rate_limited"), ("yedek", "ok")]
 
 
 async def test_provider_error_falls_back_and_all_failing_raises(limited, cfg, conn):
     limited.script("community", LLMError("sunucu hatası"))
     await run_task(conn, "community", COMMUNITY, cfg=cfg)
-    assert [(r["role"], r["status"]) for r in _rows(conn)] == [("kaliteli", "error"), ("hizli", "ok")]
+    assert [(r["role"], r["status"]) for r in _rows(conn)] == [("kaliteli", "error"), ("yedek", "ok")]
     for _ in range(3):
         limited.script("community", LLMError("sunucu hatası"))
     with pytest.raises(LLMError):
         await run_task(conn, "community", COMMUNITY, cfg=cfg)
-    assert [r["role"] for r in _rows(conn)][2:] == ["kaliteli", "hizli", "yedek-ucuz"]
+    assert [r["role"] for r in _rows(conn)][2:] == ["kaliteli", "yedek", "hizli"]
+
+
+async def test_transient_then_ok_waits_once_without_fallback(limited, cfg, conn, clock):
+    cfg.models.roles["kaliteli"].rpm = 60        # hız sınırı beklemesi 5 saniyelik beklemenin içinde kalır
+    limited.script("community", Transient("503"))
+    await run_task(conn, "community", COMMUNITY, cfg=cfg)
+    assert clock.sleeps == [5]
+    assert [(r["role"], r["status"], r["primary_role"]) for r in _rows(conn)] == [
+        ("kaliteli", "transient", None), ("kaliteli", "ok", None)]
+
+
+async def test_transient_twice_falls_back_and_keeps_primary_role(limited, cfg, conn, clock):
+    cfg.models.roles["kaliteli"].rpm = 60
+    for _ in range(2):
+        limited.script("community", Transient("503"))
+    await run_task(conn, "community", COMMUNITY, cfg=cfg)
+    assert clock.sleeps == [5]
+    assert [(r["role"], r["status"], r["primary_role"]) for r in _rows(conn)] == [
+        ("kaliteli", "transient", None), ("kaliteli", "transient", None), ("yedek", "ok", "kaliteli")]
+
+
+async def test_timeout_is_transient(limited, cfg, conn, clock, monkeypatch):
+    calls = []
+
+    async def slow(request):
+        calls.append(request)
+        if len(calls) == 1:
+            raise TimeoutError
+        return await original(request)
+
+    original = limited.complete
+    monkeypatch.setattr(limited, "complete", slow)
+    await run_task(conn, "community", COMMUNITY, cfg=cfg)
+    assert [r["status"] for r in _rows(conn)] == ["transient", "ok"]
+
+
+async def test_daily_quota_skips_wait_and_blocks_role_for_the_day(limited, cfg, conn, clock):
+    limited.script("community", RateLimited("kota", retry_after=40000, daily=True))
+    await run_task(conn, "community", COMMUNITY, cfg=cfg)
+    assert clock.sleeps == []
+    assert [(r["role"], r["status"], r["primary_role"]) for r in _rows(conn)] == [
+        ("kaliteli", "quota_day", None), ("yedek", "ok", "kaliteli")]
+    await run_task(conn, "brief", BRIEF, cfg=cfg)               # aynı gün: kaliteli hiç denenmez
+    assert [r["role"] for r in _rows(conn)][2:] == ["yedek"]
+    assert usage.quota_hit_today(conn, cfg.models.roles["kaliteli"])
+    clock.advance(days=1)                                       # ertesi gün yeniden denenir
+    await run_task(conn, "community", COMMUNITY, cfg=cfg)
+    assert [r["role"] for r in _rows(conn)][3:] == ["kaliteli"]
 
 
 async def test_auth_error_does_not_fall_back(limited, cfg, conn):
@@ -103,7 +151,7 @@ async def test_role_daily_limit_switches_to_fallback(limited, cfg, conn):
     cfg.models.roles["kaliteli"].rpd = 2
     for _ in range(3):
         await run_task(conn, "community", COMMUNITY, cfg=cfg)
-    assert [r["role"] for r in _rows(conn)] == ["kaliteli", "kaliteli", "hizli"]
+    assert [r["role"] for r in _rows(conn)] == ["kaliteli", "kaliteli", "yedek"]
 
 
 async def test_global_daily_limit_stops_before_calling(limited, cfg, conn, clock):
@@ -151,7 +199,7 @@ async def test_paid_role_blocked_by_monthly_budget(limited, cfg, conn):
     assert usage.month_summary(conn, cfg).paid_tl > cfg.models.limits.monthly_budget_tl
     assert usage.budget_warning_due(conn, cfg)
     await run_task(conn, "community", COMMUNITY, cfg=cfg)
-    assert [r["role"] for r in _rows(conn)] == ["kaliteli", "hizli"]
+    assert [r["role"] for r in _rows(conn)] == ["kaliteli", "yedek"]
 
 
 async def test_cost_summary(limited, cfg, conn):

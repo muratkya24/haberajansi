@@ -3,7 +3,7 @@ from types import SimpleNamespace as NS
 import pytest
 from google.genai import errors, types
 
-from haberajansi.llm.base import AuthError, LLMError, LLMRequest, RateLimited, Refused
+from haberajansi.llm.base import AuthError, LLMError, LLMRequest, RateLimited, Refused, Transient
 from haberajansi.llm.providers.gemini import GeminiClient
 
 SCHEMA = {"type": "object", "properties": {"a": {"type": "string"}}}
@@ -83,7 +83,8 @@ async def test_thinking_rejection_falls_back_and_is_remembered():
     (_error(401, "UNAUTHENTICATED", "bad key"), AuthError),
     (_error(403, "PERMISSION_DENIED", "no access"), AuthError),
     (_error(400, "INVALID_ARGUMENT", "API key not valid. Please pass a valid API key."), AuthError),
-    (_error(503, "UNAVAILABLE", "overloaded"), LLMError),
+    (_error(503, "UNAVAILABLE", "overloaded"), Transient),
+    (_error(404, "NOT_FOUND", "model is not found"), LLMError),
 ])
 async def test_error_mapping(error, expected):
     client, _ = _client(error)
@@ -91,7 +92,22 @@ async def test_error_mapping(error, expected):
         await client.complete(LLMRequest(system="s", user="u"))
     assert type(exc.value) is expected
     if expected is RateLimited:
-        assert exc.value.retry_after == 32.5
+        assert exc.value.retry_after == 32.5 and exc.value.daily is False
+
+
+@pytest.mark.parametrize("message, details", [
+    ("You exceeded your current quota.", {"error": {"details": [{"violations": [
+        {"quotaId": "GenerateRequestsPerDayPerProjectPerModel-FreeTier"}]}]}}),
+    ("Quota exceeded. Please retry in 41000s.", None),
+])
+async def test_daily_quota_is_marked(message, details):
+    error = errors.ClientError(429, details or {"error": {"code": 429, "status": "RESOURCE_EXHAUSTED", "message": message}})
+    if details:
+        error.message = message
+    client, _ = _client(error)
+    with pytest.raises(RateLimited) as exc:
+        await client.complete(LLMRequest(system="s", user="u"))
+    assert exc.value.daily is True
 
 
 async def test_safety_block_is_refused():

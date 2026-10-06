@@ -74,8 +74,8 @@ async def test_unknown_tags_dropped_and_suggestion_recorded(ctx, conn, fake_llm)
 
 async def test_error_gives_safe_defaults(ctx, conn, fake_llm):
     stories = await _seed(ctx, 25)
-    for _ in range(2):
-        fake_llm.script("triage", LLMError("sunucu hatası"))     # ilk grup: rol ve yedeği düşer
+    for _ in range(3):
+        fake_llm.script("triage", LLMError("sunucu hatası"))     # ilk grup: rol ve iki yedeği düşer
     await triage.step_triage(ctx)
     failed = repo_stories.get(conn, stories[0])
     assert (failed["triage_status"], failed["relevance"], failed["category"], failed["title_tr"]) == \

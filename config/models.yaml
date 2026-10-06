@@ -28,16 +28,26 @@ roles:
     rpm: 5
     rpd: 100
     reasoning: low
-  # Örnek yedekler. Kullanmak için anahtarı .env dosyasına koy ve fallback listesine ekle.
+  # Yedekler. Her rol ayrı bir model kullanır: ücretsiz katmanda günlük kota model başına sayılır.
+  yedek:
+    provider: gemini
+    model: gemini-3.5-flash
+    price_in: 1.50
+    price_out: 9.00
+    free_tier: true
+    rpm: 5
+    rpd: 100
+    reasoning: low
   yedek-ucuz:
     provider: gemini
-    model: gemini-2.5-flash-lite
-    price_in: 0.10
-    price_out: 0.40
+    model: gemini-3.1-flash-lite
+    price_in: 0.25
+    price_out: 1.50
     free_tier: true
     rpm: 10
     rpd: 300
     reasoning: "off"
+  # Başka sağlayıcı örnekleri. Kullanmak için anahtarı .env dosyasına koy ve fallback listesine ekle.
   # claude:
   #   provider: anthropic
   #   model: claude-haiku-4-5
@@ -75,8 +85,8 @@ tasks:
 
 # Bir rol kota ya da hata yüzünden yanıt veremezse sırayla denenecek roller.
 fallback:
-  kaliteli: [hizli, yedek-ucuz]
-  hizli: [yedek-ucuz]
+  kaliteli: [yedek, hizli]
+  hizli: [yedek-ucuz, yedek]
 
 limits:
   daily_requests: 250
@@ -88,3 +98,6 @@ limits:
   call_timeout_s: 120      # tek model çağrısının zaman aşımı
   rate_limit_wait_s: 30    # sağlayıcı süre bildirmezse hız sınırında beklenen süre
   rate_limit_retries: 2
+  transient_wait_s: 5      # geçici hatada (503, zaman aşımı) yeniden denemeden önce beklenen süre
+  upgrade_hint_days: 3     # son upgrade_hint_window_days günün bu kadarında kota dolarsa ücretli plan önerilir
+  upgrade_hint_window_days: 7

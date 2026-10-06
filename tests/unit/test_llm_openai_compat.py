@@ -4,7 +4,7 @@ import httpx2
 import openai
 import pytest
 
-from haberajansi.llm.base import AuthError, LLMError, LLMRequest, RateLimited, Refused
+from haberajansi.llm.base import AuthError, LLMError, LLMRequest, RateLimited, Refused, Transient
 from haberajansi.llm.providers import openai_compat
 from haberajansi.llm.providers.openai_compat import OpenAICompatClient
 
@@ -110,8 +110,9 @@ async def test_max_tokens_fallback():
     (_status_error(openai.RateLimitError, 429, headers={"retry-after": "17"}), RateLimited),
     (_status_error(openai.AuthenticationError, 401), AuthError),
     (_status_error(openai.PermissionDeniedError, 403), AuthError),
-    (_status_error(openai.InternalServerError, 500), LLMError),
-    (openai.APITimeoutError(REQUEST), LLMError),
+    (_status_error(openai.InternalServerError, 500), Transient),
+    (_status_error(openai.InternalServerError, 503), Transient),
+    (openai.APITimeoutError(REQUEST), Transient),
     (openai.APIConnectionError(request=REQUEST), LLMError),
 ])
 async def test_error_mapping(error, expected):

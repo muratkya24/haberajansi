@@ -4,7 +4,9 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from haberajansi.llm.base import AuthError, LLMError, LLMRequest, LLMResult, RateLimited, Refused
+from haberajansi.llm.base import (
+    TRANSIENT_CODES, AuthError, LLMError, LLMRequest, LLMResult, RateLimited, Refused, Transient, looks_daily,
+)
 
 TIMEOUT_MS = 120_000
 # Güvenlik nedeniyle engellenen yanıtların bitiş nedenleri.
@@ -61,9 +63,15 @@ class GeminiClient:
         message = str(getattr(exc, "message", None) or exc)
         if code == 429:
             match = _RETRY_IN.search(message)
-            return RateLimited(f"Gemini hız sınırı: {message[:200]}", float(match.group(1)) if match else None)
+            retry_after = float(match.group(1)) if match else None
+            # Kota adı (örnek: GenerateRequestsPerDayPerProjectPerModel-FreeTier) hata ayrıntısında gelir.
+            daily = looks_daily(f"{message} {getattr(exc, 'details', '')}", retry_after)
+            label = "günlük kotası doldu" if daily else "hız sınırı"
+            return RateLimited(f"Gemini {label}: {message[:200]}", retry_after, daily=daily)
         if code in (401, 403) or "API_KEY_INVALID" in message or "API key not valid" in message:
             return AuthError("Gemini anahtarı geçersiz ya da yetkisiz: .env içindeki GEMINI_API_KEY değerini denetle.")
+        if code in TRANSIENT_CODES:
+            return Transient(f"Gemini geçici hata ({code}): {message[:200]}")
         return LLMError(f"Gemini hatası ({code}): {message[:300]}")
 
     async def complete(self, req: LLMRequest) -> LLMResult:

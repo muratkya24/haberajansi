@@ -6,7 +6,7 @@ from dataclasses import dataclass
 from haberajansi import config as config_mod
 from haberajansi.config import Config
 from haberajansi.llm import registry
-from haberajansi.llm.base import LLMError, LLMRequest
+from haberajansi.llm.base import LLMError, LLMRequest, RateLimited, Transient
 
 
 @dataclass
@@ -32,6 +32,12 @@ async def check_role(cfg: Config, name: str) -> RoleCheck:
         client = registry.get_client(cfg, role)
         await client.complete(LLMRequest(system="Kısa yanıt ver.", user="Yalnızca 'tamam' yaz.",
                                          max_output_tokens=50, reasoning=spec.reasoning))
+    except Transient as exc:
+        return RoleCheck(name, spec.provider, spec.model, False,
+                         f"geçici hata (sunucu yoğun olabilir), biraz sonra yeniden dene: {exc}")
+    except RateLimited as exc:
+        kind = "günlük kota dolu" if exc.daily else "hız sınırı"
+        return RoleCheck(name, spec.provider, spec.model, False, f"{kind}: {exc}")
     except LLMError as exc:
         return RoleCheck(name, spec.provider, spec.model, False, f"deneme çağrısı başarısız: {exc}")
     detail = "tamam, deneme çağrısı yanıt verdi"

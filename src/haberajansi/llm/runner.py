@@ -14,7 +14,7 @@ from haberajansi.config import Config
 from haberajansi.db import repo_llm
 from haberajansi.llm import hype, prompts, registry, schemas, usage
 from haberajansi.llm.base import (
-    AuthError, BudgetExceeded, InvalidOutput, LLMError, LLMRequest, RateLimited, estimate_tokens,
+    AuthError, BudgetExceeded, InvalidOutput, LLMError, LLMRequest, RateLimited, Transient, estimate_tokens,
 )
 from haberajansi.llm.jsonutil import extract_json
 
@@ -63,12 +63,14 @@ def parse_output(task: str, text: str, *, lenient: bool = False) -> BaseModel:
 
 
 async def _call_role(conn: sqlite3.Connection, cfg: Config, role: registry.ResolvedRole, task: str,
-                     system: str, user: str, variables: dict[str, Any], bulletin_id: int | None) -> BaseModel:
-    """Tek rolle dener: geçersiz çıktıda bir kez yeniden ister, hız sınırında bekleyip yeniden dener."""
+                     system: str, user: str, variables: dict[str, Any], bulletin_id: int | None,
+                     primary: str) -> BaseModel:
+    """Tek rolle dener: geçersiz çıktıda bir kez yeniden ister, hız sınırında ve geçici hatada
+    bekleyip yeniden dener. Günlük kota hatasında beklemez."""
     limits = cfg.models.limits
     client = registry.get_client(cfg, role)
     spec = role.spec
-    attempt = invalid = rate_retries = 0
+    attempt = invalid = rate_retries = transient_retries = 0
     prompt_user = user
 
     def record(status: str, *, result=None, error: str | None = None, started: float = 0.0) -> None:
@@ -80,7 +82,8 @@ async def _call_role(conn: sqlite3.Connection, cfg: Config, role: registry.Resol
         repo_llm.insert_call(conn, task=task, role=role.name, provider=spec.provider, model=spec.model,
                              status=status, attempt=attempt, input_tokens=tokens_in, output_tokens=tokens_out,
                              duration_ms=int((time.monotonic() - started) * 1000) if started else None,
-                             error=error, bulletin_id=bulletin_id, estimated=estimated)
+                             error=error, bulletin_id=bulletin_id, estimated=estimated,
+                             primary_role=primary if primary != role.name else None)
 
     while True:
         if role.limited:
@@ -94,15 +97,23 @@ async def _call_role(conn: sqlite3.Connection, cfg: Config, role: registry.Resol
         try:
             result = await asyncio.wait_for(client.complete(request), timeout=limits.call_timeout_s)
         except RateLimited as exc:
+            if exc.daily:
+                record("quota_day", error=str(exc), started=started)
+                raise
             record("rate_limited", error=str(exc), started=started)
             if rate_retries >= limits.rate_limit_retries:
                 raise
             rate_retries += 1
             await timeutil.sleep(exc.retry_after if exc.retry_after is not None else limits.rate_limit_wait_s)
             continue
-        except TimeoutError:
-            record("error", error="zaman aşımı", started=started)
-            raise LLMError(f"model {limits.call_timeout_s:.0f} saniyede yanıt vermedi") from None
+        except (Transient, TimeoutError) as exc:
+            message = str(exc) or f"model {limits.call_timeout_s:.0f} saniyede yanıt vermedi"
+            record("transient", error=message, started=started)
+            if transient_retries >= 1:
+                raise Transient(message) from None
+            transient_retries += 1
+            await timeutil.sleep(limits.transient_wait_s)
+            continue
         except LLMError as exc:
             record("error", error=f"{type(exc).__name__}: {exc}", started=started)
             raise
@@ -124,7 +135,8 @@ async def _run_chain(conn: sqlite3.Connection, cfg: Config, task: str, system: s
                      variables: dict[str, Any], bulletin_id: int | None) -> BaseModel:
     """Görevin rolünü, olmazsa yedek rolleri sırayla dener."""
     last_error: LLMError | None = None
-    for name in registry.role_chain(cfg, task):
+    chain = registry.role_chain(cfg, task)
+    for name in chain:
         role = registry.resolve_role(cfg, name)
         if role.limited:
             try:
@@ -136,11 +148,14 @@ async def _run_chain(conn: sqlite3.Connection, cfg: Config, task: str, system: s
             if usage.role_requests_today(conn, name) >= role.spec.rpd:
                 last_error = BudgetExceeded(f"'{name}' rolünün günlük sınırı doldu ({role.spec.rpd})")
                 continue
+            if usage.quota_hit_today(conn, role.spec):
+                last_error = RateLimited(f"'{name}' rolünün modeli bugün günlük kotasını doldurdu", daily=True)
+                continue
             if not role.spec.free_tier and usage.monthly_budget_reached(conn, cfg):
                 last_error = BudgetExceeded("aylık bütçe doldu, ücretli model çağrılmıyor")
                 continue
         try:
-            return await _call_role(conn, cfg, role, task, system, user, variables, bulletin_id)
+            return await _call_role(conn, cfg, role, task, system, user, variables, bulletin_id, chain[0])
         except (AuthError, BudgetExceeded, InvalidOutput):
             # Anahtar ve kota sorunu yedekle çözülmez; geçersiz çıktıda model yanıt vermiştir.
             raise
@@ -149,7 +164,7 @@ async def _run_chain(conn: sqlite3.Connection, cfg: Config, task: str, system: s
             last_error = exc
     assert last_error is not None
     if isinstance(last_error, BudgetExceeded):
-        repo_llm.insert_call(conn, task=task, role=registry.role_chain(cfg, task)[0], provider="-", model="-",
+        repo_llm.insert_call(conn, task=task, role=chain[0], provider="-", model="-",
                              status="budget", error=str(last_error), bulletin_id=bulletin_id)
     raise last_error
 

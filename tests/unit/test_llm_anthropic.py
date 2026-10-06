@@ -5,7 +5,7 @@ import httpx2
 import pytest
 
 from haberajansi.llm import schemas
-from haberajansi.llm.base import AuthError, LLMError, LLMRequest, RateLimited, Refused
+from haberajansi.llm.base import AuthError, LLMError, LLMRequest, RateLimited, Refused, Transient
 from haberajansi.llm.providers.anthropic import THINKING_HEADROOM, AnthropicClient
 
 REQUEST = httpx2.Request("POST", "https://api.anthropic.com/v1/messages")
@@ -84,8 +84,9 @@ async def test_refusal_is_refused():
     (_status_error(anthropic.AuthenticationError, 401), AuthError),
     (_status_error(anthropic.PermissionDeniedError, 403), AuthError),
     (_status_error(anthropic.BadRequestError, 400), LLMError),
-    (_status_error(anthropic.InternalServerError, 529), LLMError),
-    (anthropic.APITimeoutError(REQUEST), LLMError),
+    (_status_error(anthropic.InternalServerError, 529), Transient),
+    (_status_error(anthropic.InternalServerError, 503), Transient),
+    (anthropic.APITimeoutError(REQUEST), Transient),
     (anthropic.APIConnectionError(request=REQUEST), LLMError),
 ])
 async def test_error_mapping(error, expected):

@@ -12,9 +12,10 @@ from haberajansi.tools import doctor
 
 
 def test_task_mapping_and_fallback_order(cfg):
-    assert registry.role_chain(cfg, "brief") == ["kaliteli", "hizli", "yedek-ucuz"]
-    assert registry.role_chain(cfg, "triage") == ["hizli", "yedek-ucuz"]
+    assert registry.role_chain(cfg, "brief") == ["kaliteli", "yedek", "hizli"]
+    assert registry.role_chain(cfg, "triage") == ["hizli", "yedek-ucuz", "yedek"]
     cfg.models.fallback["hizli"] = ["hizli", "yedek-ucuz", "yedek-ucuz"]
+    assert len({r.model for r in cfg.models.roles.values()}) == len(cfg.models.roles)   # her rol ayrı model
     assert registry.role_chain(cfg, "triage") == ["hizli", "yedek-ucuz"]
     with pytest.raises(LLMError):
         registry.role_chain(cfg, "olmayan")
