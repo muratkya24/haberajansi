@@ -4,8 +4,8 @@ Bu dosya her adımdan sonra güncellenir. Yeni bir oturum önce `PLAN.md` bölü
 
 ## Şu anki durum
 
-- **Son tamamlanan adım:** 5.2 Kalan şablonlar ve klavyeler (2026-10-06)
-- **Sıradaki adım:** 5.3 Gönderim kuyruğu
+- **Son tamamlanan adım:** 5.3 Gönderim kuyruğu (2026-10-06)
+- **Sıradaki adım:** 5.4 Düğmeler
 - **Yarım kalan iş:** yok. Kullanıcı bu oturumda Aşama 6'nın sonunda durulmasını istedi. `data/haberajansi.db` içinde 5 Ekim'in sahte modelle yapılmış kuru çalıştırması duruyor; gerçek modelle ilk çalıştırmada sahte sonuçlar kendiliğinden temizlenir
 - **Kullanıcıyı bekleyen:** yok. Telegram belirteci ve Gemini anahtarı `.env` dosyasında dolu; yedek model kararı verildi (modelleri uygulayan oturum seçer)
 
@@ -61,7 +61,7 @@ Adımların ayrıntısı `docs/06-adimlar.md` içinde.
 ### Aşama 5 · Telegram
 - [x] 5.1 PTB uygulaması, sahiplik ve eşleştirme
 - [x] 5.2 Kalan şablonlar ve klavyeler
-- [ ] 5.3 Gönderim kuyruğu
+- [x] 5.3 Gönderim kuyruğu
 - [ ] 5.4 Düğmeler
 - [ ] 5.5 Temel komutlar
 - [ ] 5.6 Sahte Bot API sunucusuyla uçtan uca deneme
@@ -145,6 +145,7 @@ Adım 14.5'te anahtarsız maddeler, Aşama 15'te canlı maddeler buraya işlenir
 
 En yeni kayıt üstte. Biçim: tarih, adım, ne yapıldı, varsa sorun.
 
+- 2026-10-06 · 5.3 · `bot/outbox.py`: bekleyen mesajlar sırayla ve en az 1 sn arayla gönderilir, her mesajın Telegram kimliği gönderilir gönderilmez yazılır; hepsi bitince tek işlemde teslim bilgisi haberlere işlenir, `sent_at` ve `bulletin_sent` olayı yazılır. Hattın `sending` ve `sent` adımları bağlandı. `bulten` komutu `--kuru` olmadan gerçek gönderim yapıyor (belirteç ve eşleşmiş sahip ister, yoksa Türkçe ileti). 4 yeni test: sıra ve aralık, üçüncü mesajda hata sonrası yalnızca kalanların gitmesi, hiçbir mesajın iki kez gitmemesi, kuru çalıştırmada teslim işlenmemesi. Toplam 379 yeşil.
 - 2026-10-06 · 5.2 · Şablonlar: günün videosu (altyazısız ve uzun video notlarıyla), bunu dene, "Tümünü göster" ve "Konu dışı" liste sayfaları (`list_pages`: sayfa başına 25 haber, bölünen grubun başlığı sonraki sayfada yinelenir). Klavyeler: video, görev, sayfalama, yeniden gönder ve kayıtlı klavyeyi güncel durumla yeniden çizen `restate`. Odak ve araçlar dahil yedi şablon `tests/fixtures/render/` altındaki beklenen metin dosyalarıyla karşılaştırılıyor; bütün `callback_data` değerleri 64 baytın altında. 11 yeni test, toplam 375 yeşil. Not: video ve görev şablonlarının verisi Aşama 8 ve 9'da dolacak; haftalık rapor klavyeleri kendi aşamalarında.
 - 2026-10-06 · 5.1 · `PTBMessenger` (429'da bildirilen süre kadar bekleme, "değişmedi" ve "çok eski basış" hatalarının yok sayılması), `bot/app.py` (PTB kurulumu, komut, düğme ve mesaj işleyicileri, hata işleyici), `bot/guard.py`, `bot/pairing.py`, `bot/context.py`, komut kayıt defteri ve `/start`, `eslestir` komutu (`--sifirla` dahil). İşleyiciler PTB'yi tanımıyor, testler `BotContext` ve sahte Messenger ile çağırıyor. `settings.yaml` içine `telegram` bölümü. 10 yeni test, toplam 364 yeşil.
 - 2026-10-06 · 3.8 · `models.yaml`: `yedek` (gemini-3.5-flash) ve `yedek-ucuz` (gemini-3.1-flash-lite), zincir `kaliteli → yedek → hizli` ve `hizli → yedek-ucuz → yedek`, `limits` altına üç yeni alan. `Transient` sınıfı ve `RateLimited.daily`; üç adaptörde 500/502/503/504 (Anthropic'te 529 da) ve zaman aşımı `Transient`, günlük kota 429'u `daily`. Çalıştırıcı: geçici hatada 5 sn bekleyip bir kez yeniden dener, günlük kotada beklemeden yedeğe geçer ve o model o yerel gün boyunca denenmez. 004 numaralı göç: `llm_calls.primary_role`. 9 yeni test, toplam 354 yeşil. Canlı: `uv run haberajansi doktor` dört rolü de denedi, dördü de ilk seferde yanıt verdi (hizli, kaliteli, yedek, yedek-ucuz).
@@ -191,6 +192,7 @@ En yeni kayıt üstte. Biçim: tarih, adım, ne yapıldı, varsa sorun.
 
 Plandan her sapma buraya gerekçesiyle yazılır.
 
+- **2026-10-06 · adım 5.3 · Gönderim hatası da bültenin düşme sayacına yazılır.** Gönderim yarıda kesilirse bülten `sending` aşamasında kalır ve sonraki denemede yalnızca kalan mesajlar gider; üç kez üst üste düşerse diğer aşamalardaki gibi `failed` olur ve `/bulten` kaldığı yerden sürdürür. Mesaj Telegram'a ulaşıp kimliği yazılamadan süreç ölürse o tek mesaj yeniden gidebilir; bu aralık tek bir veritabanı yazımı kadardır.
 - **2026-10-06 · adım 5.2 · Liste mesajlarının başlığı.** `docs/05` bölüm 3.8 liste mesajına başlık vermiyor; "Geri kalanlar (N)" ve "Konu dışı sayılanlar (N)" yazılıyor, birden çok sayfa varsa "sayfa 2/3" ekleniyor. Sayfa 25 haber sayar (grup başlıkları sayılmaz); 3.800 karaktere sığmazsa başlıklar kısaltılır, haber atılmaz.
 - **2026-10-06 · adım 5.1 · Karşılama metni bülten saatini ek almadan yazar.** `docs/05` bölüm 8 "ilk bültenin ne zaman geleceği" diyor; mesaj "Bülten her gün saat 08:00 için planlı; bot bilgisayarında çalışırken gelir" der, çünkü eşleştirme anında `calistir` süreci çalışmıyor olabilir. Telegram'dan değişen ayarlar `prefs.py` içinden okunur (`bulletin_time`, `paused`).
 - **2026-10-06 · adım 3.8 · Günlük kota model başına hatırlanır; ayırt etme kuralı.** "O rolü günün geri kalanında dolu sayma" `llm_calls` içindeki `quota_day` satırına bakılarak yapılır ve sağlayıcı ile model adına göre eşleşir (rol adına göre değil), çünkü kota modele aittir. Gün yerel gündür (İstanbul); sağlayıcının kotası başka bir saatte sıfırlanıyorsa ertesi günün ilk çağrısı yeniden `quota_day` alır ve yedeğe geçilir. Bir 429'un günlük sayılması için iletide ya da hata ayrıntısında "per day", "daily" ya da "insufficient_quota" geçmesi ya da bildirilen beklemenin 10 dakikadan uzun olması gerekir; aksi halde dakikalık sayılır. Çalıştırıcıdaki 120 saniyelik zaman aşımı da geçici hata sayılır.

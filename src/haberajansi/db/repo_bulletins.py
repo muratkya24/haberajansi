@@ -131,3 +131,31 @@ def replace_messages(conn: sqlite3.Connection, bulletin_id: int, messages: list[
 
 def messages(conn: sqlite3.Connection, bulletin_id: int) -> list[sqlite3.Row]:
     return conn.execute("SELECT * FROM bulletin_messages WHERE bulletin_id=? ORDER BY seq", (bulletin_id,)).fetchall()
+
+
+def pending_messages(conn: sqlite3.Connection, bulletin_id: int) -> list[sqlite3.Row]:
+    """Henüz gönderilmemiş mesajlar, sırayla."""
+    return conn.execute("SELECT * FROM bulletin_messages WHERE bulletin_id=? AND message_id IS NULL ORDER BY seq",
+                        (bulletin_id,)).fetchall()
+
+
+def mark_message_sent(conn: sqlite3.Connection, row_id: int, message_id: int) -> None:
+    conn.execute("UPDATE bulletin_messages SET message_id=?, sent_at=? WHERE id=?",
+                 (message_id, timeutil.iso(), row_id))
+
+
+def message_by_telegram_id(conn: sqlite3.Connection, message_id: int) -> sqlite3.Row | None:
+    return conn.execute("SELECT * FROM bulletin_messages WHERE message_id=? ORDER BY id DESC LIMIT 1",
+                        (message_id,)).fetchone()
+
+
+def set_sent(conn: sqlite3.Connection, bulletin: Bulletin) -> None:
+    bulletin.sent_at = timeutil.iso()
+    conn.execute("UPDATE bulletins SET sent_at=? WHERE id=?", (bulletin.sent_at, bulletin.id))
+
+
+def latest(conn: sqlite3.Connection, kind: str = "daily") -> Bulletin | None:
+    """Son gerçek (kuru olmayan) bülten kaydı."""
+    row = conn.execute("SELECT * FROM bulletins WHERE kind=? AND dry_run=0 ORDER BY id DESC LIMIT 1",
+                       (kind,)).fetchone()
+    return _from_row(row) if row else None

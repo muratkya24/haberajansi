@@ -218,8 +218,9 @@ async def test_dry_run_end_to_end_with_recorded_feeds(conn, cfg, clock, fake_llm
 
 
 def test_bulten_command(project, capsys, monkeypatch):
-    assert cli.main(["bulten"]) == 1
-    assert "--kuru" in capsys.readouterr().out
+    assert cli.main(["bulten"]) == 1                      # belirteç yok: gönderim denenmez
+    out = capsys.readouterr().out
+    assert "Telegram belirteci yok" in out and "--kuru" in out
     seen = {}
 
     async def fake_run(conn, cfg, *, dry_run=False, **kwargs):

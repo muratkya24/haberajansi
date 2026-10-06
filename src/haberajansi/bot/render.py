@@ -98,6 +98,14 @@ def cli_pairing_timeout() -> str:
     return "Süre doldu, kimse /start yazmadı. Yeniden denemek için: uv run haberajansi eslestir"
 
 
+def cli_not_paired() -> str:
+    return "Sahip eşleştirilmemiş. Önce: uv run haberajansi eslestir"
+
+
+def cli_dry_hint() -> str:
+    return "Telegram'a göndermeden önizleme için: uv run haberajansi bulten --kuru"
+
+
 def cli_already_paired(name: str) -> str:
     return f"Zaten eşleşmiş: {name}. Sahibi değiştirmek için: uv run haberajansi eslestir --sifirla"
 

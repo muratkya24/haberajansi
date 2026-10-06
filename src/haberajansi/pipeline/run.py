@@ -110,6 +110,12 @@ async def _step_preview(ctx: RunContext) -> None:
     ctx.stat(preview=str(write_preview(ctx.conn, ctx.bulletin)))
 
 
+async def _step_send(ctx: RunContext) -> None:
+    from haberajansi.bot.outbox import deliver
+
+    await deliver(ctx.conn, ctx.cfg, ctx.bulletin, ctx.messenger)
+
+
 # Her adım, bülteni adını taşıdığı aşamaya getirir. Gövdeler kendi modüllerinde.
 STEPS: list[tuple[str, Step]] = [
     ("fetched", _step_fetch),
@@ -122,7 +128,7 @@ STEPS: list[tuple[str, Step]] = [
 ]
 # Bülten "composed" olduktan sonra: kuru çalıştırmada önizleme, gerçekte gönderim.
 PREVIEW_STEP: Step = _step_preview
-SEND_STEPS: list[tuple[str, Step]] = []
+SEND_STEPS: list[tuple[str, Step]] = [("sending", _noop), ("sent", _step_send)]
 
 
 def is_running() -> bool:

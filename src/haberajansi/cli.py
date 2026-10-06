@@ -99,16 +99,37 @@ async def _bulletin(args: argparse.Namespace) -> int:
     from haberajansi.llm import registry
     from haberajansi.pipeline.run import run_daily
 
-    if not args.kuru:
-        print("Telegram'a gönderim henüz kurulmadı (Aşama 5). Önizleme için: haberajansi bulten --kuru")
-        return 1
+    from haberajansi.bot import render
+
     cfg, conn = _bootstrap()
     if args.sahte_model:
         registry.set_fake_mode(True)
-    print("Kaynaklar çekiliyor ve bülten hazırlanıyor. Reddit yüzünden birkaç dakika sürebilir.")
+    app = None
     try:
-        bulletin = await run_daily(conn, cfg, dry_run=True)
+        messenger = None
+        if not args.kuru:
+            # Gerçek gönderim: belirteç ve eşleşmiş sahip gerekir.
+            from haberajansi.bot import guard
+            from haberajansi.bot.app import BotSetupError, build_application, require_token
+            from haberajansi.bot.messenger import PTBMessenger
+
+            owner = guard.owner_chat_id(conn)
+            try:
+                token = require_token()
+                if owner is None:
+                    raise BotSetupError(render.cli_not_paired())
+                app = build_application(token)
+                await app.initialize()
+            except BotSetupError as exc:
+                print(exc)
+                print(render.cli_dry_hint())
+                return 1
+            messenger = PTBMessenger(app.bot, owner, retry_after_max=cfg.settings.telegram.retry_after_max)
+        print("Kaynaklar çekiliyor ve bülten hazırlanıyor. Reddit yüzünden birkaç dakika sürebilir.")
+        bulletin = await run_daily(conn, cfg, dry_run=args.kuru, messenger=messenger, retry_failed=not args.kuru)
     finally:
+        if app is not None:
+            await app.shutdown()
         conn.close()
     stats = bulletin.stats
     if bulletin.error:
@@ -124,7 +145,13 @@ async def _bulletin(args: argparse.Namespace) -> int:
               f"bülten sayısı: {stats.get('n_digest', 0)}, konu dışı: {stats.get('n_offtopic', 0)}.")
     for notice in bulletin.notices:
         print(f"Not: {notice}")
-    print(f"Önizleme: {stats.get('preview')}")
+    if args.kuru:
+        print(f"Önizleme: {stats.get('preview')}")
+    elif bulletin.stage == "sent":
+        print(f"Bülten Telegram'a gönderildi ({stats.get('messages', 0)} mesaj).")
+    else:
+        print(f"Bülten '{bulletin.stage}' aşamasında kaldı.")
+        return 1
     return 0
 
 
