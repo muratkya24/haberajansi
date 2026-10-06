@@ -2,9 +2,10 @@
 from __future__ import annotations
 
 import sqlite3
+from collections.abc import Callable
 
 from haberajansi import db, log, timeutil
-from haberajansi.bot.messenger import Messenger, keyboard_from_json
+from haberajansi.bot.messenger import Keyboard, Messenger, keyboard_from_json
 from haberajansi.config import Config
 from haberajansi.db import repo_bulletins, repo_misc, repo_stories
 from haberajansi.db.repo_bulletins import Bulletin
@@ -46,3 +47,21 @@ async def deliver(conn: sqlite3.Connection, cfg: Config, bulletin: Bulletin, mes
     sent = await send_pending(conn, cfg, bulletin, messenger)
     finish(conn, bulletin)
     repo_bulletins.update_stats(conn, bulletin, messages_sent=int(bulletin.stats.get("messages_sent", 0)) + sent)
+
+
+async def resend(conn: sqlite3.Connection, cfg: Config, bulletin: Bulletin, messenger: Messenger, *,
+                 restate: Callable[[Keyboard | None], Keyboard | None] | None = None) -> int:
+    """Gönderilmiş bültenin mesajlarını yeniden gönderir; düğmeler güncel durumu gösterir.
+
+    Mesaj kimlikleri yeni mesajlarınkiyle değişir. Teslim bilgisi ve olay kaydı yinelenmez.
+    """
+    interval = cfg.settings.telegram.send_interval_s
+    rows = repo_bulletins.messages(conn, bulletin.id)
+    for index, row in enumerate(rows):
+        if index:
+            await timeutil.sleep(interval)
+        keyboard = keyboard_from_json(row["keyboard"])
+        message_id = await messenger.send(row["body"], restate(keyboard) if restate else keyboard)
+        repo_bulletins.mark_message_sent(conn, row["id"], message_id)
+    repo_misc.add_event(conn, "bulletin_resent", ref_type="bulletin", ref_id=bulletin.id)
+    return len(rows)

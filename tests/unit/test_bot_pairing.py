@@ -53,7 +53,7 @@ async def test_reset_clears_owner(conn, clock):
 
 
 def _update(chat_id, text=None, *, data=None):
-    message = NS(text=text, message_id=7, reply_to_message=None)
+    message = NS(text=text, message_id=7, reply_to_message=None, reply_markup=None)
     query = NS(data=data, id="cb1", message=message) if data else None
     return NS(effective_message=message, effective_chat=NS(id=chat_id),
               effective_user=NS(full_name="Biri"), callback_query=query)

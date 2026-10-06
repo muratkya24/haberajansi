@@ -2,15 +2,39 @@
 from __future__ import annotations
 
 from collections.abc import Awaitable, Callable
+from dataclasses import dataclass
 
 from haberajansi import log
-from haberajansi.bot import render
+from haberajansi.bot import keyboards, outbox, render
 from haberajansi.bot.context import BotContext
+from haberajansi.bot.messenger import Keyboard, keyboard_from_json
+from haberajansi.db import repo_bulletins, repo_state
 
 logger = log.get("bot")
 
-# İşleyici: (bağlam, değişkenler, basılan mesajın kimliği) → bildirim metni.
-Handler = Callable[[BotContext, list[str], int | None], Awaitable[str | None]]
+
+@dataclass
+class Press:
+    """Tek bir düğme basışı."""
+    ctx: BotContext
+    callback_id: str
+    message_id: int | None            # düğmenin durduğu mesaj
+    keyboard: Keyboard | None = None  # o mesajın şu anki klavyesi (Telegram bildirirse)
+    answered: bool = False
+
+    async def answer(self, text: str | None = None) -> None:
+        """Bildirim yanıtı; en çok bir kez. Çok eski basışa yanıt verilemezse basış yine işlenmiş sayılır."""
+        if self.answered:
+            return
+        self.answered = True
+        try:
+            await self.ctx.messenger.answer_callback(self.callback_id, text)
+        except Exception as exc:
+            logger.info("düğme yanıtı gönderilemedi: %s", type(exc).__name__)
+
+
+# İşleyici: (basış, değişkenler) → bildirim metni.
+Handler = Callable[[Press, list[str]], Awaitable[str | None]]
 HANDLERS: dict[str, Handler] = {}
 
 
@@ -21,21 +45,119 @@ def callback(prefix: str) -> Callable[[Handler], Handler]:
     return register
 
 
-async def handle(ctx: BotContext, data: str, callback_id: str, message_id: int | None) -> None:
+async def handle(ctx: BotContext, data: str, callback_id: str, message_id: int | None,
+                 keyboard: Keyboard | None = None) -> None:
     """Basışı işler ve kısa bildirimle yanıtlar. Bilinmeyen ya da bozuk veri çökertmez."""
+    press = Press(ctx, callback_id, message_id, keyboard)
     prefix, *args = data.split(":")
     handler = HANDLERS.get(prefix)
     notice: str | None = render.button_expired()
     if handler is not None:
         try:
-            notice = await handler(ctx, args, message_id)
+            notice = await handler(press, args)
         except (ValueError, IndexError, LookupError):
             logger.info("geçersiz düğme verisi: %r", data[:64])
         except Exception:
             logger.exception("düğme işlenemedi: %r", data[:64])
             notice = render.button_failed()
+    await press.answer(notice)
+
+
+def _current_keyboard(press: Press) -> Keyboard | None:
+    """Basılan mesajın klavyesi: Telegram bildirdiyse o, yoksa gönderim kuyruğundaki kayıt."""
+    if press.keyboard:
+        return press.keyboard
+    if press.message_id is None:
+        return None
+    row = repo_bulletins.message_by_telegram_id(press.ctx.conn, press.message_id)
+    return keyboard_from_json(row["keyboard"]) if row else None
+
+
+def current_state(ctx: BotContext, keyboard: Keyboard | None) -> Keyboard | None:
+    """Klavyeyi veritabanındaki güncel okundu, oy ve izlendi durumuyla yeniden çizer."""
+    if not keyboard:
+        return keyboard
+    stories: set[int] = set()
+    items: set[int] = set()
+    for row in keyboard:
+        for button in row:
+            prefix, *args = (button.callback_data or "").split(":")
+            if prefix in ("r", "v") and args and args[0].isdigit():
+                stories.add(int(args[0]))
+            elif prefix == "w" and args and args[0].isdigit():
+                items.add(int(args[0]))
+    return keyboards.restate(keyboard, read=repo_state.read_ids(ctx.conn, stories),
+                             votes=repo_state.votes(ctx.conn, stories), watched=repo_state.watched_ids(ctx.conn, items))
+
+
+async def redraw(press: Press) -> None:
+    """Basılan mesajın klavyesini güncel durumla yeniden çizer. Çizilemezse basış yine geçerlidir."""
+    keyboard = _current_keyboard(press)
+    if not keyboard or press.message_id is None:
+        return
     try:
-        await ctx.messenger.answer_callback(callback_id, notice)
-    except Exception:
-        # Çok eski basışa yanıt verilemeyebilir; basış yine işlendi.
-        logger.info("düğme yanıtı gönderilemedi")
+        await press.ctx.messenger.edit_keyboard(press.message_id, current_state(press.ctx, keyboard))
+    except Exception as exc:
+        logger.info("klavye yeniden çizilemedi: %s", type(exc).__name__)
+
+
+@callback("r")
+async def _read(press: Press, args: list[str]) -> str:
+    read = repo_state.toggle_read(press.ctx.conn, int(args[0]))
+    await redraw(press)
+    return render.notice_read(read)
+
+
+@callback("v")
+async def _vote(press: Press, args: list[str]) -> str:
+    _, new = repo_state.set_vote(press.ctx.conn, int(args[0]), int(args[1]))
+    await redraw(press)
+    return render.notice_vote(new)
+
+
+async def _show_list(press: Press, kind: str, args: list[str]) -> str:
+    from haberajansi.pipeline import compose
+
+    ctx = press.ctx
+    bulletin_id, page = int(args[0]), int(args[1])
+    if repo_bulletins.get(ctx.conn, bulletin_id) is None:
+        raise LookupError(f"bülten yok: {bulletin_id}")
+    sections = repo_bulletins.entries(ctx.conn, bulletin_id)
+    ids = compose.remaining_ids(sections) if kind == "all" else sections.get("offtopic", [])
+    views = compose.story_views(ctx.conn, ids)
+    pages = render.list_pages(compose.grouped(views), ctx.cfg.settings.bulletin.rest_page_size)
+    if not pages:
+        return render.list_empty(kind)
+    page = min(max(page, 1), len(pages))
+    text = render.list_message(kind, len(views), pages[page - 1], page, len(pages))
+    keyboard = keyboards.pager_keyboard(kind, bulletin_id, page, len(pages))
+    # Bülten mesajındaki düğme yeni bir liste mesajı açar; listenin kendi düğmeleri o mesajı düzenler.
+    opener = press.message_id is None or repo_bulletins.message_by_telegram_id(ctx.conn, press.message_id) is not None
+    if opener:
+        await ctx.messenger.send(text, keyboard)
+    else:
+        await ctx.messenger.edit_text(press.message_id, text, keyboard)
+    return render.notice_page(page, len(pages))
+
+
+@callback("all")
+async def _all(press: Press, args: list[str]) -> str:
+    return await _show_list(press, "all", args)
+
+
+@callback("off")
+async def _offtopic(press: Press, args: list[str]) -> str:
+    return await _show_list(press, "off", args)
+
+
+@callback("resend")
+async def _resend(press: Press, args: list[str]) -> str | None:
+    ctx = press.ctx
+    bulletin = repo_bulletins.get(ctx.conn, int(args[0]))
+    if bulletin is None or bulletin.dry_run or bulletin.stage != "sent":
+        raise LookupError("gönderilmiş bülten yok")
+    await press.answer(render.notice_resending())       # gönderim uzun sürer, bildirim önce gider
+    sent = await outbox.resend(ctx.conn, ctx.cfg, bulletin, ctx.messenger,
+                               restate=lambda keyboard: current_state(ctx, keyboard))
+    logger.info("bülten %s yeniden gönderildi (%s mesaj)", bulletin.id, sent)
+    return None

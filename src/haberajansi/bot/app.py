@@ -9,7 +9,7 @@ from haberajansi import config as config_mod
 from haberajansi import log
 from haberajansi.bot import commands, guard, render
 from haberajansi.bot.context import BotContext
-from haberajansi.bot.messenger import PTBMessenger
+from haberajansi.bot.messenger import Button, Keyboard, PTBMessenger
 from haberajansi.config import Config
 
 logger = log.get("bot")
@@ -127,7 +127,8 @@ class TelegramBot:
         if query is None or chat is None or not guard.check(self.conn, chat.id, "düğme"):
             return
         message_id = query.message.message_id if query.message is not None else None
-        await callbacks.handle(self.context(chat.id), query.data or "", query.id, message_id)
+        await callbacks.handle(self.context(chat.id), query.data or "", query.id, message_id,
+                               _keyboard_of(query.message))
 
     async def _on_message(self, update: Any, context: Any) -> None:
         message, chat = update.effective_message, update.effective_chat
@@ -147,6 +148,18 @@ class TelegramBot:
                 await self.messenger(chat.id).send(render.internal_error())
             except Exception:
                 logger.warning("hata mesajı gönderilemedi")
+
+
+def _keyboard_of(message: Any) -> Keyboard | None:
+    """Telegram'ın bildirdiği güncel klavye. Tanımadığımız düğme türü varsa None."""
+    markup = getattr(message, "reply_markup", None)
+    if markup is None:
+        return None
+    try:
+        return [[Button(b.text, callback_data=b.callback_data, url=b.url) for b in row]
+                for row in markup.inline_keyboard]
+    except ValueError:
+        return None
 
 
 def _network(error: BaseException | None) -> bool:

@@ -66,6 +66,22 @@ def internal_error() -> str:
     return "Bir şey ters gitti, isteğini tamamlayamadım. Ayrıntı günlük dosyasında."
 
 
+def notice_read(read: bool) -> str:
+    return "Okundu" if read else "Geri alındı"
+
+
+def notice_vote(vote: int) -> str:
+    return "Oy kaydedildi" if vote else "Geri alındı"
+
+
+def notice_page(page: int, pages: int) -> str:
+    return f"Sayfa {page}/{pages}" if pages > 1 else "Liste aşağıda"
+
+
+def notice_resending() -> str:
+    return "Yeniden gönderiyorum"
+
+
 def button_expired() -> str:
     return "Bu düğme artık geçerli değil."
 
