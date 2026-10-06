@@ -142,7 +142,11 @@ def week_summary(conn: sqlite3.Connection, cfg: Config, days: int = 7) -> list[R
     quota: dict[str, set[date]] = {}
     for row in repo_llm.rows_between(conn, start, _day_bounds()[1]):
         status = row["status"]
-        entry = summary.setdefault(row["role"], RoleWeek(row["role"], row["model"]))
+        # Rolün modeli hafta içinde değiştiyse eski modelin çağrıları ayrı satırda gösterilir.
+        current = cfg.models.roles.get(row["role"])
+        same = current is None or row["model"] in (current.model, "-")       # "-": çağrı olmayan kayıt satırı
+        key = row["role"] if same else f"{row['role']}\0{row['model']}"
+        entry = summary.setdefault(key, RoleWeek(row["role"], row["model"]))
         if status in repo_llm.NOT_CALLS:
             entry.unanswered += 1
             continue
@@ -150,12 +154,12 @@ def week_summary(conn: sqlite3.Connection, cfg: Config, days: int = 7) -> list[R
         if status == "transient":
             entry.transient += 1
         elif status == "quota_day":
-            quota.setdefault(row["role"], set()).add(timeutil.local_date(timeutil.parse_iso(row["at"])))
+            quota.setdefault(key, set()).add(timeutil.local_date(timeutil.parse_iso(row["at"])))
         elif status == "ok" and row["primary_role"] and row["primary_role"] != row["role"]:
             primary = summary.setdefault(row["primary_role"], RoleWeek(row["primary_role"], "-"))
             primary.fallbacks += 1
-    for role, hit_days in quota.items():
-        summary[role].quota_days = len(hit_days)
+    for key, hit_days in quota.items():
+        summary[key].quota_days = len(hit_days)
     return list(summary.values())
 
 

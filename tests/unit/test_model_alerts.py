@@ -268,3 +268,19 @@ def test_backup_only_model_quota_says_work_continues(cfg, conn, clock):
     assert hit.model == "gemini-3.5-flash" and hit.backup_only
     text = alerts.candidates(conn, cfg)[0].text
     assert text.endswith("Bu model yalnızca yedek; işler asıl modellerle sürüyor.")
+
+
+def test_role_model_change_keeps_old_model_rows_apart(cfg, conn, clock):
+    # Rolün modeli değişince eski modelin hataları yeni modelin satırına yazılmaz; fiyatı da modelden bulunur.
+    call = dict(task="brief", provider="gemini", attempt=1)
+    repo_llm.insert_call(conn, role="hizli", model="gemini-3.8-flash", status="transient", error="503", **call)
+    repo_llm.insert_call(conn, role="hizli", model="gemini-3.8-flash", status="ok",
+                         input_tokens=1_000_000, output_tokens=0, **call)
+    repo_llm.insert_call(conn, role="hizli", model="gemini-3.5-flash-lite", status="ok",
+                         input_tokens=1_000_000, output_tokens=0, **call)
+    rows = {(r.role, r.model): r for r in health.week_summary(conn, cfg)}
+    assert (rows["hizli", "gemini-3.5-flash-lite"].calls, rows["hizli", "gemini-3.5-flash-lite"].transient) == (1, 0)
+    assert (rows["hizli", "gemini-3.8-flash"].calls, rows["hizli", "gemini-3.8-flash"].transient) == (2, 1)
+    costs = {(r.role, r.model): r.list_usd for r in usage.month_summary(conn, cfg).roles}
+    assert costs["hizli", "gemini-3.8-flash"] == pytest.approx(0.75)        # kaliteli rolünün fiyatıyla
+    assert costs["hizli", "gemini-3.5-flash-lite"] == pytest.approx(0.30)

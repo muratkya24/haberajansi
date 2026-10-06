@@ -4,10 +4,10 @@ Bu dosya her adımdan sonra güncellenir. Yeni bir oturum önce `PLAN.md` bölü
 
 ## Şu anki durum
 
-- **Son tamamlanan adım:** 15.1 Telegram botu (2026-10-06)
-- **Sıradaki adım:** 15.2, 15.3 ve 15.4'ün kalan doğrulamaları (aşağıda), sonra 15.5
-- **Yarım kalan iş:** (15.2) `doktor` dört rolde "tamam" göstermeli; 6 Ekim akşamı `gemini-3.8-flash` kotası doluydu, diğerleri ara ara 503 verdi. (15.3) Sahip eşleşti, ilk gerçek bülten (8 numara) 6 Ekim 21:21'de gönderildi: 8 mesaj, 250 haber, 32 model çağrısı. Kullanıcı bülten metnini gönderdi; düğme, "Tümünü göster", yanıtla soru, `/ara`, `/sor` denemelerinin sonucu henüz gelmedi, kabul listesindeki (C) maddeleri bu yüzden işaretsiz. (15.4) İlk bültende görülen üç hata düzeltildi ve testlendi (günlüğe bak); doğrulama ikinci gerçek bültenin (7 Ekim 08:00) sorunsuz gelmesi
-- **Kullanıcıyı bekleyen:** (1) Telegram'da düğmeleri ve komutları deneyip sonucu söylemek. (2) 7 Ekim bültenine bakmak. (3) AI Studio'daki (`ai.dev/rate-limit`) hafif modellerin rpm ve rpd sınırları; şu an 10 ve 300 varsayılıyor. (4) 15.5 için launchd kararı
+- **Son tamamlanan adım:** 15.3 Eşleştirme ve ilk gerçek bülten (2026-10-06)
+- **Sıradaki adım:** 15.2 ve 15.4'ün kalan doğrulamaları (aşağıda), sonra 15.5
+- **Yarım kalan iş:** (15.2) `doktor` dört rolde "tamam" göstermeli; 6 Ekim akşamı `gemini-3.8-flash` kotası doluydu, diğerleri ara ara 503 verdi. (15.4) İlk bültende ve canlı denemede görülen beş hata düzeltildi ve testlendi (günlüğe bak); doğrulama ikinci gerçek bültenin (7 Ekim 08:00) sorunsuz gelmesi. O bültende bakılacaklar: aynı sürüm tek satırda mı, Türkçe harfsiz özet var mı, yanlış kota uyarısı geldi mi, görüş yazısı yine "Araç" diye mi etiketlendi
+- **Kullanıcıyı bekleyen:** (1) 7 Ekim bültenine bakmak. (2) Etiketlerin Telegram'da yarım bağlantı olması (`#acik-model` içinde yalnızca `#acik` tıklanıyor) için karar: alt çizgiyle mi gösterilsin, böyle mi kalsın. (3) Üç özeti kaynak yazıyla karşılaştırmak (kabul listesi). (4) AI Studio'daki hafif modellerin rpm ve rpd sınırları; şu an 10 ve 300 varsayılıyor. (5) 15.5 için launchd kararı; süreç şu an yalnızca oturuma bağlı çalışıyor
 
 ## Adımlar
 
@@ -118,7 +118,7 @@ Adımların ayrıntısı `docs/06-adimlar.md` içinde.
 ### Aşama 15 · Canlıya alma (kullanıcıyla)
 - [x] 15.1 Telegram botu
 - [ ] 15.2 Model anahtarı ve model seçimi
-- [ ] 15.3 Eşleştirme ve ilk gerçek bülten
+- [x] 15.3 Eşleştirme ve ilk gerçek bülten
 - [ ] 15.4 Düzeltmeler
 - [ ] 15.5 Arka planda çalıştırma
 
@@ -157,16 +157,16 @@ Ek kayıtlar (`tests/fixtures/`): Hugging Face makaleler yanıtı 50 kayıt dön
 - [x] (A) Tam metni okunamayan haberde bunu söyleyen not var. (Canlı önizlemede 1 haberde; `tests/unit/test_render_bulletin.py`.)
 - [ ] (C) Gerçek modelle özetler Türkçe, ölçülü ve yazıyla tutarlı. Kullanıcı üç özeti kaynak yazıyla karşılaştırdı.
 - [ ] (C) "Topluluk" satırı tartışması olan haberde çıkıyor ve yorumlarla tutarlı.
-- [ ] (C) "Günün videosu"ndaki dakika bağlantısı videoyu ilgili yerden açıyor.
+- [x] (C) "Günün videosu"ndaki dakika bağlantısı videoyu ilgili yerden açıyor. (Canlı, 6 Ekim: 16:37 önerisinin bağlantısı `t=997` taşıyor; içerik eşleşmesi izlenerek denetlenmedi.)
 - [ ] (C) "Bunu dene" görevindeki komutlar haber metninde geçiyor.
 
 **Telegram**
 - [x] (A) Sahte Bot API sunucusuyla PTB testi geçiyor. (`uv run pytest -m e2e`: 5 test.)
-- [ ] (C) Bülten mesajları doğru sırada ve biçimde geliyor, bağlantı önizlemesi yok.
-- [ ] (C) Okundu ve oy düğmeleri durumu değiştiriyor, ikinci basış geri alıyor.
-- [ ] (C) "Tümünü göster" sayfaları geziliyor.
-- [ ] (C) Bir habere yanıt yazınca o haberle ilgili yanıt geliyor.
-- [ ] (C) `/ara` ve `/sor` çalışıyor, kaynak bağlantıları doğru.
+- [x] (C) Bülten mesajları doğru sırada ve biçimde geliyor, bağlantı önizlemesi yok. (Canlı, 6 Ekim: Telegram Web'de denendi.)
+- [x] (C) Okundu ve oy düğmeleri durumu değiştiriyor, ikinci basış geri alıyor. (Canlı, 6 Ekim: Telegram Web'de denendi.)
+- [x] (C) "Tümünü göster" sayfaları geziliyor. (Canlı, 6 Ekim: Telegram Web'de denendi.)
+- [x] (C) Bir habere yanıt yazınca o haberle ilgili yanıt geliyor. (Canlı, 6 Ekim: Telegram Web'de denendi.)
+- [x] (C) `/ara` ve `/sor` çalışıyor, kaynak bağlantıları doğru. (Canlı, 6 Ekim: iki komut da yanıt verdi, kaynaklar bağlantılı; bağlantıların hedefi tek tek açılmadı.)
 - [ ] (C) Başka bir Telegram hesabından yazılan mesaj yanıtsız kalıyor.
 
 **Zamanlama**
@@ -194,6 +194,7 @@ Ek kayıtlar (`tests/fixtures/`): Hugging Face makaleler yanıtı 50 kayıt dön
 
 En yeni kayıt üstte. Biçim: tarih, adım, ne yapıldı, varsa sorun.
 
+- 2026-10-06 · 15.3 ve 15.4 (yarım) · Kullanıcının isteğiyle canlı denemeler Chrome'daki Telegram Web'den yapıldı. Çalışanlar: "Tümünü göster" sayfaları (9/9'dan 8/9'a), `/ara ollama` (8 sonuç), `/sor` (kaynaklı yanıt), habere yanıtla soru ("Haber:" bağlantılı yanıt), "Okudum" ve iki oy düğmesi (her biri basınca işaretlendi, ikinci basışta geri alındı; olay kayıtları 44-49, son durum yansız), `/durum`, `/maliyet`. Bağlantı önizlemesi yok. İki hata bulundu ve düzeltildi: (1) "Model sağlığı" rolün eski modelinin hatalarını yeni modelin satırına yazıyordu ("kaliteli (gemini-3.5-flash-lite): 16 geçici hata, kota 1 gün doldu"; bunlar `gemini-3.8-flash`'e aitti); eski model artık ayrı satır. (2) `/maliyet` rolü değişen modelin satırını 0 dolar gösteriyordu; fiyat artık o modeli taşıyan rolden bulunuyor. 1 yeni test, toplam 591 yeşil. Düzeltilmeyen gözlem: etiketlerdeki tire Telegram'da bağlantıyı bölüyor (kullanıcıya soruldu). Denenemeyen: başka hesaptan yazılan mesajın yanıtsız kalması.
 - 2026-10-06 · 15.4 (yarım) · İlk gerçek bültenin metni incelendi, üç hata düzeltildi. (1) "Ollama 0.40.0" dört ayrı haber olarak çıktı (üçü "Göz at"ta, biri "Araçlar"da): GitHub rc3, rc5 ve rc6 ön sürümlerinin başlığına asıl sürümün adını yazmış, sürüm maddeleri de başlık kademesinde birleşmiyordu. Artık sürüm adı ön sürümde etiketten alınıyor ve aynı kaynağın aynı temel sürümü tek habere bağlanıyor (`rss.release_title`, `cluster.release_key`). (2) 3. haberin özeti Türkçe harfsiz geldi (istemdeki kurala rağmen). Çalıştırıcı artık on kelimeyi aşan ve hiç ç, ğ, ı, ö, ş, ü içermeyen alanı geçersiz çıktı sayıp bir kez yeniden istiyor; ikinci denemede kabul ediyor (`runner.missing_turkish_letters`). (3) "gemini-3.8-flash günlük kotası doldu... Bugün kalan özetler yazılamayacak" uyarısı yanlıştı: kota `model-karsilastir` denemesinde dolmuştu ve model artık yalnızca yedek. Yalnızca yedek olan model için metin "Bu model yalnızca yedek; işler asıl modellerle sürüyor" oldu (`health.QuotaHit.backup_only`). Ayrıca özet isteminde yaygın terimlerin açıklanmaması ve donanımın ilgisiz haberde anılmaması istendi. 4 yeni test, toplam 590 yeşil.
 - 2026-10-06 · 15.3 (yarım) · `eslestir` ikinci denemede eşleşti. `calistir` başlatıldı; bülten saati geçtiği için hat kendiliğinden çalıştı ve 8 numaralı bülten yaklaşık 8 dakikada gönderildi (47/47 kaynak, 3 mutlaka oku, 7 göz at, 3 araç, günün videosu, 6 bülten sayısı; 30 başarılı model çağrısı, 2 geçici 503). Toplam 250 haber bölümlerin toplamıyla tutuyor.
 - 2026-10-06 · 15.2 (yarım) · `model-karsilastir` iki kez çalıştı (`out/model-karsilastirma-20261006-2057.md` ve `-2101.md`). `gemini-3.8-flash` 10 haberin hiçbirine yanıt veremedi: 16 deneme 503, sonra günlük kota. Doğrudan deneme çağrısının 429 ayrıntısı: `GenerateRequestsPerDayPerProjectPerModel-FreeTier`, sınır 20; başarısız 503 denemeleri de kotadan düşüyor. `gemini-3.5-flash-lite` ve `gemini-3.1-flash-lite` 20/20 yanıt verdi. İlk raporda bazı özetler Türkçe harfsiz ve "siz" hitabıyla yazılmıştı; `prompts/_ortak.md` içine iki kural eklendi, ikinci raporda 20 özetin hepsi düzgün. Kullanıcı "hafif modeller" düzenini seçti; roller güncellendi (bkz. sapmalar). Testler artık `tests/fixtures/models.yaml` sabit kopyasını kullanıyor, 586 test yeşil. Kalan: `doktor` dört rolde "tamam" (kota sıfırlanınca).

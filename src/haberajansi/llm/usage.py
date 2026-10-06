@@ -102,8 +102,10 @@ def month_summary(conn: sqlite3.Connection, cfg: Config) -> MonthSummary:
     summary = MonthSummary(usd_try=cfg.models.limits.usd_try)
     for row in repo_llm.usage_by_role(conn, *_month()):
         spec = cfg.models.roles.get(row.role)
-        # Aynı rolün modeli ay içinde değiştiyse eski satırların fiyatı bilinmez, 0 sayılır.
-        priced = spec is not None and spec.model == row.model
+        if spec is None or spec.model != row.model:
+            # Rolün modeli ay içinde değiştiyse fiyat, o modeli şimdi kullanan rolden alınır; yoksa bilinmez, 0 sayılır.
+            spec = next((s for s in cfg.models.roles.values() if s.model == row.model), None)
+        priced = spec is not None
         list_usd = cost_usd(spec, row.input_tokens, row.output_tokens) if priced else 0.0
         paid = 0.0 if (not priced or spec.free_tier) else list_usd
         summary.roles.append(RoleCost(row.role, row.model, row.requests, row.input_tokens,
