@@ -32,6 +32,10 @@ def bulletin_failed(reason: str) -> str:
     return f"Bugünkü bülteni hazırlayamadım: {esc(reason)}. /bulten ile yeniden deneyebilirsin."
 
 
+def weekly_failed(reason: str) -> str:
+    return f"Haftalık raporu hazırlayamadım: {esc(reason)}. /hafta ile yeniden deneyebilirsin."
+
+
 # --- Eşleştirme ve genel yanıtlar (docs/05 bölüm 2 ve 6) ---
 
 def pair_first() -> str:
@@ -427,6 +431,14 @@ def cli_running_use_telegram() -> str:
     return "Bot şu an çalışıyor. Bülteni Telegram'dan /bulten yazarak iste; önizleme için --kuru kullan."
 
 
+def cli_running_use_telegram_weekly() -> str:
+    return "Bot şu an çalışıyor. Raporu Telegram'dan /hafta yazarak iste; önizleme için --kuru kullan."
+
+
+def cli_dry_hint_weekly() -> str:
+    return "Telegram'a göndermeden önizleme için: uv run haberajansi haftalik --kuru"
+
+
 def cli_serving(*, fake_telegram: bool, fake_model: bool, bulletin_time: str, paired: bool) -> str:
     modes = [text for flag, text in ((fake_telegram, "sahte Telegram: bülten out/ altına önizleme olarak yazılır"),
                                      (fake_model, "sahte model")) if flag]
@@ -820,3 +832,43 @@ def list_message(kind: str, total: int, page_groups: Groups, page: int, pages: i
 
 def list_empty(kind: str) -> str:
     return "Bu listede gösterilecek haber kalmadı." if kind == "all" else "Konu dışı sayılan haber yok."
+
+
+# --- Haftalık rapor (docs/05 bölüm 4) ---
+
+def date_range(start: datetime, end: datetime) -> str:
+    """"29 Eylül - 5 Ekim". İki tarih de yerel saatle verilir."""
+    return f"{timeutil.format_date_tr(start, weekday=False)} - {timeutil.format_date_tr(end, weekday=False)}"
+
+
+def weekly_health_line(calls: int, fallbacks: int, quota_days: int) -> str:
+    if not calls:
+        return "Model sağlığı: bu hafta gerçek model çağrısı yok."
+    parts = [f"{num(calls)} çağrı"]
+    parts.append(f"{fallbacks}'{_possessive(fallbacks)} yedek modelle" if fallbacks else "yedek modele düşen iş yok")
+    parts.append(f"kota {quota_days} gün doldu" if quota_days else "kota dolmadı")
+    return "Model sağlığı: " + ", ".join(parts) + "."
+
+
+def weekly_header(start: datetime, end: datetime, *, bulletins: int, stories: int, health_line: str,
+                  summary: str | None = None, notices: Sequence[str] = ()) -> str:
+    """Haftalık raporun başlığı ve haftanın özeti."""
+    counts = f"Bu hafta {bulletins} bülten, {num(stories)} haber." if bulletins else "Bu hafta bülten gönderilmedi."
+    lines = [f"<b>Haftalık rapor · {date_range(start, end)}</b>", counts, health_line]
+    lines += [f"<i>Not: {esc(notice)}</i>" for notice in notices]
+    if summary:
+        lines += ["", esc(summary)]
+    return "\n".join(lines)
+
+
+def weekly_section_failed(label: str) -> str:
+    return f"{label} bölümü hazırlanamadı."
+
+
+def weekly_preparing() -> str:
+    return "Hazırlıyorum... Haftalık rapor birkaç dakika sürebilir."
+
+
+def weekly_already_sent(sent_at: datetime | None) -> str:
+    when = f" ({timeutil.format_date_tr(sent_at)} {sent_at:%H:%M})" if sent_at else ""
+    return f"Bu haftanın raporu gönderildi{when}. Yeniden göndereyim mi?"

@@ -9,6 +9,7 @@ from zoneinfo import ZoneInfo
 MONTHS_TR = ["Ocak", "Şubat", "Mart", "Nisan", "Mayıs", "Haziran",
              "Temmuz", "Ağustos", "Eylül", "Ekim", "Kasım", "Aralık"]
 WEEKDAYS_TR = ["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"]
+WEEKDAY_KEYS = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"]
 
 _tz = ZoneInfo("Europe/Istanbul")
 
@@ -140,3 +141,15 @@ def parse_hhmm(text: str) -> tuple[int, int] | None:
     if 0 <= hour <= 23 and 0 <= minute <= 59:
         return hour, minute
     return None
+
+
+def last_weekly_slot(day: str, hhmm: str, moment: datetime | None = None) -> datetime:
+    """Haftalık işin şu ana kadarki son vadesi: verilen gün ve saatin geçmişteki en yakın anı (UTC)."""
+    local = to_local(moment or now())
+    hour, minute = parse_hhmm(hhmm) or (10, 0)
+    target = WEEKDAY_KEYS.index(day)
+    slot = (local - timedelta(days=(local.weekday() - target) % 7)).replace(hour=hour, minute=minute,
+                                                                            second=0, microsecond=0)
+    if slot > local:
+        slot -= timedelta(days=7)
+    return slot.astimezone(UTC)

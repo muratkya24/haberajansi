@@ -166,3 +166,10 @@ def update_message(conn: sqlite3.Connection, bulletin_id: int, section: str, ref
     """Kuyruktaki mesajın metnini ve klavyesini değiştirir (karar düğmelerinden sonra); yeniden gönderim bunu kullanır."""
     conn.execute("UPDATE bulletin_messages SET body=?, keyboard=? WHERE bulletin_id=? AND section=? AND ref_id=?",
                  (body, keyboard, bulletin_id, section, ref_id))
+
+
+def sent_between(conn: sqlite3.Connection, kind: str, start: str, end: str) -> list[Bulletin]:
+    """Verilen aralıkta gönderilmiş gerçek bültenler, gönderim sırasıyla."""
+    rows = conn.execute("SELECT * FROM bulletins WHERE kind=? AND dry_run=0 AND stage='sent' AND sent_at >= ? "
+                        "AND sent_at <= ? ORDER BY sent_at, id", (kind, start, end)).fetchall()
+    return [_from_row(r) for r in rows]

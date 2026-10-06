@@ -28,7 +28,9 @@ ul { background: #fff; border-radius: 12px; padding: 10px 14px 10px 30px; margin
 li { margin: 3px 0; } a { color: #1a5fb4; text-decoration: none; }
 """
 SECTION_LABELS = {"header": "Başlık", "must": "Mutlaka oku", "skim": "Göz at", "focus": "Odağın", "tools": "Araçlar",
-                  "closing": "Kapanış", "raw": "Ham bülten"}
+                  "closing": "Kapanış", "raw": "Ham bülten", "video": "Günün videosu", "try": "Bunu dene",
+                  "top10": "Haftanın 10'u", "karne": "Karne", "models": "Model durumu", "trending": "Yükselen depolar"}
+KIND_LABELS = {"daily": ("bulten", "Bülten önizlemesi"), "weekly": ("haftalik", "Haftalık rapor önizlemesi")}
 
 
 def _keyboard_html(keyboard_json: str | None) -> str:
@@ -72,18 +74,20 @@ def render_preview(conn: sqlite3.Connection, bulletin: Bulletin) -> str:
     if pending:
         rows = "".join(f"<li>{a.text}</li>" for a in pending)
         alert_html = f"<h2>Gönderilecek model uyarıları ({len(pending)})</h2><ul>{rows}</ul>"
-    remaining = compose.story_views(conn, compose.remaining_ids(sections))
-    offtopic = compose.story_views(conn, sections.get("offtopic", []))
+    daily = bulletin.kind == "daily"
+    remaining = compose.story_views(conn, compose.remaining_ids(sections)) if daily else []
+    offtopic = compose.story_views(conn, sections.get("offtopic", [])) if daily else []
+    title = KIND_LABELS[bulletin.kind][1]
     return "\n".join([
         "<!doctype html>", '<html lang="tr"><head><meta charset="utf-8">',
-        f"<title>Bülten önizlemesi {html.escape(bulletin.period_key)}</title><style>{_STYLE}</style></head>",
-        f"<body><main><h1>Bülten önizlemesi · {html.escape(bulletin.period_key)}</h1>",
+        f"<title>{title} {html.escape(bulletin.period_key)}</title><style>{_STYLE}</style></head>",
+        f"<body><main><h1>{title} · {html.escape(bulletin.period_key)}</h1>",
         f'<p class="meta">{html.escape(meta)}</p>', *boxes,
         _list_html("Tümünü göster", remaining), _list_html("Konu dışı", offtopic), alert_html,
         "</main></body></html>"])
 
 
 def write_preview(conn: sqlite3.Connection, bulletin: Bulletin) -> Path:
-    path = paths.out_dir() / f"bulten-{bulletin.period_key}.html"
+    path = paths.out_dir() / f"{KIND_LABELS[bulletin.kind][0]}-{bulletin.period_key}.html"
     path.write_text(render_preview(conn, bulletin), encoding="utf-8")
     return path

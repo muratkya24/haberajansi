@@ -65,6 +65,29 @@ class Scheduler:
         except Exception:
             logger.exception("günlük hat beklenmeyen hatayla durdu")
 
+    async def _run_weekly(self, retry_failed: bool) -> None:
+        from haberajansi.weekly import run as weekly_run
+
+        try:
+            with self.keep_awake():
+                bulletin = await weekly_run.run_weekly(self.conn, self.cfg, messenger=self.messenger_provider(),
+                                                       retry_failed=retry_failed, dry_run=self.dry_run)
+            logger.info("haftalık hat bitti: rapor %s, aşama %s", bulletin.id, bulletin.stage)
+        except pipeline_run.PipelineBusy:
+            logger.info("hat zaten çalışıyor, haftalık rapor atlandı")
+        except asyncio.CancelledError:
+            logger.info("haftalık hat kapanış nedeniyle durduruldu; aşama bilgisi korunuyor")
+            raise
+        except Exception:
+            logger.exception("haftalık hat beklenmeyen hatayla durdu")
+
+    def start_weekly(self, *, retry_failed: bool = True) -> bool:
+        """Haftalık hattı arka planda başlatır. Başka hat çalışıyorsa False. /hafta bunu çağırır."""
+        if self.busy():
+            return False
+        self._task = asyncio.create_task(self._run_weekly(retry_failed), name="haftalik-hat")
+        return True
+
     def start_bulletin(self, *, retry_failed: bool = True) -> bool:
         """Günlük hattı arka planda başlatır. Başka hat çalışıyorsa False. /bulten bunu çağırır."""
         if self.busy():
@@ -82,15 +105,17 @@ class Scheduler:
             await jobs.send_reminder_if_due(self.conn, self.cfg, self.messenger_provider())
         if self._offline_until is not None and timeutil.now() < self._offline_until:
             return False
-        if jobs.daily_due(self.conn, self.cfg, dry_run=self.dry_run):
+        # Günlük bülten önce gelir; haftalık rapor bir sonraki turda başlar.
+        daily = jobs.daily_due(self.conn, self.cfg, dry_run=self.dry_run)
+        if daily or jobs.weekly_due(self.conn, self.cfg, dry_run=self.dry_run):
             if not await self.net_check():
                 # İnternet yok: hat başlatılmaz, net_retry_s sonra yeniden bakılır.
                 wait = self.cfg.settings.scheduler.net_retry_s
                 self._offline_until = timeutil.now() + timedelta(seconds=wait)
-                logger.info("internet yok, bülten %.0f saniye sonra yeniden denenecek", wait)
+                logger.info("internet yok, hat %.0f saniye sonra yeniden denenecek", wait)
                 return False
             self._offline_until = None
-            return self.start_bulletin(retry_failed=False)
+            return self.start_bulletin(retry_failed=False) if daily else self.start_weekly(retry_failed=False)
         return False
 
     async def wait_idle(self) -> None:

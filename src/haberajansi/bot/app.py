@@ -59,12 +59,14 @@ def split_command(text: str) -> tuple[str, str]:
 
 class TelegramBot:
     def __init__(self, conn: sqlite3.Connection, cfg: Config, token: str, *, base_url: str | None = None,
-                 start_bulletin: Callable[[], bool] | None = None) -> None:
+                 start_bulletin: Callable[[], bool] | None = None,
+                 start_weekly: Callable[[], bool] | None = None) -> None:
         from telegram.ext import CallbackQueryHandler, MessageHandler, filters
 
         self.conn = conn
         self.cfg = cfg
         self.start_bulletin = start_bulletin
+        self.start_weekly = start_weekly
         self.app = build_application(token, base_url=base_url)
         self.app.add_handler(MessageHandler(filters.COMMAND, self._on_command))
         self.app.add_handler(CallbackQueryHandler(self._on_callback))
@@ -82,7 +84,7 @@ class TelegramBot:
 
     def context(self, chat_id: int) -> BotContext:
         return BotContext(conn=self.conn, cfg=self.cfg, messenger=self.messenger(chat_id),
-                          start_bulletin=self.start_bulletin)
+                          start_bulletin=self.start_bulletin, start_weekly=self.start_weekly)
 
     # --- yaşam döngüsü ---
 

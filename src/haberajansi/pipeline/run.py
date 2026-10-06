@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 import sqlite3
-from collections.abc import Awaitable, Callable
+from collections.abc import Awaitable, Callable, Sequence
 from dataclasses import dataclass, field
 
 from haberajansi import config as config_mod
@@ -135,6 +135,20 @@ def is_running() -> bool:
     return _running
 
 
+def try_lock() -> bool:
+    """Tek hat kilidini alır; başka hat çalışıyorsa False. Haftalık hat da aynı kilidi kullanır."""
+    global _running
+    if _running:
+        return False
+    _running = True
+    return True
+
+
+def unlock() -> None:
+    global _running
+    _running = False
+
+
 def _open(conn: sqlite3.Connection, cfg: Config, dry_run: bool) -> Bulletin:
     """Bugünün bülten kaydını bulur ya da açar. Kuru çalıştırma kaydı her seferinde yenilenir."""
     period_key = timeutil.local_date().isoformat()
@@ -151,11 +165,11 @@ def _open(conn: sqlite3.Connection, cfg: Config, dry_run: bool) -> Bulletin:
     return bulletin
 
 
-async def _advance(ctx: RunContext, steps: list[tuple[str, Step]]) -> bool:
+async def _advance(ctx: RunContext, steps: list[tuple[str, Step]], stages: Sequence[str] = STAGES) -> bool:
     """Bültenin henüz ulaşmadığı aşamaların adımlarını sırayla çalıştırır. Hata olursa False."""
     bulletin = ctx.bulletin
     for stage, step in steps:
-        if STAGES.index(stage) <= STAGES.index(bulletin.stage):
+        if stages.index(stage) <= stages.index(bulletin.stage):
             continue
         try:
             await step(ctx)
@@ -170,7 +184,8 @@ async def _advance(ctx: RunContext, steps: list[tuple[str, Step]]) -> bool:
                 repo_bulletins.set_error(ctx.conn, bulletin, reason)
                 if ctx.messenger is not None and not ctx.dry_run:
                     try:
-                        await ctx.messenger.send(render.bulletin_failed(reason))
+                        failed = render.weekly_failed if bulletin.kind == "weekly" else render.bulletin_failed
+                        await ctx.messenger.send(failed(reason))
                     except Exception:
                         logger.exception("hata mesajı gönderilemedi")
             return False

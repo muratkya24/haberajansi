@@ -16,3 +16,5 @@ class BotContext:
     messenger: Messenger
     # Günlük hattı arka planda başlatır; başka hat çalışıyorsa False döner. Süreç dışında None.
     start_bulletin: Callable[[], bool] | None = None
+    # Haftalık hattı arka planda başlatır; aynı kurallar.
+    start_weekly: Callable[[], bool] | None = None

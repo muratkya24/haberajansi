@@ -37,3 +37,11 @@ def reminder_time(conn: sqlite3.Connection, cfg: Config) -> str | None:
 
 def set_reminder_time(conn: sqlite3.Connection, value: str | None) -> None:
     repo_misc.set_setting(conn, REMINDER_TIME_KEY, value or False)
+
+
+def weekly_day(conn: sqlite3.Connection, cfg: Config) -> str:
+    return repo_misc.get_setting(conn, "weekly_day") or cfg.settings.weekly.day
+
+
+def weekly_time(conn: sqlite3.Connection, cfg: Config) -> str:
+    return repo_misc.get_setting(conn, "weekly_time") or cfg.settings.weekly.time

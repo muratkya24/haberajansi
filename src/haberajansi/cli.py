@@ -160,6 +160,64 @@ async def _bulletin(args: argparse.Namespace) -> int:
     return 0
 
 
+async def _weekly(args: argparse.Namespace) -> int:
+    from haberajansi.bot import render
+    from haberajansi.llm import registry
+    from haberajansi.weekly.run import run_weekly
+
+    cfg, conn = _bootstrap()
+    if args.sahte_model:
+        registry.set_fake_mode(True)
+    app = None
+    try:
+        messenger = None
+        if not args.kuru:
+            from haberajansi.bot import guard
+            from haberajansi.bot.app import BotSetupError, build_application, require_token
+            from haberajansi.bot.messenger import PTBMessenger
+            from haberajansi.scheduler.lock import is_held
+
+            if is_held():
+                print(render.cli_running_use_telegram_weekly())
+                return 1
+            owner = guard.owner_chat_id(conn)
+            try:
+                token = require_token()
+                if owner is None:
+                    raise BotSetupError(render.cli_not_paired())
+                app = build_application(token)
+                await app.initialize()
+            except BotSetupError as exc:
+                print(exc)
+                print(render.cli_dry_hint_weekly())
+                return 1
+            messenger = PTBMessenger(app.bot, owner, retry_after_max=cfg.settings.telegram.retry_after_max)
+        print("Haftalık rapor hazırlanıyor.")
+        bulletin = await run_weekly(conn, cfg, dry_run=args.kuru, messenger=messenger, retry_failed=not args.kuru)
+    finally:
+        if app is not None:
+            await app.shutdown()
+        conn.close()
+    if bulletin.error:
+        print(f"Rapor hazırlanamadı ({bulletin.stage} aşamasında kaldı): {bulletin.error}")
+        return 1
+    print(f"Dönem: {bulletin.period_key}, {bulletin.stats.get('messages', 0)} mesaj.")
+    for notice in bulletin.notices:
+        print(f"Not: {notice}")
+    if args.kuru:
+        print(f"Önizleme: {bulletin.stats.get('preview')}")
+    elif bulletin.stage == "sent":
+        print("Rapor Telegram'a gönderildi.")
+    else:
+        print(f"Rapor '{bulletin.stage}' aşamasında kaldı.")
+        return 1
+    return 0
+
+
+def _cmd_weekly(args: argparse.Namespace) -> int:
+    return asyncio.run(_weekly(args))
+
+
 def _cmd_bulletin(args: argparse.Namespace) -> int:
     return asyncio.run(_bulletin(args))
 
@@ -289,8 +347,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     for name, text in (("bulten", "Günlük bülteni şimdi hazırlar."), ("haftalik", "Haftalık raporu şimdi hazırlar.")):
         p = add(sub, name, text)
-        if name == "bulten":
-            p.set_defaults(func=_cmd_bulletin)
+        p.set_defaults(func=_cmd_bulletin if name == "bulten" else _cmd_weekly)
         p.add_argument("--kuru", action="store_true", help="Telegram'a gönderme, önizlemeyi out/ altına yaz.")
         p.add_argument("--sahte-model", action="store_true", help="Dil modeli yerine sahte sağlayıcı kullan.")
 

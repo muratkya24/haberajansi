@@ -44,6 +44,13 @@ def daily_due(conn: sqlite3.Connection, cfg: Config, *, dry_run: bool = False) -
     return today is None or today.stage not in ("sent", repo_bulletins.FAILED)
 
 
+def weekly_due(conn: sqlite3.Connection, cfg: Config, *, dry_run: bool = False) -> bool:
+    """Haftalık raporun vadesi geldi mi; kural weekly/run.py içindedir."""
+    from haberajansi.weekly import run as weekly_run
+
+    return weekly_run.due(conn, cfg, dry_run=dry_run)
+
+
 def run_maintenance(conn: sqlite3.Connection, cfg: Config) -> list[str]:
     """Kısa süren bakım işleri; her turda çağrılır, vadesi gelen çalışır. Çalışan işlerin adlarını döndürür."""
     done = []

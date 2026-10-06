@@ -46,7 +46,8 @@ async def serve(conn: sqlite3.Connection, cfg: Config, *, fake_telegram: bool = 
         if not fake_telegram:
             token = require_token()
             while not stop.is_set():
-                bot = TelegramBot(conn, cfg, token, base_url=base_url, start_bulletin=scheduler.start_bulletin)
+                bot = TelegramBot(conn, cfg, token, base_url=base_url, start_bulletin=scheduler.start_bulletin,
+                                  start_weekly=scheduler.start_weekly)
                 try:
                     await bot.start()
                     break

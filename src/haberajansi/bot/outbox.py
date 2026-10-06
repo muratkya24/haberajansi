@@ -31,7 +31,8 @@ async def send_pending(conn: sqlite3.Connection, cfg: Config, bulletin: Bulletin
 def finish(conn: sqlite3.Connection, bulletin: Bulletin) -> None:
     """Bütün mesajlar gitti: teslim bilgisi haberlere işlenir, olay kaydı yazılır."""
     with db.transaction(conn):
-        delivered = repo_stories.mark_delivered(conn, bulletin.id)
+        # Haftalık rapor haber teslim etmez; haberler günlük bültenlerde teslim edilmiştir.
+        delivered = repo_stories.mark_delivered(conn, bulletin.id) if bulletin.kind == "daily" else 0
         repo_bulletins.set_sent(conn, bulletin)
         repo_misc.add_event(conn, "bulletin_sent", ref_type="bulletin", ref_id=bulletin.id,
                             data={"kind": bulletin.kind, "period_key": bulletin.period_key, "stories": delivered})

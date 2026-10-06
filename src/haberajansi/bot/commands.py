@@ -123,6 +123,24 @@ async def _bulletin(ctx: BotContext, args: str) -> None:
     await ctx.messenger.send(render.bulletin_preparing() if ctx.start_bulletin() else render.bulletin_busy())
 
 
+@command("hafta", "Haftalık raporu şimdi hazırla")
+async def _weekly(ctx: BotContext, args: str) -> None:
+    from haberajansi.weekly import run as weekly_run
+
+    if pipeline_run.is_running():
+        await ctx.messenger.send(render.bulletin_busy())
+        return
+    existing = weekly_run.plan(ctx.conn, ctx.cfg).existing
+    if existing is not None and existing.stage == "sent":
+        await ctx.messenger.send(render.weekly_already_sent(_local(existing.sent_at)),
+                                 keyboards.resend_keyboard(existing.id))
+        return
+    if ctx.start_weekly is None:
+        await ctx.messenger.send(render.bulletin_unavailable())
+        return
+    await ctx.messenger.send(render.weekly_preparing() if ctx.start_weekly() else render.bulletin_busy())
+
+
 @command("saat", "Bülten saatini değiştir, örnek: /saat 08:30")
 async def _time(ctx: BotContext, args: str) -> None:
     if not args:
