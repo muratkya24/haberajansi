@@ -4,10 +4,10 @@ Bu dosya her adımdan sonra güncellenir. Yeni bir oturum önce `PLAN.md` bölü
 
 ## Şu anki durum
 
-- **Son tamamlanan adım:** 14.4 Belgeler (2026-10-06)
-- **Sıradaki adım:** 14.5 Uçtan uca prova
-- **Yarım kalan iş:** yok. Kullanıcı bu oturumda Aşama 10'un sonunda durulmasını istedi; Aşama 11 sıradaki oturumda başlar. Haftalık raporda "Öğrenme yolu" (Aşama 12) ve "Kaynak raporu" (Aşama 11) bölümleri henüz yok; `weekly/run.py` içindeki `SECTION_ORDER` yerlerini ayırdı. Proje klasörü 6 Ekim'de `Desktop/projeler/haberajansi` → `Desktop/yapılan projeler/haberajansi` oldu (kullanıcı taşıdı); sanal ortam `uv sync --reinstall` ile yeniden kuruldu. `data/haberajansi.db` içinde yalnızca kuru çalıştırma kayıtları ve iki OpenRouter kopyası var; launchd görevi kurulmadı
-- **Kullanıcıyı bekleyen:** Artificial Analysis bölümü için anahtarı kullanıcı kendisi alıp `.env` içine `ARTIFICIAL_ANALYSIS_API_KEY` olarak yazacak (ücretsiz katman, 0 TL; günde 100 istek). Anahtar gelince ilk haftalık raporda yanıtın alan adları doğrulanmalı. İstersen şimdiden `uv run haberajansi eslestir` ve `uv run haberajansi calistir` ile gerçek bülteni deneyebilirsin; plan bunu Aşama 15'e bırakıyor
+- **Son tamamlanan adım:** 14.5 Uçtan uca prova (2026-10-06)
+- **Sıradaki adım:** 15.1 Telegram botu (kullanıcıyla)
+- **Yarım kalan iş:** yok. Kullanıcı bu oturumda Aşama 14'ün sonunda durulmasını istedi; 0-14 arasındaki bütün adımlar işaretli, `uv run pytest` 586 test yeşil. Sıradaki Aşama 15 kullanıcıyla birlikte yapılır (gerçek bot, gerçek model, ilk gerçek bülten). `data/haberajansi.db` içinde yalnızca kuru çalıştırma kayıtları, OpenRouter kopyaları ve bir yedek var; hiçbir bülten Telegram'a gönderilmedi; launchd görevi kurulmadı
+- **Kullanıcıyı bekleyen:** (1) 6 Ekim akşamı `uv run haberajansi doktor` Telegram satırında "Telegram'a ulaşılamadı (TimedOut)" dedi; belirteç `.env` içinde var, sorun ağ erişimi olabilir (`api.telegram.org`). 15.1'de yeniden denenecek. (2) Sahip henüz eşleşmedi: `uv run haberajansi eslestir`. (3) Aynı denemede `kaliteli` ve `yedek` rollerinin modelleri 503 (yoğunluk) verdi, `hizli` ve `yedek-ucuz` yanıt verdi; 15.2'de `model-karsilastir` ile model seçimi yapılacak. (4) `ARTIFICIAL_ANALYSIS_API_KEY` artık `.env` içinde var; ilk haftalık raporda yanıtın alan adları doğrulanmalı. (5) AI Studio'daki rpm ve rpd sınırları
 
 ## Adımlar
 
@@ -113,7 +113,7 @@ Adımların ayrıntısı `docs/06-adimlar.md` içinde.
 - [x] 14.2 Yedekleme ve bakım
 - [x] 14.3 Doktor ve model karşılaştırma
 - [x] 14.4 Belgeler
-- [ ] 14.5 Uçtan uca prova
+- [x] 14.5 Uçtan uca prova
 
 ### Aşama 15 · Canlıya alma (kullanıcıyla)
 - [ ] 15.1 Telegram botu
@@ -139,19 +139,62 @@ Ek kayıtlar (`tests/fixtures/`): Hugging Face makaleler yanıtı 50 kayıt dön
 
 ## Kabul listesi (docs/07 bölüm 7)
 
-Adım 14.5'te anahtarsız maddeler, Aşama 15'te canlı maddeler buraya işlenir.
+(A) maddeleri adım 14.5'te tek tek denetlendi (2026-10-06). (C) maddeleri Aşama 15'te kullanıcıyla işlenecek.
 
-- [x] (A) Sahte saat testleri: saatinde çalışma, uykudan sonra yakalama, aynı gün tekrar etmeme. (2026-10-06, adım 6.1: `tests/unit/test_scheduler.py`)
-- [x] (A) Odak etiketi açılınca o etiketli haberler yükseliyor, liste uzunluğu değişmiyor. (2026-10-06, adım 7.1: `tests/unit/test_pipeline_rank.py`)
-- [x] (A) Olumsuz oy verilen haber ve kaynak listede kalıyor. (2026-10-06, adım 7.2: `tests/unit/test_feedback.py`)
-- [x] (A) Karne sayıları olay kayıtlarıyla tutarlı. (2026-10-06, adım 10.3: `tests/unit/test_weekly_sections.py`)
-- [x] (A) Model durumu iki kopya arasındaki farkı doğru gösteriyor. (2026-10-06, adım 10.4: `tests/unit/test_weekly_models.py`)
-- [x] (A) Sahte Bot API sunucusuyla PTB testi geçiyor. (2026-10-06, adım 5.6: `uv run pytest -m e2e tests/e2e/test_ptb_glue.py`)
+**Kaynaklar ve birleştirme**
+- [x] (A) `kaynaklar kontrol` günlük kaynakların en az 42'sinde "tamam" gösteriyor. (Canlı: 47/47.)
+- [x] (A) Arka arkaya iki kuru çalıştırmada ikinci çalıştırma aynı maddeleri yeniden eklemiyor. (Canlı: 3.956 madde, ikinci çalıştırmada 0 yeni; `tests/unit/test_pipeline_compose.py`.)
+- [x] (A) Önizlemede aynı haberi yazan kaynaklar tek satırda ve kaynak sayısıyla görünüyor. (Canlı önizleme; `tests/unit/test_render_bulletin.py`.)
+- [x] (A) Bülten sayıları "Bültenler" grubunda, içlerindeki haberler ayrı satırlarda. (Canlı: 6 bülten sayısı; `tests/unit/test_pipeline_digest.py`.)
+
+**Sıralama ve ilke**
+- [x] (A) Üst kademelerde, odakta, videoda ve araçlarda gösterilenler ile "Tümünü göster" ve "Konu dışı" listelerinin toplamı taranan haber sayısına eşit. (`tests/e2e/test_eight_days.py` her gün; canlı: 234.)
+- [x] (A) Odak etiketi açılınca o etiketli haberler yükseliyor, liste uzunluğu değişmiyor. (`tests/unit/test_pipeline_rank.py`)
+- [x] (A) Olumsuz oy verilen haber ve kaynak listede kalıyor. (`tests/unit/test_feedback.py`)
+
+**Bülten içeriği**
+- [x] (A) "Mutlaka oku" en çok 3, "Göz at" en çok 7 haber içeriyor. (Canlı: 3 ve 7; `tests/unit/test_pipeline_rank.py`.)
+- [x] (A) Tam metni okunamayan haberde bunu söyleyen not var. (Canlı önizlemede 1 haberde; `tests/unit/test_render_bulletin.py`.)
+- [ ] (C) Gerçek modelle özetler Türkçe, ölçülü ve yazıyla tutarlı. Kullanıcı üç özeti kaynak yazıyla karşılaştırdı.
+- [ ] (C) "Topluluk" satırı tartışması olan haberde çıkıyor ve yorumlarla tutarlı.
+- [ ] (C) "Günün videosu"ndaki dakika bağlantısı videoyu ilgili yerden açıyor.
+- [ ] (C) "Bunu dene" görevindeki komutlar haber metninde geçiyor.
+
+**Telegram**
+- [x] (A) Sahte Bot API sunucusuyla PTB testi geçiyor. (`uv run pytest -m e2e`: 5 test.)
+- [ ] (C) Bülten mesajları doğru sırada ve biçimde geliyor, bağlantı önizlemesi yok.
+- [ ] (C) Okundu ve oy düğmeleri durumu değiştiriyor, ikinci basış geri alıyor.
+- [ ] (C) "Tümünü göster" sayfaları geziliyor.
+- [ ] (C) Bir habere yanıt yazınca o haberle ilgili yanıt geliyor.
+- [ ] (C) `/ara` ve `/sor` çalışıyor, kaynak bağlantıları doğru.
+- [ ] (C) Başka bir Telegram hesabından yazılan mesaj yanıtsız kalıyor.
+
+**Zamanlama**
+- [x] (A) Sahte saat testleri: saatinde çalışma, uykudan sonra yakalama, aynı gün tekrar etmeme. (`tests/unit/test_scheduler.py`)
+- [ ] (C) Mac kapağı kapatılıp bülten saatinden sonra açıldığında bülten birkaç dakika içinde geliyor.
+- [ ] (C) Bülten hazırlanırken süreç durdurulup yeniden başlatıldığında kaldığı yerden sürüyor ve mesajlar iki kez gelmiyor.
+
+**Haftalık rapor**
+- [x] (A) Kuru haftalık rapor bütün bölümleri üretiyor ya da neden boş olduğunu söylüyor. (Canlı: 6 mesaj; bültensiz haftada karne yok, başlık nedenini yazıyor. Bütün bölümler: `tests/e2e/test_eight_days.py`.)
+- [x] (A) Karne sayıları olay kayıtlarıyla tutarlı. (`tests/unit/test_weekly_sections.py`)
+- [x] (A) Model durumu iki kopya arasındaki farkı doğru gösteriyor. (`tests/unit/test_weekly_models.py`)
+- [ ] (C) İlk gerçek haftalık rapor geldi. Kaynak önerisi için veri yetersizse bunu söylüyor.
+- [ ] (C) Önerilen bir kaynak "Ekle" ile deneme durumuna geçiyor ve sonraki bültende haberleri görünüyor.
+
+**Maliyet ve dayanıklılık**
+- [x] (A) Günlük sınır dolunca model çağrısı yapılmıyor ve bülten kısa kipte çıkıyor. (`tests/unit/test_degraded.py`)
+- [x] (A) Model anahtarı yokken ham bülten üretiliyor. (`tests/unit/test_degraded.py`)
+- [x] (A) Günlük kota dolunca ve zincirin tamamı düşünce kullanıcıya tek uyarı mesajı gidiyor; yedeğe düşme yalnızca bülten başlığında yazıyor. (`tests/unit/test_model_alerts.py`, `tests/unit/test_degraded.py`)
+- [ ] (C) `/durum` son 7 günün model sağlığını gösteriyor; ilk haftada kota dolan gün olduysa uyarı mesajı geldi.
+- [ ] (C) `/maliyet` gerçek kullanımı gösteriyor. İlk haftanın günlük ortalaması `PLAN.md` bölüm 8'deki tahminle karşılaştırıldı ve sonuç günlüğe yazıldı.
+- [ ] (C) `doktor` bütün satırlarda "tamam" gösteriyor.
+- [x] (A) Günlük dosyalarında ve `git log -p` çıktısında anahtar ya da belirteç yok. (`.env` içindeki üç değer arandı, bulunmadı; `.env` git'te izlenmiyor.)
 
 ## Günlük
 
 En yeni kayıt üstte. Biçim: tarih, adım, ne yapıldı, varsa sorun.
 
+- 2026-10-06 · 14.5 · `tests/e2e/test_eight_days.py`: zamanlayıcı sahte saatle dokuz gün boyunca günde bir kez tetiklenir; ilk gün kayıtlı akışlar, sonraki günler o gün için üretilen girdiler ve Hacker News hikâyeleri gelir; arada bir oy ve her gün bir okundu işareti verilir; sekizinci gün haftalık rapor çıkar. Doğrulananlar: hiçbir haber iki bültende üst kademede yer almaz; beğenilen etiketi taşıyan ikiz haber ertesi gün tam 0,3 puan öne geçer ve sırada öne alınır, diğeri listede kalır; haftalık raporda bütün bölümler var (başlık, haftanın 10'u, karne, öğrenme yolu, kaynak raporu, öneri, model durumu, yükselen depolar); dört günde anılan site kanıtıyla önerilir, onaysız eklenmez, Ekle ile deneme kaynağı olur ve ertesi gün çekilir; her gün bölümlerin toplamı taranan haber sayısına eşit. Gerçek kaynaklarla: `uv run haberajansi kaynaklar kontrol` 47/47 tamam; `uv run haberajansi bulten --kuru --sahte-model` 47/47 kaynak, 241 madde, 234 haber (3 mutlaka oku, 7 göz at, günün videosu, bunu dene, 3 araç, 177 geri kalan, 6 bülten sayısı, 38 konu dışı); ikinci kuru çalıştırma 0 yeni madde ekledi; `uv run haberajansi haftalik --kuru --sahte-model` 6 mesaj üretti (bu hafta gerçek bülten olmadığı için karne yok, haftanın 10'u ve öğrenme yolu nedenini yazıyor). `.env` içindeki üç gizli değer günlüklerde, `out/` altında ve `git log -p` çıktısında aranmış, hiçbirinde bulunmadı. Ayıklayıcının konsola yazdığı bağlantı uyarıları kısıldı. Aşama 14 tamam: `uv run pytest` 586 test yeşil (21 saniye).
 - 2026-10-06 · 14.4 · `README.md`: ne olduğu, kurulum, Telegram botu ve Gemini anahtarı adımları, eşleştirme ve ilk çalıştırma, arka planda çalıştırma, Telegram komut tablosu, komut satırı tablosu, ayar dosyaları, model değiştirme, maliyet, veri ve yedek konumu, sorun giderme, kaldırma. 12 yeni test (`tests/unit/test_readme.py`): belgedeki her `uv run haberajansi ...` satırı ayrıştırıcıdan geçer ve gerçek bir işleve bağlıdır, her üst komut belgede geçer, hiçbir alt komut "henüz yok" değildir; belgedeki her `/komut` kayıt defterinde vardır ve kayıtlı her komut belgede anlatılır; adı geçen dosyalar vardır. Belgeyi yazarken bir eksik çıktı ve giderildi: "aylık bütçenin yüzde 80'i aşıldı" uyarısının koşulu yazılmış ama hiçbir yerden çağrılmıyordu; uyarı listesine eklendi (ayda bir kez, yalnızca fiilen ödenen tutar için) ve 1 testle sınandı. Toplam 585 yeşil.
 - 2026-10-06 · 14.3 · `tools/doctor.py` dokuz bölüm basar: ayar dosyaları, veritabanı ve şema sürümü, kaynak özeti ve bozuk kaynaklar, anahtarların varlığı (değerleri olmadan), model deneme çağrıları, Telegram bağlantısı ve sahip, süreç ve launchd görevi, `data/` boyutu ve yedekler, sıradaki bülten ve rapor zamanı. Bir bölümün hatası diğerlerini durdurmaz, komut her zaman 0 ile çıkar. `tools/compare_models.py` ve `model-karsilastir --roller ... --adet N [--sahte-model]`: son haberlere (önce metni okunmuş olanlar) her rolün modeliyle aynı özet görevini verir (`runner.run_with_role`, yedek zinciri olmadan; kullanım kaydedilir), `out/model-karsilastirma-YYYYAAGG-SSDD.md` raporunu yazar: token ve liste fiyatı tablosu, haber başına yan yana çıktılar. Komut satırına `durum` da bağlandı (son bülten ve rapor). 7 yeni test: anahtarsız doktor bütün bölümleri sırayla basar ve 0 ile çıkar; kurulu durumda "tamam" satırları, bozuk kaynak, gizli değerler çıktıda yok, düşen bölüm diğerlerini durdurmaz; bozuk ayar dosyası; karşılaştırma raporu (yan yana, başarısız çağrı, dikey çizgi kaçışı); liste fiyatı ve kullanım kaydı; haber yokken açıklama; `durum`. Canlı: `uv run haberajansi doktor` gerçek kurulumda çalıştı (anahtarlar var; `hizli` ve `yedek-ucuz` yanıt verdi, `kaliteli` ve `yedek` o an 503 verdi; Telegram bağlantısı zaman aşımına uğradı, sahip henüz eşleşmedi). `uv run haberajansi model-karsilastir --sahte-model --roller kaliteli,hizli,yedek --adet 3` raporu yazdı. Toplam 572 yeşil.
 - 2026-10-06 · 14.2 · `tools/backup.py`: veritabanı SQLite'ın yedekleme işleviyle `data/backups/haberajansi-YYYYAAGG-SSDDSS.db` dosyasına kopyalanır (ayrı okuma bağlantısından; yarım kopya `.partial` adıyla yazılıp sonra adlandırılır), en yeni 7 kopya tutulur. Zamanlayıcının bakım turu günde bir kez yedek alır (`last_backup_date`); Mac kapalıysa açıldığı ilk turda yakalar. `uv run haberajansi yedekle` elle yedek alır. Günlük dosyaları 1.1'den beri dönüyor (5 dosya, 2 MB). 5 yeni test: kopya açılır, bütünlük denetimi "ok", maddeler ve FTS tablosu kopyada, açık işlemdeki yarım veri kopyada yok; 8. yedekte en eskisi silinir, klasördeki başka dosyaya dokunulmaz; aynı gün ikinci kez çalışmaz, ertesi gün ve üç gün aradan sonra birer kez çalışır; yedek hatası zamanlayıcıyı durdurmaz ve sonraki turda yeniden denenir; `yedekle` komutu. Canlı: `uv run haberajansi yedekle` gerçek veritabanının yedeğini aldı. Sorun: ilk sürüm yedeği ana bağlantıdan alıyordu; ana bağlantıda açık işlem varken yedekleme işlevi sonsuza dek bekliyordu (test asılı kaldı). Yedek artık ayrı bir okuma bağlantısından alınıyor, test bunu sınıyor. Toplam 565 yeşil.

@@ -29,8 +29,10 @@ def setup_logging(*, console: bool = True, level: int = logging.INFO) -> None:
         stream.setLevel(logging.WARNING)
         root_logger.addHandler(stream)
     # İstek adreslerinde belirteç geçebilir (Telegram), bu yüzden kısılır.
-    for noisy in ("httpx", "httpcore", "telegram", "trafilatura", "htmldate", "courlan"):
+    for noisy in ("httpx", "httpcore", "telegram", "htmldate", "courlan"):
         logging.getLogger(noisy).setLevel(logging.WARNING)
+    # Ayıklayıcı her bozuk bağlantı için uyarı yazar; bunlar sayfanın sorunu, bizim değil.
+    logging.getLogger("trafilatura").setLevel(logging.ERROR)
     # SDK her çağrıda aynı bilgi ve uyarı satırını yazar; yalnızca hatalar tutulur.
     logging.getLogger("google_genai").setLevel(logging.ERROR)
     _configured = True
