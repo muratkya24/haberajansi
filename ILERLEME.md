@@ -4,10 +4,10 @@ Bu dosya her adımdan sonra güncellenir. Yeni bir oturum önce `PLAN.md` bölü
 
 ## Şu anki durum
 
-- **Son tamamlanan adım:** 15.3 Eşleştirme ve ilk gerçek bülten (2026-10-06)
-- **Sıradaki adım:** 15.2 ve 15.4'ün kalan doğrulamaları (aşağıda), sonra 15.5
-- **Yarım kalan iş:** (15.2) `doktor` dört rolde "tamam" göstermeli; 6 Ekim akşamı `gemini-3.8-flash` kotası doluydu, diğerleri ara ara 503 verdi. (15.4) İlk bültende ve canlı denemede görülen beş hata düzeltildi ve testlendi (günlüğe bak); doğrulama ikinci gerçek bültenin (7 Ekim 08:00) sorunsuz gelmesi. O bültende bakılacaklar: aynı sürüm tek satırda mı, Türkçe harfsiz özet var mı, yanlış kota uyarısı geldi mi, görüş yazısı yine "Araç" diye mi etiketlendi
-- **Kullanıcıyı bekleyen:** (1) 7 Ekim bültenine bakmak. (2) Etiketlerin Telegram'da yarım bağlantı olması (`#acik-model` içinde yalnızca `#acik` tıklanıyor) için karar: alt çizgiyle mi gösterilsin, böyle mi kalsın. (3) Üç özeti kaynak yazıyla karşılaştırmak (kabul listesi). (4) AI Studio'da hafif modellerin günlük sınırı görüntüde kesikti; 500 varsayıldı, tam sayı doğrulanmalı. (5) 15.5 için launchd kararı; süreç şu an yalnızca oturuma bağlı çalışıyor
+- **Son tamamlanan adım:** 15.5 Arka planda çalıştırma (2026-10-06)
+- **Sıradaki adım:** 15.2 ve 15.4'ün kalan doğrulamaları; ikisi de 7 Ekim sabahına bağlı
+- **Yarım kalan iş:** (15.2) `doktor` dört rolde "tamam" göstermeli; iki hafif model tamam, iki yedek (`gemini-3.8-flash`, `gemini-3.5-flash`) 6 Ekim boyunca 503 verdi. Her `doktor` çalıştırması yedeklerin günde 20'lik kotasından birer deneme harcar, sık çalıştırma. (15.4) İlk bültende ve canlı denemede görülen beş hata düzeltildi; doğrulama ikinci gerçek bültenin (7 Ekim, kullanıcı Mac'in kapağını açınca) sorunsuz gelmesi. O bültende bakılacaklar: aynı sürüm tek satırda mı, Türkçe harfsiz özet var mı, yanlış kota uyarısı geldi mi, görüş yazısı yine "Araç" diye mi etiketlendi; ayrıca bülten sırasındaki en yüksek bellek kullanımı ölçülmedi (boşta 90 MB)
+- **Kullanıcıyı bekleyen:** (1) 7 Ekim bültenine bakmak. (2) Etiketlerin Telegram'da yarım bağlantı olması (`#acik-model`) için karar. (3) Üç özeti kaynak yazıyla karşılaştırmak. (4) AI Studio'da hafif modellerin günlük sınırının tam sayısı (500 varsayıldı). (5) AI Studio'daki "Prepay credits depleted" uyarısına bakmak
 
 ## Adımlar
 
@@ -120,7 +120,7 @@ Adımların ayrıntısı `docs/06-adimlar.md` içinde.
 - [ ] 15.2 Model anahtarı ve model seçimi
 - [x] 15.3 Eşleştirme ve ilk gerçek bülten
 - [ ] 15.4 Düzeltmeler
-- [ ] 15.5 Arka planda çalıştırma
+- [x] 15.5 Arka planda çalıştırma
 
 ## Doğrulama sonuçları (adım 0.3)
 
@@ -194,6 +194,7 @@ Ek kayıtlar (`tests/fixtures/`): Hugging Face makaleler yanıtı 50 kayıt dön
 
 En yeni kayıt üstte. Biçim: tarih, adım, ne yapıldı, varsa sorun.
 
+- 2026-10-06 · 15.5 · Kullanıcı açıkça istedi; `scripts/install_launchd.sh` çalıştırıldı. `launchctl print`: state running, runs 1. `doktor` launchd satırı yüklü ve çalışıyor diyor. Boşta bellek 90 MB (plandaki 32 MB tahmininden yüksek), işlemci yüzde 0. Güvenlik denetimi: süreç hiçbir kapıyı dinlemiyor, yalnızca Telegram'a giden iki bağlantı açık; `.env` değerleri günlüklerde, veritabanında, plist dosyasında, `out/` altında ve git geçmişinde geçmiyor; `.env` 600, `data/`, `logs/`, `out/` 700 yapıldı. Kullanıcının çalışma biçimi: Mac 08:00'de açık olmaz, bülten kapak açılınca hazırlanır.
 - 2026-10-06 · 15.2 (yarım) · Kullanıcı AI Studio sınır sayfasının görüntüsünü gönderdi: `gemini-3.8-flash` ve `gemini-3.5-flash` 5 rpm ve günde 20; `gemini-3.1-flash-lite` ve `gemini-3.5-flash-lite` 15 rpm, günlük sınır görüntüde kesik ("5…"; kullanım çubuğuna göre 500 varsayıldı, doğrulanmalı); hepsi dakikada 250 bin token. Roller buna göre ayarlandı (hafifler 12 rpm ve 450/gün, yedekler 4 rpm ve 18/gün; önceki 100/gün varsayımı `gemini-3.5-flash` için beş kat fazlaydı). Kendi günlük sınırlarımız: istek 250'den 400'e, çıktı token'ı 80 binden 200 bine (ilk bülten tek başına 35 bin çıktı token'ı kullandı, yüzde 90 eşiği gereksiz yere yakındı). `doktor`: iki hafif model tamam, iki yedek 503. Not: AI Studio'da "Prepay credits depleted" uyarısı var; ücretsiz katman çağrıları çalışıyor.
 - 2026-10-06 · 15.3 ve 15.4 (yarım) · Kullanıcının isteğiyle canlı denemeler Chrome'daki Telegram Web'den yapıldı. Çalışanlar: "Tümünü göster" sayfaları (9/9'dan 8/9'a), `/ara ollama` (8 sonuç), `/sor` (kaynaklı yanıt), habere yanıtla soru ("Haber:" bağlantılı yanıt), "Okudum" ve iki oy düğmesi (her biri basınca işaretlendi, ikinci basışta geri alındı; olay kayıtları 44-49, son durum yansız), `/durum`, `/maliyet`. Bağlantı önizlemesi yok. İki hata bulundu ve düzeltildi: (1) "Model sağlığı" rolün eski modelinin hatalarını yeni modelin satırına yazıyordu ("kaliteli (gemini-3.5-flash-lite): 16 geçici hata, kota 1 gün doldu"; bunlar `gemini-3.8-flash`'e aitti); eski model artık ayrı satır. (2) `/maliyet` rolü değişen modelin satırını 0 dolar gösteriyordu; fiyat artık o modeli taşıyan rolden bulunuyor. 1 yeni test, toplam 591 yeşil. Düzeltilmeyen gözlem: etiketlerdeki tire Telegram'da bağlantıyı bölüyor (kullanıcıya soruldu). Denenemeyen: başka hesaptan yazılan mesajın yanıtsız kalması.
 - 2026-10-06 · 15.4 (yarım) · İlk gerçek bültenin metni incelendi, üç hata düzeltildi. (1) "Ollama 0.40.0" dört ayrı haber olarak çıktı (üçü "Göz at"ta, biri "Araçlar"da): GitHub rc3, rc5 ve rc6 ön sürümlerinin başlığına asıl sürümün adını yazmış, sürüm maddeleri de başlık kademesinde birleşmiyordu. Artık sürüm adı ön sürümde etiketten alınıyor ve aynı kaynağın aynı temel sürümü tek habere bağlanıyor (`rss.release_title`, `cluster.release_key`). (2) 3. haberin özeti Türkçe harfsiz geldi (istemdeki kurala rağmen). Çalıştırıcı artık on kelimeyi aşan ve hiç ç, ğ, ı, ö, ş, ü içermeyen alanı geçersiz çıktı sayıp bir kez yeniden istiyor; ikinci denemede kabul ediyor (`runner.missing_turkish_letters`). (3) "gemini-3.8-flash günlük kotası doldu... Bugün kalan özetler yazılamayacak" uyarısı yanlıştı: kota `model-karsilastir` denemesinde dolmuştu ve model artık yalnızca yedek. Yalnızca yedek olan model için metin "Bu model yalnızca yedek; işler asıl modellerle sürüyor" oldu (`health.QuotaHit.backup_only`). Ayrıca özet isteminde yaygın terimlerin açıklanmaması ve donanımın ilgisiz haberde anılmaması istendi. 4 yeni test, toplam 590 yeşil.
@@ -358,7 +359,7 @@ Plandan her sapma buraya gerekçesiyle yazılır.
 | Gemini API anahtarı ve AI Studio sınırları | 15.2 | anahtar `.env` dosyasında dolu ve çalışıyor (2026-10-05, `doktor`). AI Studio'daki rpm ve rpd sınırları henüz alınmadı; kotanın model başına mı proje başına mı sayıldığı da oradan doğrulanacak |
 | Ücretli plana geçme kararı | uyarı gelince | kullanıcı karar verir; uygulama yalnızca haber verir ve tahmini gösterir |
 | Model seçimi (karşılaştırma raporuna göre) | 15.2 | yapıldı (2026-10-06): hafif modeller düzeni |
-| launchd kurulumu için onay | 15.5 | uygulama bitince |
+| launchd kurulumu için onay | 15.5 | verildi ve kuruldu (2026-10-06) |
 
 ## Sonraya fikirler
 
