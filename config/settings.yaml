@@ -105,7 +105,7 @@ models_status:
   price_change_ratio: 0.10
   max_new: 8
   max_price_changes: 5
-  providers: [openai, anthropic, google, meta-llama, mistralai, deepseek, qwen, x-ai, z-ai,
+  providers: [openai, anthropic, google, meta, meta-llama, mistralai, deepseek, qwen, x-ai, z-ai,
               moonshotai, minimax, nvidia, microsoft, amazon, cohere]
 
 health:

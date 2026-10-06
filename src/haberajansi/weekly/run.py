@@ -31,7 +31,7 @@ STAGES = ("created", "fetched", "enriched", "composed", "sending", "sent")
 # Mesaj sırası (docs/05 bölüm 4). Kaydı olmayan bölüm atlanır; her bölüm kendi adımında eklenir.
 SECTION_ORDER = ("top10", "karne", "learning", "discovery", "models", "trending")
 
-SECTION_MODULES: tuple[str, ...] = ("top10", "karne")
+SECTION_MODULES: tuple[str, ...] = ("top10", "karne", "models_status")
 
 Step = Callable[[RunContext], Awaitable[None]]
 

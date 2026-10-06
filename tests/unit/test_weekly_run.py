@@ -12,6 +12,12 @@ from haberajansi.weekly import run as weekly_run
 from tests.unit.test_scheduler import _tick, at, make, owner, runs  # noqa: F401
 
 
+@pytest.fixture(autouse=True)
+def local_sections(monkeypatch):
+    """Bu testler haftalık kaynak çeken bölümleri (model durumu, yükselen depolar) dışarıda bırakır."""
+    monkeypatch.setattr(weekly_run, "SECTION_ORDER", ("top10", "karne"))
+
+
 @pytest.fixture
 def scheduler(conn, cfg, messenger, owner, runs):  # noqa: F811
     return make(conn, cfg, messenger)

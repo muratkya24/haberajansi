@@ -113,3 +113,20 @@ def no_transcript_network():
     video.set_fetcher(missing)
     yield
     video.set_fetcher(None)
+
+
+@pytest.fixture(autouse=True)
+def no_source_network(request, monkeypatch):
+    """Testler ağa çıkmaz: taşıyıcısı verilmemiş HttpClient her isteğe 404 alır (live testleri hariç)."""
+    if request.node.get_closest_marker("live"):
+        return
+    import httpx
+
+    from haberajansi.sources.http import HttpClient
+
+    original = HttpClient.__init__
+
+    def init(self, settings, *, transport=None, **kwargs):
+        original(self, settings, transport=transport or httpx.MockTransport(lambda r: httpx.Response(404)), **kwargs)
+
+    monkeypatch.setattr(HttpClient, "__init__", init)

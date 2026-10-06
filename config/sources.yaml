@@ -124,7 +124,7 @@ sources:
   - {key: openrouter-models, name: OpenRouter model listesi, kind: openrouter, category: model,
      schedule: weekly, url: "https://openrouter.ai/api/v1/models"}
   - {key: artificial-analysis, name: Artificial Analysis, kind: artificial_analysis, category: model,
-     schedule: weekly, url: "https://artificialanalysis.ai/api/v2/data/llms/models",
+     schedule: weekly, url: "https://artificialanalysis.ai/api/v2/language/models/free",
      options: {api_key_env: ARTIFICIAL_ANALYSIS_API_KEY, optional: true}}
   - {key: github-trending, name: GitHub Trending, kind: github_trending, category: arac,
      schedule: weekly, url: "https://github.com/trending",

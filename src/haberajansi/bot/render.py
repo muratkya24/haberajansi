@@ -900,3 +900,72 @@ def karne_message(*, bulletins: int, days: int, must: tuple[int, int], skim: tup
         lines.append("En çok okuduğun: " + ", ".join(f"#{esc(tag)}" for tag in top_tags))
     lines.append(f"Seri: {streak} gün")
     return "\n".join(lines)
+
+
+OPENROUTER_MODEL_URL = "https://openrouter.ai/{id}"
+_PER_MILLION = 1_000_000
+
+
+def usd_per_million(per_token: float | None) -> str:
+    """Token başına dolar fiyatını milyon token başına yazar: $0.30. Fiyat yoksa "?"."""
+    if per_token is None:
+        return "?"
+    value = per_token * _PER_MILLION
+    text = f"{value:.2f}" if value >= 0.1 or value == 0 else f"{value:.3f}".rstrip("0")
+    return f"${text}"
+
+
+def context_size(tokens: int | None) -> str | None:
+    """1000000 → 1M, 262144 → 262K."""
+    if not tokens:
+        return None
+    if tokens >= 1_000_000:
+        return f"{tokens / 1_000_000:.1f}".rstrip("0").rstrip(".") + "M"
+    return f"{round(tokens / 1000)}K"
+
+
+def _model_price(prompt: float | None, completion: float | None) -> str:
+    if prompt == 0 and completion == 0:
+        return "ücretsiz"
+    return f"girdi {usd_per_million(prompt)}, çıktı {usd_per_million(completion)} / 1M"
+
+
+def models_message(new: Sequence[Any], changes: Sequence[Any], removed: Sequence[str],
+                   intelligence: Sequence[dict[str, Any]] = (), taken_at: datetime | None = None) -> str:
+    """Model durumu (docs/05 bölüm 4.6). new: ModelLine, changes: PriceChange listeleri."""
+    lines = ["<b>Model durumu</b>"]
+    if new:
+        lines.append("Yeni modeller:")
+        for model in new:
+            parts = [link(OPENROUTER_MODEL_URL.format(id=model.id), model.id), _model_price(model.prompt, model.completion)]
+            if context_size(model.context_length):
+                parts.append(f"bağlam {context_size(model.context_length)}")
+            if model.variants:
+                parts.append("ayrıca " + ", ".join(esc(v) for v in model.variants))
+            lines.append("• " + " · ".join(parts))
+    if changes:
+        lines.append("Fiyatı değişenler:")
+        for change in changes:
+            parts = [f"{label} {usd_per_million(pair[0])} → {usd_per_million(pair[1])}"
+                     for label, pair in (("girdi", change.prompt), ("çıktı", change.completion)) if pair]
+            lines.append(f"• {esc(change.id)} · " + ", ".join(parts))
+    if removed:
+        lines.append("Kaldırılanlar: " + ", ".join(esc(model_id) for model_id in removed))
+    if not (new or changes or removed):
+        lines.append("Bu hafta büyük sağlayıcılarda yeni model ya da fiyat değişikliği yok.")
+    lines.append("<i>Veri: OpenRouter" + (f", {timeutil.format_date_tr(taken_at, weekday=False)}" if taken_at else "")
+                 + "</i>")
+    if intelligence:
+        lines += ["", "<b>Zekâ endeksinde ilk 10</b>"]
+        for row in intelligence:
+            previous = row.get("previous_rank")
+            move = (" <i>(yeni)</i>" if previous is None else
+                    f" <i>(geçen hafta {previous}.)</i>" if previous != row["rank"] else "")
+            creator = f" · {esc(row['creator'])}" if row.get("creator") else ""
+            lines.append(f"{row['rank']}. {esc(row['name'])}{creator} · {num(row['index'], 1)}{move}")
+        lines.append("<i>Veri: Artificial Analysis</i>")
+    return "\n".join(lines)
+
+
+def models_unavailable() -> str:
+    return "Model listesinin kopyası henüz alınmadı. İlk haftalık raporla birlikte gelir; hemen görmek için /hafta."

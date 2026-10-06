@@ -139,6 +139,14 @@ async def _weekly(ctx: BotContext, args: str) -> None:
     await ctx.messenger.send(render.weekly_preparing() if ctx.start_weekly() else render.bulletin_busy())
 
 
+@command("modeller", "Son model durumu: yeni modeller, fiyat değişiklikleri")
+async def _models(ctx: BotContext, args: str) -> None:
+    from haberajansi.weekly import models_status
+
+    text = models_status.status_text(ctx.conn, ctx.cfg.settings.models_status)
+    await ctx.messenger.send(text or render.models_unavailable())
+
+
 @command("saat", "Bülten saatini değiştir, örnek: /saat 08:30")
 async def _time(ctx: BotContext, args: str) -> None:
     if not args:

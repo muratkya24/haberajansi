@@ -19,6 +19,12 @@ from tests.unit.test_scheduler import at, owner  # noqa: F401
 CATEGORIES = ("model", "arac", "uygulama", "sektor")
 
 
+@pytest.fixture(autouse=True)
+def local_sections(monkeypatch):
+    """Bu testler haftalık kaynak çeken bölümleri (model durumu, yükselen depolar) dışarıda bırakır."""
+    monkeypatch.setattr(weekly_run, "SECTION_ORDER", ("top10", "karne"))
+
+
 @pytest.fixture
 def week(conn, cfg, clock, fake_llm, owner):  # noqa: F811
     sync_sources(conn, cfg.sources)

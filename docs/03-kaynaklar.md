@@ -135,7 +135,7 @@ sources:
   - {key: openrouter-models, name: OpenRouter model listesi, kind: openrouter, category: model,
      schedule: weekly, url: "https://openrouter.ai/api/v1/models"}
   - {key: artificial-analysis, name: Artificial Analysis, kind: artificial_analysis, category: model,
-     schedule: weekly, url: "https://artificialanalysis.ai/api/v2/data/llms/models",
+     schedule: weekly, url: "https://artificialanalysis.ai/api/v2/language/models/free",
      options: {api_key_env: ARTIFICIAL_ANALYSIS_API_KEY, optional: true}}
   - {key: github-trending, name: GitHub Trending, kind: github_trending, category: arac,
      schedule: weekly, url: "https://github.com/trending",
@@ -228,7 +228,7 @@ MCP|diffusion|embeddings?|Hugging ?Face|Ollama|NVIDIA|GPUs?|tokens?|chatbots?|AG
 ### 2.7 Haftalık kaynaklar
 
 - **`openrouter`.** JSON listesinin tamamı alınır. Her model için `id`, `name`, `created`, `context_length`, `pricing.prompt`, `pricing.completion` saklanır (`model_snapshots`). Fiyatlar token başına dolardır, milyonla çarpılarak gösterilir. 4 Ekim'de 466 model vardı.
-- **`artificial_analysis`.** Yalnızca `.env` içinde anahtar varsa çalışır. Anahtarsız istek 401 döndürüyor. İstek başlığı ve yanıt biçimi adım 10.4'te resmî belgeden (`artificialanalysis.ai/data-api`) doğrulanır. Ücretsiz katman günde 1.000 istek veriyor ve kaynak gösterme şartı var: bölümün altına "Veri: Artificial Analysis" yazılır.
+- **`artificial_analysis`.** Yalnızca `.env` içinde anahtar varsa çalışır. Anahtarsız istek 401 döndürüyor. İstek başlığı (`x-api-key`) ve yanıt biçimi 6 Ekim 2026'da resmî belgeden (`artificialanalysis.ai/data-api/docs`) alındı; anahtar olmadığı için gerçek istekle denenmedi. Ücretsiz katman günde 100 istek veriyor ve kaynak gösterme şartı var: bölümün altına "Veri: Artificial Analysis" yazılır.
 - **`github_trending`.** `https://github.com/trending?since=weekly` ve `https://github.com/trending/python?since=weekly` sayfaları çekilir. Her depo için ad, açıklama, dil, toplam yıldız ve haftalık yıldız HTML'den ayrıştırılır. Sayfa yapısı değişirse bölüm atlanır ve günlüğe yazılır.
 
 ## 3. Normalizasyon
