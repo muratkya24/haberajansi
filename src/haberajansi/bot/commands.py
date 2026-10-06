@@ -4,10 +4,14 @@ from __future__ import annotations
 from collections.abc import Awaitable, Callable
 from dataclasses import dataclass
 
-from haberajansi import log, prefs
-from haberajansi.bot import guard, pairing, render
+from haberajansi import __version__, log, prefs, timeutil
+from haberajansi.bot import guard, keyboards, pairing, render
 from haberajansi.bot.context import BotContext
-from haberajansi.db import repo_misc
+from haberajansi.db import repo_bulletins, repo_misc, repo_state
+from haberajansi.llm import usage
+from haberajansi.personalization import profile
+from haberajansi.pipeline import run as pipeline_run
+from haberajansi.sources import health as source_health
 
 logger = log.get("bot")
 
@@ -65,3 +69,136 @@ async def handle_start(ctx: BotContext, chat_id: int, name: str) -> None:
 async def _start(ctx: BotContext, args: str) -> None:
     await ctx.messenger.send(render.welcome_back(prefs.bulletin_time(ctx.conn, ctx.cfg),
                                                  paused=prefs.is_paused(ctx.conn)))
+
+
+@command("yardim", "Komut listesi")
+async def _help(ctx: BotContext, args: str) -> None:
+    await ctx.messenger.send(render.help_text(menu()))
+
+
+def _todays_bulletin(ctx: BotContext) -> repo_bulletins.Bulletin | None:
+    return repo_bulletins.find(ctx.conn, "daily", timeutil.local_date().isoformat(), dry_run=False)
+
+
+def _local(text: str | None):
+    moment = timeutil.parse_iso(text)
+    return timeutil.to_local(moment) if moment else None
+
+
+@command("bugun", "Bugünün durumu: bülten, okunanlar, seri")
+async def _today(ctx: BotContext, args: str) -> None:
+    conn = ctx.conn
+    bulletin = _todays_bulletin(ctx)
+    state = "pending"
+    must = skim = video = task = None
+    if bulletin is not None:
+        state = ("sent" if bulletin.stage == "sent" else "failed" if bulletin.stage == repo_bulletins.FAILED
+                 else "running" if pipeline_run.is_running() else "pending")
+    if bulletin is not None and bulletin.stage == "sent":
+        must = repo_state.section_progress(conn, bulletin.id, "must")
+        skim = repo_state.section_progress(conn, bulletin.id, "skim")
+        row = conn.execute("SELECT watched_at FROM video_notes WHERE recommended_bulletin_id=?", (bulletin.id,)).fetchone()
+        video = None if row is None else row["watched_at"] is not None
+        row = conn.execute("SELECT status FROM try_tasks WHERE bulletin_id=? ORDER BY id DESC", (bulletin.id,)).fetchone()
+        task = row["status"] if row else None
+    await ctx.messenger.send(render.today_status(
+        timeutil.local_now(), bulletin_time=prefs.bulletin_time(conn, ctx.cfg), is_paused=prefs.is_paused(conn),
+        state=state, sent_at=_local(bulletin.sent_at) if bulletin else None, must=must, skim=skim, video=video,
+        task=task, streak=repo_state.read_streak(conn)))
+
+
+@command("bulten", "Bülteni şimdi hazırla")
+async def _bulletin(ctx: BotContext, args: str) -> None:
+    if pipeline_run.is_running():
+        await ctx.messenger.send(render.bulletin_busy())
+        return
+    bulletin = _todays_bulletin(ctx)
+    if bulletin is not None and bulletin.stage == "sent":
+        await ctx.messenger.send(render.bulletin_already_sent(_local(bulletin.sent_at)),
+                                 keyboards.resend_keyboard(bulletin.id))
+        return
+    if ctx.start_bulletin is None:
+        await ctx.messenger.send(render.bulletin_unavailable())
+        return
+    await ctx.messenger.send(render.bulletin_preparing() if ctx.start_bulletin() else render.bulletin_busy())
+
+
+@command("saat", "Bülten saatini değiştir, örnek: /saat 08:30")
+async def _time(ctx: BotContext, args: str) -> None:
+    if not args:
+        await ctx.messenger.send(render.time_usage(prefs.bulletin_time(ctx.conn, ctx.cfg)))
+        return
+    parsed = timeutil.parse_hhmm(args)
+    if parsed is None:
+        await ctx.messenger.send(render.time_invalid())
+        return
+    value = f"{parsed[0]:02d}:{parsed[1]:02d}"
+    prefs.set_bulletin_time(ctx.conn, value)
+    await ctx.messenger.send(render.time_changed(value))
+
+
+@command("dur", "Otomatik bültenleri duraklat")
+async def _pause(ctx: BotContext, args: str) -> None:
+    prefs.set_paused(ctx.conn, True)
+    await ctx.messenger.send(render.paused())
+
+
+@command("devam", "Otomatik bültenleri sürdür")
+async def _resume(ctx: BotContext, args: str) -> None:
+    prefs.set_paused(ctx.conn, False)
+    await ctx.messenger.send(render.resumed(prefs.bulletin_time(ctx.conn, ctx.cfg)))
+
+
+@command("profil", "Profili göster ya da değiştir: /profil <metin>")
+async def _profile(ctx: BotContext, args: str) -> None:
+    if not args:
+        await ctx.messenger.send(render.profile_show(profile.profile_text(ctx.conn, ctx.cfg)))
+        return
+    limit = ctx.cfg.settings.telegram.profile_max_chars
+    if len(args) > limit:
+        await ctx.messenger.send(render.profile_too_long(limit))
+        return
+    profile.set_profile_text(ctx.conn, args)
+    await ctx.messenger.send(render.profile_changed())
+
+
+def model_health_lines(ctx: BotContext) -> list[str]:
+    """Son 7 günün model sağlığı; adım 5.7'de gerçek sayılarla dolar."""
+    return []
+
+
+@command("durum", "Son çalıştırma, modeller, bozuk kaynaklar")
+async def _status(ctx: BotContext, args: str) -> None:
+    conn, cfg = ctx.conn, ctx.cfg
+    bulletin = repo_bulletins.latest(conn)
+    last = None
+    if bulletin is not None:
+        started = timeutil.parse_iso(bulletin.started_at)
+        last = {"date": timeutil.to_local(started), "stage": bulletin.stage, "sent_at": _local(bulletin.sent_at),
+                "error": bulletin.error, "items": bulletin.stats.get("items_scanned", 0),
+                "stories": bulletin.stats.get("stories", 0), "messages": bulletin.stats.get("messages", 0),
+                "notices": bulletin.notices}
+    broken = source_health.broken_sources(conn, cfg.settings.health.notice_fail_days)
+    await ctx.messenger.send(render.status_report(
+        version=__version__, bulletin_time=prefs.bulletin_time(conn, cfg), is_paused=prefs.is_paused(conn),
+        running=pipeline_run.is_running(), last=last,
+        roles=[(name, spec.model) for name, spec in cfg.models.roles.items()],
+        broken=[(b.name, b.days) for b in broken], health_lines=model_health_lines(ctx)))
+
+
+@command("maliyet", "Bu ayın model kullanımı ve günün sınırları")
+async def _cost(ctx: BotContext, args: str) -> None:
+    conn, cfg = ctx.conn, ctx.cfg
+    limits = cfg.models.limits
+    summary = usage.month_summary(conn, cfg)
+    today = usage.today_usage(conn)
+    roles = [{"role": r.role, "model": r.model, "requests": r.requests, "input_tokens": r.input_tokens,
+              "output_tokens": r.output_tokens, "list_usd": r.list_usd, "list_tl": r.list_usd * summary.usd_try}
+             for r in summary.roles]
+    await ctx.messenger.send(render.cost_report(
+        timeutil.local_now(), roles=roles, list_usd=summary.list_usd, list_tl=summary.list_tl,
+        paid_tl=summary.paid_tl, budget_tl=limits.monthly_budget_tl,
+        today={"requests": (today.requests, limits.daily_requests),
+               "input": (today.input_tokens, limits.daily_input_tokens),
+               "output": (today.output_tokens, limits.daily_output_tokens)},
+        health_lines=model_health_lines(ctx)))

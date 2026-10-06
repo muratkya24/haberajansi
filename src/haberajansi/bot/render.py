@@ -100,6 +100,151 @@ def token_invalid() -> str:
     return "Telegram belirteci kabul edilmedi. .env dosyasındaki TELEGRAM_BOT_TOKEN değerini denetle."
 
 
+# --- Komut yanıtları (docs/05 bölüm 6) ---
+
+STAGE_LABELS = {"created": "başladı", "fetched": "kaynaklar çekildi", "digested": "bültenler ayıklandı",
+                "clustered": "haberler birleştirildi", "triaged": "değerlendirildi", "ranked": "sıralandı",
+                "enriched": "özetler yazıldı", "composed": "mesajlar hazır", "sending": "gönderiliyor",
+                "sent": "gönderildi", "failed": "hazırlanamadı"}
+MODEL_HEALTH_PLACEHOLDER = "Model sağlığı (son 7 gün): henüz veri yok."
+
+
+def num(value: float, digits: int = 0) -> str:
+    """Türkçe sayı biçimi: binlik ayracı nokta, ondalık ayracı virgül."""
+    text = f"{value:,.{digits}f}"
+    return text.replace(",", "X").replace(".", ",").replace("X", ".")
+
+
+def help_text(commands: Sequence[tuple[str, str]]) -> str:
+    lines = [f"/{name} · {esc(description)}" for name, description in commands]
+    return ("<b>Komutlar</b>\n" + "\n".join(lines) +
+            "\n\nHaber mesajlarının altındaki düğmelerle okundu işaretleyebilir ve oy verebilirsin. "
+            "Oylar haberleri gizlemez, yalnızca sırasını değiştirir.")
+
+
+def bulletin_preparing() -> str:
+    return "Hazırlıyorum... Kaynakları gezmem birkaç dakika sürebilir."
+
+
+def bulletin_busy() -> str:
+    return "Zaten hazırlanıyor."
+
+
+def bulletin_unavailable() -> str:
+    return "Bülteni şu an başlatamıyorum: bot süreci hat çalıştıracak biçimde açılmamış."
+
+
+def bulletin_already_sent(sent_at: datetime | None) -> str:
+    when = f" ({sent_at:%H:%M})" if sent_at else ""
+    return f"Bugünün bülteni gönderildi{when}. Yeniden göndereyim mi?"
+
+
+def time_usage(current: str) -> str:
+    return f"Bülten saati: {esc(current)}. Değiştirmek için: <code>/saat 08:30</code>"
+
+
+def time_invalid() -> str:
+    return "Saati SS:DD biçiminde yaz, örnek: <code>/saat 08:30</code> (00:00 ile 23:59 arası)."
+
+
+def time_changed(value: str) -> str:
+    return f"Bülten saati {esc(value)} oldu."
+
+
+def paused() -> str:
+    return "Otomatik bültenler duraklatıldı. Sürdürmek için /devam, elle istemek için /bulten."
+
+
+def resumed(bulletin_time: str) -> str:
+    return f"Otomatik bültenler açık. Bülten saati: {esc(bulletin_time)}."
+
+
+def profile_show(text: str) -> str:
+    return (f"<b>Profilin</b>\n{esc(text) if text else '<i>Profil boş.</i>'}\n\n"
+            "Değiştirmek için: <code>/profil yeni metin</code>. Özetler ve sıralama bu metne göre yapılır.")
+
+
+def profile_changed() -> str:
+    return "Profil güncellendi. Sonraki bültenden itibaren kullanılır."
+
+
+def profile_too_long(limit: int) -> str:
+    return f"Profil en çok {num(limit)} karakter olabilir."
+
+
+def today_status(now: datetime, *, bulletin_time: str, is_paused: bool, state: str, sent_at: datetime | None = None,
+                 must: tuple[int, int] | None = None, skim: tuple[int, int] | None = None,
+                 video: bool | None = None, task: str | None = None, streak: int = 0) -> str:
+    """/bugun. state: sent, running, pending. video: None yok, True izlendi. task: None yok, offered, done, skipped."""
+    when = f" ({sent_at:%H:%M})" if sent_at else ""
+    status = {"sent": f"gönderildi{when}", "running": "hazırlanıyor",
+              "pending": "henüz gönderilmedi", "failed": "hazırlanamadı, /bulten ile yeniden dene"}[state]
+    lines = [f"<b>Bugün · {timeutil.format_date_tr(now)}</b>",
+             f"Bülten saati: {esc(bulletin_time)}" + (" (otomatik bülten duraklatılmış)" if is_paused else ""),
+             f"Bülten: {status}"]
+    if must is not None:
+        lines.append(f"Mutlaka oku: {must[0]} / {must[1]} okundu")
+    if skim is not None:
+        lines.append(f"Göz at: {skim[0]} / {skim[1]} okundu")
+    if state == "sent":
+        lines.append("Video: " + ("yok" if video is None else "izlendi" if video else "izlenmedi"))
+        lines.append("Görev: " + {None: "yok", "offered": "bekliyor", "done": "yapıldı", "skipped": "geçildi"}[task])
+    lines.append(f"Seri: {streak} gün")
+    return "\n".join(lines)
+
+
+def status_report(*, version: str, bulletin_time: str, is_paused: bool, running: bool,
+                  last: dict[str, Any] | None, roles: Sequence[tuple[str, str]],
+                  broken: Sequence[tuple[str, int]], health_lines: Sequence[str] = ()) -> str:
+    """/durum. last: {date, stage, sent_at, error, items, stories, messages, notices}."""
+    lines = ["<b>Durum</b>", f"Sürüm: {esc(version)}"]
+    if last is None:
+        lines.append("Son bülten: henüz yok")
+    else:
+        stage = STAGE_LABELS.get(last["stage"], last["stage"])
+        detail = f"{timeutil.format_date_tr(last['date'], weekday=False)}, {stage}"
+        if last.get("sent_at"):
+            detail += f" {last['sent_at']:%H:%M}"
+        detail += f" · {last.get('items', 0)} madde, {last.get('stories', 0)} haber, {last.get('messages', 0)} mesaj"
+        lines.append(f"Son bülten: {detail}")
+        if last.get("error"):
+            lines.append(f"<i>Hata: {esc(last['error'])}</i>")
+        lines += [f"<i>Not: {esc(n)}</i>" for n in last.get("notices", [])]
+    if running:
+        lines.append("Şu an bir bülten hazırlanıyor.")
+    lines.append("Otomatik bülten: " + ("duraklatılmış" if is_paused else f"açık, saat {esc(bulletin_time)}"))
+    lines += ["", "<b>Modeller</b>", *(f"• {esc(role)}: {esc(model)}" for role, model in roles)]
+    lines += health_lines or [MODEL_HEALTH_PLACEHOLDER]
+    lines.append("")
+    if broken:
+        lines.append("Bozuk kaynaklar: " + ", ".join(f"{esc(name)} ({days} gün)" for name, days in broken))
+    else:
+        lines.append("Bozuk kaynak yok.")
+    return "\n".join(lines)
+
+
+def cost_report(month: datetime, *, roles: Sequence[dict[str, Any]], list_usd: float, list_tl: float,
+                paid_tl: float, budget_tl: float, today: dict[str, tuple[int, int]],
+                health_lines: Sequence[str] = ()) -> str:
+    """/maliyet. roles: {role, model, requests, input_tokens, output_tokens, list_usd, list_tl}.
+    today: {"requests": (kullanılan, sınır), "input": ..., "output": ...}."""
+    lines = [f"<b>Maliyet · {timeutil.MONTHS_TR[month.month - 1]} {month.year}</b>"]
+    if not roles:
+        lines.append("Bu ay henüz model çağrısı yok.")
+    for r in roles:
+        lines.append(f"• {esc(r['role'])} ({esc(r['model'])}): {num(r['requests'])} istek, "
+                     f"{num(r['input_tokens'])} girdi ve {num(r['output_tokens'])} çıktı token'ı · "
+                     f"liste ${num(r['list_usd'], 2)} ({num(r['list_tl'], 2)} TL)")
+    lines += [f"Liste fiyatı karşılığı: ${num(list_usd, 2)} ({num(list_tl, 2)} TL)",
+              f"Fiilen ödenen: {num(paid_tl, 2)} TL (bütçe {num(budget_tl)} TL)", "",
+              "<b>Bugünün sınırları</b>",
+              f"İstek: {num(today['requests'][0])} / {num(today['requests'][1])}",
+              f"Girdi token'ı: {num(today['input'][0])} / {num(today['input'][1])}",
+              f"Çıktı token'ı: {num(today['output'][0])} / {num(today['output'][1])}", ""]
+    lines += health_lines or [MODEL_HEALTH_PLACEHOLDER]
+    return "\n".join(lines)
+
+
 # --- Komut satırı: eşleştirme ---
 
 def cli_pairing_started(minutes: int) -> str:

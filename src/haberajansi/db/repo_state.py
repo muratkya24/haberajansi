@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import sqlite3
 from collections.abc import Collection
+from datetime import date, timedelta
 
 from haberajansi import timeutil
 from haberajansi.db import repo_misc
@@ -59,3 +60,34 @@ def watched_ids(conn: sqlite3.Connection, item_ids: Collection[int]) -> set[int]
     rows = conn.execute(f"SELECT item_id FROM video_notes WHERE watched_at IS NOT NULL AND item_id IN ({marks})",
                         list(item_ids))
     return {r["item_id"] for r in rows}
+
+
+def must_read_days(conn: sqlite3.Connection) -> set[date]:
+    """En az bir "mutlaka oku" haberinin okunduğu yerel günler."""
+    rows = conn.execute(
+        "SELECT DISTINCT st.read_at FROM story_state st WHERE st.read_at IS NOT NULL AND EXISTS ("
+        "SELECT 1 FROM bulletin_entries e JOIN bulletins b ON b.id = e.bulletin_id "
+        "WHERE e.story_id = st.story_id AND e.section = 'must' AND b.dry_run = 0)").fetchall()
+    return {timeutil.local_date(timeutil.parse_iso(r["read_at"])) for r in rows}
+
+
+def read_streak(conn: sqlite3.Connection) -> int:
+    """Seri: en az bir "mutlaka oku" okunan ardışık gün sayısı. Bugün henüz okunmadıysa seri dünden sayılır."""
+    days = must_read_days(conn)
+    day = timeutil.local_date()
+    if day not in days:
+        day -= timedelta(days=1)
+    streak = 0
+    while day in days:
+        streak += 1
+        day -= timedelta(days=1)
+    return streak
+
+
+def section_progress(conn: sqlite3.Connection, bulletin_id: int, section: str) -> tuple[int, int]:
+    """Bültenin bir bölümünde (okunan, toplam) haber sayısı."""
+    row = conn.execute(
+        "SELECT COUNT(*) AS total, COUNT(st.read_at) AS read FROM bulletin_entries e "
+        "LEFT JOIN story_state st ON st.story_id = e.story_id WHERE e.bulletin_id=? AND e.section=?",
+        (bulletin_id, section)).fetchone()
+    return int(row["read"]), int(row["total"])

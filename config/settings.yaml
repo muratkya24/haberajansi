@@ -117,3 +117,4 @@ telegram:
   pairing_minutes: 10           # eslestir komutundan sonra /start için tanınan süre
   send_interval_s: 1.0          # aynı sohbete iki mesaj arasındaki en kısa süre
   retry_after_max: 3            # Telegram "bekle" dediğinde aynı çağrının en çok kaç kez yeniden deneneceği
+  profile_max_chars: 1500       # /profil ile yazılan metnin en çok uzunluğu

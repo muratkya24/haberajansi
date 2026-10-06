@@ -153,6 +153,7 @@ class TelegramSettings(_Strict):
     pairing_minutes: int = 10
     send_interval_s: float = 1.0
     retry_after_max: int = 3
+    profile_max_chars: int = 1500
 
 
 class BackupSettings(_Strict):
