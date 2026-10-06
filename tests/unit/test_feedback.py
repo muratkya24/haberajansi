@@ -51,19 +51,24 @@ def test_weights_stay_within_limits(run_ctx, conn, cfg):
     assert score.tag_weights(conn) == {"rag": -1.5} and _adj(conn) == -0.5
 
 
+def decayed(conn, cfg):
+    """Bakım turunun sönümle ilgili sonucu (aynı tur günlük yedeği de alır)."""
+    return [name for name in jobs.run_maintenance(conn, cfg) if name == "decay"]
+
+
 def test_decay_runs_once_a_week(run_ctx, conn, cfg, clock):
     story = _story(run_ctx, "Haber", ["rag"])
     feedback.apply_vote(conn, cfg, story, 0, 1)
-    assert jobs.run_maintenance(conn, cfg) == []                   # ilk çalıştırma: yalnızca hafta kaydedilir
+    assert decayed(conn, cfg) == []                                # ilk çalıştırma: yalnızca hafta kaydedilir
     assert repo_misc.get_setting(conn, feedback.DECAY_KEY) == "2026-W41"
     clock.advance(days=3)
-    assert jobs.run_maintenance(conn, cfg) == [] and score.tag_weights(conn) == {"rag": 0.3}
+    assert decayed(conn, cfg) == [] and score.tag_weights(conn) == {"rag": 0.3}
     clock.advance(days=4)                                          # yeni hafta
-    assert jobs.run_maintenance(conn, cfg) == ["decay"]
+    assert decayed(conn, cfg) == ["decay"]
     assert score.tag_weights(conn) == {"rag": 0.285} and _adj(conn) == 0.095
-    assert jobs.run_maintenance(conn, cfg) == [] and score.tag_weights(conn) == {"rag": 0.285}
+    assert decayed(conn, cfg) == [] and score.tag_weights(conn) == {"rag": 0.285}
     clock.advance(days=21)                                         # üç hafta kapalı kaldı: tek sönüm
-    assert jobs.run_maintenance(conn, cfg) == ["decay"]
+    assert decayed(conn, cfg) == ["decay"]
     assert score.tag_weights(conn) == {"rag": pytest.approx(0.2708, abs=1e-4)}
 
 

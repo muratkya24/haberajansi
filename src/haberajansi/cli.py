@@ -361,6 +361,19 @@ def _cmd_db_migrate(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_backup(args: argparse.Namespace) -> int:
+    from haberajansi.tools import backup
+
+    cfg, conn = _bootstrap()
+    try:
+        path = backup.run(conn, cfg)
+    finally:
+        conn.close()
+    print(f"Yedek alındı: {path} ({path.stat().st_size / 1_000_000:.1f} MB). "
+          f"Son {cfg.settings.backup.keep} yedek tutulur, şu an {len(backup.list_backups())} yedek var.")
+    return 0
+
+
 def _cmd_db_fts(args: argparse.Namespace) -> int:
     from haberajansi import db
     from haberajansi.qa import index
@@ -419,7 +432,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--roller", default="kaliteli,hizli", help="Virgülle ayrılmış rol adları.")
     p.add_argument("--adet", type=int, default=10, help="Haber sayısı.")
     add(sub, "durum", "Son çalıştırmanın özetini gösterir.")
-    add(sub, "yedekle", "Veritabanını şimdi yedekler.")
+    add(sub, "yedekle", "Veritabanını şimdi yedekler.").set_defaults(func=_cmd_backup)
 
     db = sub.add_parser("db", help="Veritabanı işlemleri.", description="Veritabanı işlemleri.")
     db.set_defaults(func=lambda a: (db.print_help(), 0)[1])

@@ -53,9 +53,13 @@ def weekly_due(conn: sqlite3.Connection, cfg: Config, *, dry_run: bool = False) 
 
 def run_maintenance(conn: sqlite3.Connection, cfg: Config) -> list[str]:
     """Kısa süren bakım işleri; her turda çağrılır, vadesi gelen çalışır. Çalışan işlerin adlarını döndürür."""
+    from haberajansi.tools import backup
+
     done = []
     if feedback.decay_if_due(conn, cfg):
         done.append("decay")
+    if backup.run_if_due(conn, cfg) is not None:
+        done.append("backup")
     return done
 
 
