@@ -118,3 +118,9 @@ telegram:
   send_interval_s: 1.0          # aynı sohbete iki mesaj arasındaki en kısa süre
   retry_after_max: 3            # Telegram "bekle" dediğinde aynı çağrının en çok kaç kez yeniden deneneceği
   profile_max_chars: 1500       # /profil ile yazılan metnin en çok uzunluğu
+
+scheduler:
+  tick_s: 60                    # vadesi gelen işlere bakma aralığı
+  net_retry_s: 300              # internet yoksa hattı yeniden deneme aralığı
+  net_timeout_s: 5
+  net_check_hosts: ["api.telegram.org:443", "1.1.1.1:443"]   # biri bağlanırsa internet var sayılır

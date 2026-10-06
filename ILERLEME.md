@@ -4,8 +4,8 @@ Bu dosya her adımdan sonra güncellenir. Yeni bir oturum önce `PLAN.md` bölü
 
 ## Şu anki durum
 
-- **Son tamamlanan adım:** 5.7 Model uyarıları (2026-10-06)
-- **Sıradaki adım:** 6.1 Zamanlayıcı ve tek örnek kilidi
+- **Son tamamlanan adım:** 6.1 Zamanlayıcı ve tek örnek kilidi (2026-10-06)
+- **Sıradaki adım:** 6.2 Uyku engelleme, ağ denetimi ve düzgün kapanış
 - **Yarım kalan iş:** yok. Kullanıcı bu oturumda Aşama 6'nın sonunda durulmasını istedi. `data/haberajansi.db` içinde 5 Ekim'in sahte modelle yapılmış kuru çalıştırması duruyor; gerçek modelle ilk çalıştırmada sahte sonuçlar kendiliğinden temizlenir
 - **Kullanıcıyı bekleyen:** yok. Telegram belirteci ve Gemini anahtarı `.env` dosyasında dolu; yedek model kararı verildi (modelleri uygulayan oturum seçer)
 
@@ -68,7 +68,7 @@ Adımların ayrıntısı `docs/06-adimlar.md` içinde.
 - [x] 5.7 Model uyarıları
 
 ### Aşama 6 · Zamanlama ve arka plan
-- [ ] 6.1 Zamanlayıcı ve tek örnek kilidi
+- [x] 6.1 Zamanlayıcı ve tek örnek kilidi
 - [ ] 6.2 Uyku engelleme, ağ denetimi ve düzgün kapanış
 - [ ] 6.3 `calistir` komutu ve launchd betikleri
 
@@ -147,6 +147,7 @@ Adım 14.5'te anahtarsız maddeler, Aşama 15'te canlı maddeler buraya işlenir
 
 En yeni kayıt üstte. Biçim: tarih, adım, ne yapıldı, varsa sorun.
 
+- 2026-10-06 · 6.1 · `scheduler/lock.py` (`data/haberajansi.lock` üzerinde `fcntl.flock`; `is_held` ile dışarıdan denetim), `scheduler/jobs.py` (günlük bültenin vade koşulu) ve `scheduler/loop.py` (`Scheduler`: her turda vadesi gelen işe bakar, hattı ayrı görev olarak başlatır; `/bulten` için `start_bulletin`). `settings.yaml` içine `scheduler` bölümü. Sahte saatle 8 test: saatten önce çalışmaz; saatten sonra bir kez; sonraki dakikada yeniden çalışmaz; saat 9 saat ileri atlayınca ilk denetimde çalışır; 3 gün kapalı kaldıktan sonra tek bülten ve 74 saatlik pencere; duraklatılmışken ve sahip yokken çalışmaz; yarıda kalan bülten her dakika yeniden denenir, üçüncü düşüşten sonra durur; ikinci örnek kilidi alamaz. Toplam 419 yeşil. Haftalık rapor, hatırlatma, yedek ve sönüm işleri kendi aşamalarında zamanlayıcıya eklenecek.
 - 2026-10-06 · 5.7 · `llm/health.py` (bülten başına yedeğe düşme, kotası dolan modeller, yanıtsız görevler; bugünün kota durumu; son 7 günün rol başına özeti; ücretli plan tahmini) ve `bot/alerts.py` (kota, zincir, ham bülten, anahtar ve öneri uyarıları; `events` tablosunda `model_alert` kaydıyla tür ve anahtar başına günde bir, öneri için haftada bir). Bülten başlığına model notları `compose.notices` ile giriyor. Hat bittikten sonra uyarılar gönderiliyor; kuru çalıştırmada gönderilmiyor, önizlemenin sonunda listeleniyor. `/durum` ve `/maliyet` gerçek model sağlığı bölümünü, `/maliyet` ayrıca ücretli plan tahminini gösteriyor. 13 yeni test (yedeğe düşmede yalnızca başlık notu; kota mesajı günde bir ve ertesi gün yeniden; zincir; ham bülten; anahtar mesajında anahtar değeri yok; 7 günün 3'ünde öneri ve tutarın `llm_calls` ile tutarlılığı; kuru çalıştırma; sahte sağlayıcı satırları). Aşama 5 tamam: `uv run pytest` 411 test yeşil.
 - 2026-10-06 · 5.6 · `tests/fake_botapi.py`: standart kütüphaneyle sahte Bot API sunucusu (`getMe`, `getUpdates`, `sendMessage`, `editMessageText`, `editMessageReplyMarkup`, `answerCallbackQuery`, `setMyCommands`, `deleteWebhook`). `tests/e2e/test_ptb_glue.py`: PTB uygulaması bu adrese bağlanıyor; sıradaki `/start` eşleştiriyor, `/yardim` yanıtlanıyor, okundu düğmesi basışı `answerCallbackQuery` ve yeniden çizilmiş klavyeyle `editMessageReplyMarkup` üretiyor, sahip olmayan sohbete yanıt gitmiyor; mesajlar `parse_mode=HTML` ve kapalı bağlantı önizlemesiyle gidiyor. PTB yerel adrese sorunsuz bağlandı, httpx ile yedek istemciye gerek kalmadı. `uv run pytest -m e2e tests/e2e/test_ptb_glue.py`: 2 test 1,9 sn. Sorun: `http.server` açılışta makine adını DNS'ten çözdüğü için ilk test 35 sn bekliyordu; `server_bind` ezilerek giderildi. Toplam 398 yeşil.
 - 2026-10-06 · 5.5 · `/yardim`, `/bugun`, `/bulten`, `/durum`, `/maliyet`, `/saat`, `/dur`, `/devam`, `/profil`. Telegram'dan değişen ayarlar (`bulletin_time`, `paused`, `profile_text`) `settings` tablosuna yazılır ve dosyadaki varsayılanın önüne geçer. `/bulten` hattı `BotContext.start_bulletin` üzerinden arka planda başlatır (süreç 6.3'te bağlanacak); hat çalışırken "Zaten hazırlanıyor", bugün gönderildiyse [Yeniden gönder] düğmesi. Seri: en az bir "mutlaka oku" okunan ardışık gün (bugün okunmadıysa dünden sayılır). `/maliyet` sayıları `llm_calls` ile birebir; sayılar Türkçe biçimde (1.234,50). `/durum` ve `/maliyet` içindeki model sağlığı satırı yer tutucu, 5.7'de dolacak. 10 yeni test, toplam 396 yeşil.
@@ -198,6 +199,7 @@ En yeni kayıt üstte. Biçim: tarih, adım, ne yapıldı, varsa sorun.
 
 Plandan her sapma buraya gerekçesiyle yazılır.
 
+- **2026-10-06 · adım 6.1 · Üç kez düşüp `failed` olan bülten kendiliğinden yeniden denenmez.** `docs/02` bölüm 8 "bir sonraki dakikada yeniden denenir, üç kez düşerse `failed` yapılır" diyor; `failed` olduktan sonra zamanlayıcı o gün yeniden başlatmaz, kullanıcı `/bulten` ile dener (sayaç sıfırlanır). Hat iptal edilirse (kapanış) model uyarıları gönderilmez; yalnızca hat kendi bitince gider.
 - **2026-10-06 · adım 5.7 · Yanıtsız kalan görev `llm_calls` tablosuna `failed` durumuyla yazılır.** `docs/04` bölüm 5'teki durum listesinde yoktu; "bütün roller denendi ve `run_task` hata fırlattı" bilgisini ayrı sayaç tutmadan aynı tablodan okuyabilmek için eklendi (rol: görevin asıl rolü, model: `-`, `error`: hata sınıfı ve iletisi). `budget` gibi çağrı sayılmaz, kota ve maliyet sayaçlarına girmez. Anahtar sorunu bu satırın `AuthError:` önekinden anlaşılır; anahtar hiç yoksa mesaj "anahtarı yok", reddedildiyse "kabul edilmedi" der.
 - **2026-10-06 · adım 5.7 · Ham bülten uyarısının sonu değişti.** `docs/05` bölüm 8'deki metin "/bulten ile yeniden deneyebilirsin" diye bitiyordu; bülten o gün zaten gönderilmiş olduğu için `/bulten` yalnızca aynı mesajları yeniden gönderir. Mesaj "Ayrıntı için /durum." diye bitiyor. Ham bülten gittiğinde ayrıca zincir uyarısı gönderilmez (aynı olay için iki mesaj olmasın); anahtar uyarısı yine gider. Kullanıcıya oturum sonunda bildirildi.
 - **2026-10-06 · adım 5.7 · Kota mesajındaki saat eki okunuşa göre seçilir.** "09:14'te", "08:00'de", "09:30'da" (`render.at_time`). Rolün kendi `rpd` sınırına ulaşması da kota dolması sayılır ve aynı mesajı tetikler; haftalık özet ve öneri yalnızca sağlayıcının verdiği kota hatalarını (`quota_day`) sayar.

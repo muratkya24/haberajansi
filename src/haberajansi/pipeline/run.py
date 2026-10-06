@@ -224,17 +224,15 @@ async def run_daily(conn: sqlite3.Connection, cfg: Config | None = None, *, dry_
             repo_bulletins.set_stage(conn, bulletin, previous)
             repo_bulletins.update_stats(conn, bulletin, failures=0)
         ctx = RunContext(conn=conn, cfg=cfg, bulletin=bulletin, dry_run=dry_run, messenger=messenger, http=http)
-        try:
-            if not await _advance(ctx, STEPS):
-                return bulletin
+        if await _advance(ctx, STEPS):
             if dry_run:
                 await PREVIEW_STEP(ctx)
                 repo_bulletins.set_finished(conn, bulletin)
             elif await _advance(ctx, SEND_STEPS) and bulletin.stage == "sent":
                 repo_bulletins.set_finished(conn, bulletin)
-            return bulletin
-        finally:
-            await _send_alerts(ctx)
+        # Hat iptal edilirse (kapanış) buraya gelinmez; uyarılar yalnızca hat kendi bitince gider.
+        await _send_alerts(ctx)
+        return bulletin
     finally:
         _running = False
         if own_http:

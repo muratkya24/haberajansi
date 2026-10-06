@@ -156,6 +156,13 @@ class TelegramSettings(_Strict):
     profile_max_chars: int = 1500
 
 
+class SchedulerSettings(_Strict):
+    tick_s: float = 60
+    net_retry_s: float = 300
+    net_timeout_s: float = 5
+    net_check_hosts: list[str] = Field(default_factory=lambda: ["api.telegram.org:443", "1.1.1.1:443"])
+
+
 class BackupSettings(_Strict):
     keep: int = 7
 
@@ -175,6 +182,7 @@ class Settings(_Strict):
     health: HealthSettings = HealthSettings()
     backup: BackupSettings = BackupSettings()
     telegram: TelegramSettings = TelegramSettings()
+    scheduler: SchedulerSettings = SchedulerSettings()
 
 
 # --- sources.yaml ---

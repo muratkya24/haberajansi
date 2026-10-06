@@ -42,5 +42,9 @@ def out_dir() -> Path:
     return _ensure(root() / "out")
 
 
+def lock_path() -> Path:
+    return data_dir() / "haberajansi.lock"
+
+
 def db_path() -> Path:
     return data_dir() / "haberajansi.db"
