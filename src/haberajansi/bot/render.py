@@ -910,9 +910,10 @@ def usd_per_million(per_token: float | None) -> str:
     """Token başına dolar fiyatını milyon token başına yazar: $0.30. Fiyat yoksa "?"."""
     if per_token is None:
         return "?"
-    value = per_token * _PER_MILLION
-    text = f"{value:.2f}" if value >= 0.1 or value == 0 else f"{value:.3f}".rstrip("0")
-    return f"${text}"
+    value = round(per_token * _PER_MILLION, 4)
+    # En az iki ondalık; bir sentin altındaki fiyatlarda üçüncü ondalık da yazılır ($0.075).
+    text = f"{value:.3f}"
+    return f"${text[:-1] if text.endswith('0') else text}"
 
 
 def context_size(tokens: int | None) -> str | None:
@@ -969,3 +970,15 @@ def models_message(new: Sequence[Any], changes: Sequence[Any], removed: Sequence
 
 def models_unavailable() -> str:
     return "Model listesinin kopyası henüz alınmadı. İlk haftalık raporla birlikte gelir; hemen görmek için /hafta."
+
+
+def trending_message(rows: Sequence[tuple[str, str, int, str]]) -> str:
+    """Yükselen depolar (docs/05 bölüm 4.7). rows: (sahip/depo, adres, haftalık yıldız, tek cümle)."""
+    if not rows:
+        return "<b>Yükselen depolar</b>\nBu hafta yükselenler arasında yapay zekâ ile ilgili depo çıkmadı."
+    lines = ["<b>Yükselen depolar</b>"]
+    for name, url, stars_week, note in rows:
+        lines.append(f"• {link(url, name)} · bu hafta +{num(stars_week)} yıldız")
+        if note:
+            lines.append(f"  {esc(note)}")
+    return "\n".join(lines)

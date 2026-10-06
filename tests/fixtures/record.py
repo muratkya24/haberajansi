@@ -39,6 +39,13 @@ PAGES = {
     "page_huggingface.html": "https://huggingface.co/blog/open-tts-leaderboard",
     "page_webrazzi.html": "https://webrazzi.com/2026/10/05/google-gemini-da-ucretsiz-ve-ai-plus-kullanicilarinin-model-erisimini-kisitliyor/",
 }
+# Yükselen depolar (adım 10.5). Sayfa ~600 KB; yalnızca depo satırları saklanır.
+TRENDING = {
+    "github_trending_weekly.html": "https://github.com/trending?since=weekly",
+    "github_trending_python_weekly.html": "https://github.com/trending/python?since=weekly",
+}
+ARTICLE = re.compile(rb'<article class="Box-row">.*?</article>', re.S)
+NOISE = re.compile(rb"\s+data-hydro-click(?:-hmac)?=\"[^\"]*\"", re.S)
 ENTRY = re.compile(rb"<(item|entry)[\s>].*?</\1>", re.S)
 
 
@@ -59,8 +66,14 @@ def trim_feed(data: bytes, limit: int = MAX_BYTES) -> bytes:
     return head + b"\n".join(kept) + tail
 
 
+def trim_trending(data: bytes) -> bytes:
+    """Sayfadan depo satırlarını alır; yalnızca izleme öznitelikleri atılır, satırların yapısı aynı kalır."""
+    rows = [NOISE.sub(b"", m.group(0)) for m in ARTICLE.finditer(data)]
+    return b"<html><body><main>\n" + b"\n".join(rows) + b"\n</main></body></html>\n"
+
+
 def main(names: list[str]) -> None:
-    targets = {**FEEDS, **OTHERS, **PAGES}
+    targets = {**FEEDS, **OTHERS, **PAGES, **TRENDING}
     if names:
         targets = {k: v for k, v in targets.items() if k in names}
     with httpx.Client(headers={"User-Agent": UA}, timeout=20, follow_redirects=True) as client:
@@ -70,6 +83,8 @@ def main(names: list[str]) -> None:
             data = response.content
             if name in FEEDS:
                 data = trim_feed(data)
+            elif name in TRENDING:
+                data = trim_trending(data)
             elif name in PAGES:
                 data = data[:MAX_BYTES]
             elif name.endswith(".json"):

@@ -183,6 +183,7 @@ async def test_artificial_analysis_error_keeps_openrouter_part(web, conn, cfg, c
 def test_aa_parse_and_formats():
     assert artificial_analysis.parse(aa_page([("A", "B", 55.5), ("C", "D", None)])) == [
         {"name": "A", "creator": "B", "index": 55.5}]
-    assert [render.usd_per_million(v) for v in (0.0000003, 0.00000025, 0.00000005, 0, None)] == [
-        "$0.30", "$0.25", "$0.05", "$0.00", "?"]
+    assert [render.usd_per_million(v) for v in (0.0000003, 0.00000025, 0.00000005, 0.0000001, 0.000000075, 0.000015,
+                                                0, None)] == ["$0.30", "$0.25", "$0.05", "$0.10", "$0.075", "$15.00",
+                                                              "$0.00", "?"]
     assert [render.context_size(v) for v in (1000000, 262144, 128000, 2000000, None)] == ["1M", "262K", "128K", "2M", None]
