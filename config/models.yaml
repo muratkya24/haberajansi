@@ -18,8 +18,8 @@ roles:
     price_in: 0.25
     price_out: 1.50
     free_tier: true
-    rpm: 10
-    rpd: 300
+    rpm: 12
+    rpd: 450             # AI Studio (6 Ekim 2026): 15 rpm, günde 500; biraz pay bırakıldı
     reasoning: "off"
   kaliteli:
     provider: gemini
@@ -27,8 +27,8 @@ roles:
     price_in: 0.30
     price_out: 2.50
     free_tier: true
-    rpm: 10
-    rpd: 300
+    rpm: 12
+    rpd: 450             # AI Studio: 15 rpm, günde 500
     reasoning: "off"
   # Yedekler. Her rol ayrı bir model kullanır: ücretsiz katmanda günlük kota model başına sayılır.
   yedek:
@@ -37,8 +37,8 @@ roles:
     price_in: 0.75
     price_out: 3.75
     free_tier: true
-    rpm: 5
-    rpd: 20              # ölçüldü (429 ayrıntısı, 6 Ekim 2026): GenerateRequestsPerDayPerProjectPerModel-FreeTier = 20
+    rpm: 4
+    rpd: 18              # AI Studio: 5 rpm, günde 20 (429 ayrıntısıyla da ölçüldü); başarısız denemeler de sayılıyor
     reasoning: low
   yedek-ucuz:
     provider: gemini
@@ -46,8 +46,8 @@ roles:
     price_in: 1.50
     price_out: 9.00
     free_tier: true
-    rpm: 5
-    rpd: 100
+    rpm: 4
+    rpd: 18              # AI Studio: 5 rpm, günde 20
     reasoning: low
   # Başka sağlayıcı örnekleri. Kullanmak için anahtarı .env dosyasına koy ve fallback listesine ekle.
   # claude:
@@ -91,9 +91,10 @@ fallback:
   hizli: [kaliteli, yedek-ucuz]
 
 limits:
-  daily_requests: 250
+  # İlk gerçek bülten (250 haber) 32 istek, 102 bin girdi ve 35 bin çıktı token'ı kullandı.
+  daily_requests: 400
   daily_input_tokens: 800000
-  daily_output_tokens: 80000
+  daily_output_tokens: 200000
   monthly_budget_tl: 300
   usd_try: 49.1          # /maliyet hesabı için, elle güncellenir
   budget_warn_ratio: 0.8
