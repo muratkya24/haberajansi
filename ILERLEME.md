@@ -6,8 +6,8 @@ Bu dosya her adımdan sonra güncellenir. Yeni bir oturum önce `PLAN.md` bölü
 
 - **Son tamamlanan adım:** 10.5 Yükselen depolar (2026-10-06)
 - **Sıradaki adım:** 11.1 Aday hesaplama
-- **Yarım kalan iş:** yok. Kullanıcı bu oturumda Aşama 6'nın sonunda durulmasını istedi; Aşama 7 sıradaki oturumda başlar. `data/haberajansi.db` içinde sahte modelle yapılmış kuru çalıştırma kayıtları duruyor (5 Ekim tamamlanmış, 6 Ekim `calistir` denemesinde iptal edilmiş); gerçek modelle ilk çalıştırmada sahte sonuçlar kendiliğinden temizlenir. launchd görevi kurulmadı
-- **Kullanıcıyı bekleyen:** yok. İstersen şimdiden `uv run haberajansi eslestir` ile botu eşleştirip `uv run haberajansi calistir` ile gerçek bülteni deneyebilirsin; plan bunu Aşama 15'e bırakıyor (adım 15.3)
+- **Yarım kalan iş:** yok. Kullanıcı bu oturumda Aşama 10'un sonunda durulmasını istedi; Aşama 11 sıradaki oturumda başlar. Haftalık raporda "Öğrenme yolu" (Aşama 12) ve "Kaynak raporu" (Aşama 11) bölümleri henüz yok; `weekly/run.py` içindeki `SECTION_ORDER` yerlerini ayırdı. Proje klasörü 6 Ekim'de `Desktop/projeler/haberajansi` → `Desktop/yapılan projeler/haberajansi` oldu (kullanıcı taşıdı); sanal ortam `uv sync --reinstall` ile yeniden kuruldu. `data/haberajansi.db` içinde yalnızca kuru çalıştırma kayıtları ve iki OpenRouter kopyası var; launchd görevi kurulmadı
+- **Kullanıcıyı bekleyen:** (1) Haftalık raporun gününü ve saatini Telegram'dan değiştiren bir komut isteniyor mu? `PLAN.md` "ikisi de Telegram'dan değişir" diyor, `docs/05` komut listesinde karşılığı yok; şimdilik yalnızca `config/settings.yaml` içinden değişiyor. (2) Artificial Analysis bölümü isteniyorsa `.env` içine `ARTIFICIAL_ANALYSIS_API_KEY` (ücretsiz katman, 0 TL; günde 100 istek); anahtarsız bölüm sessizce atlanıyor. İstersen şimdiden `uv run haberajansi eslestir` ve `uv run haberajansi calistir` ile gerçek bülteni deneyebilirsin; plan bunu Aşama 15'e bırakıyor
 
 ## Adımlar
 
@@ -142,6 +142,10 @@ Ek kayıtlar (`tests/fixtures/`): Hugging Face makaleler yanıtı 50 kayıt dön
 Adım 14.5'te anahtarsız maddeler, Aşama 15'te canlı maddeler buraya işlenir.
 
 - [x] (A) Sahte saat testleri: saatinde çalışma, uykudan sonra yakalama, aynı gün tekrar etmeme. (2026-10-06, adım 6.1: `tests/unit/test_scheduler.py`)
+- [x] (A) Odak etiketi açılınca o etiketli haberler yükseliyor, liste uzunluğu değişmiyor. (2026-10-06, adım 7.1: `tests/unit/test_pipeline_rank.py`)
+- [x] (A) Olumsuz oy verilen haber ve kaynak listede kalıyor. (2026-10-06, adım 7.2: `tests/unit/test_feedback.py`)
+- [x] (A) Karne sayıları olay kayıtlarıyla tutarlı. (2026-10-06, adım 10.3: `tests/unit/test_weekly_sections.py`)
+- [x] (A) Model durumu iki kopya arasındaki farkı doğru gösteriyor. (2026-10-06, adım 10.4: `tests/unit/test_weekly_models.py`)
 - [x] (A) Sahte Bot API sunucusuyla PTB testi geçiyor. (2026-10-06, adım 5.6: `uv run pytest -m e2e tests/e2e/test_ptb_glue.py`)
 
 ## Günlük
