@@ -872,3 +872,31 @@ def weekly_preparing() -> str:
 def weekly_already_sent(sent_at: datetime | None) -> str:
     when = f" ({timeutil.format_date_tr(sent_at)} {sent_at:%H:%M})" if sent_at else ""
     return f"Bu haftanın raporu gönderildi{when}. Yeniden göndereyim mi?"
+
+
+def top10_message(rows: Sequence[tuple[int, StoryView, bool]]) -> str:
+    """Haftanın 10'u. rows: (numara, haber, okundu mu). ✓ okundu, · okunmadı."""
+    lines = []
+    for number, view, read in rows:
+        meta = " · ".join([*(f"#{esc(tag)}" for tag in view.tags[:1]),
+                           CATEGORY_LABELS.get(view.category, CATEGORY_LABELS["diger"])])
+        lines.append(f"{number}. {'✓' if read else '·'} {link(view.url, view.title)} <i>{meta}</i>")
+    return "<b>Haftanın 10'u</b>\n\n" + "\n".join(lines)
+
+
+def top10_empty(bulletins: int = 0) -> str:
+    reason = "Bu hafta bültenlerde sıralanacak haber çıkmadı." if bulletins else \
+        "Bu hafta bülten gönderilmediği için liste yok."
+    return f"<b>Haftanın 10'u</b>\n{reason}"
+
+
+def karne_message(*, bulletins: int, days: int, must: tuple[int, int], skim: tuple[int, int], videos: int,
+                  tasks: int, votes: int, top_tags: Sequence[str], streak: int) -> str:
+    """Karne (docs/05 bölüm 4.3). must ve skim: (okunan, toplam)."""
+    lines = ["<b>Karnen</b>", f"Bülten: {bulletins} / {days} gün",
+             f"Mutlaka oku: {must[0]} / {must[1]} okundu", f"Göz at: {skim[0]} / {skim[1]} okundu",
+             f"Video: {videos} izlendi · Görev: {tasks} yapıldı · Oy: {votes}"]
+    if top_tags:
+        lines.append("En çok okuduğun: " + ", ".join(f"#{esc(tag)}" for tag in top_tags))
+    lines.append(f"Seri: {streak} gün")
+    return "\n".join(lines)

@@ -31,7 +31,7 @@ STAGES = ("created", "fetched", "enriched", "composed", "sending", "sent")
 # Mesaj sırası (docs/05 bölüm 4). Kaydı olmayan bölüm atlanır; her bölüm kendi adımında eklenir.
 SECTION_ORDER = ("top10", "karne", "learning", "discovery", "models", "trending")
 
-SECTION_MODULES: tuple[str, ...] = ()
+SECTION_MODULES: tuple[str, ...] = ("top10", "karne")
 
 Step = Callable[[RunContext], Awaitable[None]]
 
@@ -97,8 +97,11 @@ def plan(conn: sqlite3.Connection, cfg: Config, *, dry_run: bool = False) -> Pla
     """
     slot = last_slot(conn, cfg)
     key = timeutil.week_key(slot)
-    existing = repo_bulletins.find(conn, KIND, key, dry_run=dry_run)
     current = timeutil.week_key()
+    if dry_run:
+        # Önizleme her zaman içinde bulunulan haftayı gösterir.
+        return Plan(current, timeutil.week_start(), False, repo_bulletins.find(conn, KIND, current, dry_run=True))
+    existing = repo_bulletins.find(conn, KIND, key, dry_run=dry_run)
     if not is_final(existing) or current == key:
         return Plan(key, timeutil.week_start(slot), False, existing)
     return Plan(current, timeutil.week_start(), True, repo_bulletins.find(conn, KIND, current, dry_run=dry_run))
@@ -246,7 +249,8 @@ def due(conn: sqlite3.Connection, cfg: Config, *, dry_run: bool = False) -> bool
     slot = last_slot(conn, cfg)
     existing = repo_bulletins.find(conn, KIND, timeutil.week_key(slot), dry_run=dry_run)
     if dry_run:
-        return existing is None or existing.finished_at is None
+        # Sahte Telegram kipi: bu haftanın vadesi geldiyse önizleme bir kez yazılır.
+        return timeutil.week_key(slot) == timeutil.week_key() and (existing is None or existing.finished_at is None)
     if guard.owner_chat_id(conn) is None:
         return False
     if existing is None:

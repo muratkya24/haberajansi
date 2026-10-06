@@ -160,4 +160,4 @@ async def test_command_starts_or_offers_resend(conn, cfg, clock, messenger, owne
 def test_cli_dry_weekly(project, capsys, clock):
     assert cli.main(["haftalik", "--kuru", "--sahte-model"]) == 0
     out = capsys.readouterr().out
-    assert "Dönem: 2026-W40" in out and "haftalik-2026-W40.html" in out
+    assert "Dönem: 2026-W41" in out and "haftalik-2026-W41.html" in out

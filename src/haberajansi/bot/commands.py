@@ -95,12 +95,10 @@ async def _today(ctx: BotContext, args: str) -> None:
         state = ("sent" if bulletin.stage == "sent" else "failed" if bulletin.stage == repo_bulletins.FAILED
                  else "running" if pipeline_run.is_running() else "pending")
     if bulletin is not None and bulletin.stage == "sent":
-        must = repo_state.section_progress(conn, bulletin.id, "must")
-        skim = repo_state.section_progress(conn, bulletin.id, "skim")
-        row = conn.execute("SELECT watched_at FROM video_notes WHERE recommended_bulletin_id=?", (bulletin.id,)).fetchone()
-        video = None if row is None else row["watched_at"] is not None
-        row = conn.execute("SELECT status FROM try_tasks WHERE bulletin_id=? ORDER BY id DESC", (bulletin.id,)).fetchone()
-        task = row["status"] if row else None
+        from haberajansi.weekly import karne
+
+        progress = karne.bulletin_progress(conn, bulletin.id)
+        must, skim, video, task = progress["must"], progress["skim"], progress["video"], progress["task"]
     await ctx.messenger.send(render.today_status(
         timeutil.local_now(), bulletin_time=prefs.bulletin_time(conn, ctx.cfg), is_paused=prefs.is_paused(conn),
         state=state, sent_at=_local(bulletin.sent_at) if bulletin else None, must=must, skim=skim, video=video,
