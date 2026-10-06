@@ -49,7 +49,7 @@ def test_three_distinct_days_make_a_candidate(env, cfg, clock):
 
 
 def test_followed_generic_rejected_and_snoozed_sites_are_excluded(env, cfg, clock):
-    sites = ["simonwillison.net", "github.com", "en.wikipedia.org", "sorma.example", "ertelendi.example",
+    sites = ["simonwillison.net", "til.simonwillison.net", "github.com", "en.wikipedia.org", "sorma.example", "ertelendi.example",
              "eklendi.example", "yt:UCLKPca3kwwd-B59HNr-_lvA", "yt:pending", "yt:unknown", "kalan.example",
              "yt:UCyeni"]
     for site in sites:

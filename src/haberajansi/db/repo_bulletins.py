@@ -168,6 +168,11 @@ def update_message(conn: sqlite3.Connection, bulletin_id: int, section: str, ref
                  (body, keyboard, bulletin_id, section, ref_id))
 
 
+def close_message(conn: sqlite3.Connection, message_id: int, body: str) -> None:
+    """Telegram kimliği verilen mesajın kuyruktaki kaydını yeni metinle ve klavyesiz yazar (karar düğmeleri)."""
+    conn.execute("UPDATE bulletin_messages SET body=?, keyboard=NULL WHERE message_id=?", (body, message_id))
+
+
 def sent_between(conn: sqlite3.Connection, kind: str, start: str, end: str) -> list[Bulletin]:
     """Verilen aralıkta gönderilmiş gerçek bültenler, gönderim sırasıyla."""
     rows = conn.execute("SELECT * FROM bulletins WHERE kind=? AND dry_run=0 AND stage='sent' AND sent_at >= ? "

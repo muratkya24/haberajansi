@@ -76,6 +76,7 @@ class ScoringSettings(_Strict):
     w_relevance: float = 1.0
     w_popularity: float = 0.4
     source_term_scale: float = 5.0
+    trial_weight_penalty: float = 0.1
     focus_boost: float = 2.0
     w_freshness: float = 0.5
     freshness_full_hours: float = 24

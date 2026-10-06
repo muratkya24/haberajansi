@@ -94,9 +94,11 @@ def score_story(story: sqlite3.Row, items: Sequence[sqlite3.Row], scoring: Scori
     published = timeutil.parse_iso(main["published_at"]) or timeutil.parse_iso(story["created_at"]) or now
     age_hours = max(0.0, (now - published).total_seconds() / 3600)
     feedback = sum(weights.get(tag, 0.0) for tag in story_tags) + (main["source_feedback"] or 0.0)
+    # Deneme süresindeki kaynağın ağırlığı biraz düşük uygulanır (docs/03 bölüm 4).
+    penalty = scoring.trial_weight_penalty if main["source_status"] == "trial" else 0.0
     score, parts = combine(
         scoring, relevance=float(story["relevance"] or 0), popularity_value=pop,
-        source_weight=main["source_weight"], focus=bool(set(story_tags) & set(focus_tags)),
+        source_weight=main["source_weight"] - penalty, focus=bool(set(story_tags) & set(focus_tags)),
         feedback=feedback, freshness_value=freshness(age_hours, scoring))
     result: dict[str, Any] = {**parts, **{k: v for k, v in signals.items()}}
     # Teslim anındaki sinyaller "yeniden yükselme" kuralı için saklanır; yeniden puanlamada korunur.

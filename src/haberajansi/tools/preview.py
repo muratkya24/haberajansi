@@ -29,7 +29,9 @@ li { margin: 3px 0; } a { color: #1a5fb4; text-decoration: none; }
 """
 SECTION_LABELS = {"header": "Başlık", "must": "Mutlaka oku", "skim": "Göz at", "focus": "Odağın", "tools": "Araçlar",
                   "closing": "Kapanış", "raw": "Ham bülten", "video": "Günün videosu", "try": "Bunu dene",
-                  "top10": "Haftanın 10'u", "karne": "Karne", "models": "Model durumu", "trending": "Yükselen depolar"}
+                  "top10": "Haftanın 10'u", "karne": "Karne", "models": "Model durumu", "trending": "Yükselen depolar",
+                  "discovery": "Kaynak raporu", "candidate": "Kaynak önerisi", "trial": "Deneme süresi",
+                  "quiet": "Sessiz kaynak", "learning": "Öğrenme yolu"}
 KIND_LABELS = {"daily": ("bulten", "Bülten önizlemesi"), "weekly": ("haftalik", "Haftalık rapor önizlemesi")}
 
 

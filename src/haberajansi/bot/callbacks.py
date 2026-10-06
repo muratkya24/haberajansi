@@ -182,6 +182,42 @@ async def _try(press: Press, args: list[str]) -> str:
     return render.notice_try(done)
 
 
+async def _close(press: Press, text: str) -> None:
+    """Karar düğmesinden sonra: klavye kalkar, sonuç mesajın altına yazılır; yeniden gönderim de böyle gider."""
+    if press.message_id is None:
+        return
+    repo_bulletins.close_message(press.ctx.conn, press.message_id, text)
+    try:
+        await press.ctx.messenger.edit_text(press.message_id, text, None)
+    except Exception as exc:
+        logger.info("karar mesajı düzenlenemedi: %s", type(exc).__name__)
+
+
+@callback("c")
+async def _candidate(press: Press, args: list[str]) -> str:
+    """Ekle / Geç / Bir daha sorma (docs/01 Ö10). Kaynak yalnızca bu düğmeyle, kullanıcı onayıyla eklenir."""
+    from haberajansi.weekly import discovery
+
+    ctx = press.ctx
+    row, result = discovery.decide_candidate(ctx.conn, ctx.cfg, int(args[0]), args[1])
+    view = discovery.candidate_view(row)
+    await _close(press, f"{render.candidate_message(**view)}\n\n{result}")
+    return render.notice_decided()
+
+
+@callback("s")
+async def _source(press: Press, args: list[str]) -> str:
+    """Kalıcı yap / Çıkar (deneme) ve Duraklat / Kalsın (sessiz kaynak)."""
+    from haberajansi.weekly import discovery
+
+    ctx = press.ctx
+    source, result = discovery.decide_source(ctx.conn, ctx.cfg, int(args[0]), args[1])
+    stored = repo_bulletins.message_by_telegram_id(ctx.conn, press.message_id) if press.message_id is not None else None
+    body = stored["body"] if stored else f"<b>{render.esc(source.name)}</b>"
+    await _close(press, f"{body}\n\n{result}")
+    return render.notice_decided()
+
+
 async def _redraw_tags(press: Press) -> None:
     from haberajansi.bot import commands
 

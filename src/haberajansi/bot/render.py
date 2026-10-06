@@ -1027,3 +1027,93 @@ def evidence_text(evidence: dict[str, Any]) -> str:
 
 def discovery_collecting(days: int, min_days: int) -> str:
     return f"Yeni kaynak önerisi için veri birikiyor ({days} gün oldu, en az {min_days} gün gerekiyor)."
+
+
+def discovery_none() -> str:
+    return "Bu hafta önerilecek yeni kaynak çıkmadı."
+
+
+def sources_summary(*, active: int, trial: int, contributors: Sequence[tuple[str, int]] = (),
+                    notes: Sequence[str] = ()) -> str:
+    """Kaynak raporunun özet mesajı. contributors: (kaynak adı, üst kademeye giren haber sayısı)."""
+    lines = ["<b>Kaynak raporu</b>", f"Takip edilen: {active} ana, {trial} deneme"]
+    if contributors:
+        lines.append("Bu hafta en çok katkı verenler: " + ", ".join(f"{esc(name)} ({count})" for name, count in contributors))
+    return "\n".join([*lines, *(esc(note) for note in notes)])
+
+
+def candidate_message(*, label: str, home_url: str | None, note: str | None, evidence: dict[str, Any],
+                      can_add: bool) -> str:
+    """Yeni kaynak önerisi. Akışı bulunamayan site Ekle düğmesi olmadan, notla gösterilir."""
+    lines = ["<b>Yeni kaynak önerisi</b>", f"<b>{link(home_url, label) if home_url else esc(label)}</b>"]
+    if note:
+        lines.append(esc(note))
+    lines.append(f"Kanıt: {esc(evidence_text(evidence))}")
+    example = evidence.get("example") or {}
+    if example.get("url"):
+        lines.append(f"Örnek: {link(example['url'], example.get('title') or example['url'])}")
+    if not can_add:
+        lines.append("<i>Akışını bulamadım, takip edilemiyor. Göz atmak istersen bağlantısı yukarıda.</i>")
+    return "\n".join(lines)
+
+
+def candidate_added(days: int) -> str:
+    return f"Eklendi, {days} gün deneme süresinde."
+
+
+def candidate_skipped(days: int) -> str:
+    return f"Geçildi. {days} gün yeniden önerilmeyecek."
+
+
+def candidate_never() -> str:
+    return "Bir daha sorulmayacak."
+
+
+def trial_ended_message(name: str, *, days: int, items: int, must: int, skim: int, up: int, down: int) -> str:
+    """Deneme süresi biten kaynak (docs/05 bölüm 4.5)."""
+    if not items:
+        result = f"{days} günde hiç yazı gelmedi."
+    else:
+        tiers = [f"{count}'{_possessive(count)} {label}" for count, label in ((must, "mutlaka oku"), (skim, "göz at"))
+                 if count]
+        result = f"{days} günde {items} yazı. " + (f"{', '.join(tiers)} oldu." if tiers else
+                                                   "Üst kademeye giren haberi olmadı.")
+    return f"<b>Deneme süresi doldu: {esc(name)}</b>\n{result} Oyların: {up} olumlu, {down} olumsuz."
+
+
+def trial_settled(name: str, *, kept: bool, top: int, weeks: int) -> str:
+    """Yanıtsız kalan deneme kendiliğinden sonuçlandı (docs/05 bölüm 8)."""
+    if kept:
+        return (f"<b>{esc(name)} kalıcı kaynaklara eklendi.</b>\nDeneme sorusu {weeks} hafta yanıtsız kaldı; "
+                f"{top} haberi üst kademeye girdiği için kalıcı yaptım.")
+    return (f"<b>{esc(name)} duraklatıldı.</b>\nDeneme sorusu {weeks} hafta yanıtsız kaldı; hiçbir haberi üst "
+            "kademeye girmediği için duraklattım. /kaynak_ekle ile yeniden açabilirsin.")
+
+
+def quiet_message(name: str, days: int) -> str:
+    return f"<b>Kaynak sessiz: {esc(name)}</b>\n{days} gündür yeni yazı yok."
+
+
+def broken_message(name: str, days: int, error: str | None) -> str:
+    detail = f" ({esc(error)})" if error else ""
+    return f"<b>Kaynak yanıt vermiyor: {esc(name)}</b>\n{days} gündür çekilemiyor{detail}."
+
+
+def source_kept() -> str:
+    return "Kalıcı kaynaklara eklendi."
+
+
+def source_removed() -> str:
+    return "Çıkarıldı. Arşivdeki haberleri duruyor."
+
+
+def source_paused() -> str:
+    return "Duraklatıldı. /kaynak_ekle ile yeniden açabilirsin."
+
+
+def source_left(days: int) -> str:
+    return f"Kalsın. {days} gün yeniden sorulmayacak."
+
+
+def notice_decided() -> str:
+    return "Kaydedildi"

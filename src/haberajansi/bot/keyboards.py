@@ -51,6 +51,23 @@ def try_keyboard(task_id: int) -> Keyboard:
     return [[Button("Yaptım", callback_data=f"t:{task_id}:d"), Button("Geç", callback_data=f"t:{task_id}:s")]]
 
 
+def candidate_keyboard(candidate_id: int, *, can_add: bool = True) -> Keyboard:
+    """[Ekle (deneme)] [Geç] [Bir daha sorma]. Akışı bulunamayan adayda Ekle düğmesi yoktur."""
+    row = [Button("Ekle (deneme)", callback_data=f"c:{candidate_id}:a")] if can_add else []
+    return [[*row, Button("Geç", callback_data=f"c:{candidate_id}:s"),
+             Button("Bir daha sorma", callback_data=f"c:{candidate_id}:n")]]
+
+
+def trial_keyboard(source_id: int) -> Keyboard:
+    """[Kalıcı yap] [Çıkar]: deneme süresi biten kaynak."""
+    return [[Button("Kalıcı yap", callback_data=f"s:{source_id}:k"), Button("Çıkar", callback_data=f"s:{source_id}:x")]]
+
+
+def quiet_keyboard(source_id: int) -> Keyboard:
+    """[Duraklat] [Kalsın]: susmuş ya da bozulmuş kaynak."""
+    return [[Button("Duraklat", callback_data=f"s:{source_id}:p"), Button("Kalsın", callback_data=f"s:{source_id}:o")]]
+
+
 def pager_keyboard(kind: str, bulletin_id: int, page: int, pages: int) -> Keyboard | None:
     """[◀ Önceki] [2/3] [Sonraki ▶]. Tek sayfalık listede klavye yoktur. kind: all ya da off."""
     if pages <= 1:

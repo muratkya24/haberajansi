@@ -15,7 +15,8 @@ STANDALONE_KINDS = ("video", "release", "digest")
 TOP_TIERS = ("must", "skim")
 
 _ITEM_COLUMNS = ("i.*, s.name AS source_name, s.key AS source_key, s.category AS source_category, "
-                 "s.weight AS source_weight, s.feedback_adj AS source_feedback, s.kind AS source_kind")
+                 "s.weight AS source_weight, s.feedback_adj AS source_feedback, s.kind AS source_kind, "
+                 "s.status AS source_status")
 
 
 def get(conn: sqlite3.Connection, story_id: int) -> sqlite3.Row | None:
