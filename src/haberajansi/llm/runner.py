@@ -169,6 +169,23 @@ async def _run_chain(conn: sqlite3.Connection, cfg: Config, task: str, system: s
     raise last_error
 
 
+async def run_with_role(conn: sqlite3.Connection, task: str, variables: dict[str, Any], role_name: str, *,
+                        cfg: Config | None = None) -> BaseModel:
+    """Görevi yedek zinciri olmadan, verilen rolün modeliyle çalıştırır (model karşılaştırma aracı için).
+
+    Sınırlar, yeniden deneme ve kullanım kaydı run_task ile aynıdır.
+    """
+    cfg = cfg or config_mod.get()
+    if role_name not in cfg.models.roles:
+        raise LLMError(f"Bilinmeyen rol: {role_name}")
+    try:
+        system, user = prompts.render(task, variables)
+    except prompts.PromptError as exc:
+        raise LLMError(str(exc)) from exc
+    role = registry.resolve_role(cfg, role_name)
+    return await _call_role(conn, cfg, role, task, system, user, variables, None, role_name)
+
+
 async def run_task(conn: sqlite3.Connection, task: str, variables: dict[str, Any], *,
                    bulletin_id: int | None = None, cfg: Config | None = None) -> BaseModel:
     """İstemi yükler, görevin rolünü çözer, sınırları denetler, çağırır, çıktıyı görevin pydantic

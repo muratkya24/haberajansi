@@ -117,14 +117,14 @@ def _cmd_sources_export(args: argparse.Namespace) -> int:
 
 def _cmd_doctor(args: argparse.Namespace) -> int:
     """Sorun bulsa da hata koduyla çıkmaz; bulduklarını yazar."""
+    from haberajansi import log
     from haberajansi.llm import registry
     from haberajansi.tools import doctor
 
-    cfg, conn = _bootstrap()
-    conn.close()
+    log.setup_logging()
     if getattr(args, "sahte_model", False):
         registry.set_fake_mode(True)
-    print(asyncio.run(doctor.run(cfg)))
+    print(asyncio.run(doctor.run()))
     return 0
 
 
@@ -361,6 +361,58 @@ def _cmd_db_migrate(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_compare(args: argparse.Namespace) -> int:
+    from haberajansi.llm import registry
+    from haberajansi.tools import compare_models
+
+    cfg, conn = _bootstrap()
+    if args.sahte_model:
+        registry.set_fake_mode(True)
+    roles = [name.strip() for name in args.roller.split(",") if name.strip()]
+    try:
+        if not compare_models.pick_stories(conn, 1):
+            print("Karşılaştırılacak haber yok. Önce bir bülten hazırla: uv run haberajansi bulten --kuru --sahte-model")
+            return 1
+        print(f"{len(roles)} rol, en çok {args.adet} haber karşılaştırılıyor. Her haber için rol başına bir model çağrısı yapılır.")
+        path = asyncio.run(compare_models.run(conn, cfg, roles, args.adet))
+    except ValueError as exc:
+        print(exc)
+        return 1
+    finally:
+        conn.close()
+    print(f"Rapor: {path}")
+    return 0
+
+
+def _cmd_status(args: argparse.Namespace) -> int:
+    """Son çalıştırmanın özeti (Telegram'daki /durum komutunun komut satırı karşılığı)."""
+    from haberajansi import prefs, timeutil
+    from haberajansi.bot import render
+    from haberajansi.db import repo_bulletins
+    from haberajansi.scheduler.lock import is_held
+
+    cfg, conn = _bootstrap()
+    try:
+        print(f"haberajansi {__version__} · süreç {'çalışıyor' if is_held() else 'çalışmıyor'} · "
+              f"bülten saati {prefs.bulletin_time(conn, cfg)}" + (" (duraklatılmış)" if prefs.is_paused(conn) else ""))
+        for kind, label in (("daily", "Son bülten"), ("weekly", "Son haftalık rapor")):
+            bulletin = repo_bulletins.latest(conn, kind)
+            if bulletin is None:
+                print(f"{label}: henüz yok")
+                continue
+            started = timeutil.to_local(timeutil.parse_iso(bulletin.started_at))
+            stage = render.STAGE_LABELS.get(bulletin.stage, bulletin.stage)
+            print(f"{label}: {bulletin.period_key}, {started:%d.%m.%Y %H:%M}, {stage}, "
+                  f"{bulletin.stats.get('stories', 0)} haber, {bulletin.stats.get('messages', 0)} mesaj")
+            if bulletin.error:
+                print(f"  Hata: {bulletin.error}")
+            for notice in bulletin.notices:
+                print(f"  Not: {notice}")
+    finally:
+        conn.close()
+    return 0
+
+
 def _cmd_backup(args: argparse.Namespace) -> int:
     from haberajansi.tools import backup
 
@@ -431,7 +483,9 @@ def build_parser() -> argparse.ArgumentParser:
     p = add(sub, "model-karsilastir", "Aynı haberleri farklı rollerin modellerine özetletir.")
     p.add_argument("--roller", default="kaliteli,hizli", help="Virgülle ayrılmış rol adları.")
     p.add_argument("--adet", type=int, default=10, help="Haber sayısı.")
-    add(sub, "durum", "Son çalıştırmanın özetini gösterir.")
+    p.add_argument("--sahte-model", action="store_true", help="Dil modeli yerine sahte sağlayıcı kullan.")
+    p.set_defaults(func=_cmd_compare)
+    add(sub, "durum", "Son çalıştırmanın özetini gösterir.").set_defaults(func=_cmd_status)
     add(sub, "yedekle", "Veritabanını şimdi yedekler.").set_defaults(func=_cmd_backup)
 
     db = sub.add_parser("db", help="Veritabanı işlemleri.", description="Veritabanı işlemleri.")
