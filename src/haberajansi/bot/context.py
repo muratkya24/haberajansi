@@ -7,6 +7,7 @@ from dataclasses import dataclass
 
 from haberajansi.bot.messenger import Messenger
 from haberajansi.config import Config
+from haberajansi.sources.http import HttpClient
 
 
 @dataclass
@@ -18,3 +19,5 @@ class BotContext:
     start_bulletin: Callable[[], bool] | None = None
     # Haftalık hattı arka planda başlatır; aynı kurallar.
     start_weekly: Callable[[], bool] | None = None
+    # Komutların kullanacağı HTTP istemcisi (testlerde taklit); verilmezse komut kendi istemcisini açıp kapatır.
+    http: HttpClient | None = None

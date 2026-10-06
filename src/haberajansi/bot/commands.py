@@ -139,6 +139,41 @@ async def _weekly(ctx: BotContext, args: str) -> None:
     await ctx.messenger.send(render.weekly_preparing() if ctx.start_weekly() else render.bulletin_busy())
 
 
+@command("kaynaklar", "Kaynak listesi: ana kaynaklar ve yeni çıkanlar")
+async def _sources(ctx: BotContext, args: str) -> None:
+    from haberajansi.weekly import discovery
+
+    await ctx.messenger.send(render.sources_screen(**discovery.sources_overview(ctx.conn, ctx.cfg)))
+
+
+@command("kaynak_ekle", "Kaynak ekle: /kaynak_ekle <adres> (site, akış, YouTube, Reddit, GitHub)")
+async def _source_add(ctx: BotContext, args: str) -> None:
+    from haberajansi.sources import autodiscover
+    from haberajansi.sources.http import HttpClient, HttpError
+    from haberajansi.weekly import discovery
+
+    if not args:
+        await ctx.messenger.send(render.source_add_usage())
+        return
+    http = ctx.http or HttpClient(ctx.cfg.settings.fetch)
+    try:
+        resolved = await autodiscover.resolve(http, args.split()[0])
+    except autodiscover.NoFeed as exc:
+        await ctx.messenger.send(render.source_add_failed(str(exc)))
+        return
+    except HttpError as exc:
+        await ctx.messenger.send(render.source_add_offline(exc.reason))
+        return
+    finally:
+        if ctx.http is None:
+            await http.aclose()
+    source, outcome = discovery.add_by_address(ctx.conn, ctx.cfg, resolved)
+    repo_misc.add_event(ctx.conn, "source_decision", ref_type="source", ref_id=source.id, data={"decision": outcome})
+    await ctx.messenger.send(render.source_add_result(
+        source.name, source.kind, outcome, trial_days=ctx.cfg.settings.discovery.trial_days,
+        release=bool(source.options.get("release"))))
+
+
 @command("modeller", "Son model durumu: yeni modeller, fiyat değişiklikleri")
 async def _models(ctx: BotContext, args: str) -> None:
     from haberajansi.weekly import models_status

@@ -1117,3 +1117,58 @@ def source_left(days: int) -> str:
 
 def notice_decided() -> str:
     return "Kaydedildi"
+
+
+# --- /kaynaklar ve /kaynak_ekle (docs/05 bölüm 6) ---
+
+SOURCE_KIND_LABELS = {"rss": "akış", "youtube": "YouTube kanalı", "reddit": "Reddit topluluğu"}
+
+
+def sources_screen(*, main: Sequence[tuple[str, int]], trials: Sequence[tuple[str, int, int]],
+                   pending: Sequence[tuple[str, str | None, bool]], paused: Sequence[str], days: int) -> str:
+    """İki katmanlı kaynak listesi. main: (ad, katkı); trials: (ad, kalan gün, katkı); pending: (ad, adres, akışsız mı)."""
+    lines = [f"<b>Ana kaynaklar</b> ({len(main)})",
+             f"<i>Son {days} günde üst kademeye giren haber sayısına göre.</i>"]
+    lines += [f"• {esc(name)} · {count}" for name, count in main if count]
+    quiet = [esc(name) for name, count in main if not count]
+    if quiet:
+        lines.append(("Bu sürede üst kademeye girmeyenler: " if len(quiet) < len(main) else "") + ", ".join(quiet))
+    lines += ["", "<b>Yeni çıkan, göz atılabilir</b>"]
+    for name, left, count in trials:
+        state = f"deneme, {left} gün kaldı" if left else "deneme süresi doldu, kararını bekliyor"
+        lines.append(f"• {esc(name)} · {state}" + (f" · {count} haber üst kademede" if count else ""))
+    for name, url, no_feed in pending:
+        lines.append(f"• {link(url, name) if url else esc(name)} · " +
+                     ("önerildi, akışı yok" if no_feed else "önerildi, kararını bekliyor"))
+    if not trials and not pending:
+        lines.append("Deneme süresinde kaynak ya da bekleyen öneri yok.")
+    if paused:
+        lines += ["", "<b>Duraklatılanlar</b>", ", ".join(esc(name) for name in paused)]
+    lines += ["", "Yeni kaynak eklemek için: /kaynak_ekle &lt;adres&gt;"]
+    text = "\n".join(lines)
+    return text if visible_len(text) <= MAX_MESSAGE_CHARS else text[:MAX_MESSAGE_CHARS - 1].rsplit("\n", 1)[0] + "\n…"
+
+
+def source_add_usage() -> str:
+    return ("Kullanım: /kaynak_ekle &lt;adres&gt;\nSite, akış, YouTube kanalı ya da videosu, Reddit topluluğu "
+            "(reddit.com/r/ad) ya da GitHub deposu (github.com/sahip/depo) adresi verebilirsin.")
+
+
+def source_add_result(name: str, kind: str, outcome: str, *, trial_days: int, release: bool = False) -> str:
+    label = "GitHub sürüm akışı" if release else SOURCE_KIND_LABELS.get(kind, kind)
+    if outcome == "exists":
+        return f"{esc(name)} zaten takipte."
+    if outcome == "resumed":
+        return f"{esc(name)} yeniden açıldı; sıradaki bültenden itibaren çekilecek."
+    again = "yeniden " if outcome == "retrial" else ""
+    return (f"{esc(name)} ({label}) {again}eklendi, {trial_days} gün deneme süresinde. "
+            "Haberleri sıradaki bültenden itibaren görünür.")
+
+
+def source_add_failed(reason: str) -> str:
+    return (f"Bu adresi kaynak olarak ekleyemedim: {esc(reason)}. Sitenin akış (RSS ya da Atom) adresini "
+            "biliyorsan onu doğrudan verebilirsin.")
+
+
+def source_add_offline(reason: str) -> str:
+    return f"Adrese şu an ulaşamadım ({esc(reason)}). Biraz sonra yeniden dener misin?"

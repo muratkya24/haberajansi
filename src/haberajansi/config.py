@@ -127,6 +127,7 @@ class DiscoverySettings(_Strict):
     min_data_days: int = 21
     skip_days: int = 28
     youtube_resolve_max: int = 20
+    contribution_days: int = 30
     trial_days: int = 21
     trial_ask_weeks: int = 2
     quiet_days: int = 45

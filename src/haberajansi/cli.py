@@ -82,6 +82,39 @@ def _cmd_sources_list(args: argparse.Namespace) -> int:
     return 0
 
 
+def export_sources(conn: sqlite3.Connection) -> str:
+    """Dosyada olmayan (keşifle ya da /kaynak_ekle ile eklenen) kaynaklar, sources.yaml biçiminde."""
+    import yaml
+
+    from haberajansi import timeutil
+    from haberajansi.db import repo_sources
+
+    extra = [s for s in repo_sources.list_sources(conn) if s.added_by != "seed"]
+    head = (f"# haberajansi: sonradan eklenen kaynaklar ({timeutil.local_date().isoformat()}). {len(extra)} kaynak.\n"
+            "# Kalıcı yapmak için satırları config/sources.yaml içindeki listeye ekleyebilirsin.\n")
+    rows = []
+    for s in extra:
+        row = {"key": s.key, "name": s.name, "kind": s.kind, "category": s.category, "url": s.url}
+        if s.lang != "en":
+            row["lang"] = s.lang
+        if s.weight != 1.0:
+            row["weight"] = s.weight
+        if s.options:
+            row["options"] = s.options
+        rows.append(row)
+        head += f"# {s.key}: durum {s.status}, ekleyen {s.added_by}, {s.added_at[:10]}\n"
+    return head + yaml.safe_dump({"sources": rows}, allow_unicode=True, sort_keys=False, width=120)
+
+
+def _cmd_sources_export(args: argparse.Namespace) -> int:
+    _, conn = _bootstrap()
+    try:
+        print(export_sources(conn), end="")
+    finally:
+        conn.close()
+    return 0
+
+
 def _cmd_doctor(args: argparse.Namespace) -> int:
     """Sorun bulsa da hata koduyla çıkmaz; bulduklarını yazar."""
     from haberajansi.llm import registry
@@ -359,7 +392,8 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--tur", help="Yalnızca bu türdeki kaynaklar (rss, reddit, hackernews, youtube, sitemap, hf_papers).")
     p.add_argument("--anahtar", help="Yalnızca bu anahtara sahip kaynak.")
     add(ssub, "liste", "Kayıtlı kaynakları listeler.", "kaynaklar liste").set_defaults(func=_cmd_sources_list)
-    add(ssub, "disa-aktar", "Sonradan eklenen kaynakları YAML olarak yazar.", "kaynaklar disa-aktar")
+    add(ssub, "disa-aktar", "Sonradan eklenen kaynakları YAML olarak yazar.",
+        "kaynaklar disa-aktar").set_defaults(func=_cmd_sources_export)
 
     p = add(sub, "doktor", "Kurulumu denetler: ayarlar, veritabanı, anahtarlar, modeller, Telegram.")
     p.set_defaults(func=_cmd_doctor)

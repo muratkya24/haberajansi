@@ -342,6 +342,55 @@ def quiet_and_broken(conn: sqlite3.Connection, cfg: Config, skip: set[int]) -> l
     return found
 
 
+# --- /kaynaklar ve /kaynak_ekle ---
+
+def contribution(conn: sqlite3.Connection, days: int) -> dict[int, int]:
+    """Kaynak kimliği → son `days` günde üst kademelere soktuğu haber sayısı (ana kaynağı olduğu haberler)."""
+    since = timeutil.iso(timeutil.now() - timedelta(days=days))
+    rows = conn.execute(
+        "SELECT i.source_id AS source_id, COUNT(*) AS n FROM stories s JOIN items i ON i.id = s.canonical_item_id "
+        "WHERE s.delivered_tier IN ('must', 'skim') AND s.delivered_at >= ? GROUP BY i.source_id", (since,))
+    return {r["source_id"]: int(r["n"]) for r in rows}
+
+
+def sources_overview(conn: sqlite3.Connection, cfg: Config) -> dict[str, Any]:
+    """İki katmanlı liste (docs/01 Ö10): ana kaynaklar katkıya göre, deneme süresindekiler ve bekleyen adaylar."""
+    counts = contribution(conn, cfg.settings.discovery.contribution_days)
+    sources = repo_sources.list_sources(conn)
+    today = timeutil.local_date()
+    main = sorted(((s.name, counts.get(s.id, 0)) for s in sources if s.status == "active"),
+                  key=lambda pair: (-pair[1], pair[0].lower()))
+    trials = []
+    for source in sources:
+        if source.status == "trial":
+            until = timeutil.parse_iso(source.trial_until)
+            left = (timeutil.local_date(until) - today).days if until else 0
+            trials.append((source.name, max(0, left), counts.get(source.id, 0)))
+    pending = [(candidate_view(row)["label"], row["home_url"], row["status"] == "no_feed")
+               for row in repo_discovery.open_candidates(conn)]
+    return {"main": main, "trials": trials, "pending": pending,
+            "paused": [s.name for s in sources if s.status == "paused"],
+            "days": cfg.settings.discovery.contribution_days}
+
+
+def add_by_address(conn: sqlite3.Connection, cfg: Config, resolved: Resolved) -> tuple[Source, str]:
+    """Kullanıcının verdiği kaynağı ekler. (kaynak, sonuç) döndürür: added|exists|resumed|retrial."""
+    existing = existing_source(conn, resolved)
+    if existing is None:
+        return add_source(conn, cfg, resolved, added_by="user"), "added"
+    if existing.status in repo_sources.FETCHED_STATUSES:
+        return existing, "exists"
+    if existing.status == "paused":
+        repo_sources.set_status(conn, existing.id, "active")
+        outcome = "resumed"
+    else:
+        repo_sources.set_status(conn, existing.id, "trial")
+        conn.execute("UPDATE sources SET trial_until=? WHERE id=?", (trial_until(cfg), existing.id))
+        outcome = "retrial"
+    conn.execute("UPDATE sources SET fail_streak_days=0, last_error=NULL WHERE id=?", (existing.id,))
+    return repo_sources.get(conn, existing.id), outcome  # type: ignore[return-value]
+
+
 # --- haftalık rapor bölümü ---
 
 def contributors(conn: sqlite3.Connection, bulletin_ids: list[int]) -> list[tuple[str, int]]:
