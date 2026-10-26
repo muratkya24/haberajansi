@@ -25,7 +25,7 @@ FIXTURES = {
     "openai.com/news/rss": "feed_openai.xml",
     "huggingface.co/blog/feed": "feed_huggingface.xml",
     "anthropics/claude-code/releases": "feed_claude_code_releases.xml",
-    "webrazzi.com/kategori": "feed_webrazzi.xml",
+    "webrazzi.com/feed": "feed_webrazzi.xml",
     "lobste.rs": "feed_lobsters.xml",
     "latent.space/feed": "feed_latentspace.xml",
     "UCLKPca3kwwd-B59HNr-_lvA": "youtube_aiengineer.xml",
@@ -53,12 +53,12 @@ def ctx(conn, cfg, clock, fake_llm):
     return make_ctx(conn, cfg, clock)
 
 
-def add_story(ctx, n, *, relevance=7, category="arac", kind="article", source="techcrunch-ai", is_ai=True,
+def add_story(ctx, n, *, relevance=7, category="arac", kind="article", source="techcrunch-ai", is_tech=True,
               brief=True, tags=(), url=None, **extra):
     item = add_item(ctx.conn, source, hashlib.sha1(f"c{n}".encode()).hexdigest(), url, kind=kind, **extra)
     cluster.attach_items(ctx)
     story = story_of(ctx.conn, item)
-    repo_stories.save_triage(ctx.conn, story, status="ok", is_ai=is_ai, relevance=relevance, category=category,
+    repo_stories.save_triage(ctx.conn, story, status="ok", is_tech=is_tech, relevance=relevance, category=category,
                              tags=list(tags), title_tr=f"Haber {n}", one_liner_tr=f"Tek cümle {n}.",
                              actionable=False, fake=False)
     if brief:
@@ -72,14 +72,14 @@ def _messages(conn, bulletin_id):
 
 
 async def test_message_order_sections_and_keyboards(ctx, conn):
-    must = [add_story(ctx, n, relevance=9, category=("arac", "model", "uygulama")[n], url=f"https://ornek.dev/m{n}",
+    must = [add_story(ctx, n, relevance=9, category=("guvenlik", "yapay_zeka", "is_dunyasi")[n], url=f"https://ornek.dev/m{n}",
                       discussion_url="https://news.ycombinator.com/item?id=5" if n == 0 else None) for n in range(3)]
     skim = [add_story(ctx, 10 + n, relevance=5, brief=False) for n in range(2)]
     tools = [add_story(ctx, 20, kind="release", source="claude-code-releases", brief=False)]
     rest = [add_story(ctx, 30 + n, relevance=2, brief=False) for n in range(4)]
     video = add_story(ctx, 40, kind="video", source="yt-aiengineer", url="https://www.youtube.com/watch?v=ccccccccccc",
                       brief=False)
-    off = [add_story(ctx, 50, is_ai=False, brief=False)]
+    off = [add_story(ctx, 50, is_tech=False, brief=False)]
     digest = add_item(conn, "tldr-ai", "TLDR sayısı", kind="digest")
     cluster.attach_items(ctx)
     sections = {"must": must, "skim": skim, "tools": tools, "rest": [*rest, video], "offtopic": off,
@@ -92,19 +92,24 @@ async def test_message_order_sections_and_keyboards(ctx, conn):
     assert [r["section"] for r in rows] == ["header", "must", "must", "must", "skim", "tools", "closing"]
     assert [r["seq"] for r in rows] == list(range(1, 8)) and [r["ref_id"] for r in rows[1:4]] == must
     assert all(r["message_id"] is None for r in rows) and ctx.bulletin.stats["messages"] == 7
+    # Yalnızca "mutlaka oku" mesajları haberin bağlantı önizlemesini (görselini) taşır.
+    assert [r["preview_url"] for r in rows] == [None, "https://ornek.dev/m0", "https://ornek.dev/m1",
+                                                "https://ornek.dev/m2", None, None, None]
     header = rows[0]["body"]
-    assert header.startswith("<b>Günaydın · 5 Ekim Pazartesi</b>\nOkuma süresi yaklaşık 1 dk · 14 madde tarandı, 13 haber")
+    assert header.startswith("☀️ <b>Günaydın · 5 Ekim Pazartesi</b>\n"
+                             "<i>Okuma süresi yaklaşık 1 dk · 14 madde tarandı, 13 haber</i>")
+    assert "📌 <b>Bugünün öne çıkanları</b>\n1. 🔐 Haber 0\n2. 🤖 Haber 1\n3. 💰 Haber 2" in header
     assert "<i>Not: Bugün 2 kaynak çekilemedi, bülten eldekilerle hazırlandı.</i>" in header and "sakin" not in header
-    assert rows[1]["body"].startswith("<b>1 · Haber 0</b>\nAraç · 2 kaynak · 3 dk") is False       # tek kaynak yazılmaz
-    assert rows[1]["body"].startswith("<b>1 · Haber 0</b>\nAraç · 3 dk\n\n<b>Ne çıktı:</b> Ne çıktı 0.")
+    assert rows[1]["body"].startswith("🔐 <b>1 · Haber 0</b>\n<i>Güvenlik · 3 dk okuma</i>\n\n"     # tek kaynak yazılmaz
+                                      "Ne çıktı 0.\n\n👉 <b>Neden önemli:</b> Önemli.")
     keyboard = keyboard_from_json(rows[1]["keyboard"])
     assert [b.text for b in keyboard[0]] == ["Aç ↗", "Tartışma ↗"] and keyboard[0][0].url == "https://ornek.dev/m0"
     assert keyboard[1][0].callback_data == f"r:{must[0]}"
     assert [b.text for b in keyboard_from_json(rows[2]["keyboard"])[0]] == ["Aç ↗"]
-    assert "4. <a href=" in rows[4]["body"] and "5. <a href=" in rows[4]["body"]
+    assert "<b>4.</b> <a href=" in rows[4]["body"] and "<b>5.</b> <a href=" in rows[4]["body"]
     assert [b.text for b in keyboard_from_json(rows[4]["keyboard"])[0]] == ["4", "5"]
-    assert rows[5]["body"].startswith("<b>Araçlar</b>\n• <a href=") and rows[5]["keyboard"] is None
-    assert rows[6]["body"] == "Geri kalan 4 haber, 1 video ve 1 bülten sayısı aşağıda."
+    assert rows[5]["body"].startswith("🛠️ <b>Araçlar</b>\n• <a href=") and rows[5]["keyboard"] is None
+    assert rows[6]["body"] == "📚 Geri kalan 4 haber, 1 video ve 1 bülten sayısı aşağıda."
     closing = keyboard_from_json(rows[6]["keyboard"])[0]
     assert [(b.text, b.callback_data) for b in closing] == [
         ("Tümünü göster", f"all:{ctx.bulletin.id}:1"), ("Konu dışı (1)", f"off:{ctx.bulletin.id}:1")]
@@ -124,8 +129,8 @@ async def test_calm_day_focus_and_long_window(ctx, conn, clock):
     rows = _messages(conn, ctx.bulletin.id)
     assert [r["section"] for r in rows] == ["header", "focus"]
     assert "Bugün sakin. Mutlaka okunması gereken bir şey yok." in rows[0]["body"]
-    assert "Odak: #rag" in rows[0]["body"] and "Son bülten 3 gün önceydi, bu bülten 2-5 Ekim arasını kapsıyor." in rows[0]["body"]
-    assert rows[1]["body"].startswith("<b>Odağın: #rag</b>\n\n• <a href=")
+    assert "🎯 Odak: RAG" in rows[0]["body"] and "Son bülten 3 gün önceydi, bu bülten 2-5 Ekim arasını kapsıyor." in rows[0]["body"]
+    assert rows[1]["body"].startswith("🎯 <b>Odağın: RAG</b>\n\n• <a href=")
 
 
 async def test_failed_brief_and_rerisen_note(ctx, conn):
@@ -135,7 +140,7 @@ async def test_failed_brief_and_rerisen_note(ctx, conn):
     repo_bulletins.replace_entries(conn, ctx.bulletin.id, {"must": [story]})
     await compose.step_compose(ctx)
     body = _messages(conn, ctx.bulletin.id)[1]["body"]
-    assert "Tek cümle 1.\n<i>Ayrıntılı özet yazılamadı.</i>" in body
+    assert "Tek cümle 1.\n\n<i>Ayrıntılı özet yazılamadı.</i>" in body
     assert "<i>Dün geri kalanlar arasındaydı, bugün öne çıktı.</i>" in body
 
 
@@ -156,16 +161,18 @@ async def test_raw_bulletin_when_model_unavailable(ctx, conn):
     assert len(entries["raw"]) == 20 and len(entries["rest"]) == 6 and video in entries["rest"]
     popular = repo_stories.get(conn, entries["raw"][0])
     assert popular["popularity"] == 9 and repo_stories.get(conn, entries["raw"][-1])["popularity"] >= 1
-    assert rows[1]["body"] == "Geri kalan 5 haber ve 1 video aşağıda."
+    assert rows[1]["body"] == "📚 Geri kalan 5 haber ve 1 video aşağıda."
     assert repo_stories.get(conn, entries["raw"][0])["title"] in rows[0]["body"]
 
 
 def test_grouping_order():
     views = [render.StoryView(id=n, title=f"h{n}", url="https://x.dev", source="s", kind=kind, category=category)
-             for n, (kind, category) in enumerate([("digest", "diger"), ("video", "model"), ("article", "gorus"),
-                                                   ("article", "model"), ("release", "arac"), ("article", "bilinmeyen")])]
+             for n, (kind, category) in enumerate([("digest", "diger"), ("video", "yapay_zeka"), ("article", "gorus"),
+                                                   ("article", "guvenlik"), ("release", "yapay_zeka"),
+                                                   ("article", "diger")])]
     assert [(label, [v.id for v in group]) for label, group in compose.grouped(views)] == [
-        ("Model", [3]), ("Araç", [4]), ("Görüş", [2]), ("Diğer", [5]), ("Videolar", [1]), ("Bültenler", [0])]
+        ("🤖 Yapay zekâ", [4]), ("🔐 Güvenlik", [3]), ("💬 Görüş", [2]), ("📰 Diğer", [5]), ("🎬 Videolar", [1]),
+        ("📨 Bültenler", [0])]
 
 
 async def test_dry_run_end_to_end_with_recorded_feeds(conn, cfg, clock, fake_llm, project):
@@ -174,7 +181,7 @@ async def test_dry_run_end_to_end_with_recorded_feeds(conn, cfg, clock, fake_llm
         bulletin = await run_daily(conn, cfg, dry_run=True, http=http)
     stats = bulletin.stats
     assert bulletin.stage == "composed" and bulletin.error is None and bulletin.finished_at
-    assert stats["sources"] == 47 and stats["sources_ok"] == 12 and stats["items_new"] > 100
+    assert stats["sources"] == 52 and stats["sources_ok"] == 12 and stats["items_new"] > 100
     assert stats["digest_issues"] >= 1 and stats["triaged"] > 20 and stats["triage_failed"] == 0
     assert stats["n_must"] == 3 and stats["n_skim"] == 7 and stats["briefs"] == 3
     assert any("kaynak çekilemedi" in n for n in bulletin.notices)
@@ -245,10 +252,10 @@ def test_preview_escapes_and_lists(conn, cfg, clock, fake_llm):
     ctx = make_ctx(conn, cfg, clock, dry_run=True)
     rest = add_story(ctx, 1, relevance=2, brief=False)
     conn.execute("UPDATE stories SET title_tr='<b>kalın</b> & başlık' WHERE id=?", (rest,))
-    off = add_story(ctx, 2, is_ai=False, brief=False)
+    off = add_story(ctx, 2, is_tech=False, brief=False)
     repo_bulletins.replace_entries(conn, ctx.bulletin.id, {"rest": [rest], "offtopic": [off]})
     repo_bulletins.replace_messages(conn, ctx.bulletin.id, [
-        {"section": "closing", "body": "Geri kalan 1 haber aşağıda.",
+        {"section": "closing", "body": "📚 Geri kalan 1 haber aşağıda.",
          "keyboard": json.dumps([[{"text": "Tümünü göster", "callback_data": "all:1:1"}]])}])
     page = preview.render_preview(conn, ctx.bulletin)
     assert "&lt;b&gt;kalın&lt;/b&gt; &amp; başlık" in page and "<b>kalın</b>" not in page

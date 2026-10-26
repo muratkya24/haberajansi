@@ -35,7 +35,7 @@ GROUPS = [("Model", [story(1, title="A & B <modeli>", source="OpenAI"), story(2)
 def cases():
     pages = render.list_pages(GROUPS, 3)
     return {
-        "focus": render.focus_message(["docker", "rag"], [story(1, title="Docker <Compose> ile RAG", source="Blog & Co"),
+        "focus": render.focus_message(["Docker", "RAG"], [story(1, title="Docker <Compose> ile RAG", source="Blog & Co"),
                                                            story(2)]),
         "tools": render.tools_message([story(1, title="Claude Code 2.1.290", one_liner="Yeni kanca türleri geldi."),
                                        story(2, title="Ollama 0.14.2")]),

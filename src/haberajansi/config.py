@@ -99,6 +99,7 @@ class FetchSettings(_Strict):
     reddit_min_interval_s: float = 65
     reddit_gap_switch_hours: float = 36
     hn_min_points: int = 30
+    hn_min_points_general: int = 150     # yapay zekâ ön eleğine uymayan teknoloji haberi için eşik
     hn_lookback_hours: int = 48
     hf_papers_min_upvotes: int = 20
     digest_max_items: int = 12

@@ -1,6 +1,6 @@
-<b>Günün videosu</b>
+🎬 <b>Günün videosu</b>
 <b>Üretimde RAG: neler yanlış gidiyor</b>
-AI Engineer · 38 dk · Seviye: orta
+<i>AI Engineer · 38 dk · Seviye: orta</i>
 
 Bir destek ekibinin RAG sistemini nasıl ölçtüğünü anlatıyor.
 
@@ -10,4 +10,7 @@ Bir destek ekibinin RAG sistemini nasıl ölçtüğünü anlatıyor.
 • Yeniden sıralama ne zaman işe yarar
 
 <b>Şuradan izle:</b> <a href="https://youtu.be/abc123?t=1100">18:20</a> · Ölçüm bölümü burada başlıyor.
-Bölümler: 00:00 Giriş · 04:10 Veri hazırlığı · 18:20 Ölçüm
+<blockquote expandable><b>Bölümler</b>
+00:00 Giriş
+04:10 Veri hazırlığı
+18:20 Ölçüm</blockquote>

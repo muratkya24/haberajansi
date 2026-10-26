@@ -33,7 +33,7 @@ def video(conn, n, *, score, minutes=24):
     item = add_item(conn, "yt-aiengineer", f"Video {n}", f"https://www.youtube.com/watch?v=vid{n:08d}", kind="video",
                     video_id=f"vid{n:08d}", duration_s=minutes * 60)
     sid = repo_stories.create(conn, conn.execute("SELECT * FROM items WHERE id=?", (item,)).fetchone())
-    repo_stories.save_triage(conn, sid, status="ok", is_ai=True, relevance=7, category="uygulama", tags=["ajanlar"],
+    repo_stories.save_triage(conn, sid, status="ok", is_tech=True, relevance=7, category="uygulama", tags=["ajanlar"],
                              title_tr=f"Video {n}", one_liner_tr="video", actionable=False, fake=False)
     repo_stories.save_score(conn, sid, 0, score, {})
     return sid

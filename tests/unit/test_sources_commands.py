@@ -53,7 +53,7 @@ async def test_sources_screen_has_two_layers(ctx, conn, cfg, clock, messenger):
     at(clock, 26, 9)
     await commands.dispatch(ctx, "kaynaklar")
     lines = last(messenger).splitlines()
-    assert lines[:5] == ["<b>Ana kaynaklar</b> (48)", "<i>Son 30 günde üst kademeye giren haber sayısına göre.</i>",
+    assert lines[:5] == ["<b>Ana kaynaklar</b> (53)", "<i>Son 30 günde üst kademeye giren haber sayısına göre.</i>",
                          "• Simon Willison · 5", "• Hacker News · 3", "• OpenAI · 3"]
     assert lines[5].startswith("Bu sürede üst kademeye girmeyenler: ") and "Latent Space" in lines[5]
     assert "Webrazzi" not in lines[5] and "Lobsters" not in lines[5] and "Deneme Blog" not in lines[5]
@@ -61,7 +61,7 @@ async def test_sources_screen_has_two_layers(ctx, conn, cfg, clock, messenger):
     assert second[1:4] == ["• Deneme Blog · deneme, 15 gün kaldı · 1 haber üst kademede",
                            "• akissiz.example · önerildi, akışı yok",
                            '• <a href="https://aday.example">aday.example</a> · önerildi, kararını bekliyor']
-    assert second[4:] == ["", "<b>Duraklatılanlar</b>", "Webrazzi Yapay Zekâ", "",
+    assert second[4:] == ["", "<b>Duraklatılanlar</b>", "Webrazzi", "",
                           "Yeni kaynak eklemek için: /kaynak_ekle &lt;adres&gt;"]
     assert "reddedilen.example" not in last(messenger)
 

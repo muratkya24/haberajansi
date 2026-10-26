@@ -25,7 +25,7 @@ async def _seed(ctx, count):
 
 
 def _item(story_id, **changes):
-    return {"id": story_id, "is_ai": True, "relevance": 8, "category": "arac", "tags": ["rag", "uydurma-etiket"],
+    return {"id": story_id, "is_tech": True, "relevance": 8, "category": "arac", "tags": ["rag", "uydurma-etiket"],
             "new_tag": None, "title_tr": f"Başlık {story_id}", "one_liner_tr": "Tek cümle.", "actionable": True,
             **changes}
 
@@ -40,7 +40,7 @@ async def test_45_stories_make_three_calls(ctx, conn, fake_llm):
     story = repo_stories.get(conn, stories[0])
     assert story["triage_status"] == "ok" and story["title_tr"].startswith("[sahte] ") and story["fake"] == 1
     first = json.loads(calls[0].variables["adaylar_json"])[0]
-    assert first == {"id": stories[0], "title": story["title"], "sources": ["TechCrunch AI"], "kind": "article",
+    assert first == {"id": stories[0], "title": story["title"], "sources": ["TechCrunch"], "kind": "article",
                      "snippet": "Özet 0", "signals": {}}
     assert "- rag: retrieval" in calls[0].variables["etiket_sozlugu"]
     assert "MacBook Air M4" in calls[0].variables["profil"]
@@ -66,7 +66,7 @@ async def test_unknown_tags_dropped_and_suggestion_recorded(ctx, conn, fake_llm)
     fake_llm.script("triage", {"items": [_item(story, new_tag="Robotik"), _item(9999)]})
     await triage.step_triage(ctx)
     saved = repo_stories.get(conn, story)
-    assert repo_stories.tags_of(saved) == ["rag"] and saved["actionable"] == 1 and saved["is_ai"] == 1
+    assert repo_stories.tags_of(saved) == ["rag"] and saved["actionable"] == 1 and saved["is_tech"] == 1
     event = conn.execute("SELECT * FROM events WHERE type='tag_suggestion'").fetchone()
     assert json.loads(event["data"]) == {"tag": "robotik"} and event["ref_id"] == story
     assert fake_llm.calls[0].variables["profil"] == "Benim profilim"
@@ -80,7 +80,7 @@ async def test_error_gives_safe_defaults(ctx, conn, fake_llm):
     failed = repo_stories.get(conn, stories[0])
     assert (failed["triage_status"], failed["relevance"], failed["category"], failed["title_tr"]) == \
         ("failed", 3, "diger", failed["title"])
-    assert failed["is_ai"] == 1 and failed["fake"] == 0
+    assert failed["is_tech"] == 1 and failed["fake"] == 0
     assert repo_stories.get(conn, stories[24])["triage_status"] == "ok"     # ikinci grup yine denenir
     assert ctx.bulletin.stats["triage_failed"] == 20
 

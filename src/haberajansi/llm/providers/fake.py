@@ -93,7 +93,7 @@ class FakeLLM:
             relevance = h % 11
             items.append({
                 "id": cand.get("id"),
-                "is_ai": relevance >= 2,
+                "is_tech": relevance >= 2,
                 "relevance": relevance,
                 "category": CATEGORIES[(h // 11) % len(CATEGORIES)],
                 "tags": [tag_keys[(h // 97) % len(tag_keys)]] if tag_keys else [],

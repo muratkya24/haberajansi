@@ -4,19 +4,19 @@ from haberajansi.sources.sync import sync_sources
 
 def test_first_sync_adds_all(conn, cfg):
     report = sync_sources(conn, cfg.sources)
-    assert len(report.added) == 50 and not report.updated
-    assert conn.execute("SELECT COUNT(*) FROM sources").fetchone()[0] == 50
+    assert len(report.added) == 55 and not report.updated
+    assert conn.execute("SELECT COUNT(*) FROM sources").fetchone()[0] == 55
     source = repo_sources.get_by_key(conn, "anthropic")
     assert source.kind == "sitemap" and source.options == {"include": ["/news/", "/engineering/"]}
-    assert source.status == "active" and source.added_by == "seed" and source.weight == 1.1
-    assert len(repo_sources.list_sources(conn, schedule="daily")) == 47
+    assert source.status == "active" and source.added_by == "seed" and source.weight == 1.0
+    assert len(repo_sources.list_sources(conn, schedule="daily")) == 52
 
 
 def test_second_sync_changes_nothing(conn, cfg):
     sync_sources(conn, cfg.sources)
     before = [tuple(r) for r in conn.execute("SELECT * FROM sources ORDER BY id")]
     report = sync_sources(conn, cfg.sources)
-    assert not report.changed and report.unchanged == 50
+    assert not report.changed and report.unchanged == 55
     assert [tuple(r) for r in conn.execute("SELECT * FROM sources ORDER BY id")] == before
 
 
@@ -52,4 +52,4 @@ def test_status_filter(conn, cfg):
     sync_sources(conn, cfg.sources)
     repo_sources.set_status(conn, repo_sources.get_by_key(conn, "hackernews").id, "paused")
     fetched = repo_sources.list_sources(conn, schedule="daily", statuses=repo_sources.FETCHED_STATUSES)
-    assert len(fetched) == 46 and all(s.key != "hackernews" for s in fetched)
+    assert len(fetched) == 51 and all(s.key != "hackernews" for s in fetched)

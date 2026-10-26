@@ -22,12 +22,12 @@ def _title(n):
 
 
 def add_story(ctx, n, *, relevance=7, category="arac", tags=(), source="techcrunch-ai", kind="article",
-              is_ai=True, hours_ago=2, url=None, **extra):
+              is_tech=True, hours_ago=2, url=None, **extra):
     """Değerlendirilmiş tek maddelik haber ekler, haber kimliğini döndürür."""
     item = add_item(ctx.conn, source, _title(n), url, kind=kind, hours_ago=hours_ago, **extra)
     cluster.attach_items(ctx)
     story = story_of(ctx.conn, item)
-    repo_stories.save_triage(ctx.conn, story, status="ok", is_ai=is_ai, relevance=relevance, category=category,
+    repo_stories.save_triage(ctx.conn, story, status="ok", is_tech=is_tech, relevance=relevance, category=category,
                              tags=list(tags), title_tr=f"Haber {n}", one_liner_tr="Tek cümle.", actionable=False,
                              fake=False)
     return story
@@ -36,8 +36,8 @@ def add_story(ctx, n, *, relevance=7, category="arac", tags=(), source="techcrun
 def test_formula_example_from_plan(cfg):
     total, parts = score.combine(cfg.settings.scoring, relevance=8, popularity_value=5, source_weight=1.2,
                                  focus=True, feedback=0.3, freshness_value=1.0)
-    assert total == pytest.approx(13.8)
-    assert parts == {"relevance": 8.0, "popularity": 2.0, "source": 1.0, "focus": 2.0, "feedback": 0.3, "freshness": 0.5}
+    assert total == pytest.approx(14.8)                     # w_popularity 0,6 (27 Ekim 2026; önce 0,4 ile 13,8)
+    assert parts == {"relevance": 8.0, "popularity": 3.0, "source": 1.0, "focus": 2.0, "feedback": 0.3, "freshness": 0.5}
     clipped, parts = score.combine(cfg.settings.scoring, relevance=0, popularity_value=0, source_weight=1.0,
                                    focus=False, feedback=-9, freshness_value=0)
     assert clipped == -2.0
@@ -65,7 +65,7 @@ def test_freshness(cfg):
 
 async def test_score_parts_are_saved_and_focus_adds_exactly_two(ctx, conn):
     url = "https://ornek.dev/rag"
-    story = add_story(ctx, 1, relevance=8, tags=["rag"], source="simonwillison", url=url)
+    story = add_story(ctx, 1, relevance=8, tags=["rag"], source="techmeme", url=url)
     add_item(conn, "hackernews", _title(1), url, discussion_url="https://news.ycombinator.com/item?id=1", hn_points=200)
     cluster.attach_items(ctx)
     conn.execute("INSERT INTO tag_weights(tag, weight, updated_at) VALUES('rag', 0.3, ?)", (timeutil.iso(),))
@@ -84,7 +84,7 @@ async def test_score_parts_are_saved_and_focus_adds_exactly_two(ctx, conn):
 
 async def test_same_input_same_order(ctx, conn):
     for n in range(12):
-        add_story(ctx, n, relevance=7, category=("arac", "model", "uygulama", "sektor")[n % 4])
+        add_story(ctx, n, relevance=7, category=("yazilim", "yapay_zeka", "guvenlik", "is_dunyasi")[n % 4])
     await tiers.step_rank(ctx)
     first = repo_bulletins.entries(conn, ctx.bulletin.id)
     await tiers.step_rank(ctx)
@@ -93,10 +93,10 @@ async def test_same_input_same_order(ctx, conn):
 
 
 async def test_category_cap_and_thresholds(ctx, conn):
-    models = [add_story(ctx, n, relevance=10 - n * 0.0, category="model", hours_ago=1 + n) for n in range(4)]
-    tool = add_story(ctx, 10, relevance=6, category="arac")
+    models = [add_story(ctx, n, relevance=10 - n * 0.0, category="yapay_zeka", hours_ago=1 + n) for n in range(4)]
+    tool = add_story(ctx, 10, relevance=6, category="yazilim")
     low = add_story(ctx, 11, relevance=5, category="gorus")
-    lower = add_story(ctx, 12, relevance=3, category="sektor")
+    lower = add_story(ctx, 12, relevance=3, category="is_dunyasi")
     await tiers.step_rank(ctx)
     entries = repo_bulletins.entries(conn, ctx.bulletin.id)
     assert len([s for s in entries["must"] if s in models]) == 2          # dört model haberinden yalnızca ikisi
@@ -115,7 +115,7 @@ async def test_special_kinds_and_offtopic(ctx, conn):
     releases = [add_story(ctx, 10 + n, relevance=5, kind="release", source="claude-code-releases", category="arac",
                           hours_ago=1 + n) for n in range(5)]
     big_release = add_story(ctx, 20, relevance=8, kind="release", source="ollama-releases", category="arac")
-    off = add_story(ctx, 30, relevance=9, is_ai=False)
+    off = add_story(ctx, 30, relevance=9, is_tech=False)
     digest = add_item(conn, "tldr-ai", "Sayı", kind="digest")
     cluster.attach_items(ctx)
     await tiers.step_rank(ctx)

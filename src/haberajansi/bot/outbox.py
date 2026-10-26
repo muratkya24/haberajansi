@@ -23,7 +23,8 @@ async def send_pending(conn: sqlite3.Connection, cfg: Config, bulletin: Bulletin
     for index, row in enumerate(rows):
         if index:
             await timeutil.sleep(interval)
-        message_id = await messenger.send(row["body"], keyboard_from_json(row["keyboard"]))
+        message_id = await messenger.send(row["body"], keyboard_from_json(row["keyboard"]),
+                                          preview_url=row["preview_url"])
         repo_bulletins.mark_message_sent(conn, row["id"], message_id)
     return len(rows)
 
@@ -66,7 +67,8 @@ async def resend(conn: sqlite3.Connection, cfg: Config, bulletin: Bulletin, mess
         if index:
             await timeutil.sleep(interval)
         keyboard = keyboard_from_json(row["keyboard"])
-        message_id = await messenger.send(row["body"], restate(keyboard) if restate else keyboard)
+        message_id = await messenger.send(row["body"], restate(keyboard) if restate else keyboard,
+                                          preview_url=row["preview_url"])
         repo_bulletins.mark_message_sent(conn, row["id"], message_id)
     repo_misc.add_event(conn, "bulletin_resent", ref_type="bulletin", ref_id=bulletin.id)
     return len(rows)

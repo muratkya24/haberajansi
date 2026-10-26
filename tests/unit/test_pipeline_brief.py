@@ -25,7 +25,7 @@ def add_story(ctx, n, *, text=FULL, status=None, snippet="Akış özeti.", sourc
         ctx.conn.execute("UPDATE items SET content_status=?, content_text=? WHERE id=?", (status, text, item))
     cluster.attach_items(ctx)
     story = story_of(ctx.conn, item)
-    repo_stories.save_triage(ctx.conn, story, status="ok", is_ai=True, relevance=8, category="arac", tags=[],
+    repo_stories.save_triage(ctx.conn, story, status="ok", is_tech=True, relevance=8, category="arac", tags=[],
                              title_tr=f"Haber {n}", one_liner_tr=f"Tek cümle {n}.", actionable=False, fake=False)
     return story
 
@@ -46,7 +46,7 @@ async def test_three_must_stories_make_three_calls(ctx, conn, fake_llm):
     assert data["guven"] == "tam" and data["content_status"] == "ok" and data["minutes"] >= 1
     variables = calls[0].variables
     assert variables["metin_durumu"] == "tam metin" and variables["metin"] == FULL
-    assert variables["kaynak"] == "TechCrunch AI" and variables["diger_basliklar"] == "-"
+    assert variables["kaynak"] == "TechCrunch" and variables["diger_basliklar"] == "-"
     assert repo_stories.get(conn, stories[0])["fake"] == 1
     await brief.step_enrich(ctx)                       # yazılmış özet yeniden istenmez
     assert len(fake_llm.calls_for("brief")) == 3

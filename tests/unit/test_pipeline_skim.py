@@ -21,7 +21,7 @@ def add_story(ctx, n, text=None):
                     text=text, snippet=f"Akış özeti {n}.")
     cluster.attach_items(ctx)
     story = story_of(ctx.conn, item)
-    repo_stories.save_triage(ctx.conn, story, status="ok", is_ai=True, relevance=5, category="arac", tags=[],
+    repo_stories.save_triage(ctx.conn, story, status="ok", is_tech=True, relevance=5, category="arac", tags=[],
                              title_tr=f"Eski başlık {n}", one_liner_tr=f"Eski satır {n}.", actionable=False, fake=False)
     return story
 

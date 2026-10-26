@@ -48,7 +48,7 @@ def _story(ctx, n, *, hn=False, reddit=False):
                  discussion_url=REDDIT_URL.replace("1wyefkt", f"1wyefk{n}"), reddit_rank=2)
     cluster.attach_items(ctx)
     story = story_of(ctx.conn, ctx.conn.execute("SELECT id FROM items WHERE url=? ORDER BY id", (url,)).fetchone()[0])
-    repo_stories.save_triage(ctx.conn, story, status="ok", is_ai=True, relevance=8, category="arac", tags=[],
+    repo_stories.save_triage(ctx.conn, story, status="ok", is_tech=True, relevance=8, category="arac", tags=[],
                              title_tr=f"Haber {n}", one_liner_tr="Tek cümle.", actionable=False, fake=False)
     return story
 
@@ -78,7 +78,7 @@ async def test_must_story_with_discussion_gets_line(web, conn, cfg, fake_llm):
     assert "<icerik>" in call.request.user
     messages = {m["ref_id"]: m for m in compose.build_messages(conn, cfg, web.bulletin) if m["section"] == "must"}
     assert f"<i>(Hacker News, {saved['count']} yorum)</i>" in messages[with_hn]["body"]
-    assert "<b>Topluluk:</b>" in messages[with_hn]["body"] and "Topluluk" not in messages[without]["body"]
+    assert "<b>Topluluk</b>" in messages[with_hn]["body"] and "Topluluk" not in messages[without]["body"]
     assert HN_URL in messages[with_hn]["keyboard"]
     # İkinci çalıştırma: yorumlar yeniden çekilmez, model yeniden çağrılmaz.
     before = list(web.requests)
@@ -122,7 +122,7 @@ async def test_insufficient_tone_gives_no_line(web, conn, cfg, fake_llm):
     await brief.step_enrich(web)
     assert _community(conn, story)["text"] is None and _community(conn, story)["tone"] == "yetersiz"
     body = compose.build_messages(conn, cfg, web.bulletin)[1]["body"]
-    assert "Topluluk" not in body and "<b>Ne çıktı:</b>" in body
+    assert "Topluluk" not in body and "<b>Neden önemli:</b>" in body
 
 
 async def test_model_or_fetch_failure_only_drops_the_line(web, conn, cfg, fake_llm):

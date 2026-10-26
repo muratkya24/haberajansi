@@ -12,7 +12,7 @@ from haberajansi.config import Settings
 from haberajansi.db.repo_sources import Source
 from haberajansi.sources.base import FetchContext, FetchError, FetchResult, RawItem
 from haberajansi.sources.registry import register
-from haberajansi.text import htmlutil
+from haberajansi.text import htmlutil, urls
 
 SNIPPET_CHARS = 600
 MAX_LINKS = 150
@@ -20,6 +20,8 @@ _VERSION = re.compile(r"^v(?=\d)")
 _RELEASE_SUFFIX = " sürümleri"
 _RELEASE_TAG = re.compile(r"/releases/tag/([^/?#]+)$")
 _PRERELEASE = re.compile(r"\d[-.]?(rc|alpha|beta|preview|pre|dev)[-.]?\d*$", re.I)
+# Başlık sonundaki yazar ve yayın notu: "... (Anna Tong/Forbes)" ya da "... (Bloomberg)".
+_BYLINE = re.compile(r"\s*\([^()]{2,80}\)$")
 
 
 def entry_datetime(entry: Any) -> datetime | None:
@@ -64,6 +66,15 @@ def release_title(source: Source, entry_title: str, link: str = "") -> str:
     return f"{label} {version}"
 
 
+def original_link(summary_html: str | None, link: str) -> str | None:
+    """Özetteki ilk dış bağlantı: toplayıcı akışlarda (Techmeme) haberin asıl adresi."""
+    own = urls.site_key(link)
+    for url, _text in htmlutil.extract_links(summary_html, link):
+        if url.startswith("http") and urls.site_key(url) not in ("", own):
+            return url
+    return None
+
+
 def parse_feed(data: bytes, source: Source, settings: Settings) -> list[RawItem]:
     parsed = parse_feed_bytes(data)
     is_release = bool(source.options.get("release"))
@@ -77,6 +88,14 @@ def parse_feed(data: bytes, source: Source, settings: Settings) -> list[RawItem]
             continue
         content_html = entry_content_html(entry)
         summary_text = htmlutil.strip_html(entry.get("summary") or content_html)
+        discussion = None
+        if source.options.get("original_link"):
+            # Toplayıcının kendi sayfası tartışma bağlantısı olur, haber asıl adresiyle kaydedilir.
+            original = original_link(entry.get("summary"), link)
+            if original:
+                link, discussion = original, link
+        if source.options.get("strip_byline"):
+            title = _BYLINE.sub("", title) or title
         extra: dict[str, Any] = {}
         if content_html and source.category == "bulten":
             # Bülten içeriğindeki bağlantılar: ayıklama doğrulaması ve keşif için.
@@ -93,7 +112,7 @@ def parse_feed(data: bytes, source: Source, settings: Settings) -> list[RawItem]
             published_at=entry_datetime(entry),
             snippet=htmlutil.truncate(htmlutil.one_line(summary_text), SNIPPET_CHARS) or None,
             content_html=content_html,
-            discussion_url=comments if comments and comments != link else None,
+            discussion_url=discussion or (comments if comments and comments != link else None),
             extra=extra,
         ))
     return items

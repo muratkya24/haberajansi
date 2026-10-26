@@ -25,7 +25,8 @@ def ready(conn, cfg, clock, messenger):
     repo_bulletins.replace_entries(conn, ctx.bulletin.id, {"must": stories[:1], "skim": stories[1:2], "rest": stories[2:]})
     keyboard = keyboard_to_json([[Button("Okudum", callback_data=f"r:{stories[0]}")]])
     repo_bulletins.replace_messages(conn, ctx.bulletin.id, [
-        {"section": "header", "body": "başlık"}, {"section": "must", "body": "bir", "keyboard": keyboard, "ref_id": stories[0]},
+        {"section": "header", "body": "başlık"}, {"section": "must", "body": "bir", "keyboard": keyboard, "ref_id": stories[0],
+                                                  "preview_url": "https://ornek.dev/bir"},
         {"section": "skim", "body": "göz at"}, {"section": "tools", "body": "araçlar"}, {"section": "closing", "body": "kapanış"}])
     repo_bulletins.set_stage(conn, ctx.bulletin, "composed")
     return ctx, stories
@@ -37,6 +38,8 @@ async def test_messages_go_in_order_with_interval(ready, conn, cfg, messenger, c
     assert [m.text for m in messenger.sent] == ["başlık", "bir", "göz at", "araçlar", "kapanış"]
     assert clock.sleeps == [1.0] * 4
     assert messenger.sent[1].keyboard[0][0].callback_data == f"r:{stories[0]}"
+    # Görsel önizleme yalnızca adresi verilen mesajda istenir.
+    assert [m.preview_url for m in messenger.sent] == [None, "https://ornek.dev/bir", None, None, None]
     rows = repo_bulletins.messages(conn, ctx.bulletin.id)
     assert [r["message_id"] for r in rows] == [m.message_id for m in messenger.sent] and all(r["sent_at"] for r in rows)
     assert ctx.bulletin.sent_at and ctx.bulletin.stats["messages_sent"] == 5

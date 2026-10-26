@@ -16,7 +16,7 @@ from haberajansi.weekly import run as weekly_run
 from tests.helpers import add_item
 from tests.unit.test_scheduler import at, owner  # noqa: F401
 
-CATEGORIES = ("model", "arac", "uygulama", "sektor")
+CATEGORIES = ("yapay_zeka", "yazilim", "guvenlik", "is_dunyasi")
 
 
 @pytest.fixture(autouse=True)
@@ -31,10 +31,10 @@ def week(conn, cfg, clock, fake_llm, owner):  # noqa: F811
     return conn
 
 
-def story(conn, n, *, score, category="model", tags=("rag",)):
+def story(conn, n, *, score, category="yapay_zeka", tags=("rag",)):
     item = add_item(conn, "simonwillison", hashlib.sha1(f"h{n}".encode()).hexdigest(), f"https://ornek.dev/{n}")
     sid = repo_stories.create(conn, conn.execute("SELECT * FROM items WHERE id=?", (item,)).fetchone())
-    repo_stories.save_triage(conn, sid, status="ok", is_ai=True, relevance=7, category=category, tags=list(tags),
+    repo_stories.save_triage(conn, sid, status="ok", is_tech=True, relevance=7, category=category, tags=list(tags),
                              title_tr=f"Haber {n}", one_liner_tr=f"Tek satır {n}.", actionable=False, fake=False)
     repo_stories.save_score(conn, sid, 0, score, {})
     return sid
@@ -72,8 +72,8 @@ async def test_top10_caps_category_and_marks_read(week, cfg, clock, messenger, f
     assert chosen == [*models[:4], *others[:6]] and off not in chosen               # aynı kategoriden en çok 4
     message = body(messenger, "<b>Haftanın 10'u</b>")
     lines = message.text.splitlines()[2:]
-    assert len(lines) == 10 and lines[0].startswith('1. · <a href="https://ornek.dev/0">Haber 0</a> <i>#rag · Model</i>')
-    assert lines[1].startswith("2. ✓ ") and all(" · <a" in line for i, line in enumerate(lines) if i != 1)
+    assert len(lines) == 10 and lines[0].startswith('1. · 🤖 <a href="https://ornek.dev/0">Haber 0</a> <i>Yapay zekâ</i>')
+    assert lines[1].startswith("2. ✓ ") and all(line.split(" ")[1] == "·" for i, line in enumerate(lines) if i != 1)
     buttons = [b for row in message.keyboard for b in row]
     assert [b.text for b in buttons] == ["1", "3", "4", "5", "6", "7", "8", "9", "10"]     # yalnızca okunmamışlar
     assert buttons[1].callback_data == f"r:{models[2]}"

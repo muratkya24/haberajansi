@@ -23,7 +23,7 @@ Plan 5 Ekim 2026'da yazıldı. O tarihte projede kod yoktu, yalnızca bu plan be
 
 ## 2. Ürün özeti
 
-haberajansi, yapay zekâ mühendisliğinde kendini geliştiren tek bir kullanıcı için çalışan kişisel bir Telegram botudur. Kaynakları kullanıcının yerine gezer, aynı haberi birleştirir, kullanıcıya göre sıralar, Türkçe özetler ve sabah tek bir bültenle getirir. Haftada bir de rapor gönderir: kaçırılanlar, yeni çıkan kaynaklar, modellerdeki değişiklikler ve o hafta ne öğrenilmesi gerektiği.
+haberajansi, teknoloji ve yazılım dünyasını takip eden, yapay zekâ mühendisliğinde de kendini geliştiren tek bir kullanıcı için çalışan kişisel bir Telegram botudur. 27 Ekim 2026'dan beri odak yalnızca yapay zekâ değil: dünyada önemli olan teknoloji, yazılım, güvenlik, donanım ve teknoloji şirketlerinin iş ve finans haberleri de gelir. Kaynakları kullanıcının yerine gezer, aynı haberi birleştirir, kullanıcıya göre sıralar, Türkçe özetler ve sabah tek bir bültenle getirir. Haftada bir de rapor gönderir: kaçırılanlar, yeni çıkan kaynaklar, modellerdeki değişiklikler ve o hafta ne öğrenilmesi gerektiği.
 
 Ayrıntı `docs/01-urun-ve-ozellikler.md` içindedir.
 
@@ -42,7 +42,9 @@ Bu kararlar kullanıcıyla konuşularak alındı. Değiştirmeden önce kullanı
 | Yedek modeller | Modelleri uygulayan oturum seçer (kullanıcı kararı, 5 Ekim 2026). Yedekler: `gemini-3.5-flash` ve `gemini-3.1-flash-lite`. Her rol ayrı bir model kullanır ki günlük kotalar birbirini tüketmesin |
 | Model uyarıları | Modelden yanıt alınamadığında kullanıcı haberdar edilir: kota dolması, zincirin tamamının düşmesi, ham bülten ve geçersiz anahtar için anında Telegram mesajı (tür başına günde en çok 1); yedeğe düşme yalnızca bülten başlığında not. Ücretli plana geçme kararını kullanıcı verir, uygulama veriyi ve tahmini maliyeti gösterir (bkz. `docs/04` bölüm 5.1) |
 | Bütçe | Hedef ayda 0 TL. Üst sınır ayda 300 TL, hiçbir koşulda 500 TL'yi geçmez |
-| Kaynaklar | 49 ücretsiz kaynak. Ücretli kaynak, X/Twitter ve Discord yok |
+| Konu ve sıralama | 27 Ekim 2026 (kullanıcı kararı): yalnızca yapay zekâ değil, teknoloji ve yazılım dünyasının en önemli haberleri. Model haberi "dünyada ne kadar önemli" diye puanlar; kaç kaynağın yazdığı (popülerlik) ağırlığı 0,4'ten 0,6'ya çıktı. Kategoriler: yapay zekâ, yazılım, güvenlik, donanım, şirketler ve piyasa, ürünler, düzenleme, bilim, görüş |
+| Kaynaklar | Ücretsiz kaynaklar, 27 Ekim 2026'dan beri 55 (Techmeme, The Verge, TechCrunch, Ars Technica tüm akış, The Register, BleepingComputer, Tom's Hardware, CNBC Teknoloji eklendi). Ücretli kaynak, X/Twitter ve Discord yok |
+| Bülten görünümü | 27 Ekim 2026 (kullanıcı kararı): başlıkta günün öne çıkanları, kategori simgeleri, kısa metin, ayrıntılar açılır alıntıda, "mutlaka oku" haberlerinde görselli bağlantı önizlemesi |
 | Çıktı dili | Türkçe. Yerleşik teknik terimler İngilizce kalır |
 | Hesaplar | Telegram botu ve API anahtarı uygulama bittikten sonra kullanıcı tarafından açılır |
 | Bülten saati | Varsayılan 08:00, haftalık rapor pazar 10:00. İkisi de Telegram'dan değişir |

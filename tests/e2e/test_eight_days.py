@@ -201,7 +201,7 @@ async def test_eight_days(world):
     # Ertesi gün deneme kaynağı da çekilir; okunanlar ve arşiv yerinde.
     world["blog"][9] = []
     ninth = await run_day(world, 9)
-    assert ninth.stats["sources"] == 48 and ninth.stats["sources_failed"] == 0
+    assert ninth.stats["sources"] == 53 and ninth.stats["sources_failed"] == 0
     assert len(repo_state.must_read_days(conn)) >= 6
     assert conn.execute("SELECT COUNT(*) FROM stories_fts").fetchone()[0] == \
         conn.execute("SELECT COUNT(*) FROM stories WHERE delivered_at IS NOT NULL").fetchone()[0] > 100

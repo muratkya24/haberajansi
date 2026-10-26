@@ -13,11 +13,18 @@ tags:
   - {key: vektor-vt,      label: Vektör veritabanı,    hint: "vector databases, embeddings storage"}
   - {key: cok-modlu,      label: Çok modlu,            hint: "vision, image, audio, video models"}
   - {key: ses,            label: Ses,                  hint: "speech-to-text, TTS, voice agents"}
-  - {key: guvenlik,       label: Güvenlik,             hint: "prompt injection, AI safety, security"}
-  - {key: donanim,        label: Donanım,              hint: "GPU, Apple Silicon, chips"}
+  - {key: guvenlik,       label: Güvenlik,             hint: "vulnerabilities, data leaks, breaches, malware, prompt injection, AI safety"}
+  - {key: donanim,        label: Donanım,              hint: "GPU, Nvidia, AMD, Intel, Apple Silicon, chips, semiconductors"}
   - {key: maliyet,        label: Fiyat ve maliyet,     hint: "API pricing, cost optimization, caching"}
   - {key: veri,           label: Veri,                 hint: "datasets, data pipelines, synthetic data"}
   - {key: python,         label: Python,               hint: "Python libraries and tooling for AI"}
   - {key: arastirma,      label: Araştırma,            hint: "papers, new methods"}
-  - {key: sektor,         label: Sektör,               hint: "companies, funding, policy, regulation"}
+  - {key: sektor,         label: Sektör,               hint: "companies, strategy, layoffs, policy, regulation"}
   - {key: kariyer,        label: Kariyer,              hint: "AI engineering career, learning, hiring"}
+  # 27 Ekim 2026: odak teknoloji ve yazılım dünyasına genişledi.
+  - {key: finans,         label: Finans ve piyasa,     hint: "earnings, stock market, funding, IPO, acquisitions"}
+  - {key: acik-kaynak,    label: Açık kaynak,          hint: "open source projects, licenses, maintainers"}
+  - {key: programlama-dili, label: Programlama dilleri, hint: "language and runtime releases: Python, Rust, Go, JavaScript, PHP, Java"}
+  - {key: web,            label: Web,                  hint: "web development, browsers, frontend and backend frameworks"}
+  - {key: bulut,          label: Bulut ve altyapı,     hint: "cloud, data centers, outages, infrastructure"}
+  - {key: mobil,          label: Mobil ve cihazlar,    hint: "iPhone, Android, Apple, Google, consumer devices"}

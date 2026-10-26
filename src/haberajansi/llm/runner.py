@@ -6,6 +6,7 @@ import sqlite3
 import time
 from typing import Any
 
+import httpx
 from pydantic import BaseModel, ValidationError
 
 from haberajansi import config as config_mod
@@ -138,8 +139,12 @@ async def _call_role(conn: sqlite3.Connection, cfg: Config, role: registry.Resol
             rate_retries += 1
             await timeutil.sleep(exc.retry_after if exc.retry_after is not None else limits.rate_limit_wait_s)
             continue
-        except (Transient, TimeoutError) as exc:
-            message = str(exc) or f"model {limits.call_timeout_s:.0f} saniyede yanıt vermedi"
+        except (Transient, TimeoutError, httpx.TransportError, ConnectionError) as exc:
+            # Bağlantı kopması (ReadError gibi) da geçicidir; SDK'lar bunu her zaman kendi hatasına çevirmiyor.
+            if isinstance(exc, (Transient, TimeoutError)):
+                message = str(exc) or f"model {limits.call_timeout_s:.0f} saniyede yanıt vermedi"
+            else:
+                message = f"bağlantı hatası: {type(exc).__name__}"
             record("transient", error=message, started=started)
             if transient_retries >= 1:
                 raise Transient(message) from None

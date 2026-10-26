@@ -165,3 +165,33 @@ def test_second_instance_cannot_take_lock(project):
     with InstanceLock() as again:
         assert not InstanceLock().acquire()
     again.release()                                                         # iki kez bırakmak sorun değil
+
+
+async def test_short_memory_feeds_are_polled_between_bulletins(conn, cfg, messenger, owner, runs, clock, monkeypatch):
+    """poll_hours seçeneği olan akışlar (Techmeme, The Verge) bültenler arasında ayrıca çekilir (27 Ekim 2026)."""
+    from haberajansi.db import repo_sources
+    from haberajansi.sources import orchestrate
+    from haberajansi.sources.sync import sync_sources
+
+    sync_sources(conn, cfg.sources)
+    fetched = []
+
+    async def fake_fetch(conn_, cfg_, window, *, sources=None, **kwargs):
+        fetched.append(sorted(s.key for s in sources))
+        for source in sources:
+            repo_sources.record_success(conn, source.id, etag=None, last_modified=None, last_item_at=None)
+
+    monkeypatch.setattr(orchestrate, "fetch_sources", fake_fetch)
+    scheduler = make(conn, cfg, messenger)
+    at(clock, 5, 2)                                                         # bülten saatinden önce
+    assert [s.key for s in jobs.poll_due(conn)] == ["techmeme", "theverge-ai"]
+    assert await _tick(scheduler) and fetched == [["techmeme", "theverge-ai"]] and runs == []
+    assert not await _tick(scheduler) and jobs.poll_due(conn) == []         # 3 saat dolmadan yeniden çekilmez
+    at(clock, 5, 5, 1)
+    assert await _tick(scheduler) and len(fetched) == 2
+    prefs.set_paused(conn, True)
+    at(clock, 5, 7)
+    assert jobs.poll_due(conn) == [] and not await _tick(scheduler)         # duraklatılmış bültende çekim de yok
+    prefs.set_paused(conn, False)
+    at(clock, 5, 8, 1)
+    assert await _tick(scheduler) and runs == ["2026-10-05"] and len(fetched) == 2   # bülten önce gelir

@@ -79,7 +79,8 @@ async def test_links_are_recorded_as_mentions(ctx):
     await digest.step_digest(ctx)
     rows = ctx.conn.execute("SELECT site_key, signal, strength FROM link_mentions").fetchall()
     sites = {r["site_key"] for r in rows}
-    assert {"testingcatalog.com", "cnbc.com", "epoch.ai"} <= sites
+    assert {"testingcatalog.com", "epoch.ai"} <= sites
+    assert "cnbc.com" not in sites                     # CNBC artık takip edilen kaynak: anması aday sayılmaz
     assert all(r["signal"] == "newsletter" and r["strength"] == 0.5 for r in rows)
 
 

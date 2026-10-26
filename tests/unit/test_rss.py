@@ -131,3 +131,33 @@ def test_release_title_uses_prerelease_tag(conn, cfg):
     assert release_title(source, "v0.40.0-rc4: MLX: version bump", base + "v0.40.0-rc4") == \
         "Claude Code 0.40.0-rc4: MLX: version bump"
     assert release_title(source, "v2.1.289") == "Claude Code 2.1.289"
+
+
+TECHMEME_FEED = """<?xml version="1.0"?><rss version="2.0"><channel><title>Techmeme</title>
+<item><title>Intel agrees to acquire quantum startup Classiq for $1B (Ian King/Bloomberg)</title>
+<link>https://www.techmeme.com/261026/p46#a261026p46</link>
+<description><![CDATA[<A HREF="https://www.bloomberg.com/news/articles/2026-10-26/intel-classiq"><IMG SRC="http://www.techmeme.com/261026/i46.jpg"></A>
+<P><A HREF="https://www.techmeme.com/261026/p46#a261026p46" TITLE="Techmeme permalink">#</A> Ian King / Bloomberg:<BR>
+Intel agrees to acquire quantum startup Classiq</P>]]></description>
+<pubDate>Mon, 26 Oct 2026 17:10:00 -0400</pubDate><guid>https://www.techmeme.com/261026/p46#a261026p46</guid></item>
+<item><title>Some headline without outside link (Techmeme)</title>
+<link>https://www.techmeme.com/261026/p47#a261026p47</link><description>yalnızca metin</description>
+<pubDate>Mon, 26 Oct 2026 17:20:00 -0400</pubDate></item>
+</channel></rss>""".encode()
+
+
+def test_aggregator_original_link_and_byline(sources, cfg):
+    """Techmeme: haber asıl adresiyle kaydedilir, Techmeme sayfası tartışma bağlantısı olur, yazar notu atılır."""
+    source = sources("techmeme")
+    assert source.options == {"poll_hours": 3, "original_link": True, "strip_byline": True}
+    first, second = parse_feed(TECHMEME_FEED, source, cfg.settings)
+    assert first.title == "Intel agrees to acquire quantum startup Classiq for $1B"
+    assert first.url == "https://www.bloomberg.com/news/articles/2026-10-26/intel-classiq"
+    assert first.discussion_url == "https://www.techmeme.com/261026/p46#a261026p46"
+    assert first.external_id == "https://www.techmeme.com/261026/p46#a261026p46"
+    # Dış bağlantı yoksa akışın kendi bağlantısı kalır.
+    assert second.url == "https://www.techmeme.com/261026/p47#a261026p47" and second.discussion_url is None
+    assert second.title == "Some headline without outside link"
+    # Seçenekler yalnızca açıkça verilen kaynakta çalışır.
+    plain = parse_feed(TECHMEME_FEED, sources("theverge-ai"), cfg.settings)[0]
+    assert plain.url.startswith("https://www.techmeme.com/") and plain.title.endswith("(Ian King/Bloomberg)")

@@ -24,13 +24,13 @@ def _edit(path: Path, fn):
 
 def test_real_files_load(cfg_dir):
     cfg = config.load(cfg_dir)
-    assert len(cfg.sources) == 50
-    assert sum(1 for s in cfg.sources if s.schedule == "daily") == 47
+    assert len(cfg.sources) == 55
+    assert sum(1 for s in cfg.sources if s.schedule == "daily") == 52
     assert cfg.settings.bulletin.time == "08:00"
     assert cfg.settings.fetch.reddit_min_interval_s == 65
     assert "openai" in cfg.settings.models_status.providers
     assert cfg.models.tasks["brief"] == "kaliteli"
-    assert len(cfg.tags) == 22
+    assert len(cfg.tags) == 28
     assert "MacBook Air M4" in cfg.profile
 
 

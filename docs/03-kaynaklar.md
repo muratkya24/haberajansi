@@ -4,7 +4,7 @@ Bu belge kaynak listesinin tamamını ve her kaynak türünün nasıl çekilece�
 
 ## 1. `config/sources.yaml`
 
-Bu içerik adım 1.2'de dosyaya aynen yazılır. 50 kaynak: 47'si günlük, 3'ü haftalık. (Plan 49 kaynakla yazıldı; Google DeepMind adım 0.4'te, S3 denemesi geçince eklendi. Diğer belgelerdeki 49 ve 46 sayıları bu yüzden 50 ve 47 olarak okunur.)
+Bu içerik adım 1.2'de dosyaya aynen yazılır. 27 Ekim 2026'dan beri 55 kaynak: 52'si günlük, 3'ü haftalık (kullanıcı kararıyla odak teknoloji ve yazılım dünyasına genişledi; bkz. `ILERLEME.md` sapmalar). Önceki durum: 50 kaynak, 47'si günlük. (Plan 49 kaynakla yazıldı; Google DeepMind adım 0.4'te, S3 denemesi geçince eklendi. Diğer belgelerdeki 49 ve 46 sayıları bu yüzden 50 ve 47 olarak okunur.)
 
 Alanlar: `key` (benzersiz kısa ad), `name`, `kind`, `category`, `url`, `lang` (varsayılan `en`), `weight` (varsayılan 1.0), `schedule` (varsayılan `daily`), `options`.
 
@@ -27,51 +27,65 @@ sources:
      url: "https://magazine.sebastianraschka.com/feed"}
 
   # --- Geliştirici blogları (9) ---
-  - {key: simonwillison, name: Simon Willison, kind: rss, category: blog, weight: 1.2,
+  - {key: simonwillison, name: Simon Willison, kind: rss, category: blog,
      url: "https://simonwillison.net/atom/everything/"}
-  - {key: raschka, name: Sebastian Raschka, kind: rss, category: blog, weight: 1.1,
+  - {key: raschka, name: Sebastian Raschka, kind: rss, category: blog,
      url: "https://sebastianraschka.com/rss_feed.xml"}
-  - {key: hamel, name: Hamel Husain, kind: rss, category: blog, weight: 1.1,
+  - {key: hamel, name: Hamel Husain, kind: rss, category: blog,
      url: "https://hamel.dev/index.xml"}
-  - {key: seangoedecke, name: Sean Goedecke, kind: rss, category: blog, weight: 1.1,
+  - {key: seangoedecke, name: Sean Goedecke, kind: rss, category: blog,
      url: "https://www.seangoedecke.com/rss.xml"}
-  - {key: arminronacher, name: Armin Ronacher, kind: rss, category: blog, weight: 1.1,
+  - {key: arminronacher, name: Armin Ronacher, kind: rss, category: blog,
      url: "https://lucumr.pocoo.org/feed.atom"}
-  - {key: thorstenball, name: Thorsten Ball, kind: rss, category: blog, weight: 1.1,
+  - {key: thorstenball, name: Thorsten Ball, kind: rss, category: blog,
      url: "https://registerspill.thorstenball.com/feed"}
-  - {key: eugeneyan, name: Eugene Yan, kind: rss, category: blog, weight: 1.1,
+  - {key: eugeneyan, name: Eugene Yan, kind: rss, category: blog,
      url: "https://eugeneyan.com/rss/", options: {sparse: true}}
-  - {key: lilianweng, name: Lilian Weng, kind: rss, category: blog, weight: 1.1,
+  - {key: lilianweng, name: Lilian Weng, kind: rss, category: blog,
      url: "https://lilianweng.github.io/index.xml", options: {sparse: true}}
-  - {key: karpathy, name: Andrej Karpathy, kind: rss, category: blog, weight: 1.2,
+  - {key: karpathy, name: Andrej Karpathy, kind: rss, category: blog,
      url: "https://karpathy.bearblog.dev/feed/", options: {sparse: true}}
 
   # --- Resmî bloglar (8) ---
-  - {key: openai-news, name: OpenAI, kind: rss, category: resmi, weight: 1.1,
+  - {key: openai-news, name: OpenAI, kind: rss, category: resmi,
      url: "https://openai.com/news/rss.xml"}
-  - {key: google-ai, name: Google AI, kind: rss, category: resmi, weight: 1.1,
+  - {key: google-ai, name: Google AI, kind: rss, category: resmi,
      url: "https://blog.google/technology/ai/rss/"}
-  - {key: huggingface-blog, name: Hugging Face, kind: rss, category: resmi, weight: 1.1,
+  - {key: huggingface-blog, name: Hugging Face, kind: rss, category: resmi,
      url: "https://huggingface.co/blog/feed.xml"}
-  - {key: mistral, name: Mistral, kind: rss, category: resmi, weight: 1.1,
+  - {key: mistral, name: Mistral, kind: rss, category: resmi,
      url: "https://mistral.ai/rss.xml"}
-  - {key: ollama-blog, name: Ollama, kind: rss, category: resmi, weight: 1.1,
+  - {key: ollama-blog, name: Ollama, kind: rss, category: resmi,
      url: "https://ollama.com/blog/rss.xml"}
   - {key: langchain-blog, name: LangChain, kind: rss, category: resmi, weight: 1.0,
      url: "https://blog.langchain.com/rss.xml"}
-  - {key: deepmind, name: Google DeepMind, kind: rss, category: resmi, weight: 1.1,
+  - {key: deepmind, name: Google DeepMind, kind: rss, category: resmi,
      url: "https://deepmind.google/blog/rss.xml"}
-  - {key: anthropic, name: Anthropic, kind: sitemap, category: resmi, weight: 1.1,
+  - {key: anthropic, name: Anthropic, kind: sitemap, category: resmi,
      url: "https://www.anthropic.com/sitemap.xml",
      options: {include: ["/news/", "/engineering/"]}}
 
-  # --- Haber siteleri (4) ---
-  - {key: techcrunch-ai, name: TechCrunch AI, kind: rss, category: haber, weight: 0.8,
-     url: "https://techcrunch.com/category/artificial-intelligence/feed/"}
-  - {key: theverge-ai, name: The Verge AI, kind: rss, category: haber, weight: 0.8,
-     url: "https://www.theverge.com/rss/ai-artificial-intelligence/index.xml"}
-  - {key: arstechnica-ai, name: Ars Technica AI, kind: rss, category: haber, weight: 0.9,
-     url: "https://arstechnica.com/ai/feed/"}
+  # --- Haber siteleri (10) ---
+  # 27 Ekim 2026: odak teknoloji ve yazılım dünyasına genişledi. TechCrunch, The Verge ve Ars Technica
+  # yalnızca yapay zekâ kategorisinden tüm akışa geçti; anahtarlar geçmiş kayıtlar için aynı kaldı.
+  # poll_hours: akış yalnızca son birkaç saati tutuyor, bültenler arasında bu kadar saatte bir ayrıca çekilir.
+  - {key: techmeme, name: Techmeme, kind: rss, category: haber, weight: 1.2,
+     url: "https://www.techmeme.com/feed.xml",
+     options: {poll_hours: 3, original_link: true, strip_byline: true}}
+  - {key: techcrunch-ai, name: TechCrunch, kind: rss, category: haber,
+     url: "https://techcrunch.com/feed/"}
+  - {key: theverge-ai, name: The Verge, kind: rss, category: haber,
+     url: "https://www.theverge.com/rss/index.xml", options: {poll_hours: 3}}
+  - {key: arstechnica-ai, name: Ars Technica, kind: rss, category: haber,
+     url: "https://feeds.arstechnica.com/arstechnica/index"}
+  - {key: theregister, name: The Register, kind: rss, category: haber,
+     url: "https://www.theregister.com/headlines.atom"}
+  - {key: bleepingcomputer, name: BleepingComputer, kind: rss, category: haber,
+     url: "https://www.bleepingcomputer.com/feed/"}
+  - {key: tomshardware, name: Tom's Hardware, kind: rss, category: haber, weight: 0.9,
+     url: "https://www.tomshardware.com/feeds/all"}
+  - {key: cnbc-tech, name: CNBC Teknoloji, kind: rss, category: haber,
+     url: "https://www.cnbc.com/id/19854910/device/rss/rss.html"}
   - {key: mittr-ai, name: MIT Technology Review AI, kind: rss, category: haber, weight: 0.9,
      url: "https://www.technologyreview.com/topic/artificial-intelligence/feed"}
 
@@ -79,8 +93,8 @@ sources:
   - {key: murat-karakaya, name: Murat Karakaya Akademi, kind: youtube, category: turkce, lang: tr,
      url: "https://www.youtube.com/feeds/videos.xml?channel_id=UCrCxCxTFL2ytaDrDYrN4_eA",
      options: {channel_id: UCrCxCxTFL2ytaDrDYrN4_eA}}
-  - {key: webrazzi-yz, name: Webrazzi Yapay Zekâ, kind: rss, category: turkce, lang: tr, weight: 0.9,
-     url: "https://webrazzi.com/kategori/yapay-zeka/feed/"}
+  - {key: webrazzi-yz, name: Webrazzi, kind: rss, category: turkce, lang: tr,
+     url: "https://webrazzi.com/feed/"}
 
   # --- Topluluklar (5) ---
   - {key: reddit-localllama, name: r/LocalLLaMA, kind: reddit, category: topluluk,
@@ -169,6 +183,9 @@ Her çekici `list[RawItem]` döndürür. `RawItem` alanları: `external_id`, `ki
 - `content_html`: `content` ya da `content:encoded` varsa. Arındırılmış hali 1.200 karakteri geçiyorsa `content_text` olarak yazılır ve `content_status='ok'` olur, böylece sayfa ayrıca çekilmez.
 - `options.release: true` ise `kind='release'`. Başlık "depo adı + sürüm" biçimine getirilir.
 - `options.digest: true` ise `kind='digest'`. Bu maddeler bölüm 6'daki ayıklamaya girer.
+- `options.original_link: true` (toplayıcı akışlar, Techmeme): özetteki ilk dış bağlantı haberin adresi olur, akışın kendi bağlantısı `discussion_url` olur.
+- `options.strip_byline: true`: başlık sonundaki "(Yazar/Yayın)" notu atılır.
+- `options.poll_hours: N`: akış yalnızca son birkaç saati tutuyorsa (Techmeme, The Verge) zamanlayıcı kaynağı bültenler arasında N saatte bir ayrıca çeker. Çekilen maddeler bir sonraki bültenin penceresine girer. Mac uykudayken bu çekim de yapılmaz.
 - Diğerleri `kind='article'`.
 
 ### 2.2 `reddit`
@@ -189,7 +206,7 @@ Her çekici `list[RawItem]` döndürür. `RawItem` alanları: `external_id`, `ki
 
 - Adres: `https://hn.algolia.com/api/v1/search_by_date?tags=story&numericFilters=created_at_i>{ts},points>={min}&hitsPerPage=200`. `ts` şimdi eksi 48 saattir, `min` 30'dur.
 - 48 saatlik geri bakışın nedeni: yeni gönderilen hikâye henüz puan toplamamış olabilir. Ertesi gün eşiği geçince yakalanır. Zaten kayıtlı hikâyelerin puanı güncellenir.
-- Ön elek: başlık aşağıdaki desene uyuyorsa ya da adresin sitesi takip edilen bir kaynağa aitse hikâye alınır. Uymayanlar kaydedilmez. Kesin karar değerlendirme aşamasında modelindir (`is_ai`).
+- Ön elek: başlık aşağıdaki desene uyuyorsa ya da adresin sitesi takip edilen bir kaynağa aitse hikâye alınır. 27 Ekim 2026'dan beri desene uymayan teknoloji haberleri de puanı `hn_min_points_general` (150) değerini geçince alınır. Kalanlar kaydedilmez. Kesin karar değerlendirme aşamasında modelindir (`is_tech`).
 
 ```
 \b(AI|A\.I\.|LLMs?|GPT|Claude|Gemini|OpenAI|Anthropic|DeepSeek|Mistral|Llama|Qwen|agents?|agentic|RAG|

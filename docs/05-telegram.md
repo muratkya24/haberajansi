@@ -42,66 +42,78 @@ Mesajlar şu sırayla gönderilir. Köşeli parantez içindekiler düğmedir. Bi
 
 ### 3.1 Başlık
 
+27 Ekim 2026'da kullanıcının isteğiyle bültenin görünümü yenilendi: başlıkta günün öne çıkanları listesi, her haberin önünde kategori simgesi, ayrıntılar açılır alıntıda, `#etiket` satırları yok.
+
 ```
-<b>Günaydın · 5 Ekim Pazartesi</b>
-Okuma süresi yaklaşık 4 dk · 118 madde tarandı, 96 haber
-Odak: #docker #rag
-<i>Not: 2 kaynak 3 gündür yanıt vermiyor (TechCrunch AI, Lobsters).</i>
+☀️ <b>Günaydın · 5 Ekim Pazartesi</b>
+<i>Okuma süresi yaklaşık 4 dk · 118 madde tarandı, 96 haber</i>
+
+📌 <b>Bugünün öne çıkanları</b>
+1. 🔐 PHP'de kritik güvenlik açığı
+2. 🖥️ Nvidia yeni ekran kartını tanıttı
+3. 🤖 Yeni açık model X yayınlandı
+
+🎯 Odak: Docker, RAG
+
+<i>Not: 2 kaynak 3 gündür yanıt vermiyor (TechCrunch, Lobsters).</i>
 ```
 
-- Saate göre selam: 12:00'ye kadar "Günaydın", 18:00'e kadar "İyi günler", sonra "İyi akşamlar".
-- "Odak" satırı yalnızca odak etiketi varsa çıkar.
-- Pencere 36 saati geçtiyse ikinci satırın altına: "Son bülten 3 gün önceydi, bu bülten 2-5 Ekim arasını kapsıyor."
-- "Mutlaka oku" boşsa: "Bugün sakin. Mutlaka okunması gereken bir şey yok."
+- Saate göre selam ve simge: 12:00'ye kadar "☀️ Günaydın", 18:00'e kadar "🌤️ İyi günler", sonra "🌙 İyi akşamlar".
+- "Bugünün öne çıkanları" "mutlaka oku" haberlerinin başlıklarıdır; "mutlaka oku" boşsa yerine: "Bugün sakin. Mutlaka okunması gereken bir şey yok."
+- "Odak" satırı yalnızca odak etiketi varsa çıkar; etiketlerin adları yazılır.
+- Pencere 36 saati geçtiyse ikinci satırın altına italik: "Son bülten 3 gün önceydi, bu bülten 2-5 Ekim arasını kapsıyor."
 - Notlar `bulletins.notices` listesinden gelir, her biri italik bir satırdır.
 - Model notları da buraya girer: "Bugün 2 iş yedek modelle yapıldı (gemini-3.5-flash).", "Topluluk özeti yazılamadı: modeller yanıt vermedi.", "gemini-3.8-flash günlük kotası doldu, bugün kısa."
 
 ### 3.2 Mutlaka oku (haber başına bir mesaj, en çok 3)
 
 ```
-<b>1 · Yeni açık model X yayınlandı</b>
-#yerel-model · model · 5 kaynak · 4 dk
+[haberin görseli: bağlantı önizlemesi, mesajın üstünde]
+🔐 <b>1 · PHP'de kritik güvenlik açığı</b>
+<i>Güvenlik · 5 kaynak · 4 dk okuma</i>
 
-<b>Ne çıktı:</b> ...
-<b>Neden önemli:</b> ...
-<b>Dikkat:</b> ...
-<b>Topluluk:</b> ... <i>(Hacker News, 212 yorum)</i>
-<i>Terim</i> · <b>quantization</b>: ...
+Ne olduğu (brief.ne_cikti).
 
-Kaynak: Simon Willison
+👉 <b>Neden önemli:</b> ...
+
+<blockquote expandable>⚠️ <b>Dikkat:</b> ...
+💬 <b>Topluluk</b> <i>(Hacker News, 212 yorum)</i>: ...
+📖 <b>RCE</b>: ...</blockquote>
+<i>Kaynak: Ars Technica</i>
 [Aç ↗] [Tartışma ↗]
 [Okudum] [👍] [👎]
 ```
 
-- İkinci satır: en çok 2 etiket, kategori adı, kaynak sayısı (1 ise yazılmaz), okuma süresi.
-- "Dikkat", "Topluluk" ve "Terim" satırları yalnızca içerik varsa çıkar.
+- Mesaj haberin adresiyle büyük görselli bağlantı önizlemesi taşır (`bulletin_messages.preview_url`, Telegram `link_preview_options`: `prefer_large_media`, `show_above_text`). Diğer mesajlarda önizleme kapalıdır.
+- İkinci satır: kategori adı, kaynak sayısı (1 ise yazılmaz), okuma süresi.
+- "Dikkat", "Topluluk" ve terimler açılır alıntıdadır (`<blockquote expandable>`); ilk satırlar görünür, gerisi dokununca açılır. Hiçbiri yoksa alıntı çıkmaz.
 - Tam metin okunamadıysa "Dikkat" satırının yerine ya da yanına: "Tam metni okuyamadım, özet başlık ve akış özetine dayanıyor."
 - "Yeniden yükseldi" durumunda başlığın altına italik: "Dün geri kalanlar arasındaydı, bugün öne çıktı."
 - Özet yazılamadıysa gövde tek satırlık özettir ve italik not: "Ayrıntılı özet yazılamadı."
 - [Aç ↗] ana kaynağın adresine, [Tartışma ↗] varsa tartışma adresine giden bağlantı düğmeleridir.
 
-Kategori adları: `model` Model, `arac` Araç, `uygulama` Uygulama, `arastirma` Araştırma, `sektor` Sektör, `gorus` Görüş, `topluluk` Topluluk, `diger` Diğer.
+Kategoriler (anahtar, ad, simge): `yapay_zeka` Yapay zekâ 🤖, `yazilim` Yazılım 💻, `guvenlik` Güvenlik 🔐, `donanim` Donanım 🖥️, `is_dunyasi` Şirketler ve piyasa 💰, `urun` Ürünler 📱, `duzenleme` Hukuk ve düzenleme ⚖️, `bilim` Bilim 🔭, `gorus` Görüş 💬, `diger` Diğer 📰. 27 Ekim 2026'dan önceki kategoriler gösterilirken yeni karşılıklarına çevrilir (`model`, `arac`, `uygulama`, `arastirma` → Yapay zekâ; `sektor` → Şirketler ve piyasa; `topluluk` → Diğer).
 
 ### 3.3 Göz at (tek mesaj, en çok 7 haber)
 
 ```
-<b>Göz at</b>
+⚡ <b>Göz at</b>
 
-4. <a href="...">RAG için yeni parçalama yöntemi</a>
-   Uzun belgelerde bağlamı koruyan bir bölme tekniği. <i>#rag · Uygulama · 2 kaynak</i>
+💰 <b>4.</b> <a href="...">Meta yapay zekâ için hisse satıyor</a>
+Tek cümlelik özet.
 
-5. ...
+💻 <b>5.</b> ...
 
 [4] [5] [6] [7]
 [8] [9] [10]
 ```
 
-Numaralar "mutlaka oku"dan devam eder. Numaralı düğmeler o haberi okundu olarak işaretler. İşaretlenen düğmenin metni `4 ✓` olur.
+Numaralar "mutlaka oku"dan devam eder. Numaralı düğmeler o haberi okundu olarak işaretler. İşaretlenen düğmenin metni `4 ✓` olur. Mesaj sığmazsa sondan başlayarak tek cümlelik özetler atılır.
 
 ### 3.4 Odağın (yalnızca odak etiketi varken)
 
 ```
-<b>Odağın: #docker</b>
+🎯 <b>Odağın: Docker</b>
 
 • <a href="...">Başlık</a> <i>Kaynak</i>
 • ...
@@ -112,9 +124,9 @@ Numaralar "mutlaka oku"dan devam eder. Numaralı düğmeler o haberi okundu olar
 ### 3.5 Günün videosu
 
 ```
-<b>Günün videosu</b>
+🎬 <b>Günün videosu</b>
 <b>Üretimde RAG: neler yanlış gidiyor</b>
-AI Engineer · 38 dk · Seviye: orta
+<i>AI Engineer · 38 dk · Seviye: orta</i>
 
 Bir destek ekibinin RAG sistemini nasıl ölçtüğünü anlatıyor.
 
@@ -124,7 +136,10 @@ Bir destek ekibinin RAG sistemini nasıl ölçtüğünü anlatıyor.
 • ...
 
 <b>Şuradan izle:</b> <a href="https://youtu.be/ID?t=1100">18:20</a> · ...
-Bölümler: 00:00 Giriş · 04:10 Veri hazırlığı · 18:20 Ölçüm
+<blockquote expandable><b>Bölümler</b>
+00:00 Giriş
+04:10 Veri hazırlığı
+18:20 Ölçüm</blockquote>
 [Aç ↗] [İzledim] [👍] [👎]
 ```
 
@@ -135,7 +150,7 @@ Bölümler: 00:00 Giriş · 04:10 Veri hazırlığı · 18:20 Ölçüm
 ### 3.6 Bunu dene
 
 ```
-<b>Bunu dene · 15 dk</b>
+🧪 <b>Bunu dene · 15 dk</b>
 <b>Yeni modeli kendi Mac'inde çalıştır</b>
 İlgili haber: Yeni açık model X yayınlandı
 
@@ -154,7 +169,7 @@ Ne öğrenirsin: ...
 ### 3.7 Araçlar
 
 ```
-<b>Araçlar</b>
+🛠️ <b>Araçlar</b>
 • <a href="...">Claude Code 2.1.290</a>: ...
 • <a href="...">Ollama 0.14.2</a>: ...
 ```
@@ -164,18 +179,18 @@ En çok 3 satır. Düğme yok.
 ### 3.8 Kapanış
 
 ```
-Geri kalan 58 haber, 6 video ve 4 bülten sayısı aşağıda.
+📚 Geri kalan 58 haber, 6 video ve 4 bülten sayısı aşağıda.
 [Tümünü göster] [Konu dışı (12)]
 ```
 
-- [Tümünü göster] ayrı bir mesaj açar: kategoriye göre gruplu, sayfa başına 25 satır. Grup sırası: Model, Araç, Uygulama, Araştırma, Sektör, Görüş, Topluluk, Diğer, Videolar, Bültenler. Satır biçimi: `• <a href>başlık</a> <i>kaynak</i>`. Altında [◀ Önceki] [2/3] [Sonraki ▶]. Sayfa değişince aynı mesaj düzenlenir.
-- [Konu dışı (N)] modelin yapay zekâ ile ilgisiz saydığı haberleri aynı sayfalı biçimde gösterir. N sıfırsa düğme çıkmaz.
+- [Tümünü göster] ayrı bir mesaj açar: kategoriye göre gruplu, sayfa başına 25 satır. Grup sırası bölüm 3.2'deki kategori sırasıdır (simgeleriyle), ardından 🎬 Videolar ve 📨 Bültenler. Satır biçimi: `• <a href>başlık</a> <i>kaynak</i>`. Altında [◀ Önceki] [2/3] [Sonraki ▶]. Sayfa değişince aynı mesaj düzenlenir.
+- [Konu dışı (N)] modelin teknolojiyle ilgisiz saydığı haberleri (`is_tech`; 27 Ekim 2026'ya kadar yapay zekâ ile ilgisiz sayılanlar) aynı sayfalı biçimde gösterir. N sıfırsa düğme çıkmaz.
 - Hiçbir haber iki listede birden görünmez. Üst kademeler, odak, video ve araçlar bölümünde gösterilenler "Tümünü göster" toplamına dahildir ama o listede tekrar edilmez. Kapanış satırındaki sayı yalnızca listede kalanları sayar.
 
 ### 3.9 Ham bülten (model yokken)
 
 ```
-<b>Günaydın · 5 Ekim Pazartesi</b>
+☀️ <b>Günaydın · 5 Ekim Pazartesi</b>
 <i>Dil modeli şu an kullanılamıyor (neden). Bugünkü bülten özetsiz, başlıklar popülerliğe göre sıralı.</i>
 
 1. <a href="...">Özgün başlık</a> <i>Kaynak · 4 kaynak</i>
@@ -201,8 +216,8 @@ Model sağlığı: 182 çağrı, 6'sı yedek modelle, kota 1 gün doldu.
 ```
 <b>Haftanın 10'u</b>
 
-1. ✓ <a href="...">Başlık</a> <i>#etiket · Model</i>
-2. · <a href="...">Başlık</a> <i>#etiket · Araç</i>
+1. ✓ 🔐 <a href="...">Başlık</a> <i>Güvenlik</i>
+2. · 🤖 <a href="...">Başlık</a> <i>Yapay zekâ</i>
 ...
 [2] [5] [6] [9]
 ```

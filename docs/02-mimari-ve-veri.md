@@ -177,7 +177,7 @@ CREATE TABLE stories (
   title TEXT NOT NULL,
   kind TEXT NOT NULL,               -- article|post|video|release|paper|digest
   triage_status TEXT NOT NULL DEFAULT 'pending',  -- pending|ok|failed
-  is_ai INTEGER,
+  is_tech INTEGER,                  -- 005 göçünde is_ai adı değişti (teknoloji haberi mi)
   relevance REAL,
   category TEXT,
   tags TEXT,                        -- JSON liste
@@ -263,6 +263,7 @@ CREATE TABLE bulletin_messages (   -- gönderim kuyruğu (outbox)
   ref_id INTEGER,                   -- story, try_task ya da learning_path kimliği
   body TEXT NOT NULL,               -- HTML
   keyboard TEXT,                    -- JSON
+  preview_url TEXT,                 -- 005: görselli bağlantı önizlemesinin adresi (mutlaka oku)
   message_id INTEGER,               -- Telegram mesaj kimliği, gönderilince dolar
   sent_at TEXT,
   UNIQUE (bulletin_id, seq)

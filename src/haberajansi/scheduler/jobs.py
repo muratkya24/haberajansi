@@ -9,6 +9,7 @@ from haberajansi.bot import guard, render
 from haberajansi.bot.messenger import Messenger
 from haberajansi.config import Config
 from haberajansi.db import repo_bulletins, repo_misc, repo_state
+from haberajansi.db.repo_sources import Source
 from haberajansi.personalization import feedback
 
 logger = log.get("scheduler")
@@ -49,6 +50,28 @@ def weekly_due(conn: sqlite3.Connection, cfg: Config, *, dry_run: bool = False) 
     from haberajansi.weekly import run as weekly_run
 
     return weekly_run.due(conn, cfg, dry_run=dry_run)
+
+
+def poll_due(conn: sqlite3.Connection, now: datetime | None = None) -> list[Source]:
+    """Bültenler arasında ayrıca çekilecek kaynaklar (sources.yaml, options.poll_hours).
+
+    Bu akışlar yalnızca son birkaç saati tutar; günde bir çekim haberlerin çoğunu kaçırır. Çekilen
+    maddeler bir sonraki bültenin penceresine girer. Bülten duraklatıldıysa çekim de yapılmaz.
+    """
+    from haberajansi.sources import orchestrate
+
+    if prefs.is_paused(conn):
+        return []
+    now = now or timeutil.now()
+    due = []
+    for source in orchestrate.select_sources(conn):
+        hours = source.options.get("poll_hours")
+        if not hours:
+            continue
+        last = timeutil.parse_iso(source.last_fetch_at)
+        if last is None or (now - last).total_seconds() >= float(hours) * 3600:
+            due.append(source)
+    return due
 
 
 def run_maintenance(conn: sqlite3.Connection, cfg: Config) -> list[str]:

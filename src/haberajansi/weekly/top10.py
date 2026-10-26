@@ -11,6 +11,7 @@ from haberajansi.bot import keyboards, render
 from haberajansi.db import repo_bulletins, repo_state, repo_stories
 from haberajansi.llm.base import LLMError
 from haberajansi.llm.runner import run_task
+from haberajansi.llm.schemas import normalize_category
 from haberajansi.personalization import tags
 from haberajansi.pipeline import compose
 from haberajansi.pipeline.run import RunContext
@@ -45,7 +46,7 @@ def select(stories: Sequence[sqlite3.Row], count: int, category_cap: int) -> lis
     chosen: list[int] = []
     per_category: Counter[str] = Counter()
     for story in stories:
-        category = story["category"] or "diger"
+        category = normalize_category(story["category"])
         if per_category[category] >= category_cap:
             continue
         chosen.append(story["id"])

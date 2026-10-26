@@ -23,7 +23,7 @@ def test_backup_is_a_consistent_openable_copy(conn, cfg, clock, project):
     try:
         assert copy.execute("PRAGMA integrity_check").fetchone()[0] == "ok"
         assert copy.execute("SELECT title FROM items").fetchone()[0] == "Yedeklenecek madde"
-        assert copy.execute("SELECT COUNT(*) FROM sources").fetchone()[0] == 50
+        assert copy.execute("SELECT COUNT(*) FROM sources").fetchone()[0] == 55
         assert copy.execute("SELECT COUNT(*) FROM settings WHERE key='yarim'").fetchone()[0] == 0
         assert copy.execute("SELECT COUNT(*) FROM stories_fts").fetchone()[0] == 0          # FTS tablosu da kopyada
     finally:

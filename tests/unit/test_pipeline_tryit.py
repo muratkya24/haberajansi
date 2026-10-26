@@ -25,7 +25,7 @@ def add_story(ctx, n, *, score, actionable=True, category="arac"):
     item = add_item(ctx.conn, "simonwillison", hashlib.sha1(f"b{n}".encode()).hexdigest(), text=FULL)
     cluster.attach_items(ctx)
     story = story_of(ctx.conn, item)
-    repo_stories.save_triage(ctx.conn, story, status="ok", is_ai=True, relevance=8, category=category, tags=[],
+    repo_stories.save_triage(ctx.conn, story, status="ok", is_tech=True, relevance=8, category=category, tags=[],
                              title_tr=f"Haber {n}", one_liner_tr="Tek cümle.", actionable=actionable, fake=False)
     repo_stories.save_score(ctx.conn, story, 0, score, {})
     return story

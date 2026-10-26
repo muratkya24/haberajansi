@@ -163,10 +163,26 @@ def test_followed_site_keys(conn, cfg):
 def test_cli_lists_sources(project, capsys):
     assert cli.main(["kaynaklar", "liste"]) == 0
     out = capsys.readouterr().out
-    assert "simonwillison" in out and "50 kaynak." in out
+    assert "simonwillison" in out and "55 kaynak." in out
 
 
 def test_items_keep_source_language(conn, cfg):
     sync_sources(conn, cfg.sources)
     source = repo_sources.get_by_key(conn, "webrazzi-yz")
     assert source.lang == "tr" and repo_items.known_external_ids(conn, source.id) == set()
+
+
+def test_registry_loads_every_fetcher_even_if_one_was_imported_first(monkeypatch):
+    """Yalnızca RSS çekicisi başka yoldan içe aktarılmışken diğer türler de bulunur."""
+    import sys
+
+    from haberajansi import sources as package
+    from haberajansi.sources import registry, rss
+
+    for name in ("hackernews", "hf_papers", "reddit", "sitemap", "youtube"):
+        monkeypatch.delitem(sys.modules, f"haberajansi.sources.{name}")
+        monkeypatch.delattr(package, name)
+    monkeypatch.setattr(registry, "_FACTORIES", {"rss": rss.RssFetcher})
+    monkeypatch.setattr(registry, "_instances", {})
+    assert registry.get_fetcher("reddit") is not None and registry.get_fetcher("hackernews") is not None
+    assert {"rss", "reddit", "hackernews", "youtube", "sitemap", "hf_papers"} <= set(registry.kinds())

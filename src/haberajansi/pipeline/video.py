@@ -190,7 +190,7 @@ def candidates(conn: sqlite3.Connection, bulletin_id: int, min_relevance: float)
     sections = repo_bulletins.entries(conn, bulletin_id)
     ids = [*sections.get(SECTION, []), *sections.get("rest", [])]
     stories = [s for s in repo_stories.get_many(conn, ids).values()
-               if s["kind"] == "video" and s["is_ai"] != 0 and (s["relevance"] or 0) >= min_relevance]
+               if s["kind"] == "video" and s["is_tech"] != 0 and (s["relevance"] or 0) >= min_relevance]
     result = []
     for story in sorted(stories, key=lambda s: (-(s["score"] or 0), s["id"])):
         items = repo_stories.items_of(conn, story["id"])

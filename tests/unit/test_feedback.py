@@ -20,7 +20,7 @@ def _story(run_ctx, title, tags, source="simonwillison"):
     item = add_item(run_ctx.conn, source, title)
     cluster.attach_items(run_ctx)
     story = story_of(run_ctx.conn, item)
-    repo_stories.save_triage(run_ctx.conn, story, status="ok", is_ai=True, relevance=7, category="arac",
+    repo_stories.save_triage(run_ctx.conn, story, status="ok", is_tech=True, relevance=7, category="arac",
                              tags=tags, title_tr=title, one_liner_tr="satır", actionable=False, fake=False)
     return story
 

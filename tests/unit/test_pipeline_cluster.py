@@ -176,7 +176,7 @@ async def test_purge_fake_resets_fake_results(ctx, conn):
     conn.execute("UPDATE items SET via_item_id=? WHERE id=?", (issue, child))
     await cluster.step_cluster(ctx)
     child_story, real_story = story_of(conn, child), story_of(conn, real)
-    repo_stories.save_triage(conn, real_story, status="ok", is_ai=True, relevance=7, category="arac", tags=["rag"],
+    repo_stories.save_triage(conn, real_story, status="ok", is_tech=True, relevance=7, category="arac", tags=["rag"],
                              title_tr="[sahte] Gerçek haber", one_liner_tr="x", actionable=False, fake=True)
     repo_bulletins.replace_entries(conn, ctx.bulletin.id, {"rest": [child_story, real_story]})
     assert fakes.purge_fake(conn) == {"items": 1, "issues": 1, "stories": 1}

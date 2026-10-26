@@ -11,20 +11,21 @@ from haberajansi.db import repo_bulletins, repo_misc, repo_stories
 from haberajansi.llm import registry
 from haberajansi.llm.base import LLMError
 from haberajansi.llm.runner import run_task
+from haberajansi.llm.schemas import normalize_category
 from haberajansi.personalization import profile
 from haberajansi.pipeline import deepread
 from haberajansi.pipeline.run import RunContext
 
 logger = log.get("tryit")
 
-CATEGORIES = ("model", "arac", "uygulama")
+CATEGORIES = ("yapay_zeka", "yazilim")
 STATUS_BY_CODE = {"d": "done", "s": "skipped"}
 
 
 def pick_candidate(conn: sqlite3.Connection, story_ids: Sequence[int]) -> sqlite3.Row | None:
     """Üst kademe haberleri arasından "denenebilir" işaretli, uygun kategorideki en yüksek puanlı haber."""
     stories = [s for s in repo_stories.get_many(conn, list(story_ids)).values()
-               if s["actionable"] and s["category"] in CATEGORIES]
+               if s["actionable"] and normalize_category(s["category"]) in CATEGORIES]
     return min(stories, key=lambda s: (-(s["score"] or 0), s["id"])) if stories else None
 
 

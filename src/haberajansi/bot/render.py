@@ -9,6 +9,7 @@ from datetime import datetime
 from typing import Any
 
 from haberajansi import timeutil
+from haberajansi.llm.schemas import normalize_category
 
 
 def esc(text: object) -> str:
@@ -492,11 +493,23 @@ def cli_already_paired(name: str) -> str:
 # --- Günlük bülten şablonları (docs/05 bölüm 3) ---
 
 MAX_MESSAGE_CHARS = 3800
-CATEGORY_LABELS = {"model": "Model", "arac": "Araç", "uygulama": "Uygulama", "arastirma": "Araştırma",
-                   "sektor": "Sektör", "gorus": "Görüş", "topluluk": "Topluluk", "diger": "Diğer"}
+CATEGORY_LABELS = {"yapay_zeka": "Yapay zekâ", "yazilim": "Yazılım", "guvenlik": "Güvenlik", "donanim": "Donanım",
+                   "is_dunyasi": "Şirketler ve piyasa", "urun": "Ürünler", "duzenleme": "Hukuk ve düzenleme",
+                   "bilim": "Bilim", "gorus": "Görüş", "diger": "Diğer"}
+# Her kategorinin simgesi: bülten bir bakışta taranabilsin diye başlıkların önünde durur.
+CATEGORY_ICONS = {"yapay_zeka": "🤖", "yazilim": "💻", "guvenlik": "🔐", "donanim": "🖥️", "is_dunyasi": "💰",
+                  "urun": "📱", "duzenleme": "⚖️", "bilim": "🔭", "gorus": "💬", "diger": "📰"}
 UNREAD_NOTE = "Tam metni okuyamadım, özet başlık ve akış özetine dayanıyor."
 _SENTENCE_END = (". ", "! ", "? ")
 _HTML_TAG = re.compile(r"<[^>]+>")
+
+
+def category_label(category: str | None) -> str:
+    return CATEGORY_LABELS[normalize_category(category)]
+
+
+def category_icon(category: str | None) -> str:
+    return CATEGORY_ICONS[normalize_category(category)]
 
 
 @dataclass
@@ -558,6 +571,12 @@ def greeting(hour: int) -> str:
     return "Günaydın" if hour < 12 else "İyi günler" if hour < 18 else "İyi akşamlar"
 
 
+def greeting_line(now: datetime) -> str:
+    """"☀️ Günaydın · 5 Ekim Pazartesi". now yerel saattir."""
+    icon = "☀️" if now.hour < 12 else "🌤️" if now.hour < 18 else "🌙"
+    return f"{icon} <b>{greeting(now.hour)} · {timeutil.format_date_tr(now)}</b>"
+
+
 def window_note(start: datetime, end: datetime) -> str:
     """Uzun aradan sonraki bültende kapsanan aralık. İki tarih de yerel saatle verilir."""
     days = max(1, round((end - start).total_seconds() / 86400))
@@ -566,37 +585,47 @@ def window_note(start: datetime, end: datetime) -> str:
             "arasını kapsıyor.")
 
 
-def header(now: datetime, *, minutes: int, items: int, stories: int, focus: Sequence[str] = (),
-           notices: Sequence[str] = (), calm: bool = False, span_note: str | None = None) -> str:
-    """Başlık mesajı. now yerel saattir."""
-    lines = [f"<b>{greeting(now.hour)} · {timeutil.format_date_tr(now)}</b>",
-             f"Okuma süresi yaklaşık {minutes} dk · {items} madde tarandı, {stories} haber"]
+def header(now: datetime, *, minutes: int, items: int, stories: int, top: Sequence[StoryView] = (),
+           focus: Sequence[str] = (), notices: Sequence[str] = (), calm: bool = False,
+           span_note: str | None = None) -> str:
+    """Başlık mesajı: selam, günün öne çıkanlarının listesi ve notlar. now yerel saattir; focus etiket adlarıdır."""
+    lines = [greeting_line(now),
+             f"<i>Okuma süresi yaklaşık {minutes} dk · {items} madde tarandı, {stories} haber</i>"]
     if span_note:
-        lines.append(esc(span_note))
-    if focus:
-        lines.append("Odak: " + " ".join(f"#{esc(tag)}" for tag in focus))
+        lines.append(f"<i>{esc(span_note)}</i>")
+    if top:
+        lines += ["", "📌 <b>Bugünün öne çıkanları</b>"]
+        lines += [f"{number}. {category_icon(view.category)} {esc(view.title)}"
+                  for number, view in enumerate(top, start=1)]
     if calm:
-        lines.append("Bugün sakin. Mutlaka okunması gereken bir şey yok.")
-    lines += [f"<i>Not: {esc(notice)}</i>" for notice in notices]
+        lines += ["", "Bugün sakin. Mutlaka okunması gereken bir şey yok."]
+    if focus:
+        lines += ["", "🎯 Odak: " + esc(", ".join(focus))]
+    if notices:
+        lines.append("")
+        lines += [f"<i>Not: {esc(notice)}</i>" for notice in notices]
     return "\n".join(lines)
 
 
 def _meta(view: StoryView, *, minutes: bool) -> str:
-    parts = [f"#{esc(tag)}" for tag in view.tags[:2]]
-    parts.append(CATEGORY_LABELS.get(view.category, CATEGORY_LABELS["diger"]))
+    """"Güvenlik · 4 kaynak · 5 dk okuma"."""
+    parts = [category_label(view.category)]
     if view.source_count > 1:
         parts.append(f"{view.source_count} kaynak")
     if minutes and view.minutes:
-        parts.append(f"{view.minutes} dk")
+        parts.append(f"{view.minutes} dk okuma")
     return " · ".join(parts)
 
 
 def must_message(number: int, view: StoryView) -> str:
-    """"Mutlaka oku" mesajı. Sığmazsa önce terimler, sonra topluluk satırı atılır, sonra alanlar kısalır."""
-    head = [f"<b>{number} · {esc(view.title)}</b>", _meta(view, minutes=True)]
+    """"Mutlaka oku" mesajı: ne oldu, neden önemli; ayrıntılar açılır kutuda.
+
+    Sığmazsa önce terimler, sonra topluluk satırı atılır, sonra alanlar kısalır.
+    """
+    head = [f"{category_icon(view.category)} <b>{number} · {esc(view.title)}</b>", f"<i>{_meta(view, minutes=True)}</i>"]
     if view.rerisen:
         head.append("<i>Dün geri kalanlar arasındaydı, bugün öne çıktı.</i>")
-    foot = f"Kaynak: {esc(view.source)}"
+    foot = f"<i>Kaynak: {esc(view.source)}</i>"
     brief = view.brief
 
     def build(*, terms: bool, community: bool, field_limit: int | None) -> str:
@@ -610,22 +639,28 @@ def must_message(number: int, view: StoryView) -> str:
             if view.brief_failed:
                 body.append("<i>Ayrıntılı özet yazılamadı.</i>")
         else:
-            body.append(f"<b>Ne çıktı:</b> {clip(brief['ne_cikti'])}")
-            body.append(f"<b>Neden önemli:</b> {clip(brief['neden_onemli'])}")
+            body.append(clip(brief["ne_cikti"]))
+            body.append(f"👉 <b>Neden önemli:</b> {clip(brief['neden_onemli'])}")
+            details: list[str] = []
             unread = brief.get("guven") == "baslik"
             if brief.get("dikkat"):
-                body.append(f"<b>Dikkat:</b> {clip(brief['dikkat'])}")
+                details.append(f"⚠️ <b>Dikkat:</b> {clip(brief['dikkat'])}")
                 if unread:
-                    body.append(f"<i>{UNREAD_NOTE}</i>")
+                    details.append(f"<i>{UNREAD_NOTE}</i>")
             elif unread:
-                body.append(f"<b>Dikkat:</b> {UNREAD_NOTE}")
+                details.append(f"⚠️ <b>Dikkat:</b> {UNREAD_NOTE}")
             if community and view.community and view.community.get("text"):
                 where = f"{esc(view.community.get('platform', ''))}, {view.community.get('count', 0)} yorum"
-                body.append(f"<b>Topluluk:</b> {clip(view.community['text'])} <i>({where})</i>")
+                details.append(f"💬 <b>Topluluk</b> <i>({where})</i>: {clip(view.community['text'])}")
             if terms:
-                body += [f"<i>Terim</i> · <b>{esc(t['terim'])}</b>: {esc(t['aciklama'])}"
-                         for t in brief.get("terimler") or []]
-        return "\n".join(head) + "\n\n" + "\n".join(body) + ("\n\n" if body else "") + foot
+                details += [f"📖 <b>{esc(t['terim'])}</b>: {esc(t['aciklama'])}" for t in brief.get("terimler") or []]
+            if details:
+                # Telegram açılır alıntı: ilk satırlar görünür, gerisi dokununca açılır.
+                body.append("<blockquote expandable>" + "\n".join(details) + "</blockquote>")
+        text = "\n".join(head) + "\n\n" + "\n\n".join(body)
+        if not body:
+            return text + foot
+        return text + ("\n" if body[-1].startswith("<blockquote") else "\n\n") + foot
 
     for options in ({"terms": True, "community": True, "field_limit": None},
                     {"terms": False, "community": True, "field_limit": None},
@@ -643,12 +678,11 @@ def skim_message(views: Sequence[StoryView], start: int) -> str:
     def build(with_liner: int) -> str:
         blocks = []
         for offset, view in enumerate(views):
-            line = f"{start + offset}. {link(view.url, view.title)}"
-            detail = f"<i>{_meta(view, minutes=False)}</i>"
+            line = f"{category_icon(view.category)} <b>{start + offset}.</b> {link(view.url, view.title)}"
             if offset < with_liner and view.one_liner:
-                detail = f"{esc(view.one_liner)} {detail}"
-            blocks.append(f"{line}\n   {detail}")
-        return "<b>Göz at</b>\n\n" + "\n\n".join(blocks)
+                line += f"\n{esc(view.one_liner)}"
+            blocks.append(line)
+        return "⚡ <b>Göz at</b>\n\n" + "\n\n".join(blocks)
 
     for with_liner in range(len(views), -1, -1):
         text = build(with_liner)
@@ -658,13 +692,14 @@ def skim_message(views: Sequence[StoryView], start: int) -> str:
 
 
 def focus_message(focus: Sequence[str], views: Sequence[StoryView]) -> str:
+    """Odak etiketlerine uyan haberler. focus etiket adlarıdır."""
     lines = [f"• {link(v.url, v.title)} <i>{esc(v.source)}</i>" for v in views]
-    return f"<b>Odağın: {' '.join('#' + esc(t) for t in focus)}</b>\n\n" + "\n".join(lines)
+    return f"🎯 <b>Odağın: {esc(', '.join(focus))}</b>\n\n" + "\n".join(lines)
 
 
 def tools_message(views: Sequence[StoryView]) -> str:
     lines = [f"• {link(v.url, v.title)}" + (f": {esc(v.one_liner)}" if v.one_liner else "") for v in views]
-    return "<b>Araçlar</b>\n" + "\n".join(lines)
+    return "🛠️ <b>Araçlar</b>\n" + "\n".join(lines)
 
 
 def closing(*, stories: int, videos: int, digests: int, offtopic: int) -> str | None:
@@ -672,15 +707,15 @@ def closing(*, stories: int, videos: int, digests: int, offtopic: int) -> str | 
     parts = [text for count, text in ((stories, f"{stories} haber"), (videos, f"{videos} video"),
                                       (digests, f"{digests} bülten sayısı")) if count]
     if parts:
-        return f"Geri kalan {join_tr(parts)} aşağıda."
+        return f"📚 Geri kalan {join_tr(parts)} aşağıda."
     if offtopic:
-        return f"Konu dışı sayılan {offtopic} haber aşağıda."
+        return f"📚 Konu dışı sayılan {offtopic} haber aşağıda."
     return None
 
 
 def raw_bulletin(now: datetime, reason: str, views: Sequence[StoryView], notices: Sequence[str] = ()) -> str:
     """Model yokken gönderilen özetsiz bülten (docs/05 bölüm 3.9)."""
-    lines = [f"<b>{greeting(now.hour)} · {timeutil.format_date_tr(now)}</b>",
+    lines = [greeting_line(now),
              f"<i>Dil modeli şu an kullanılamıyor ({esc(reason)}). Bugünkü bülten özetsiz, "
              "başlıklar popülerliğe göre sıralı.</i>"]
     lines += [f"<i>Not: {esc(notice)}</i>" for notice in notices]
@@ -747,7 +782,7 @@ def video_message(view: VideoView) -> str:
         meta.append(f"Seviye: {LEVEL_LABELS.get(view.level, esc(view.level))}")
 
     def build(*, chapters: bool, limit: int | None) -> str:
-        lines = ["<b>Günün videosu</b>", f"<b>{esc(view.title)}</b>", " · ".join(meta), "",
+        lines = ["🎬 <b>Günün videosu</b>", f"<b>{esc(view.title)}</b>", f"<i>{' · '.join(meta)}</i>", "",
                  esc(cut_sentence(view.summary, limit) if limit else view.summary)]
         if view.learn:
             lines += ["", "Şunları öğrenirsin:", *(f"• {esc(point)}" for point in view.learn)]
@@ -759,8 +794,10 @@ def video_message(view: VideoView) -> str:
                 stamp = link(video_link(view, view.best["saniye"]), timeutil.format_duration(view.best["saniye"]))
                 lines.append(f"<b>Şuradan izle:</b> {stamp} · {esc(view.best.get('neden', ''))}")
             if chapters and view.chapters:
-                lines.append("Bölümler: " + " · ".join(
-                    f"{timeutil.format_duration(c['saniye'])} {esc(c['baslik'])}" for c in view.chapters))
+                # Bölüm listesi uzun olabilir: açılır alıntıda durur.
+                lines.append("<blockquote expandable><b>Bölümler</b>\n" + "\n".join(
+                    f"{timeutil.format_duration(c['saniye'])} {esc(c['baslik'])}" for c in view.chapters)
+                    + "</blockquote>")
             if view.read_minutes:
                 lines.append(f"<i>Uzun video, yalnızca ilk {view.read_minutes} dakikasına baktım.</i>")
         return "\n".join(lines).rstrip("\n")
@@ -775,7 +812,7 @@ def video_message(view: VideoView) -> str:
 
 def try_message(view: TryView) -> str:
     """"Bunu dene" görevi. Kod satırları <code> içinde, olduğu gibi gösterilir."""
-    lines = [f"<b>Bunu dene · {view.minutes} dk</b>", f"<b>{esc(view.title)}</b>",
+    lines = [f"🧪 <b>Bunu dene · {view.minutes} dk</b>", f"<b>{esc(view.title)}</b>",
              f"İlgili haber: {esc(view.story_title)}", ""]
     if view.requirements:
         lines += [f"Gerekenler: {esc(', '.join(view.requirements))}", ""]
@@ -902,9 +939,8 @@ def top10_message(rows: Sequence[tuple[int, StoryView, bool]]) -> str:
     """Haftanın 10'u. rows: (numara, haber, okundu mu). ✓ okundu, · okunmadı."""
     lines = []
     for number, view, read in rows:
-        meta = " · ".join([*(f"#{esc(tag)}" for tag in view.tags[:1]),
-                           CATEGORY_LABELS.get(view.category, CATEGORY_LABELS["diger"])])
-        lines.append(f"{number}. {'✓' if read else '·'} {link(view.url, view.title)} <i>{meta}</i>")
+        lines.append(f"{number}. {'✓' if read else '·'} {category_icon(view.category)} {link(view.url, view.title)} "
+                     f"<i>{category_label(view.category)}</i>")
     return "<b>Haftanın 10'u</b>\n\n" + "\n".join(lines)
 
 

@@ -14,7 +14,8 @@ from haberajansi.text import htmlutil, urls
 HITS_PER_PAGE = 200
 ITEM_API = "https://hn.algolia.com/api/v1/items/{id}"
 
-# Ön elek: kesin karar değerlendirme aşamasında modelindir (is_ai).
+# Ön elek: kesin karar değerlendirme aşamasında modelindir (is_tech). Yapay zekâ başlıkları ve takip edilen
+# sitelerin yazıları düşük puanla, diğer başlıklar yalnızca yüksek puanla (hn_min_points_general) alınır.
 # Kısaltmalar büyük küçük harfe duyarlıdır ("AI" evet, "ai" hayır), diğerleri değildir.
 _ACRONYMS = re.compile(r"(?<![\w.])(AI|A\.I\.|LLMs?|GPT|RAG|MCP|AGI|GPUs?)(?![\w])")
 _WORDS = re.compile(
@@ -29,13 +30,17 @@ def discussion_url(story_id: str | int) -> str:
     return f"https://news.ycombinator.com/item?id={story_id}"
 
 
-def passes_prefilter(title: str, url: str | None, followed_sites: frozenset[str] = frozenset()) -> bool:
+def passes_prefilter(title: str, url: str | None, followed_sites: frozenset[str] = frozenset(), *,
+                     points: int = 0, general_min: int | None = None) -> bool:
     if _ACRONYMS.search(title) or _WORDS.search(title):
         return True
-    return bool(url) and urls.site_key(url) in followed_sites
+    if bool(url) and urls.site_key(url) in followed_sites:
+        return True
+    return general_min is not None and points >= general_min
 
 
-def parse_search(payload: dict[str, Any], followed_sites: frozenset[str] = frozenset()) -> list[RawItem]:
+def parse_search(payload: dict[str, Any], followed_sites: frozenset[str] = frozenset(),
+                 general_min: int | None = None) -> list[RawItem]:
     items: list[RawItem] = []
     for hit in payload.get("hits", []):
         story_id = str(hit.get("objectID") or "")
@@ -43,7 +48,8 @@ def parse_search(payload: dict[str, Any], followed_sites: frozenset[str] = froze
         if not story_id or not title:
             continue
         link = (hit.get("url") or "").strip()
-        if not passes_prefilter(title, link, followed_sites):
+        if not passes_prefilter(title, link, followed_sites, points=int(hit.get("points") or 0),
+                                general_min=general_min):
             continue
         items.append(RawItem(
             external_id=story_id,
@@ -77,4 +83,4 @@ class HackerNewsFetcher:
             raise FetchError("Hacker News yanıtı JSON değil") from exc
         if not isinstance(payload, dict) or "hits" not in payload:
             raise FetchError("Hacker News yanıtında 'hits' alanı yok")
-        return FetchResult(items=parse_search(payload, ctx.followed_sites))
+        return FetchResult(items=parse_search(payload, ctx.followed_sites, fetch.hn_min_points_general))

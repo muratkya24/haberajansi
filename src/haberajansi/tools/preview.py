@@ -26,6 +26,9 @@ h1 { font-size: 18px; } h2 { font-size: 16px; margin-top: 32px; } h3 { font-size
 .key { flex: 1; text-align: center; background: #eef2f6; border-radius: 8px; padding: 6px 4px; font-size: 13px; color: #245; }
 ul { background: #fff; border-radius: 12px; padding: 10px 14px 10px 30px; margin: 4px 0; }
 li { margin: 3px 0; } a { color: #1a5fb4; text-decoration: none; }
+blockquote { margin: 0; padding: 6px 10px; border-left: 3px solid #5b9bd5; background: #f1f6fb; border-radius: 0 8px 8px 0; }
+.lp { display: block; white-space: normal; background: #dfe8f1; color: #456; border-radius: 8px; padding: 26px 10px;
+      margin-bottom: 8px; text-align: center; font-size: 12px; }
 """
 SECTION_LABELS = {"header": "Başlık", "must": "Mutlaka oku", "skim": "Göz at", "focus": "Odağın", "tools": "Araçlar",
                   "closing": "Kapanış", "raw": "Ham bülten", "video": "Günün videosu", "try": "Bunu dene",
@@ -65,7 +68,10 @@ def render_preview(conn: sqlite3.Connection, bulletin: Bulletin) -> str:
     boxes = []
     for message in repo_bulletins.messages(conn, bulletin.id):
         label = SECTION_LABELS.get(message["section"], message["section"])
-        boxes.append(f'<div class="msg"><span class="label">{html.escape(label)}</span>{message["body"]}'
+        # Telegram bu adresin görselini mesajın üstünde gösterir; önizlemede yeri işaretlenir.
+        preview = (f'<span class="lp">Bağlantı önizlemesi (görsel): {html.escape(message["preview_url"])}</span>'
+                   if message["preview_url"] else "")
+        boxes.append(f'<div class="msg"><span class="label">{html.escape(label)}</span>{preview}{message["body"]}'
                      f'{_keyboard_html(message["keyboard"])}</div>')
     stats = bulletin.stats
     meta = (f"Kuru çalıştırma, Telegram'a gönderilmedi · pencere {bulletin.window_start} – {bulletin.window_end} · "

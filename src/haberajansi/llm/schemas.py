@@ -5,8 +5,20 @@ from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
-CATEGORIES = ("model", "arac", "uygulama", "arastirma", "sektor", "gorus", "topluluk", "diger")
-Category = Literal["model", "arac", "uygulama", "arastirma", "sektor", "gorus", "topluluk", "diger"]
+CATEGORIES = ("yapay_zeka", "yazilim", "guvenlik", "donanim", "is_dunyasi", "urun", "duzenleme", "bilim", "gorus",
+              "diger")
+Category = Literal["yapay_zeka", "yazilim", "guvenlik", "donanim", "is_dunyasi", "urun", "duzenleme", "bilim", "gorus",
+                   "diger"]
+# 27 Ekim 2026 öncesinin yapay zekâ odaklı kategorileri; eski haberler yeni karşılıklarıyla gösterilir.
+LEGACY_CATEGORIES = {"model": "yapay_zeka", "arac": "yapay_zeka", "uygulama": "yapay_zeka",
+                     "arastirma": "yapay_zeka", "sektor": "is_dunyasi", "topluluk": "diger"}
+
+
+def normalize_category(value: object) -> str:
+    """Eski, tireli ya da bilinmeyen kategori anahtarını geçerli bir anahtara çevirir."""
+    key = str(value or "").strip().lower().replace("-", "_")
+    key = LEGACY_CATEGORIES.get(key, key)
+    return key if key in CATEGORIES else "diger"
 
 
 class _Out(BaseModel):
@@ -24,7 +36,7 @@ def _clip_list(limit: int):
 
 class TriageItem(_Out):
     id: int
-    is_ai: bool
+    is_tech: bool
     relevance: int = Field(ge=0, le=10)
     category: Category
     tags: list[str] = Field(default_factory=list)
@@ -34,6 +46,7 @@ class TriageItem(_Out):
     actionable: bool = False
 
     _clip_tags = field_validator("tags", mode="before")(_clip_list(3))
+    _category = field_validator("category", mode="before")(normalize_category)
 
 
 class TriageOut(_Out):

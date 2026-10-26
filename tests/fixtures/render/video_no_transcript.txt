@@ -1,6 +1,6 @@
-<b>Günün videosu</b>
+🎬 <b>Günün videosu</b>
 <b>Kısa &lt;video&gt;</b>
-Kanal
+<i>Kanal</i>
 
 Açıklamadan özet.
 

@@ -130,6 +130,26 @@ async def test_timeout_is_transient(limited, cfg, conn, clock, monkeypatch):
     assert [r["status"] for r in _rows(conn)] == ["transient", "ok"]
 
 
+async def test_connection_drop_is_transient(limited, cfg, conn, clock, monkeypatch):
+    """Gemini SDK'sı bağlantı kopmasını httpx.ReadError olarak bırakıyor; aşama düşmez (24-25 Ekim bültenleri)."""
+    import httpx
+
+    calls = []
+
+    async def flaky(request):
+        calls.append(request)
+        if len(calls) <= 2:
+            raise httpx.ReadError("") if len(calls) == 1 else ConnectionResetError()
+        return await original(request)
+
+    original = limited.complete
+    monkeypatch.setattr(limited, "complete", flaky)
+    await run_task(conn, "community", COMMUNITY, cfg=cfg)
+    assert [(r["role"], r["status"], r["error"]) for r in _rows(conn)] == [
+        ("kaliteli", "transient", "bağlantı hatası: ReadError"),
+        ("kaliteli", "transient", "bağlantı hatası: ConnectionResetError"), ("yedek", "ok", None)]
+
+
 async def test_daily_quota_skips_wait_and_blocks_role_for_the_day(limited, cfg, conn, clock):
     limited.script("community", RateLimited("kota", retry_after=40000, daily=True))
     await run_task(conn, "community", COMMUNITY, cfg=cfg)

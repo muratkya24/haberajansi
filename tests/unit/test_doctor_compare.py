@@ -26,8 +26,8 @@ def test_doctor_without_keys_prints_every_section(project, clock, capsys):
     out = capsys.readouterr().out
     positions = [("\n" + out).index(f"\n{title}") for title in ORDERED]
     assert positions == sorted(positions)
-    assert "[tamam] config/: 50 kaynak" in out and "şema sürümü 4 (güncel sürüm 4)" in out
-    assert "[tamam] kayıtlı kaynak: 50 ana" in out and "henüz hiç kaynak çekilmedi" in out and "bozuk kaynak yok" in out
+    assert "[tamam] config/: 55 kaynak" in out and "şema sürümü 5 (güncel sürüm 5)" in out
+    assert "[tamam] kayıtlı kaynak: 55 ana" in out and "henüz hiç kaynak çekilmedi" in out and "bozuk kaynak yok" in out
     assert "[EKSİK] TELEGRAM_BOT_TOKEN: yok" in out and "[EKSİK] GEMINI_API_KEY: yok (gemini sağlayıcısı)" in out
     assert "[bilgi] ARTIFICIAL_ANALYSIS_API_KEY: yok (isteğe bağlı" in out
     assert "[EKSİK] belirteç yok" in out and "[EKSİK] sahip eşleşmedi: uv run haberajansi eslestir" in out

@@ -9,6 +9,7 @@ from datetime import timedelta
 from haberajansi import timeutil
 from haberajansi.config import BulletinSettings
 from haberajansi.db import repo_bulletins, repo_items, repo_stories
+from haberajansi.llm.schemas import normalize_category
 from haberajansi.personalization import tags
 from haberajansi.pipeline import score, tools
 from haberajansi.pipeline.run import RunContext
@@ -56,11 +57,12 @@ def distribute(stories: Sequence[sqlite3.Row], settings: BulletinSettings, *, fo
         if story["kind"] == "digest":
             sections["digest"].append(story["id"])
             continue
-        if story["is_ai"] == 0:
+        if story["is_tech"] == 0:
+            # Teknolojiyle ilgisi olmayan haber (sağlık, spor, magazin) ayrı listede durur.
             sections["offtopic"].append(story["id"])
             continue
         relevance = story["relevance"] or 0
-        category = story["category"] or "diger"
+        category = normalize_category(story["category"])
         # Videolar ve sürüm notları kendi bölümlerinde gösterilir; çok önemli sürüm üst kademeye de girebilir.
         eligible = story["kind"] != "video" and (story["kind"] != "release" or relevance >= settings.release_top_relevance)
         if story["delivered_tier"] == "rest" and not rerisen(story):

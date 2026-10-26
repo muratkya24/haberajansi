@@ -24,7 +24,7 @@ FEEDS = {
     "feed_openai.xml": "https://openai.com/news/rss.xml",
     "feed_huggingface.xml": "https://huggingface.co/blog/feed.xml",
     "feed_claude_code_releases.xml": "https://github.com/anthropics/claude-code/releases.atom",
-    "feed_webrazzi.xml": "https://webrazzi.com/kategori/yapay-zeka/feed/",
+    "feed_webrazzi.xml": "https://webrazzi.com/feed/",
     "feed_lobsters.xml": "https://lobste.rs/t/ai.rss",
     "feed_latentspace.xml": "https://www.latent.space/feed",
     "youtube_aiengineer.xml": "https://www.youtube.com/feeds/videos.xml?channel_id=UCLKPca3kwwd-B59HNr-_lvA",

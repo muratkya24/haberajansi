@@ -121,11 +121,12 @@ def entries(conn: sqlite3.Connection, bulletin_id: int) -> dict[str, list[int]]:
 # --- bulletin_messages (gönderim kuyruğu) ---
 
 def replace_messages(conn: sqlite3.Connection, bulletin_id: int, messages: list[dict[str, Any]]) -> None:
-    """Gönderilmemiş mesajları silip kuyruğu yeniden yazar. Her mesaj: section, ref_id, body, keyboard."""
+    """Gönderilmemiş mesajları silip kuyruğu yeniden yazar. Her mesaj: section, ref_id, body, keyboard, preview_url."""
     conn.execute("DELETE FROM bulletin_messages WHERE bulletin_id=?", (bulletin_id,))
     conn.executemany(
-        "INSERT INTO bulletin_messages(bulletin_id, seq, section, ref_id, body, keyboard) VALUES(?, ?, ?, ?, ?, ?)",
-        [(bulletin_id, seq, m["section"], m.get("ref_id"), m["body"], m.get("keyboard"))
+        "INSERT INTO bulletin_messages(bulletin_id, seq, section, ref_id, body, keyboard, preview_url) "
+        "VALUES(?, ?, ?, ?, ?, ?, ?)",
+        [(bulletin_id, seq, m["section"], m.get("ref_id"), m["body"], m.get("keyboard"), m.get("preview_url"))
          for seq, m in enumerate(messages, start=1)])
 
 

@@ -70,12 +70,21 @@ def test_doc_examples_pass_schemas(project):
         schemas.SCHEMAS[task].model_validate(example)
 
 
-TRIAGE = {"id": 1, "is_ai": True, "relevance": 7, "category": "arac", "tags": ["rag"], "new_tag": None,
+TRIAGE = {"id": 1, "is_tech": True, "relevance": 7, "category": "arac", "tags": ["rag"], "new_tag": None,
           "title_tr": "Başlık", "one_liner_tr": "Tek cümle.", "actionable": False}
 
 
+@pytest.mark.parametrize("raw, expected", [
+    ("guvenlik", "guvenlik"), ("is-dunyasi", "is_dunyasi"), ("Yapay_Zeka", "yapay_zeka"),
+    ("arac", "yapay_zeka"), ("sektor", "is_dunyasi"), ("spor", "diger"), (None, "diger"),
+])
+def test_triage_category_is_normalized(raw, expected):
+    # Eski, tireli ya da bilinmeyen kategori bütün grubu yeniden istetmez, geçerli bir anahtara çevrilir.
+    assert schemas.TriageItem.model_validate({**TRIAGE, "category": raw}).category == expected
+
+
 @pytest.mark.parametrize("change", [
-    {"relevance": 11}, {"relevance": -1}, {"category": "spor"}, {"title_tr": "a" * 91},
+    {"relevance": 11}, {"relevance": -1}, {"title_tr": "a" * 91},
     {"one_liner_tr": "a" * 161}, {"title_tr": ""},
 ])
 def test_triage_rejects_out_of_range(change):

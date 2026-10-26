@@ -41,7 +41,7 @@ def candidate(story: sqlite3.Row, items: list[sqlite3.Row]) -> dict:
 
 
 def _save_default(ctx: RunContext, story: sqlite3.Row) -> None:
-    repo_stories.save_triage(ctx.conn, story["id"], status="failed", is_ai=True, relevance=DEFAULT_RELEVANCE,
+    repo_stories.save_triage(ctx.conn, story["id"], status="failed", is_tech=True, relevance=DEFAULT_RELEVANCE,
                              category=DEFAULT_CATEGORY, tags=[], title_tr=story["title"], one_liner_tr=None,
                              actionable=False, fake=False)
 
@@ -49,7 +49,7 @@ def _save_default(ctx: RunContext, story: sqlite3.Row) -> None:
 def _save(ctx: RunContext, story: sqlite3.Row, item: TriageItem, known_tags: set[str], fake: bool) -> None:
     # Sözlükte olmayan etiket atılır; yeni konu önerisi olay olarak kaydedilir.
     kept = [t for t in item.tags if t in known_tags]
-    repo_stories.save_triage(ctx.conn, story["id"], status="ok", is_ai=item.is_ai, relevance=item.relevance,
+    repo_stories.save_triage(ctx.conn, story["id"], status="ok", is_tech=item.is_tech, relevance=item.relevance,
                              category=item.category, tags=kept, title_tr=item.title_tr,
                              one_liner_tr=item.one_liner_tr, actionable=item.actionable, fake=fake)
     suggestion = (item.new_tag or "").strip().lower()

@@ -1,6 +1,6 @@
 # haberajansi
 
-Yapay zekâ mühendisliğinde kendini geliştiren tek bir kişi için çalışan kişisel bir Telegram botu. Kaynakları senin yerine gezer, aynı haberi yazanları birleştirir, sana göre sıralar, Türkçe özetler ve her sabah tek bir bültenle getirir. Haftada bir de rapor gönderir: haftanın 10 haberi, okuma karnen, yeni kaynak önerileri, modellerdeki değişiklikler, yükselen depolar ve gelecek haftanın öğrenme yolu.
+Teknoloji ve yazılım dünyasını takip eden, yapay zekâ mühendisliğinde de kendini geliştiren tek bir kişi için çalışan kişisel bir Telegram botu. Dünyada önemli olan teknoloji haberlerini getirir: yapay zekâ, yazılım, güvenlik açıkları, donanım ve teknoloji şirketlerinin iş ve piyasa haberleri. Kaynakları senin yerine gezer, aynı haberi yazanları birleştirir, sana göre sıralar, Türkçe özetler ve her sabah tek bir bültenle getirir. Haftada bir de rapor gönderir: haftanın 10 haberi, okuma karnen, yeni kaynak önerileri, modellerdeki değişiklikler, yükselen depolar ve gelecek haftanın öğrenme yolu.
 
 Temel ilke: hiçbir şey gizlenmez, yalnızca sıralanır. Etiket, oy ve kademe bir haberi öne ya da arkaya taşır, listeden düşürmez. Taranan her haber "Tümünü göster" ile açılır.
 

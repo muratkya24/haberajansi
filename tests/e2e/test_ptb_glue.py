@@ -83,6 +83,7 @@ async def test_send_and_edit_through_messenger(api, conn, cfg):
         messenger = bot.messenger()
         first = await messenger.send("<b>bir</b>", keyboards.resend_keyboard(5))
         second = await messenger.send("iki", reply_to=first)
+        await messenger.send("üç", preview_url="https://ornek.dev/haber")
         await messenger.edit_text(first, "bir (düzenlendi)", None)
         await messenger.edit_keyboard(second, keyboards.try_keyboard(9))
     finally:
@@ -91,6 +92,9 @@ async def test_send_and_edit_through_messenger(api, conn, cfg):
     sends = api.calls_of("sendMessage")
     assert sends[0]["reply_markup"]["inline_keyboard"][0][0] == {"text": "Yeniden gönder", "callback_data": "resend:5"}
     assert sends[1]["reply_parameters"]["message_id"] == first
+    assert sends[0]["link_preview_options"] == {"is_disabled": True}           # varsayılan: önizleme kapalı
+    assert sends[2]["link_preview_options"] == {"is_disabled": False, "url": "https://ornek.dev/haber",
+                                                "prefer_large_media": True, "show_above_text": True}
     assert api.calls_of("editMessageText")[0]["text"] == "bir (düzenlendi)"
     assert api.calls_of("editMessageReplyMarkup")[0]["reply_markup"]["inline_keyboard"][0][1]["callback_data"] == "t:9:s"
 

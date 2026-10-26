@@ -42,8 +42,9 @@ def keyboard_from_json(text: str | None) -> Keyboard | None:
 
 
 class Messenger(Protocol):
+    # preview_url: verilirse mesajın üstünde o adresin büyük görselli önizlemesi gösterilir.
     async def send(self, text: str, keyboard: Keyboard | None = None,
-                   reply_to: int | None = None) -> int: ...          # mesaj kimliği döner
+                   reply_to: int | None = None, preview_url: str | None = None) -> int: ...   # mesaj kimliği döner
 
     async def edit_text(self, message_id: int, text: str, keyboard: Keyboard | None = None) -> None: ...
 
@@ -58,6 +59,7 @@ class SentMessage:
     text: str
     keyboard: Keyboard | None = None
     reply_to: int | None = None
+    preview_url: str | None = None
 
 
 @dataclass
@@ -70,12 +72,13 @@ class FakeMessenger:
     _next_id: int = 100
     _send_count: int = 0
 
-    async def send(self, text: str, keyboard: Keyboard | None = None, reply_to: int | None = None) -> int:
+    async def send(self, text: str, keyboard: Keyboard | None = None, reply_to: int | None = None,
+                   preview_url: str | None = None) -> int:
         self._send_count += 1
         if self._send_count in self.fail_on_send:
             raise ConnectionError(f"sahte gönderim hatası ({self._send_count})")
         self._next_id += 1
-        self.sent.append(SentMessage(self._next_id, text, keyboard, reply_to))
+        self.sent.append(SentMessage(self._next_id, text, keyboard, reply_to, preview_url))
         return self._next_id
 
     def _find(self, message_id: int) -> SentMessage:
@@ -100,7 +103,8 @@ class FakeMessenger:
 class PTBMessenger:
     """Gerçek Telegram: python-telegram-bot ile tek bir sohbete gönderir.
 
-    Biçim (HTML) ve bağlantı önizlemesinin kapalı olması uygulamanın Defaults ayarından gelir.
+    Biçim (HTML) ve bağlantı önizlemesinin kapalı olması uygulamanın Defaults ayarından gelir;
+    preview_url verilen mesajda önizleme açılır.
     """
 
     def __init__(self, bot: Any, chat_id: int, *, retry_after_max: int = 3) -> None:
@@ -134,11 +138,18 @@ class PTBMessenger:
                     return None
                 raise
 
-    async def send(self, text: str, keyboard: Keyboard | None = None, reply_to: int | None = None) -> int:
-        from telegram import ReplyParameters
+    async def send(self, text: str, keyboard: Keyboard | None = None, reply_to: int | None = None,
+                   preview_url: str | None = None) -> int:
+        from telegram import LinkPreviewOptions, ReplyParameters
         reply = ReplyParameters(message_id=reply_to, allow_sending_without_reply=True) if reply_to else None
+        # Yalnızca gerektiğinde verilir: None açıkça verilirse Defaults ezilir ve her mesajda önizleme açılır.
+        # is_disabled=False şart; verilmezse PTB, Defaults'taki is_disabled=True değerini bu seçeneğe de ekler.
+        extra: dict[str, Any] = {}
+        if preview_url:
+            extra["link_preview_options"] = LinkPreviewOptions(is_disabled=False, url=preview_url,
+                                                               prefer_large_media=True, show_above_text=True)
         message = await self._call(lambda: self.bot.send_message(
-            self.chat_id, text, reply_markup=self.markup(keyboard), reply_parameters=reply))
+            self.chat_id, text, reply_markup=self.markup(keyboard), reply_parameters=reply, **extra))
         return int(message.message_id)
 
     async def edit_text(self, message_id: int, text: str, keyboard: Keyboard | None = None) -> None:

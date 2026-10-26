@@ -126,7 +126,7 @@ def rated_video(ctx, n, *, relevance=8, score=10.0):
     """Değerlendirilmiş ve bültenin "geri kalan" bölümüne yerleşmiş video; (haber, madde) döndürür."""
     item = add_video(ctx, n)
     story = story_of(ctx.conn, item["id"])
-    repo_stories.save_triage(ctx.conn, story, status="ok", is_ai=True, relevance=relevance, category="uygulama",
+    repo_stories.save_triage(ctx.conn, story, status="ok", is_tech=True, relevance=relevance, category="uygulama",
                              tags=[], title_tr=f"Video {n}", one_liner_tr="Tek cümle.", actionable=False, fake=False)
     repo_stories.save_score(ctx.conn, story, 0, score, {})
     sections = repo_bulletins.entries(ctx.conn, ctx.bulletin.id)
@@ -171,9 +171,9 @@ async def test_best_video_is_recommended_and_seconds_are_snapped(ctx, conn, cfg,
     body = messages[1]["body"]
     best_second = summary["en_iyi_bolum"]["saniye"]
     assert f'<b>Şuradan izle:</b> <a href="https://youtu.be/{item["url"][-11:]}?t={best_second}">' in body
-    assert "AI Engineer · 15 dk · Seviye: orta" in body and "Bölümler: 00:13 Giriş" in body
+    assert "AI Engineer · 15 dk · Seviye: orta" in body and "<b>Bölümler</b>\n00:13 Giriş" in body
     assert f"w:{item['id']}" in messages[1]["keyboard"] and messages[1]["ref_id"] == best
-    assert messages[2]["body"] == "Geri kalan 1 video aşağıda."         # önerilen video listede yinelenmez
+    assert messages[2]["body"] == "📚 Geri kalan 1 video aşağıda."         # önerilen video listede yinelenmez
     await brief.step_enrich(ctx)                                        # yeniden çalıştırma yeniden sormaz
     assert len(fake_llm.calls_for("video")) == 1
 

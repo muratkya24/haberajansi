@@ -147,13 +147,13 @@ def recently_delivered(conn: sqlite3.Connection, since: str, limit: int) -> list
                         (since, limit)).fetchall()
 
 
-def save_triage(conn: sqlite3.Connection, story_id: int, *, status: str, is_ai: bool, relevance: float,
+def save_triage(conn: sqlite3.Connection, story_id: int, *, status: str, is_tech: bool, relevance: float,
                 category: str, tags: Sequence[str], title_tr: str, one_liner_tr: str | None,
                 actionable: bool, fake: bool) -> None:
     conn.execute(
-        "UPDATE stories SET triage_status=?, is_ai=?, relevance=?, category=?, tags=?, title_tr=?, "
+        "UPDATE stories SET triage_status=?, is_tech=?, relevance=?, category=?, tags=?, title_tr=?, "
         "one_liner_tr=?, actionable=?, fake=? WHERE id=?",
-        (status, int(is_ai), relevance, category, json.dumps(list(tags), ensure_ascii=False), title_tr,
+        (status, int(is_tech), relevance, category, json.dumps(list(tags), ensure_ascii=False), title_tr,
          one_liner_tr, int(actionable), int(fake), story_id))
 
 

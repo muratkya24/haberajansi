@@ -13,7 +13,7 @@ from tests.helpers import add_item, make_ctx
 def story(conn, title, *, title_tr=None, one_liner="", text=None, source="simonwillison", brief=None, url=None):
     item = add_item(conn, source, title, url, text=text)
     sid = repo_stories.create(conn, conn.execute("SELECT * FROM items WHERE id=?", (item,)).fetchone())
-    repo_stories.save_triage(conn, sid, status="ok", is_ai=True, relevance=6, category="model", tags=["rag"],
+    repo_stories.save_triage(conn, sid, status="ok", is_tech=True, relevance=6, category="model", tags=["rag"],
                              title_tr=title_tr or title, one_liner_tr=one_liner, actionable=False, fake=False)
     if brief:
         repo_stories.save_brief(conn, sid, brief, "ok")

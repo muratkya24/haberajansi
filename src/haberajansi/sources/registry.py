@@ -24,7 +24,8 @@ def _load_all() -> None:
 
 def get_fetcher(kind: str) -> Fetcher | None:
     """Türün çekicisi. Henüz çekicisi olmayan tür için None."""
-    if not _FACTORIES:
+    # Tek bir çekici modülü başka yoldan içe aktarılmış olabilir; eksik tür için hepsi yüklenir.
+    if kind not in _FACTORIES:
         _load_all()
     if kind not in _FACTORIES:
         return None
@@ -34,6 +35,5 @@ def get_fetcher(kind: str) -> Fetcher | None:
 
 
 def kinds() -> list[str]:
-    if not _FACTORIES:
-        _load_all()
+    _load_all()
     return sorted(_FACTORIES)

@@ -76,7 +76,7 @@ async def test_candidates_are_suggested_and_added_only_on_approval(env, conn, cf
                                                  {"id": ids["akissiz.example"], "not_tr": None}]})
     sources_before = conn.execute("SELECT COUNT(*) FROM sources").fetchone()[0]
     header, summary, first, second, third = await report(env, web, sunday(25))
-    assert summary.text == "<b>Kaynak raporu</b>\nTakip edilen: 50 ana, 0 deneme" and summary.keyboard is None
+    assert summary.text == "<b>Kaynak raporu</b>\nTakip edilen: 55 ana, 0 deneme" and summary.keyboard is None
     assert first.text == (
         '<b>Yeni kaynak önerisi</b>\n<b><a href="https://akisli.example">akisli.example</a></b>\n'
         "Yerel modeller üzerine yazıyor.\n"
@@ -196,7 +196,7 @@ async def test_trial_evaluation_buttons_and_auto_rule(env, conn, cfg, clock, web
     sent = await report(env, web, sunday(25))
     assert [m.text.splitlines()[0] for m in sent[2:]] == [f"<b>Deneme süresi doldu: {n}</b>" for n in (
         "İyi Blog", "Boş Blog", "Sevilen Blog", "Çıkan Blog")]
-    assert sent[1].text == ("<b>Kaynak raporu</b>\nTakip edilen: 50 ana, 4 deneme\n"
+    assert sent[1].text == ("<b>Kaynak raporu</b>\nTakip edilen: 55 ana, 4 deneme\n"
                             "Yeni kaynak önerisi için veri birikiyor (0 gün oldu, en az 21 gün gerekiyor).")
     assert sent[2].text.splitlines()[1] == "21 günde 13 yazı. 2'si mutlaka oku, 1'i göz at oldu. Oyların: 2 olumlu, 1 olumsuz."
     assert sent[3].text.splitlines()[1] == "21 günde 1 yazı. Üst kademeye giren haberi olmadı. Oyların: 0 olumlu, 0 olumsuz."
@@ -224,7 +224,7 @@ async def test_trial_evaluation_buttons_and_auto_rule(env, conn, cfg, clock, web
         "için duraklattım. /kaynak_ekle ile yeniden açabilirsin."]
     assert all(m.keyboard is None for m in sent[2:])
     assert (repo_sources.get(conn, good.id).status, repo_sources.get(conn, empty.id).status) == ("active", "paused")
-    assert sent[1].text.startswith("<b>Kaynak raporu</b>\nTakip edilen: 52 ana, 0 deneme")
+    assert sent[1].text.startswith("<b>Kaynak raporu</b>\nTakip edilen: 57 ana, 0 deneme")
     # Sonraki raporda bir daha bildirilmez.
     fresh(conn)
     assert len(await report(env, web, sunday(15, 11))) == 2
@@ -314,5 +314,5 @@ async def test_summary_lists_top_contributors_of_the_week(env, conn, cfg, clock,
     repo_bulletins.replace_entries(conn, bulletin.id, {"must": [*stories[:2], other], "skim": stories[2:], "rest": [rest]})
     fresh(conn)
     _, summary = await report(env, web, sunday(25))
-    assert summary.text.splitlines()[:3] == ["<b>Kaynak raporu</b>", "Takip edilen: 50 ana, 0 deneme",
+    assert summary.text.splitlines()[:3] == ["<b>Kaynak raporu</b>", "Takip edilen: 55 ana, 0 deneme",
                                              "Bu hafta en çok katkı verenler: Simon Willison (5), OpenAI (1)"]

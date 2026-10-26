@@ -14,13 +14,15 @@ from haberajansi.config import Config
 from haberajansi.db import repo_bulletins, repo_stories
 from haberajansi.db.repo_bulletins import Bulletin
 from haberajansi.llm import health
+from haberajansi.llm.schemas import normalize_category
 from haberajansi.personalization import tags
 from haberajansi.pipeline import tools, tryit, video
 from haberajansi.pipeline.run import RunContext
 
 # "Tümünü göster" listesinin grup sırası: kategoriler, sonra videolar ve bülten sayıları.
 GROUP_ORDER = (*render.CATEGORY_LABELS, "video", "digest")
-GROUP_LABELS = {**render.CATEGORY_LABELS, "video": "Videolar", "digest": "Bültenler"}
+GROUP_LABELS = {**{key: f"{render.CATEGORY_ICONS[key]} {label}" for key, label in render.CATEGORY_LABELS.items()},
+                "video": "🎬 Videolar", "digest": "📨 Bültenler"}
 RAW_SECTION = "raw"
 WORDS_PER_MINUTE = 200
 LONG_WINDOW_HOURS = 36
@@ -45,7 +47,7 @@ def story_views(conn: sqlite3.Connection, story_ids: Sequence[int]) -> list[Stor
                       or next((i["discussion_url"] for i in own if i["discussion_url"]), None))
         views.append(StoryView(
             id=story_id, title=story["title_tr"] or story["title"], url=main["url"], source=main["source_name"],
-            kind=story["kind"], category=story["category"] or "diger", tags=repo_stories.tags_of(story),
+            kind=story["kind"], category=normalize_category(story["category"]), tags=repo_stories.tags_of(story),
             source_count=len({i["source_id"] for i in own}), discussion_url=discussion,
             one_liner=story["one_liner_tr"], minutes=(brief or {}).get("minutes"), brief=brief,
             brief_failed=story["brief_status"] == "failed",
@@ -71,8 +73,10 @@ def remaining_ids(sections: dict[str, list[int]]) -> list[int]:
     return [*sections.get("rest", []), *sections.get("digest", [])]
 
 
-def _message(section: str, body: str, keyboard: Any = None, ref_id: int | None = None) -> dict[str, Any]:
-    return {"section": section, "ref_id": ref_id, "body": body, "keyboard": keyboard_to_json(keyboard)}
+def _message(section: str, body: str, keyboard: Any = None, ref_id: int | None = None,
+             preview_url: str | None = None) -> dict[str, Any]:
+    return {"section": section, "ref_id": ref_id, "body": body, "keyboard": keyboard_to_json(keyboard),
+            "preview_url": preview_url}
 
 
 def _reading_minutes(bodies: Sequence[str]) -> int:
@@ -137,11 +141,15 @@ def build_messages(conn: sqlite3.Connection, cfg: Config, bulletin: Bulletin) ->
         return build_raw(conn, cfg, bulletin)
     sections = repo_bulletins.entries(conn, bulletin.id)
     focus = tags.focus_tags(conn)
+    labels = tags.labels(conn, cfg)
+    focus_names = [labels.get(key, key) for key in focus]
     messages: list[dict[str, Any]] = []
     must = story_views(conn, sections.get("must", []))
     for number, view in enumerate(must, start=1):
+        # Önemli haberin görseli mesajın üstünde bağlantı önizlemesi olarak görünür.
         messages.append(_message("must", render.must_message(number, view),
-                                 keyboards.must_keyboard(view.id, view.url, view.discussion_url), ref_id=view.id))
+                                 keyboards.must_keyboard(view.id, view.url, view.discussion_url), ref_id=view.id,
+                                 preview_url=view.url))
     skim = story_views(conn, sections.get("skim", []))
     if skim:
         first = len(must) + 1
@@ -149,7 +157,7 @@ def build_messages(conn: sqlite3.Connection, cfg: Config, bulletin: Bulletin) ->
             [(first + offset, view.id, False) for offset, view in enumerate(skim)])))
     focused = story_views(conn, sections.get("focus", []))
     if focused and focus:
-        messages.append(_message("focus", render.focus_message(focus, focused)))
+        messages.append(_message("focus", render.focus_message(focus_names, focused)))
     for story_id in sections.get(video.SECTION, []):
         video_view = video.view(conn, story_id)
         if video_view is not None:
@@ -169,7 +177,7 @@ def build_messages(conn: sqlite3.Connection, cfg: Config, bulletin: Bulletin) ->
     header = render.header(
         timeutil.local_now(), minutes=_reading_minutes([m["body"] for m in messages if m["section"] != "closing"]),
         items=int(bulletin.stats.get("items_scanned", 0)), stories=int(bulletin.stats.get("stories", 0)),
-        focus=focus, notices=notices(conn, bulletin), calm=not must, span_note=_span_note(bulletin))
+        top=must, focus=focus_names, notices=notices(conn, bulletin), calm=not must, span_note=_span_note(bulletin))
     return [_message("header", header), *messages]
 
 

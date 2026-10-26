@@ -51,14 +51,14 @@ async def test_no_model_gives_raw_bulletin(world, cfg, clock, messenger):
     assert bulletin.stage == "sent" and "GEMINI_API_KEY" in bulletin.stats["model_unavailable"]
     raw, closing, *alerts = messenger.sent
     lines = raw.text.splitlines()
-    assert lines[0] == "<b>Günaydın · 5 Ekim Pazartesi</b>"
+    assert lines[0] == "☀️ <b>Günaydın · 5 Ekim Pazartesi</b>"
     assert lines[1].startswith("<i>Dil modeli şu an kullanılamıyor (") and "özetsiz, başlıklar popülerliğe göre sıralı" in lines[1]
     numbered = [line for line in lines if line[:1].isdigit()]
     assert len(numbered) == cfg.settings.bulletin.raw_count == 20 and numbered[0].startswith('1. <a href="')
     shown = repo_bulletins.entries(world, bulletin.id)["raw"]
     popularity = [repo_stories.get(world, sid)["popularity"] or 0 for sid in shown]
     assert popularity == sorted(popularity, reverse=True) and popularity[0] > 0
-    assert "Ne çıktı" not in raw.text and "[sahte]" not in raw.text
+    assert "Neden önemli" not in raw.text and "[sahte]" not in raw.text
     assert "Tümünü göster" in closing.keyboard[0][0].text
     assert [a.text.split(" (")[0].split(". ")[0] for a in alerts] == ["Bugün dil modeline ulaşamadım", "gemini anahtarı yok"]
     everything = [sid for ids in repo_bulletins.entries(world, bulletin.id).values() for sid in ids]
@@ -82,7 +82,7 @@ async def test_near_limit_skips_optional_jobs_then_briefs(world, cfg, clock, mes
     assert ("<i>Not: Günlük model sınırına yaklaşıldı; şunlar atlandı: göz at iyileştirmesi, topluluk özeti, bunu dene, "
             "günün videosu.</i>") in header
     assert "sınırı doldu" not in header and len(bodies(world, bulletin, "must")) == 3
-    assert all("Ne çıktı:" in body for body in bodies(world, bulletin, "must"))
+    assert all("Neden önemli:" in body for body in bodies(world, bulletin, "must"))
     assert bodies(world, bulletin, "skim") and not bodies(world, bulletin, "try") and not bodies(world, bulletin, "video")
 
 
@@ -107,7 +107,7 @@ async def test_provider_quota_note_and_fallback(world, cfg, clock, messenger, li
     assert f"<i>Not: {quality} günlük kotası doldu, bugün kısa.</i>" in header
     assert f"iş yedek modelle yapıldı ({backup})" in header
     must = bodies(world, bulletin, "must")
-    assert len(must) == 3 and all("Ne çıktı:" in body for body in must) and bulletin.stats["briefs_failed"] == 0
+    assert len(must) == 3 and all("Neden önemli:" in body for body in must) and bulletin.stats["briefs_failed"] == 0
     assert any(m.text.startswith(f"{quality} günlük kotası") for m in messenger.sent)     # ayrıca anında mesaj
 
 
@@ -118,7 +118,7 @@ async def test_fallback_is_only_a_header_note(world, cfg, clock, messenger, limi
     bulletin = await run(world, cfg, messenger)
     header = messenger.sent[0].text
     assert f"<i>Not: Bugün 1 iş yedek modelle yapıldı ({cfg.models.roles['yedek'].model}).</i>" in header
-    assert bulletin.stats["briefs"] == 3 and all("Ne çıktı:" in body for body in bodies(world, bulletin, "must"))
+    assert bulletin.stats["briefs"] == 3 and all("Neden önemli:" in body for body in bodies(world, bulletin, "must"))
     sections = [m["section"] for m in repo_bulletins.messages(world, bulletin.id)]
     assert len(messenger.sent) == len(sections)                         # ayrı uyarı mesajı gitmez
 
@@ -132,7 +132,7 @@ async def test_chain_failure_drops_only_that_part(world, cfg, clock, messenger, 
     assert "<i>Not: Ayrıntılı özet yazılamadı: modeller yanıt vermedi.</i>" in header
     must = bodies(world, bulletin, "must")
     assert len(must) == 3 and sum("Ayrıntılı özet yazılamadı." in body for body in must) == 1
-    assert sum("Ne çıktı:" in body for body in must) == 2 and bodies(world, bulletin, "skim")
+    assert sum("Neden önemli:" in body for body in must) == 2 and bodies(world, bulletin, "skim")
     alerts = [m.text for m in messenger.sent if "hazırlanamadı" in m.text and "/durum" in m.text]
     assert len(alerts) == 1
 
@@ -141,7 +141,7 @@ async def test_missing_sources_are_counted_in_header(world, cfg, clock, messenge
     """Satır 5: kaynakların bir kısmı çekilemedi. Bülten eldekiyle çıkar, başlıkta kaçının eksik olduğu yazar."""
     bulletin = await run(world, cfg, messenger)
     failed = bulletin.stats["sources_failed"]
-    assert failed == 35 and bulletin.stats["sources_ok"] == 12 and bulletin.stage == "sent"
+    assert failed == 40 and bulletin.stats["sources_ok"] == 12 and bulletin.stage == "sent"
     assert f"<i>Not: {render.notice_sources_failed_now(failed)}</i>" in messenger.sent[0].text
     assert len(bodies(world, bulletin, "must")) == 3 and bulletin.stats["stories"] > 50
 

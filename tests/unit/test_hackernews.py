@@ -58,6 +58,17 @@ def test_prefilter_followed_site():
     assert not passes_prefilter("Notes from last week", None, followed)
 
 
+def test_prefilter_lets_big_tech_stories_in():
+    """Yapay zekâyla ilgisi olmayan teknoloji haberi yalnızca yüksek puanla alınır (27 Ekim 2026)."""
+    title, url = "PHP security release fixes remote code execution", "https://www.php.net/x"
+    assert not passes_prefilter(title, url, points=149, general_min=150)
+    assert passes_prefilter(title, url, points=150, general_min=150)
+    assert not passes_prefilter(title, url, points=10_000)                 # eşik verilmezse eski davranış
+    payload = {"hits": [{"objectID": "1", "title": title, "url": url, "points": 400},
+                        {"objectID": "2", "title": "Show HN: My weekend garden app", "url": "https://a.dev", "points": 40}]}
+    assert [i.external_id for i in parse_search(payload, general_min=150)] == ["1"]
+
+
 def test_parse_search_fields():
     payload = json.loads(fixture_text("hn_search.json"))
     items = parse_search(payload)

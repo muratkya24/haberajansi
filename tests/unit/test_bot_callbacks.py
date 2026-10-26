@@ -13,7 +13,7 @@ from tests.helpers import add_item, make_ctx
 def _story(conn, n, **fields):
     item = add_item(conn, "simonwillison", f"Haber {n}")
     story = repo_stories.create(conn, conn.execute("SELECT * FROM items WHERE id=?", (item,)).fetchone())
-    repo_stories.save_triage(conn, story, status="ok", is_ai=fields.get("is_ai", True), relevance=5,
+    repo_stories.save_triage(conn, story, status="ok", is_tech=fields.get("is_tech", True), relevance=5,
                              category=fields.get("category", "model"), tags=[], title_tr=f"Haber {n}",
                              one_liner_tr="satır", actionable=False, fake=False)
     return story
@@ -25,8 +25,8 @@ def sent(conn, cfg, clock, messenger):
     sync_sources(conn, cfg.sources)
     run_ctx = make_ctx(conn, cfg, clock, messenger=messenger)
     must, skim = _story(conn, 1), [_story(conn, 2), _story(conn, 3)]
-    rest = [_story(conn, n, category="arac" if n % 2 else "model") for n in range(10, 70)]
-    off = [_story(conn, n, is_ai=False) for n in range(80, 83)]
+    rest = [_story(conn, n, category="yazilim" if n % 2 else "yapay_zeka") for n in range(10, 70)]
+    off = [_story(conn, n, is_tech=False) for n in range(80, 83)]
     bulletin = run_ctx.bulletin
     repo_bulletins.replace_entries(conn, bulletin.id, {"must": [must], "skim": skim, "rest": rest, "offtopic": off})
     repo_bulletins.replace_messages(conn, bulletin.id, [
@@ -97,7 +97,7 @@ async def test_pages_cover_list_exactly_once(sent, conn, messenger):
     urls = [u for text in texts for u in re.findall(r'href="([^"]+)"', text)]
     assert [len(re.findall("•", t)) for t in texts] == [25, 25, 10]
     assert len(urls) == len(set(urls)) == 60                                       # hiçbir haber iki sayfada değil
-    assert "<b>Model</b>" in texts[0] and "<b>Araç</b>" in texts[2] and "sayfa 2/3" in texts[1]
+    assert "<b>🤖 Yapay zekâ</b>" in texts[0] and "<b>💻 Yazılım</b>" in texts[2] and "sayfa 2/3" in texts[1]
     assert messenger.answers[-1] == ("cb3", "Sayfa 3/3")
     await callbacks.handle(ctx, f"all:{bulletin.id}:99", "cb", listing.message_id)   # sınır dışı sayfa: son sayfa
     assert "sayfa 3/3" in listing.text
