@@ -1,4 +1,5 @@
-🎯 <b>Odağın: Docker, RAG</b>
+🎯 <b>ODAĞIN</b> · <i>Docker, RAG</i>
 
-• <a href="https://ornek.dev/1">Docker &lt;Compose&gt; ile RAG</a> <i>Blog &amp; Co</i>
-• <a href="https://ornek.dev/2">Haber 2</a> <i>Kaynak</i>
+🔹 <a href="https://ornek.dev/1">Docker &lt;Compose&gt; ile RAG</a> · <i>Blog &amp; Co</i>
+
+🔹 <a href="https://ornek.dev/2">Haber 2</a> · <i>Kaynak</i>

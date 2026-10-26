@@ -51,8 +51,8 @@ async def test_no_model_gives_raw_bulletin(world, cfg, clock, messenger):
     assert bulletin.stage == "sent" and "GEMINI_API_KEY" in bulletin.stats["model_unavailable"]
     raw, closing, *alerts = messenger.sent
     lines = raw.text.splitlines()
-    assert lines[0] == "☀️ <b>Günaydın · 5 Ekim Pazartesi</b>"
-    assert lines[1].startswith("<i>Dil modeli şu an kullanılamıyor (") and "özetsiz, başlıklar popülerliğe göre sıralı" in lines[1]
+    assert lines[0] == "☀️ <b>Günaydın!</b>" and lines[1] == "<i>5 Ekim Pazartesi</i>"
+    assert lines[2].startswith("⚠️ <i>Dil modeli şu an kullanılamıyor (") and "özetsiz, başlıklar popülerliğe göre sıralı" in lines[2]
     numbered = [line for line in lines if line[:1].isdigit()]
     assert len(numbered) == cfg.settings.bulletin.raw_count == 20 and numbered[0].startswith('1. <a href="')
     shown = repo_bulletins.entries(world, bulletin.id)["raw"]
@@ -82,7 +82,7 @@ async def test_near_limit_skips_optional_jobs_then_briefs(world, cfg, clock, mes
     assert ("<i>Not: Günlük model sınırına yaklaşıldı; şunlar atlandı: göz at iyileştirmesi, topluluk özeti, bunu dene, "
             "günün videosu.</i>") in header
     assert "sınırı doldu" not in header and len(bodies(world, bulletin, "must")) == 3
-    assert all("Neden önemli:" in body for body in bodies(world, bulletin, "must"))
+    assert all("Neden önemli?" in body for body in bodies(world, bulletin, "must"))
     assert bodies(world, bulletin, "skim") and not bodies(world, bulletin, "try") and not bodies(world, bulletin, "video")
 
 
@@ -107,7 +107,7 @@ async def test_provider_quota_note_and_fallback(world, cfg, clock, messenger, li
     assert f"<i>Not: {quality} günlük kotası doldu, bugün kısa.</i>" in header
     assert f"iş yedek modelle yapıldı ({backup})" in header
     must = bodies(world, bulletin, "must")
-    assert len(must) == 3 and all("Neden önemli:" in body for body in must) and bulletin.stats["briefs_failed"] == 0
+    assert len(must) == 3 and all("Neden önemli?" in body for body in must) and bulletin.stats["briefs_failed"] == 0
     assert any(m.text.startswith(f"{quality} günlük kotası") for m in messenger.sent)     # ayrıca anında mesaj
 
 
@@ -118,7 +118,7 @@ async def test_fallback_is_only_a_header_note(world, cfg, clock, messenger, limi
     bulletin = await run(world, cfg, messenger)
     header = messenger.sent[0].text
     assert f"<i>Not: Bugün 1 iş yedek modelle yapıldı ({cfg.models.roles['yedek'].model}).</i>" in header
-    assert bulletin.stats["briefs"] == 3 and all("Neden önemli:" in body for body in bodies(world, bulletin, "must"))
+    assert bulletin.stats["briefs"] == 3 and all("Neden önemli?" in body for body in bodies(world, bulletin, "must"))
     sections = [m["section"] for m in repo_bulletins.messages(world, bulletin.id)]
     assert len(messenger.sent) == len(sections)                         # ayrı uyarı mesajı gitmez
 
@@ -132,7 +132,7 @@ async def test_chain_failure_drops_only_that_part(world, cfg, clock, messenger, 
     assert "<i>Not: Ayrıntılı özet yazılamadı: modeller yanıt vermedi.</i>" in header
     must = bodies(world, bulletin, "must")
     assert len(must) == 3 and sum("Ayrıntılı özet yazılamadı." in body for body in must) == 1
-    assert sum("Neden önemli:" in body for body in must) == 2 and bodies(world, bulletin, "skim")
+    assert sum("Neden önemli?" in body for body in must) == 2 and bodies(world, bulletin, "skim")
     alerts = [m.text for m in messenger.sent if "hazırlanamadı" in m.text and "/durum" in m.text]
     assert len(alerts) == 1
 

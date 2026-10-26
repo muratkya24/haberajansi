@@ -30,13 +30,13 @@ async def test_five_releases_three_in_section_two_in_full_list(ctx, conn, cfg):
     assert sections["tools"] == releases[:3] and sections["rest"] == releases[3:]
     messages = {m["section"]: m for m in compose.build_messages(conn, cfg, ctx.bulletin)}
     body = messages["tools"]["body"]
-    assert body.startswith("🛠️ <b>Araçlar</b>\n") and body.count("•") == 3 and messages["tools"]["keyboard"] is None
+    assert body.startswith("🛠️ <b>ARAÇLAR</b>\n\n") and body.count("🔹") == 3 and messages["tools"]["keyboard"] is None
     # Satır: sürümün kendi adı ve ne değiştiğinin tek cümlesi.
-    assert ">Claude Code 2.1.290</a>: Claude Code 2.1.290 içinde hata düzeltmeleri var." in body
+    assert ">Claude Code 2.1.290</a></b>\nClaude Code 2.1.290 içinde hata düzeltmeleri var." in body
     assert "sürümü yayınlandı" not in body
     rest = compose.story_views(conn, compose.remaining_ids(sections))
     assert [v.id for v in rest] == releases[3:] and compose.grouped(rest)[0][0] == "🤖 Yapay zekâ"
-    assert messages["closing"]["body"] == "📚 Geri kalan 2 haber aşağıda."
+    assert messages["closing"]["body"] == "📚 <b>Dahası var</b>\nGeri kalan 2 haber aşağıda."
     listing = render.list_message("all", 2, compose.grouped(rest), 1, 1)
     assert listing.count("•") == 2 and "2.1.293" in listing and "2.1.294" in listing
     assert sum(len(v) for v in sections.values()) == 5              # hiçbir sürüm kaybolmaz

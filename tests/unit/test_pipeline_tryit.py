@@ -88,7 +88,7 @@ async def test_message_and_decision_buttons(ctx, conn, cfg, fake_llm, messenger)
     task = _tasks(conn)[0]
     message = messages[2]
     assert message["ref_id"] == task["id"] and f"t:{task['id']}:d" in message["keyboard"]
-    assert "<b>Bunu dene · 15 dk</b>" in message["body"] and "<code>ollama pull x</code>" in message["body"]
+    assert "🧪 <b>BUNU DENE</b> · <i>15 dk</i>" in message["body"] and "<code>ollama pull x</code>" in message["body"]
     assert "İlgili haber: Haber 1" in message["body"] and render.TRY_WARNING in message["body"]
     repo_bulletins.replace_messages(conn, ctx.bulletin.id, messages)
     bot = BotContext(conn=conn, cfg=cfg, messenger=messenger)

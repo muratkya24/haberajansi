@@ -42,53 +42,69 @@ Mesajlar şu sırayla gönderilir. Köşeli parantez içindekiler düğmedir. Bi
 
 ### 3.1 Başlık
 
-27 Ekim 2026'da kullanıcının isteğiyle bültenin görünümü yenilendi: başlıkta günün öne çıkanları listesi, her haberin önünde kategori simgesi, ayrıntılar açılır alıntıda, `#etiket` satırları yok.
+27 Ekim 2026'da kullanıcının isteğiyle bültenin görünümü yenilendi: büyük harfli bölüm başlıkları, 1️⃣-🔟 sıra numaraları, her haberde kategori simgesi, "Ne oldu?" ve "Neden önemli?" başlıklı paragraflar, ayrıntılar açılır alıntıda, maddeler arasında boş satır, `#etiket` satırları yok.
 
 ```
-☀️ <b>Günaydın · 5 Ekim Pazartesi</b>
-<i>Okuma süresi yaklaşık 4 dk · 118 madde tarandı, 96 haber</i>
+☀️ <b>Günaydın!</b>
+<i>5 Ekim Pazartesi · okuma süresi yaklaşık 4 dk</i>
+<i>118 madde tarandı, 96 haber</i>
 
-📌 <b>Bugünün öne çıkanları</b>
-1. 🔐 PHP'de kritik güvenlik açığı
-2. 🖥️ Nvidia yeni ekran kartını tanıttı
-3. 🤖 Yeni açık model X yayınlandı
+📌 <b>BUGÜNÜN ÖNE ÇIKANLARI</b>
+
+1️⃣ 🔐 PHP'de kritik güvenlik açığı
+2️⃣ 🖥️ Nvidia yeni ekran kartını tanıttı
+3️⃣ 🤖 Yeni açık model X yayınlandı
+
+📬 <b>Bültende ayrıca</b>
+⚡ 7 kısa haber
+🎯 Odağına uyan 3 haber
+🎬 Günün videosu
+🧪 Bunu dene: küçük bir uygulama görevi
+🛠️ 2 araç sürümü
 
 🎯 Odak: Docker, RAG
 
-<i>Not: 2 kaynak 3 gündür yanıt vermiyor (TechCrunch, Lobsters).</i>
+ℹ️ <i>Not: 2 kaynak 3 gündür yanıt vermiyor (TechCrunch, Lobsters).</i>
 ```
 
-- Saate göre selam ve simge: 12:00'ye kadar "☀️ Günaydın", 18:00'e kadar "🌤️ İyi günler", sonra "🌙 İyi akşamlar".
-- "Bugünün öne çıkanları" "mutlaka oku" haberlerinin başlıklarıdır; "mutlaka oku" boşsa yerine: "Bugün sakin. Mutlaka okunması gereken bir şey yok."
+- Saate göre selam ve simge: 12:00'ye kadar "☀️ Günaydın!", 18:00'e kadar "🌤️ İyi günler!", sonra "🌙 İyi akşamlar!".
+- "Bugünün öne çıkanları" "mutlaka oku" haberlerinin başlıklarıdır; "mutlaka oku" boşsa yerine: "😌 Bugün sakin. Mutlaka okunması gereken bir şey yok."
+- "Bültende ayrıca" yalnızca bültende gerçekten olan bölümleri sayar.
 - "Odak" satırı yalnızca odak etiketi varsa çıkar; etiketlerin adları yazılır.
-- Pencere 36 saati geçtiyse ikinci satırın altına italik: "Son bülten 3 gün önceydi, bu bülten 2-5 Ekim arasını kapsıyor."
-- Notlar `bulletins.notices` listesinden gelir, her biri italik bir satırdır.
-- Model notları da buraya girer: "Bugün 2 iş yedek modelle yapıldı (gemini-3.5-flash).", "Topluluk özeti yazılamadı: modeller yanıt vermedi.", "gemini-3.8-flash günlük kotası doldu, bugün kısa."
+- Pencere 36 saati geçtiyse tarih satırlarının altına italik: "Son bülten 3 gün önceydi, bu bülten 2-5 Ekim arasını kapsıyor."
+- Notlar `bulletins.notices` listesinden gelir, her biri "ℹ️" ile başlayan italik bir satırdır. Model notları da buraya girer.
 
 ### 3.2 Mutlaka oku (haber başına bir mesaj, en çok 3)
 
 ```
 [haberin görseli: bağlantı önizlemesi, mesajın üstünde]
-🔐 <b>1 · PHP'de kritik güvenlik açığı</b>
-<i>Güvenlik · 5 kaynak · 4 dk okuma</i>
+1️⃣ <b>PHP'de kritik güvenlik açığı</b>
+🔐 <i>Güvenlik · 5 kaynak · 4 dk okuma</i>
 
-Ne olduğu (brief.ne_cikti).
+📝 <b>Ne oldu?</b>
+brief.ne_cikti
 
-👉 <b>Neden önemli:</b> ...
+💡 <b>Neden önemli?</b>
+brief.neden_onemli
 
-<blockquote expandable>⚠️ <b>Dikkat:</b> ...
-💬 <b>Topluluk</b> <i>(Hacker News, 212 yorum)</i>: ...
-📖 <b>RCE</b>: ...</blockquote>
-<i>Kaynak: Ars Technica</i>
+<blockquote expandable>⚠️ <b>Dikkat</b>
+...
+
+💬 <b>Topluluk</b> · <i>Hacker News, 1.212 yorum</i>
+...
+
+📖 <b>Terimler</b>
+• <b>RCE</b>: ...</blockquote>
+🔗 <i>Kaynak: Ars Technica</i>
 [Aç ↗] [Tartışma ↗]
 [Okudum] [👍] [👎]
 ```
 
-- Mesaj haberin adresiyle büyük görselli bağlantı önizlemesi taşır (`bulletin_messages.preview_url`, Telegram `link_preview_options`: `prefer_large_media`, `show_above_text`). Diğer mesajlarda önizleme kapalıdır.
-- İkinci satır: kategori adı, kaynak sayısı (1 ise yazılmaz), okuma süresi.
-- "Dikkat", "Topluluk" ve terimler açılır alıntıdadır (`<blockquote expandable>`); ilk satırlar görünür, gerisi dokununca açılır. Hiçbiri yoksa alıntı çıkmaz.
-- Tam metin okunamadıysa "Dikkat" satırının yerine ya da yanına: "Tam metni okuyamadım, özet başlık ve akış özetine dayanıyor."
-- "Yeniden yükseldi" durumunda başlığın altına italik: "Dün geri kalanlar arasındaydı, bugün öne çıktı."
+- Mesaj haberin adresiyle büyük görselli bağlantı önizlemesi taşır (`bulletin_messages.preview_url`, Telegram `link_preview_options`: `is_disabled=False`, `prefer_large_media`, `show_above_text`). Diğer mesajlarda önizleme kapalıdır.
+- İkinci satır: kategori simgesi, kategori adı, kaynak sayısı (1 ise yazılmaz), okuma süresi.
+- "Dikkat", "Topluluk" ve "Terimler" açılır alıntıdadır (`<blockquote expandable>`), aralarında boş satır vardır. Hiçbiri yoksa alıntı çıkmaz.
+- Tam metin okunamadıysa "Dikkat" bölümüne ya da yerine: "Tam metni okuyamadım, özet başlık ve akış özetine dayanıyor."
+- "Yeniden yükseldi" durumunda başlığın altına: "📈 Dün geri kalanlar arasındaydı, bugün öne çıktı."
 - Özet yazılamadıysa gövde tek satırlık özettir ve italik not: "Ayrıntılı özet yazılamadı."
 - [Aç ↗] ana kaynağın adresine, [Tartışma ↗] varsa tartışma adresine giden bağlantı düğmeleridir.
 
@@ -97,26 +113,29 @@ Kategoriler (anahtar, ad, simge): `yapay_zeka` Yapay zekâ 🤖, `yazilim` Yazı
 ### 3.3 Göz at (tek mesaj, en çok 7 haber)
 
 ```
-⚡ <b>Göz at</b>
+⚡ <b>GÖZ AT</b>
+<i>Kısa kısa 7 haber. Okuduklarını alttaki numaralarla işaretleyebilirsin.</i>
 
-💰 <b>4.</b> <a href="...">Meta yapay zekâ için hisse satıyor</a>
+4️⃣ 💰 <b><a href="...">Meta yapay zekâ için hisse satıyor</a></b>
 Tek cümlelik özet.
 
-💻 <b>5.</b> ...
+5️⃣ 💻 <b><a href="...">...</a></b>
+...
 
 [4] [5] [6] [7]
 [8] [9] [10]
 ```
 
-Numaralar "mutlaka oku"dan devam eder. Numaralı düğmeler o haberi okundu olarak işaretler. İşaretlenen düğmenin metni `4 ✓` olur. Mesaj sığmazsa sondan başlayarak tek cümlelik özetler atılır.
+Numaralar "mutlaka oku"dan devam eder (1-10 arası emoji tuşuyla). Numaralı düğmeler o haberi okundu olarak işaretler. İşaretlenen düğmenin metni `4 ✓` olur. Mesaj sığmazsa sondan başlayarak tek cümlelik özetler atılır.
 
 ### 3.4 Odağın (yalnızca odak etiketi varken)
 
 ```
-🎯 <b>Odağın: Docker</b>
+🎯 <b>ODAĞIN</b> · <i>Docker</i>
 
-• <a href="...">Başlık</a> <i>Kaynak</i>
-• ...
+🔹 <a href="...">Başlık</a> · <i>Kaynak</i>
+
+🔹 ...
 ```
 
 Üst kademelere girememiş, odak etiketini taşıyan en çok 5 haber. Düğme yok.
@@ -124,74 +143,82 @@ Numaralar "mutlaka oku"dan devam eder. Numaralı düğmeler o haberi okundu olar
 ### 3.5 Günün videosu
 
 ```
-🎬 <b>Günün videosu</b>
+🎬 <b>GÜNÜN VİDEOSU</b>
+
 <b>Üretimde RAG: neler yanlış gidiyor</b>
-<i>AI Engineer · 38 dk · Seviye: orta</i>
+📺 <i>AI Engineer · 38 dk · Seviye: orta</i>
 
 Bir destek ekibinin RAG sistemini nasıl ölçtüğünü anlatıyor.
 
-Şunları öğrenirsin:
-• ...
+🎓 <b>Şunları öğrenirsin</b>
 • ...
 • ...
 
-<b>Şuradan izle:</b> <a href="https://youtu.be/ID?t=1100">18:20</a> · ...
-<blockquote expandable><b>Bölümler</b>
+▶️ <b>Şuradan izle:</b> <a href="https://youtu.be/ID?t=1100">18:20</a> · ...
+<blockquote expandable>🗂️ <b>Bölümler</b>
 00:00 Giriş
 04:10 Veri hazırlığı
 18:20 Ölçüm</blockquote>
 [Aç ↗] [İzledim] [👍] [👎]
 ```
 
-- Altyazı yoksa "Şuradan izle" ve "Bölümler" satırları çıkmaz, onların yerine italik: "Altyazı alınamadı, özet video açıklamasına dayanıyor."
+- Altyazı yoksa "Şuradan izle" ve "Bölümler" çıkmaz, onların yerine italik: "Altyazı alınamadı, özet video açıklamasına dayanıyor."
 - İlk 60 dakikası okunan uzun videoda italik: "Uzun video, yalnızca ilk 60 dakikasına baktım."
 - Zaman biçimi `dd:ss`, bir saati geçerse `s:dd:ss`.
 
 ### 3.6 Bunu dene
 
 ```
-🧪 <b>Bunu dene · 15 dk</b>
+🧪 <b>BUNU DENE</b> · <i>15 dk</i>
+
 <b>Yeni modeli kendi Mac'inde çalıştır</b>
-İlgili haber: Yeni açık model X yayınlandı
+🔗 <i>İlgili haber: Yeni açık model X yayınlandı</i>
 
-Gerekenler: Ollama, 8 GB boş bellek
+🧰 <b>Gerekenler:</b> Ollama, 8 GB boş bellek
 
-1. ...
-   <code>ollama pull x</code>
-2. ...
+👣 <b>Adımlar</b>
+1️⃣ ...
+<code>ollama pull x</code>
+2️⃣ ...
 
-Beklenen sonuç: ...
-Ne öğrenirsin: ...
-<i>Komutları çalıştırmadan önce oku. Bot hiçbir şeyi senin yerine çalıştırmaz.</i>
+✅ <b>Beklenen sonuç:</b> ...
+🎓 <b>Ne öğrenirsin:</b> ...
+
+⚠️ <i>Komutları çalıştırmadan önce oku. Bot hiçbir şeyi senin yerine çalıştırmaz.</i>
 [Yaptım] [Geç]
 ```
 
 ### 3.7 Araçlar
 
 ```
-🛠️ <b>Araçlar</b>
-• <a href="...">Claude Code 2.1.290</a>: ...
-• <a href="...">Ollama 0.14.2</a>: ...
+🛠️ <b>ARAÇLAR</b>
+
+🔹 <b><a href="...">Claude Code 2.1.290</a></b>
+Tek cümlelik açıklama.
+
+🔹 <b><a href="...">Ollama 0.14.2</a></b>
 ```
 
-En çok 3 satır. Düğme yok.
+En çok 3 sürüm. Düğme yok.
 
 ### 3.8 Kapanış
 
 ```
-📚 Geri kalan 58 haber, 6 video ve 4 bülten sayısı aşağıda.
+📚 <b>Dahası var</b>
+Geri kalan 58 haber, 6 video ve 4 bülten sayısı aşağıda.
 [Tümünü göster] [Konu dışı (12)]
 ```
 
 - [Tümünü göster] ayrı bir mesaj açar: kategoriye göre gruplu, sayfa başına 25 satır. Grup sırası bölüm 3.2'deki kategori sırasıdır (simgeleriyle), ardından 🎬 Videolar ve 📨 Bültenler. Satır biçimi: `• <a href>başlık</a> <i>kaynak</i>`. Altında [◀ Önceki] [2/3] [Sonraki ▶]. Sayfa değişince aynı mesaj düzenlenir.
 - [Konu dışı (N)] modelin teknolojiyle ilgisiz saydığı haberleri (`is_tech`; 27 Ekim 2026'ya kadar yapay zekâ ile ilgisiz sayılanlar) aynı sayfalı biçimde gösterir. N sıfırsa düğme çıkmaz.
-- Hiçbir haber iki listede birden görünmez. Üst kademeler, odak, video ve araçlar bölümünde gösterilenler "Tümünü göster" toplamına dahildir ama o listede tekrar edilmez. Kapanış satırındaki sayı yalnızca listede kalanları sayar.
+- Hiçbir haber iki listede birden görünmez. Üst kademeler, odak, video ve araçlar bölümünde gösterilenler "Tümünü göster" toplamına dahildir ama o listede tekrar edilmez. Kapanıştaki sayı yalnızca listede kalanları sayar.
 
 ### 3.9 Ham bülten (model yokken)
 
 ```
-☀️ <b>Günaydın · 5 Ekim Pazartesi</b>
-<i>Dil modeli şu an kullanılamıyor (neden). Bugünkü bülten özetsiz, başlıklar popülerliğe göre sıralı.</i>
+☀️ <b>Günaydın!</b>
+<i>5 Ekim Pazartesi</i>
+⚠️ <i>Dil modeli şu an kullanılamıyor (neden). Bugünkü bülten özetsiz, başlıklar popülerliğe göre sıralı.</i>
 
 1. <a href="...">Özgün başlık</a> <i>Kaynak · 4 kaynak</i>
 ...

@@ -96,20 +96,21 @@ async def test_message_order_sections_and_keyboards(ctx, conn):
     assert [r["preview_url"] for r in rows] == [None, "https://ornek.dev/m0", "https://ornek.dev/m1",
                                                 "https://ornek.dev/m2", None, None, None]
     header = rows[0]["body"]
-    assert header.startswith("☀️ <b>Günaydın · 5 Ekim Pazartesi</b>\n"
-                             "<i>Okuma süresi yaklaşık 1 dk · 14 madde tarandı, 13 haber</i>")
-    assert "📌 <b>Bugünün öne çıkanları</b>\n1. 🔐 Haber 0\n2. 🤖 Haber 1\n3. 💰 Haber 2" in header
+    assert header.startswith("☀️ <b>Günaydın!</b>\n<i>5 Ekim Pazartesi · okuma süresi yaklaşık 1 dk</i>\n"
+                             "<i>14 madde tarandı, 13 haber</i>")
+    assert "📌 <b>BUGÜNÜN ÖNE ÇIKANLARI</b>\n\n1️⃣ 🔐 Haber 0\n2️⃣ 🤖 Haber 1\n3️⃣ 💰 Haber 2" in header
+    assert "📬 <b>Bültende ayrıca</b>\n⚡ 2 kısa haber\n🛠️ 1 araç sürümü" in header      # video "geri kalan"da
     assert "<i>Not: Bugün 2 kaynak çekilemedi, bülten eldekilerle hazırlandı.</i>" in header and "sakin" not in header
-    assert rows[1]["body"].startswith("🔐 <b>1 · Haber 0</b>\n<i>Güvenlik · 3 dk okuma</i>\n\n"     # tek kaynak yazılmaz
-                                      "Ne çıktı 0.\n\n👉 <b>Neden önemli:</b> Önemli.")
+    assert rows[1]["body"].startswith("1️⃣ <b>Haber 0</b>\n🔐 <i>Güvenlik · 3 dk okuma</i>\n\n"     # tek kaynak yazılmaz
+                                      "📝 <b>Ne oldu?</b>\nNe çıktı 0.\n\n💡 <b>Neden önemli?</b>\nÖnemli.")
     keyboard = keyboard_from_json(rows[1]["keyboard"])
     assert [b.text for b in keyboard[0]] == ["Aç ↗", "Tartışma ↗"] and keyboard[0][0].url == "https://ornek.dev/m0"
     assert keyboard[1][0].callback_data == f"r:{must[0]}"
     assert [b.text for b in keyboard_from_json(rows[2]["keyboard"])[0]] == ["Aç ↗"]
-    assert "<b>4.</b> <a href=" in rows[4]["body"] and "<b>5.</b> <a href=" in rows[4]["body"]
+    assert "4️⃣ 🤖 <b><a href=" in rows[4]["body"] and "5️⃣ 🤖 <b><a href=" in rows[4]["body"]
     assert [b.text for b in keyboard_from_json(rows[4]["keyboard"])[0]] == ["4", "5"]
-    assert rows[5]["body"].startswith("🛠️ <b>Araçlar</b>\n• <a href=") and rows[5]["keyboard"] is None
-    assert rows[6]["body"] == "📚 Geri kalan 4 haber, 1 video ve 1 bülten sayısı aşağıda."
+    assert rows[5]["body"].startswith("🛠️ <b>ARAÇLAR</b>\n\n🔹 <b><a href=") and rows[5]["keyboard"] is None
+    assert rows[6]["body"] == "📚 <b>Dahası var</b>\nGeri kalan 4 haber, 1 video ve 1 bülten sayısı aşağıda."
     closing = keyboard_from_json(rows[6]["keyboard"])[0]
     assert [(b.text, b.callback_data) for b in closing] == [
         ("Tümünü göster", f"all:{ctx.bulletin.id}:1"), ("Konu dışı (1)", f"off:{ctx.bulletin.id}:1")]
@@ -128,9 +129,10 @@ async def test_calm_day_focus_and_long_window(ctx, conn, clock):
     await compose.step_compose(ctx)
     rows = _messages(conn, ctx.bulletin.id)
     assert [r["section"] for r in rows] == ["header", "focus"]
-    assert "Bugün sakin. Mutlaka okunması gereken bir şey yok." in rows[0]["body"]
+    assert "😌 Bugün sakin. Mutlaka okunması gereken bir şey yok." in rows[0]["body"]
+    assert "📬 <b>Bültende ayrıca</b>\n🎯 Odağına uyan 1 haber" in rows[0]["body"]
     assert "🎯 Odak: RAG" in rows[0]["body"] and "Son bülten 3 gün önceydi, bu bülten 2-5 Ekim arasını kapsıyor." in rows[0]["body"]
-    assert rows[1]["body"].startswith("🎯 <b>Odağın: RAG</b>\n\n• <a href=")
+    assert rows[1]["body"].startswith("🎯 <b>ODAĞIN</b> · <i>RAG</i>\n\n🔹 <a href=")
 
 
 async def test_failed_brief_and_rerisen_note(ctx, conn):
@@ -161,7 +163,7 @@ async def test_raw_bulletin_when_model_unavailable(ctx, conn):
     assert len(entries["raw"]) == 20 and len(entries["rest"]) == 6 and video in entries["rest"]
     popular = repo_stories.get(conn, entries["raw"][0])
     assert popular["popularity"] == 9 and repo_stories.get(conn, entries["raw"][-1])["popularity"] >= 1
-    assert rows[1]["body"] == "📚 Geri kalan 5 haber ve 1 video aşağıda."
+    assert rows[1]["body"] == "📚 <b>Dahası var</b>\nGeri kalan 5 haber ve 1 video aşağıda."
     assert repo_stories.get(conn, entries["raw"][0])["title"] in rows[0]["body"]
 
 
@@ -255,7 +257,7 @@ def test_preview_escapes_and_lists(conn, cfg, clock, fake_llm):
     off = add_story(ctx, 2, is_tech=False, brief=False)
     repo_bulletins.replace_entries(conn, ctx.bulletin.id, {"rest": [rest], "offtopic": [off]})
     repo_bulletins.replace_messages(conn, ctx.bulletin.id, [
-        {"section": "closing", "body": "📚 Geri kalan 1 haber aşağıda.",
+        {"section": "closing", "body": "📚 <b>Dahası var</b>\nGeri kalan 1 haber aşağıda.",
          "keyboard": json.dumps([[{"text": "Tümünü göster", "callback_data": "all:1:1"}]])}])
     page = preview.render_preview(conn, ctx.bulletin)
     assert "&lt;b&gt;kalın&lt;/b&gt; &amp; başlık" in page and "<b>kalın</b>" not in page

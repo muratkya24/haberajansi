@@ -77,7 +77,7 @@ async def test_must_story_with_discussion_gets_line(web, conn, cfg, fake_llm):
     assert call.variables["platform"] == "Hacker News" and call.variables["yorumlar"].startswith("- ")
     assert "<icerik>" in call.request.user
     messages = {m["ref_id"]: m for m in compose.build_messages(conn, cfg, web.bulletin) if m["section"] == "must"}
-    assert f"<i>(Hacker News, {saved['count']} yorum)</i>" in messages[with_hn]["body"]
+    assert f"<i>Hacker News, {saved['count']} yorum</i>" in messages[with_hn]["body"]
     assert "<b>Topluluk</b>" in messages[with_hn]["body"] and "Topluluk" not in messages[without]["body"]
     assert HN_URL in messages[with_hn]["keyboard"]
     # İkinci çalıştırma: yorumlar yeniden çekilmez, model yeniden çağrılmaz.
@@ -122,7 +122,7 @@ async def test_insufficient_tone_gives_no_line(web, conn, cfg, fake_llm):
     await brief.step_enrich(web)
     assert _community(conn, story)["text"] is None and _community(conn, story)["tone"] == "yetersiz"
     body = compose.build_messages(conn, cfg, web.bulletin)[1]["body"]
-    assert "Topluluk" not in body and "<b>Neden önemli:</b>" in body
+    assert "Topluluk" not in body and "<b>Neden önemli?</b>" in body
 
 
 async def test_model_or_fetch_failure_only_drops_the_line(web, conn, cfg, fake_llm):

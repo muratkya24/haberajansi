@@ -177,8 +177,27 @@ def build_messages(conn: sqlite3.Connection, cfg: Config, bulletin: Bulletin) ->
     header = render.header(
         timeutil.local_now(), minutes=_reading_minutes([m["body"] for m in messages if m["section"] != "closing"]),
         items=int(bulletin.stats.get("items_scanned", 0)), stories=int(bulletin.stats.get("stories", 0)),
-        top=must, focus=focus_names, notices=notices(conn, bulletin), calm=not must, span_note=_span_note(bulletin))
+        top=must, extras=_extras(messages, skim=len(skim), focused=len(focused) if focus else 0,
+                                 tools=len(tool_views)),
+        focus=focus_names, notices=notices(conn, bulletin), calm=not must, span_note=_span_note(bulletin))
     return [_message("header", header), *messages]
+
+
+def _extras(messages: Sequence[dict[str, Any]], *, skim: int, focused: int, tools: int) -> list[str]:
+    """Başlıktaki "Bültende ayrıca" satırları: öne çıkanların dışında bu bültende ne var."""
+    sections = {m["section"] for m in messages}
+    lines = []
+    if skim:
+        lines.append(f"⚡ {skim} kısa haber")
+    if focused:
+        lines.append(f"🎯 Odağına uyan {focused} haber")
+    if "video" in sections:
+        lines.append("🎬 Günün videosu")
+    if "try" in sections:
+        lines.append("🧪 Bunu dene: küçük bir uygulama görevi")
+    if tools:
+        lines.append(f"🛠️ {tools} araç sürümü")
+    return lines
 
 
 async def step_compose(ctx: RunContext) -> None:

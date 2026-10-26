@@ -173,7 +173,7 @@ async def test_best_video_is_recommended_and_seconds_are_snapped(ctx, conn, cfg,
     assert f'<b>Şuradan izle:</b> <a href="https://youtu.be/{item["url"][-11:]}?t={best_second}">' in body
     assert "AI Engineer · 15 dk · Seviye: orta" in body and "<b>Bölümler</b>\n00:13 Giriş" in body
     assert f"w:{item['id']}" in messages[1]["keyboard"] and messages[1]["ref_id"] == best
-    assert messages[2]["body"] == "📚 Geri kalan 1 video aşağıda."         # önerilen video listede yinelenmez
+    assert messages[2]["body"] == "📚 <b>Dahası var</b>\nGeri kalan 1 video aşağıda."         # önerilen video listede yinelenmez
     await brief.step_enrich(ctx)                                        # yeniden çalıştırma yeniden sormaz
     assert len(fake_llm.calls_for("video")) == 1
 
